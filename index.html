@@ -1595,6 +1595,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
       camRaf: null,
       selectedCamId: '',
       snapPauseUntil: 0,
+      wakeLock: null,
       confirmBuffer: {} // key `${id}_${ans}` -> consecutive frames count
     };
 
@@ -3345,6 +3346,12 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
       } else if (msg.type === 'scan') {
         state.phoneCount = Math.max(1, state.phoneCount);
         updateTVPeerUI();
+        if (!state.quizStarted) {
+          const cardCode = String(msg.id).padStart(3, '0');
+          playBeep(920, 0.05);
+          showToast(`Quét thử thành công: Thẻ #${cardCode} — Đáp án ${msg.answer} (bấm BẮT ĐẦU để ghi điểm)`, 'success');
+          return;
+        }
         if (state.scanLocked) return; // Locked after timer expired
         const isNew = recordAnswer(msg.id, msg.answer, true);
         if (isNew) {
@@ -3492,6 +3499,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
         document.getElementById('btn-start-cam').classList.add('hidden');
         document.getElementById('btn-stop-cam').classList.remove('hidden');
         document.getElementById('btn-snap-scan').classList.remove('hidden');
+        requestScreenWakeLock();
         scanLoop();
       } catch (err) {
         showToast('Không mở được camera. Hãy cấp quyền Camera và thử chọn nguồn camera khác.', 'error');
@@ -3507,8 +3515,30 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
       document.getElementById('btn-start-cam').classList.remove('hidden');
       document.getElementById('btn-stop-cam').classList.add('hidden');
       document.getElementById('btn-snap-scan').classList.add('hidden');
+      releaseScreenWakeLock();
       document.getElementById('scanner-fps').textContent = 'Đã tắt camera';
     }
+
+    async function requestScreenWakeLock() {
+      try {
+        if ('wakeLock' in navigator && !state.wakeLock) {
+          state.wakeLock = await navigator.wakeLock.request('screen');
+          state.wakeLock.addEventListener('release', () => { state.wakeLock = null; });
+        }
+      } catch (e) {}
+    }
+
+    function releaseScreenWakeLock() {
+      try {
+        if (state.wakeLock) { state.wakeLock.release(); state.wakeLock = null; }
+      } catch (e) {}
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && state.camStream) {
+        requestScreenWakeLock();
+      }
+    });
 
     async function captureHighResScan() {
       if (!state.camStream) return;
@@ -4962,10 +4992,21 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
       if (tab === 'tv') renderTV();
     }
 
+    function notifyPhoneSessionEnd() {
+      if (state.tvClient && state.tvConnected && state.roomCode) {
+        try {
+          state.tvClient.publish(`${TOPIC_PREFIX}${state.roomCode}/to_phone`, JSON.stringify({ type: 'session_end', ts: Date.now() }));
+        } catch (e) {}
+      }
+      state.phoneCount = 0;
+      updateTVPeerUI();
+    }
+
     function openFinishModal() {
       stopTimer(true);
       state.quizStarted = false;
       state.currentQIndex = 0;
+      notifyPhoneSessionEnd();
       renderTV();
       const summary = document.getElementById('finish-summary-text');
       if (summary) summary.textContent = `Phiên thi đấu của lớp ${state.selectedClass} đã kết thúc. Chọn bước tiếp theo bên dưới:`;
