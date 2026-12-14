@@ -2263,7 +2263,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
       const isRevealed = !!state.revealed[getRevealKey(q)];
 
       document.getElementById('q-index-badge').textContent = `${state.currentQIndex + 1} / ${list.length}`;
-      const curScale = { label: '30', stemPx: 30, optPx: 26, badgePx: 40, badgeFont: 19 };
+      const curScale = { label: '32', stemPx: 32, optPx: 28, badgePx: 42, badgeFont: 20 };
       const fsBadge = document.getElementById('font-size-badge');
       if (fsBadge) fsBadge.textContent = curScale.label;
 
@@ -2297,8 +2297,8 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
         const subRe = /^(?:\(\s*[1-6]\s*\)|[1-6]\s*[.)]|[IVX]{1,4}\s*[.)])\s+\S/;
         const subLineCount = rawLines.filter(l => subRe.test(l)).length;
         if (subLineCount >= 2) {
-          const mainPx = 30;
-          const subPx = 26;
+          const mainPx = 32;
+          const subPx = 28;
           stemEl.className = 'space-y-1.5 break-words';
           stemEl.style.fontSize = '';
           stemEl.innerHTML = rawLines.map(line => {
@@ -2734,9 +2734,9 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
       // Lock ALL questions uniformly at 30pt (main: 36px, sub-items: 32px, options: 31px) for consistent slides;
       // only scale down gently if an unusually long question physically overflows the frame.
       const applyScaleFactor = (f) => {
-        const sPx = Math.max(22, Math.min(30, Math.round(30 * f)));
-        const subPx = Math.max(20, Math.min(26, Math.round(26 * f)));
-        const oPx = Math.max(20, Math.min(26, Math.round(26 * f)));
+        const sPx = Math.max(24, Math.min(32, Math.round(32 * f)));
+        const subPx = Math.max(21, Math.min(28, Math.round(28 * f)));
+        const oPx = Math.max(21, Math.min(28, Math.round(28 * f)));
         const isTfSub = stemEl.dataset.isTfSub === '1';
         const mainLines = stemEl.querySelectorAll('.stem-main-line');
         const subLines = stemEl.querySelectorAll('.stem-sub-line');
@@ -2769,7 +2769,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
           oc.style.padding = oPx <= 26 ? '8px 12px' : '11px 16px';
         });
         if (tbl) {
-          tbl.style.fontSize = Math.max(18, Math.min(24, Math.round(24 * f))) + 'px';
+          tbl.style.fontSize = Math.max(20, Math.min(26, Math.round(26 * f))) + 'px';
           tbl.querySelectorAll('th, td').forEach(cell => {
             cell.style.padding = '7px 11px';
           });
