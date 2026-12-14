@@ -442,7 +442,7 @@
               <div class="w-16 h-16 rounded-2xl bg-white border border-slate-200 text-slate-400 flex items-center justify-center text-3xl mx-auto shadow-xs">📂</div>
               <div class="space-y-1.5">
                 <h2 class="text-xl sm:text-2xl font-extrabold text-slate-800">Chưa chọn Bộ đề</h2>
-                <p class="text-sm text-slate-500 max-w-md mx-auto">Hãy vào mục <strong>Quản lý bộ đề</strong> để nhập hoặc chọn bộ đề trước khi bắt đầu.</p>
+                <p class="text-sm text-slate-500 max-w-none mx-auto sm:whitespace-nowrap">Hãy vào mục <strong>Quản lý bộ đề</strong> để nhập hoặc chọn bộ đề trước khi bắt đầu.</p>
               </div>
               <div class="flex flex-wrap items-center justify-center gap-2.5 pt-1">
                 <button id="btn-goto-sets" type="button" class="px-5 py-2.5 rounded-xl abs-btn-primary text-white text-sm font-bold shadow-sm transition">
@@ -844,7 +844,7 @@
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2 flex-1 min-w-[200px]">
             <span class="text-xs font-bold text-slate-700 shrink-0">Bảng xếp hạng</span>
-            <input id="input-search-stats" type="text" placeholder="Tìm tên hoặc số thẻ 001..." class="flex-1 max-w-xs px-2.5 py-1.5 rounded-xl border border-slate-300 text-xs font-medium bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            <input id="input-search-stats" type="text" placeholder="Tìm tên hoặc STT 001..." class="flex-1 max-w-xs px-2.5 py-1.5 rounded-xl border border-slate-300 text-xs font-medium bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500" />
           </div>
           <div class="inline-flex items-center gap-1.5 text-xs">
             <!-- Dropdown: Theo điểm -->
@@ -863,10 +863,10 @@
               </div>
             </div>
 
-            <!-- Dropdown: Theo số thẻ -->
+            <!-- Dropdown: Theo STT -->
             <div class="relative">
               <button id="btn-sort-stt" type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition">
-                <span id="lbl-sort-stt">Theo số thẻ</span>
+                <span id="lbl-sort-stt">Theo STT</span>
                 <span class="text-[10px] opacity-80">▾</span>
               </button>
               <div id="menu-sort-stt" class="hidden absolute right-0 mt-1.5 w-36 bg-white rounded-xl border border-slate-200 shadow-lg py-1 z-30">
@@ -887,7 +887,7 @@
             <thead class="bg-slate-100 sticky top-0 text-slate-700">
               <tr>
                 <th class="py-2 px-2.5 font-bold text-center">Hạng</th>
-                <th class="py-2 px-2.5 font-bold">Số thẻ</th>
+                <th class="py-2 px-2.5 font-bold">STT</th>
                 <th class="py-2 px-2.5 font-bold">Họ và tên</th>
                 <th class="py-2 px-2.5 font-bold text-center">Đúng/Tổng</th>
                 <th class="py-2 px-2.5 font-bold text-right">Điểm (/10)</th>
@@ -924,7 +924,7 @@
           <table class="w-full text-left text-xs sm:text-sm border-collapse">
             <thead class="bg-slate-100 sticky top-0 text-slate-700 z-10">
               <tr>
-                <th class="py-2 px-3 font-bold w-24">Số thẻ</th>
+                <th class="py-2 px-3 font-bold w-24">STT</th>
                 <th class="py-2 px-3 font-bold">Họ và tên</th>
                 <th class="py-2 px-3 font-bold text-right w-24">Thao tác</th>
               </tr>
@@ -935,7 +935,7 @@
 
         <!-- Search Bar (placed below the table so it never confuses initial entry) -->
         <div>
-          <input id="input-search-roster" type="text" placeholder="🔍 Tìm nhanh theo tên hoặc số thẻ 001..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          <input id="input-search-roster" type="text" placeholder="🔍 Tìm nhanh theo tên hoặc STT 001..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
         </div>
 
         <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
@@ -3848,10 +3848,10 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
         btnRank.className = 'inline-flex items-center gap-1 px-3 py-1.5 rounded-xl font-bold bg-emerald-600 text-white shadow-xs transition';
         lblRank.textContent = `Theo điểm (${dirTxt})`;
         btnStt.className = 'inline-flex items-center gap-1 px-3 py-1.5 rounded-xl font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition';
-        lblStt.textContent = 'Theo số thẻ';
+        lblStt.textContent = 'Theo STT';
       } else {
         btnStt.className = 'inline-flex items-center gap-1 px-3 py-1.5 rounded-xl font-bold bg-emerald-600 text-white shadow-xs transition';
-        lblStt.textContent = `Theo số thẻ (${dirTxt})`;
+        lblStt.textContent = `Theo STT (${dirTxt})`;
         btnRank.className = 'inline-flex items-center gap-1 px-3 py-1.5 rounded-xl font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition';
         lblRank.textContent = 'Theo điểm';
       }
@@ -3977,7 +3977,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
       });
 
       document.getElementById('roster-count-hint').textContent = roster.length
-        ? `${roster.length} người (số thẻ 001 → ${String(roster.length).padStart(3, '0')}) • Tự động lưu`
+        ? `${roster.length} người (STT 001 → ${String(roster.length).padStart(3, '0')}) • Tự động lưu`
         : 'Chưa có danh sách nào';
 
       renderInteractiveRosterTable(roster);
@@ -4403,7 +4403,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
 
     /* ==================== APP VERSION & COPYRIGHT METADATA ==================== */
     const APP_START_YEAR = 2026;
-    const APP_VERSION = 'v2.16';
+    const APP_VERSION = 'v2.18';
     function updateCopyrightMetadata() {
       const nowYear = new Date().getFullYear();
       const yearText = nowYear > APP_START_YEAR ? `${APP_START_YEAR}-${nowYear}` : String(APP_START_YEAR);
@@ -6852,7 +6852,8 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
           showToast('Câu hỏi đang bị khóa. Bấm "Mở khóa" nếu muốn cho HS làm tiếp.', 'info');
           return;
         }
-        state._resumeTimerAfterPause = !!(state.timerRunning && state.timerSeconds > 0);
+        const hadTimer = !!(state.timerRunning && state.timerSeconds > 0);
+        state._resumeTimerAfterPause = hadTimer || !!(state.autoTimer && state.timerSeconds > 0);
         state.questionPaused = true;
         stopTimer(false);
         updatePauseBtnUI();
@@ -6860,12 +6861,17 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
         showToast('⏸ Đã tạm dừng câu hỏi và tạm khóa điện thoại HS.', 'info');
       } else {
         state.questionPaused = false;
-        const shouldResume = !!state._resumeTimerAfterPause;
+        const q = getCurrentQuestion();
+        const isRev = q ? !!state.revealed[getRevealKey(q)] : false;
+        const shouldResume = !!state._resumeTimerAfterPause || (!!state.autoTimer && state.timerSeconds > 0);
         state._resumeTimerAfterPause = false;
         updatePauseBtnUI();
-        broadcastTVState(false);
-        if (shouldResume && !state.scanLocked && state.timerSeconds > 0 && !state.timerRunning) {
-          toggleTimer();
+        if (shouldResume && !state.scanLocked && !isRev && state.timerSeconds > 0) {
+          if (state.timerInterval) { clearInterval(state.timerInterval); state.timerInterval = null; }
+          state.timerRunning = false;
+          toggleTimer(true);
+        } else {
+          broadcastTVState(false);
         }
         showToast('▶ Đã tiếp tục câu hỏi và mở lại điện thoại HS.', 'success');
       }
@@ -6949,12 +6955,18 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
     }
 
     function stopTimer(reset = false) {
+      if (!reset && state.timerRunning && state.timerEndAt > 0) {
+        const remMs = Math.max(0, state.timerEndAt - Date.now());
+        state._pausedRemainingMs = remMs;
+        state.timerSeconds = remMs > 0 ? Math.max(1, Math.ceil(remMs / 1000)) : 0;
+      }
       if (state.timerInterval) { clearInterval(state.timerInterval); state.timerInterval = null; }
       state.timerRunning = false;
       stopBgm();
       if (reset) {
         state.questionPaused = false;
         state._resumeTimerAfterPause = false;
+        state._pausedRemainingMs = 0;
         updatePauseBtnUI();
         state.timerSeconds = getConfiguredTimerSeconds();
         setScanLocked(false);
@@ -6994,24 +7006,30 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
       }
     }
 
-    function toggleTimer() {
+    function toggleTimer(isResume = false) {
+      const resumeMode = isResume === true;
       if (state.questionPaused) {
         state.questionPaused = false;
         state._resumeTimerAfterPause = false;
         updatePauseBtnUI();
-        broadcastTVState(false);
       }
-      if (state.timerRunning) {
+      if (state.timerRunning && !resumeMode) {
         stopTimer(false);
         return;
       }
+      if (state.timerInterval) { clearInterval(state.timerInterval); state.timerInterval = null; }
       if (state.timerSeconds <= 0 || state.scanLocked) {
         state.timerSeconds = getConfiguredTimerSeconds();
+        state._pausedRemainingMs = 0;
       }
+      const durationMs = (state._pausedRemainingMs > 0 && state._pausedRemainingMs <= state.timerSeconds * 1000)
+        ? state._pausedRemainingMs
+        : (state.timerSeconds * 1000);
+      state._pausedRemainingMs = 0;
       setScanLocked(false);
       state.timerRunning = true;
-      state.questionStartTime = Date.now();
-      state.timerEndAt = Date.now() + state.timerSeconds * 1000;
+      if (!resumeMode) state.questionStartTime = Date.now();
+      state.timerEndAt = Date.now() + durationMs;
       let lastShownSec = state.timerSeconds;
       const btn = document.getElementById('btn-timer');
       if (btn) {
@@ -7023,7 +7041,6 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
         disp.classList.remove('hidden');
       }
       updateTimerBar();
-      startBgm();
       state.timerInterval = setInterval(() => {
         const rem = Math.max(0, Math.ceil((state.timerEndAt - Date.now()) / 1000));
         if (rem !== lastShownSec) {
@@ -7035,13 +7052,18 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
           if (state.timerSeconds > 0 && state.timerSeconds <= 3) {
             playCountdownTick();
           }
-          if (state.timerSeconds <= 0) {
-            stopTimer(false);
-            setScanLocked(true);
-            playTimeUpBuzzer();
-          }
+        }
+        if (rem <= 0) {
+          state.timerSeconds = 0;
+          const dEl = document.getElementById('timer-display');
+          if (dEl) dEl.textContent = '0s';
+          updateTimerBar();
+          stopTimer(false);
+          setScanLocked(true);
+          playTimeUpBuzzer();
         }
       }, 250);
+      try { startBgm(); } catch (e) {}
     }
 
     function openManualModal(student) {
@@ -7309,6 +7331,24 @@ d) Hô hấp hiếu khí không cần khí O₂.`;
       document.getElementById('btn-end-early').addEventListener('click', () => {
         openFinishModal();
       });
+      const _blockSpaceKey = (e) => {
+        if (e.code === 'Space' || e.key === ' ' || e.keyCode === 32) {
+          const el = e.target;
+          const tag = (el && el.tagName) ? el.tagName.toUpperCase() : '';
+          const inpType = tag === 'INPUT' ? String(el.type || 'text').toLowerCase() : '';
+          const isTextEditable =
+            tag === 'TEXTAREA' ||
+            (tag === 'INPUT' && !['button', 'submit', 'reset', 'checkbox', 'radio', 'range', 'file', 'image', 'color'].includes(inpType)) ||
+            !!(el && el.isContentEditable);
+          if (!isTextEditable) {
+            e.preventDefault();
+            e.stopPropagation();
+          }
+        }
+      };
+      window.addEventListener('keydown', _blockSpaceKey, true);
+      window.addEventListener('keyup', _blockSpaceKey, true);
+
       document.addEventListener('keydown', (e) => {
         if (state.activeTab !== 'tv' || !state.quizStarted) return;
         const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : '';
@@ -7393,7 +7433,7 @@ d) Hô hấp hiếu khí không cần khí O₂.`;
       document.getElementById('btn-zoom-1').addEventListener('click', () => applyCameraZoom(1));
       document.getElementById('btn-zoom-2').addEventListener('click', () => applyCameraZoom(2));
       document.getElementById('btn-zoom-3').addEventListener('click', () => applyCameraZoom(3));
-      document.getElementById('btn-timer').addEventListener('click', toggleTimer);
+      document.getElementById('btn-timer').addEventListener('click', () => toggleTimer(false));
       const timerQuickMenu = document.getElementById('menu-timer-quick');
       const timerQuickInp = document.getElementById('input-timer-quick');
       function syncTimerDurationInputs(secVal) {
