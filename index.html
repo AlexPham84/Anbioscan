@@ -511,19 +511,11 @@
                 <svg id="icon-pause-q" class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
                 <svg id="icon-resume-q" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
               </button>
-              <div class="inline-flex items-center rounded-xl overflow-hidden shadow-xs border border-slate-200 bg-slate-100">
-                <button id="btn-timer" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-100 hover:bg-amber-100 text-slate-700 hover:text-amber-900 text-sm font-extrabold transition" title="Bấm để bắt đầu đếm ngược">
+              <div class="inline-flex items-center rounded-xl overflow-hidden shadow-xs border border-slate-200 bg-slate-100 select-none">
+                <div id="btn-timer" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-100 text-slate-700 text-sm font-extrabold cursor-default select-none" title="Thời gian đếm ngược">
                   <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5"/><path d="M9 2h6"/><path d="M12 2v3"/></svg>
                   <span id="timer-display" class="hidden font-mono text-xs sm:text-sm">30s</span>
-                </button>
-                <button id="btn-timer-menu" type="button" class="px-2 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-600 border-l border-slate-200 text-[11px] font-bold transition" title="Cài đặt thời gian hẹn giờ">
-                  ▾
-                </button>
-              </div>
-              <!-- Quick Timer Popover (Free custom seconds input, Enter to apply) -->
-              <div id="menu-timer-quick" class="hidden absolute right-0 top-full mt-1.5 w-48 bg-white rounded-2xl border border-slate-200 shadow-xl p-3 z-40 space-y-1.5">
-                <div class="text-xs font-bold text-slate-700">Nhập số giây rồi Enter</div>
-                <input id="input-timer-quick" type="number" min="1" max="600" placeholder="VD: 45" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-sm font-mono font-bold text-center focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+                </div>
               </div>
             </div>
           </div>
@@ -1145,11 +1137,11 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
           <div class="flex items-center justify-between gap-2">
             <label class="text-xs font-semibold text-slate-600">Thời gian mặc định mỗi câu:</label>
             <div class="inline-flex items-center gap-1">
-              <input id="input-timer-sec" type="number" min="1" max="600" value="20" class="w-16 text-center bg-white rounded-lg py-1 text-sm font-mono font-bold text-emerald-700 border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              <input id="input-timer-sec" type="number" min="1" max="600" value="30" class="w-16 text-center bg-white rounded-lg py-1 text-sm font-mono font-bold text-emerald-700 border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
               <span class="text-xs font-semibold text-slate-500">s</span>
             </div>
           </div>
-          <input id="range-timer-sec" type="range" min="5" max="120" step="1" value="20" class="w-full accent-emerald-600 cursor-pointer" />
+          <input id="range-timer-sec" type="range" min="5" max="120" step="1" value="30" class="w-full accent-emerald-600 cursor-pointer" />
         </div>
         <div class="space-y-1.5 pt-1 border-t border-slate-200/80">
           <div class="flex items-center justify-between gap-2">
@@ -1937,8 +1929,8 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
       camZoom: 1,
       hasHardwareZoom: false,
       autoTimer: true,
-      timerDuration: 20,
-      timerSeconds: 20,
+      timerDuration: 30,
+      timerSeconds: 30,
       timerRunning: false,
       timerInterval: null,
       scanLocked: false,
@@ -4406,7 +4398,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
 
     /* ==================== APP VERSION & COPYRIGHT METADATA ==================== */
     const APP_START_YEAR = 2026;
-    const APP_VERSION = 'v2.20';
+    const APP_VERSION = 'v2.23';
     function updateCopyrightMetadata() {
       const nowYear = new Date().getFullYear();
       const yearText = nowYear > APP_START_YEAR ? `${APP_START_YEAR}-${nowYear}` : String(APP_START_YEAR);
@@ -6949,8 +6941,8 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
 
     function getConfiguredTimerSeconds() {
       const inp = document.getElementById('input-timer-sec');
-      const v = parseInt(inp ? inp.value : '20', 10);
-      const clean = isNaN(v) ? 20 : Math.max(1, Math.min(600, v));
+      const v = parseInt(inp ? inp.value : '30', 10);
+      const clean = isNaN(v) ? 30 : Math.max(1, Math.min(600, v));
       state.timerDuration = clean;
       if (inp) inp.value = String(clean);
       return clean;
@@ -6976,6 +6968,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
         state.questionPaused = false;
         state._resumeTimerAfterPause = false;
         state._pausedRemainingMs = 0;
+        state.activeTimerTotal = 0;
         updatePauseBtnUI();
         state.timerSeconds = getConfiguredTimerSeconds();
         setScanLocked(false);
@@ -6983,7 +6976,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
       const btn = document.getElementById('btn-timer');
       const disp = document.getElementById('timer-display');
       if (btn) {
-        btn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-100 hover:bg-amber-100 text-slate-700 hover:text-amber-900 text-sm font-extrabold transition';
+        btn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-100 text-slate-700 text-sm font-extrabold cursor-default select-none';
       }
       if (disp) {
         disp.textContent = `${state.timerSeconds}s`;
@@ -7042,7 +7035,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
       let lastShownSec = state.timerSeconds;
       const btn = document.getElementById('btn-timer');
       if (btn) {
-        btn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 bg-rose-600 hover:bg-rose-700 text-white text-sm font-extrabold transition';
+        btn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 bg-rose-600 text-white text-sm font-extrabold cursor-default select-none';
       }
       const disp = document.getElementById('timer-display');
       if (disp) {
@@ -7444,9 +7437,6 @@ d) Hô hấp hiếu khí không cần khí O₂.`;
       document.getElementById('btn-zoom-1').addEventListener('click', () => applyCameraZoom(1));
       document.getElementById('btn-zoom-2').addEventListener('click', () => applyCameraZoom(2));
       document.getElementById('btn-zoom-3').addEventListener('click', () => applyCameraZoom(3));
-      document.getElementById('btn-timer').addEventListener('click', () => toggleTimer(false));
-      const timerQuickMenu = document.getElementById('menu-timer-quick');
-      const timerQuickInp = document.getElementById('input-timer-quick');
       function syncTimerDurationInputs(secVal) {
         const clean = Math.max(1, Math.min(600, parseInt(secVal, 10) || 30));
         state.timerDuration = clean;
@@ -7454,7 +7444,6 @@ d) Hô hấp hiếu khí không cần khí O₂.`;
         const rInp = document.getElementById('range-timer-sec');
         if (sInp) sInp.value = String(clean);
         if (rInp) rInp.value = String(clean);
-        if (timerQuickInp) timerQuickInp.value = String(clean);
         if (!state.timerRunning) {
           state.timerSeconds = clean;
           document.getElementById('timer-display').textContent = `${clean}s`;
@@ -7464,33 +7453,6 @@ d) Hô hấp hiếu khí không cần khí O₂.`;
       syncTimerDurationInputs(state.timerDuration);
       document.getElementById('input-timer-sec').addEventListener('change', e => syncTimerDurationInputs(e.target.value));
       document.getElementById('range-timer-sec').addEventListener('input', e => syncTimerDurationInputs(e.target.value));
-      document.getElementById('btn-timer-menu').addEventListener('click', e => {
-        e.stopPropagation();
-        if (timerQuickMenu) {
-          timerQuickMenu.classList.toggle('hidden');
-          if (!timerQuickMenu.classList.contains('hidden') && timerQuickInp) {
-            timerQuickInp.value = '';
-            setTimeout(() => timerQuickInp.focus(), 20);
-          }
-        }
-      });
-      if (timerQuickMenu) timerQuickMenu.addEventListener('click', e => e.stopPropagation());
-      if (timerQuickInp) {
-        timerQuickInp.addEventListener('keydown', e => {
-          if (e.key === 'Enter') {
-            e.preventDefault();
-            const rawVal = parseInt(timerQuickInp.value, 10);
-            if (!isNaN(rawVal) && rawVal >= 1) {
-              syncTimerDurationInputs(rawVal);
-              if (timerQuickMenu) timerQuickMenu.classList.add('hidden');
-              showToast(`Đã cài thời gian hẹn giờ: ${state.timerDuration} giây`, 'info');
-            }
-          } else if (e.key === 'Escape') {
-            if (timerQuickMenu) timerQuickMenu.classList.add('hidden');
-          }
-        });
-      }
-      document.addEventListener('click', () => { if (timerQuickMenu) timerQuickMenu.classList.add('hidden'); });
       const btnPauseQ = document.getElementById('btn-pause-q');
       if (btnPauseQ) btnPauseQ.addEventListener('click', toggleQuestionPause);
       const btnCheatBadge = document.getElementById('btn-cheat-badge');
@@ -7795,15 +7757,15 @@ d) Hô hấp hiếu khí không cần khí O₂.`;
         state.autoFit = true;
         state.hideLiveBars = false;
         state.autoTimer = true;
-        state.timerDuration = 20;
+        state.timerDuration = 30;
         state.soundStyle = 'tenten';
         state.bgmEnabled = true;
         state.bgmMuted = false;
         state.bgmStyle = 'wayground';
         const tInp = document.getElementById('input-timer-sec');
-        if (tInp) tInp.value = '20';
+        if (tInp) tInp.value = '30';
         const rInp = document.getElementById('range-timer-sec');
-        if (rInp) rInp.value = '20';
+        if (rInp) rInp.value = '30';
         if (chkAntiCheat) chkAntiCheat.checked = true;
         if (chkAutoTimer) chkAutoTimer.checked = true;
         if (chkBgm) chkBgm.checked = true;
