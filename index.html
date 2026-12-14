@@ -18,6 +18,12 @@
     body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
     .card-print-item { break-inside: avoid; page-break-inside: avoid; }
     .card-extra-hidden { display: none !important; }
+    body.clean-fullscreen #app-copyright-footer { display: none !important; }
+    body.dark-tv #app-copyright-footer { color: #94a3b8 !important; border-color: #1e293b !important; }
+    body.dark-tv #settings-about-panel { background: #1e293b !important; border-color: #334155 !important; color: #e2e8f0 !important; }
+    body.dark-tv #settings-about-panel strong { color: #f8fafc !important; }
+    body.dark-tv #btn-about-app { color: #cbd5e1 !important; }
+    body.dark-tv #btn-about-app:hover { background: #1e293b !important; color: #ffffff !important; }
     @media print {
       .card-extra-hidden { display: flex !important; }
       body { background: #ffffff !important; color: #000000 !important; }
@@ -481,6 +487,19 @@
               </button>
             </div>
             <div class="relative flex items-center gap-1.5">
+              <div class="relative">
+                <button id="btn-cheat-badge" type="button" class="hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold transition shadow-sm" title="Có học sinh vừa rời màn hình thi — bấm để xem và mở khóa">
+                  <span class="animate-pulse">🛡️</span>
+                  <span id="cheat-badge-count">0</span>
+                </button>
+                <div id="popover-cheat-alerts" class="hidden absolute right-0 top-full mt-1.5 w-72 sm:w-80 bg-white rounded-2xl border-2 border-rose-300 shadow-2xl p-3 z-50 space-y-2">
+                  <div class="flex items-center justify-between gap-2 pb-1.5 border-b border-rose-100">
+                    <span class="text-xs font-extrabold text-rose-700">🛡️ Cảnh báo rời màn hình (<span id="popover-cheat-count">0</span>)</span>
+                    <button id="btn-popover-unlock-all" type="button" class="px-2 py-0.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold transition">🔓 Mở tất cả</button>
+                  </div>
+                  <div id="popover-cheat-list" class="space-y-1.5 max-h-60 overflow-y-auto"></div>
+                </div>
+              </div>
               <button id="btn-bgm-quick-mute" type="button" class="inline-flex items-center justify-center px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 border border-slate-200 text-sm transition shadow-xs" title="Bật / Tắt nhạc nền thi đấu">
                 <svg id="icon-bgm-on" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
                 <svg id="icon-bgm-off" class="w-4 h-4 hidden text-rose-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
@@ -563,6 +582,9 @@
           </div>
         </div>
       </div>
+      <footer id="app-copyright-footer" class="no-print text-center text-[11px] sm:text-xs text-slate-500 pt-2 pb-1 border-t border-slate-200/70 leading-relaxed">
+        © <span id="app-copyright-years">2026</span> Anbioscan <span id="app-version-label">v2.5</span> • Phát triển bởi ThS. Phạm Ngọc Trung Dương. Ứng dụng được chia sẻ miễn phí phục vụ giảng dạy; vui lòng không sao chép thương mại và giữ nguyên thông tin tác giả khi sử dụng.
+      </footer>
     </section>
 
     <!-- ==================== VIEW 2: PHONE SCANNER ==================== -->
@@ -1052,7 +1074,17 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
     <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-4 border border-slate-200">
       <div class="flex items-center justify-between pb-2.5 border-b border-slate-100">
         <h3 class="font-extrabold text-slate-900 text-base">⚙️ Tùy chỉnh</h3>
-        <button id="btn-close-settings" type="button" class="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-500 font-bold">✕</button>
+        <div class="flex items-center gap-1">
+          <button id="btn-about-app" type="button" class="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-500 hover:text-indigo-600 flex items-center justify-center transition" title="Thông tin tác giả & bản quyền" aria-label="Thông tin tác giả">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          </button>
+          <button id="btn-close-settings" type="button" class="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-500 font-bold">✕</button>
+        </div>
+      </div>
+      <div id="settings-about-panel" class="hidden rounded-xl bg-indigo-50/80 border border-indigo-200 p-3 text-xs text-slate-700 space-y-1 leading-relaxed">
+        <div><strong>Tác giả:</strong> Phạm Ngọc Trung Dương</div>
+        <div><strong>Đơn vị công tác:</strong> Trường THPT Trần Hưng Đạo, phường An Nhơn, Tp. Hồ Chí Minh</div>
+        <div><strong>Email:</strong> <a href="mailto:phamduong84@gmail.com" class="text-indigo-600 hover:underline font-semibold">phamduong84@gmail.com</a></div>
       </div>
 
       <!-- Display Controls -->
@@ -1070,6 +1102,35 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
           <span class="text-xs font-semibold text-slate-600">🛡️ Chống gian lận (Khóa khi rời màn hình)</span>
           <input id="chk-anti-cheat" type="checkbox" checked class="w-4 h-4 accent-rose-600 rounded cursor-pointer" />
         </label>
+      </div>
+
+      <!-- Scoring Config -->
+      <div class="bg-slate-50 rounded-xl p-3 border border-slate-200 space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <div class="text-xs font-bold text-slate-700 uppercase tracking-wide">⚖️ Thang điểm theo từng phần</div>
+          <span class="text-[11px] font-medium text-slate-500">Chỉnh riêng từng câu ở tab Bộ đề</span>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <label class="flex items-center justify-between gap-1.5 bg-white rounded-lg px-2.5 py-1.5 border border-slate-200">
+            <span class="text-xs font-semibold text-slate-700">Trắc nghiệm:</span>
+            <input id="input-score-mcq" type="number" min="0" max="10" step="0.05" value="0.25" class="w-16 text-center bg-slate-50 rounded px-1.5 py-0.5 text-xs font-mono font-bold text-emerald-700 border border-slate-300" />
+          </label>
+          <label class="flex items-center justify-between gap-1.5 bg-white rounded-lg px-2.5 py-1.5 border border-slate-200">
+            <span class="text-xs font-semibold text-slate-700">Trả lời ngắn:</span>
+            <input id="input-score-short" type="number" min="0" max="10" step="0.05" value="0.25" class="w-16 text-center bg-slate-50 rounded px-1.5 py-0.5 text-xs font-mono font-bold text-emerald-700 border border-slate-300" />
+          </label>
+        </div>
+        <div class="space-y-1.5">
+          <label class="block text-xs font-semibold text-slate-600">Cách tính điểm phần Đúng / Sai:</label>
+          <select id="select-score-tf-mode" class="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-700 focus:outline-none">
+            <option value="per_item">Mỗi ý đúng cộng điểm đều (mặc định 0.25đ/ý)</option>
+            <option value="thpt2025">Chuẩn THPT 2025 (1 ý: 0.1 • 2 ý: 0.25 • 3 ý: 0.5 • 4 ý: 1.0)</option>
+          </select>
+          <div id="wrap-score-tf-item" class="flex items-center justify-between gap-2 bg-white rounded-lg px-2.5 py-1.5 border border-slate-200">
+            <span class="text-xs font-semibold text-slate-700">Điểm mỗi ý Đúng/Sai:</span>
+            <input id="input-score-tf-item" type="number" min="0" max="10" step="0.05" value="0.25" class="w-16 text-center bg-slate-50 rounded px-1.5 py-0.5 text-xs font-mono font-bold text-emerald-700 border border-slate-300" />
+          </div>
+        </div>
       </div>
 
       <!-- Timer & Sound -->
@@ -1342,13 +1403,13 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
       </div>
       <div class="w-full bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
         <div id="stu-roster-wrap" class="hidden space-y-1.5">
-          <label class="text-xs font-semibold text-slate-300">Chọn đúng tên của em trong danh sách lớp:</label>
+          <label class="text-xs font-semibold text-slate-300">Chọn đúng tên của bạn trong danh sách lớp:</label>
           <select id="stu-select-roster" class="w-full px-3 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500">
             <option value="">-- Chọn họ tên / STT --</option>
           </select>
           <div id="stu-or-divider" class="text-[11px] text-slate-400 text-center">hoặc tự nhập tên nếu chưa có trong danh sách:</div>
         </div>
-        <input id="stu-input-name" type="text" placeholder="Nhập họ tên của em (VD: Nguyễn Minh Anh)" class="w-full px-3.5 py-3 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm font-bold placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+        <input id="stu-input-name" type="text" placeholder="Nhập họ tên của bạn (VD: Nguyễn Minh Anh)" class="w-full px-3.5 py-3 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm font-bold placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
         <button id="btn-stu-join" type="button" class="w-full py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-[0.99] text-slate-950 font-black text-base shadow-lg transition">
           Vào phòng thi 🚀
         </button>
@@ -1385,7 +1446,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
           <div id="stu-final-score" class="text-base text-slate-200 font-bold"></div>
         </div>
         <div id="stu-review-wrap" class="hidden w-full bg-slate-900 border border-slate-800 rounded-2xl p-3 text-left space-y-2">
-          <div class="text-xs font-extrabold uppercase tracking-wider text-sky-300">📋 Đối chiếu bài làm của em</div>
+          <div class="text-xs font-extrabold uppercase tracking-wider text-sky-300">📋 Đối chiếu bài làm của bạn</div>
           <div id="stu-review-list" class="space-y-2 max-h-[55vh] overflow-y-auto pr-1"></div>
         </div>
       </div>
@@ -1396,7 +1457,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
       <div class="w-20 h-20 rounded-3xl bg-rose-600/30 border-2 border-rose-400 flex items-center justify-center text-5xl">🚫</div>
       <h3 class="text-2xl font-black text-white">Tạm khóa bài làm!</h3>
       <p id="stu-cheat-reason" class="text-sm text-rose-200 max-w-sm leading-relaxed">
-        Hệ thống phát hiện em vừa rời khỏi màn hình thi (chuyển tab, thu nhỏ trình duyệt hoặc mở ứng dụng đè lên).
+        Hệ thống phát hiện bạn vừa rời khỏi màn hình thi (chuyển tab, thu nhỏ trình duyệt hoặc mở ứng dụng đè lên).
       </p>
       <div class="px-4 py-2.5 rounded-xl bg-black/30 border border-rose-400/40 text-xs font-bold text-amber-300">
         ⏳ Vui lòng giơ tay báo giáo viên để được mở khóa thi tiếp.
@@ -1862,6 +1923,12 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
       cleanFullscreen: false,
       darkTheme: true,
       antiCheat: true,
+      scoring: {
+        mcqPoints: 0.25,
+        shortPoints: 0.25,
+        tfMode: 'per_item', // 'per_item' | 'thpt2025'
+        tfItemPoints: 0.25
+      },
       cheatingStudents: {}, // key stt -> { stt, name, reason, ts }
       autoFit: true,
       textFitMode: false,
@@ -1938,6 +2005,15 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
         if (saved.soundStyle) state.soundStyle = saved.soundStyle;
         if (typeof saved.darkTheme === 'boolean') state.darkTheme = saved.darkTheme;
         if (typeof saved.antiCheat === 'boolean') state.antiCheat = saved.antiCheat;
+        if (saved.scoring && typeof saved.scoring === 'object') {
+          const sc = saved.scoring;
+          state.scoring = {
+            mcqPoints: (typeof sc.mcqPoints === 'number' && isFinite(sc.mcqPoints) && sc.mcqPoints >= 0) ? sc.mcqPoints : 0.25,
+            shortPoints: (typeof sc.shortPoints === 'number' && isFinite(sc.shortPoints) && sc.shortPoints >= 0) ? sc.shortPoints : 0.25,
+            tfMode: sc.tfMode === 'thpt2025' ? 'thpt2025' : 'per_item',
+            tfItemPoints: (typeof sc.tfItemPoints === 'number' && isFinite(sc.tfItemPoints) && sc.tfItemPoints >= 0) ? sc.tfItemPoints : 0.25
+          };
+        }
         state.autoFit = true;
         if (typeof saved.autoTimer === 'boolean') state.autoTimer = saved.autoTimer;
         if (typeof saved.timerDuration === 'number' && saved.timerDuration >= 1 && saved.timerDuration <= 600) {
@@ -1977,6 +2053,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
           soundStyle: state.soundStyle,
           darkTheme: state.darkTheme,
           antiCheat: state.antiCheat,
+          scoring: state.scoring,
           autoFit: true,
           autoTimer: state.autoTimer,
           timerDuration: state.timerDuration,
@@ -1998,6 +2075,65 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
         if (isFinite(n)) return String(Object.is(n, -0) ? 0 : n);
       }
       return s.toUpperCase();
+    }
+
+    function getScoringConfig() {
+      const sc = (state && state.scoring) ? state.scoring : {};
+      return {
+        mcqPoints: (typeof sc.mcqPoints === 'number' && isFinite(sc.mcqPoints) && sc.mcqPoints >= 0) ? sc.mcqPoints : 0.25,
+        shortPoints: (typeof sc.shortPoints === 'number' && isFinite(sc.shortPoints) && sc.shortPoints >= 0) ? sc.shortPoints : 0.25,
+        tfMode: sc.tfMode === 'thpt2025' ? 'thpt2025' : 'per_item',
+        tfItemPoints: (typeof sc.tfItemPoints === 'number' && isFinite(sc.tfItemPoints) && sc.tfItemPoints >= 0) ? sc.tfItemPoints : 0.25
+      };
+    }
+
+    function getQuestionDefaultPoints(q, cfg = null) {
+      const sc = cfg || getScoringConfig();
+      if (q && typeof q.points === 'number' && isFinite(q.points) && q.points >= 0) return q.points;
+      const t = (q && (q.type || q.qType)) || 'mcq';
+      if (t === 'short') return sc.shortPoints;
+      if (t === 'tf') return sc.tfMode === 'thpt2025' ? 0.25 : sc.tfItemPoints;
+      return sc.mcqPoints;
+    }
+
+    function roundScore2(val) {
+      return Math.round((Number(val) || 0) * 100) / 100;
+    }
+
+    function computeStudentScore(qs, getStudentAnsFn, cfg = null) {
+      const sc = cfg || getScoringConfig();
+      let total = 0;
+      let maxTotal = 0;
+      const tfGroups = {};
+
+      (qs || []).forEach((q, idx) => {
+        const qType = q.type || q.qType || 'mcq';
+        const ans = getStudentAnsFn(q, idx);
+        const isOk = !!(ans && isAnswerCorrect(ans, { type: qType, answer: q.answer }));
+        const hasCustomPts = (typeof q.points === 'number' && isFinite(q.points) && q.points >= 0);
+
+        if (qType === 'tf' && sc.tfMode === 'thpt2025' && !hasCustomPts) {
+          const gKey = q.tfGroupId || (q.q_num_in_lesson ? `tf_${q.q_num_in_lesson}` : `tf_idx_${Math.floor(idx / 4)}`);
+          if (!tfGroups[gKey]) tfGroups[gKey] = { correct: 0, count: 0 };
+          tfGroups[gKey].count++;
+          if (isOk) tfGroups[gKey].correct++;
+        } else {
+          const pts = hasCustomPts
+            ? q.points
+            : (qType === 'short' ? sc.shortPoints : (qType === 'tf' ? sc.tfItemPoints : sc.mcqPoints));
+          maxTotal += pts;
+          if (isOk) total += pts;
+        }
+      });
+
+      const thptTable = [0, 0.1, 0.25, 0.5, 1.0];
+      Object.values(tfGroups).forEach(g => {
+        const k = Math.max(0, Math.min(4, g.correct));
+        total += thptTable[k];
+        maxTotal += 1.0;
+      });
+
+      return { score: roundScore2(total), maxScore: roundScore2(maxTotal) };
     }
 
     function isAnswerCorrect(ans, q) {
@@ -3665,14 +3801,21 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
         ).join('');
       }
 
-      // Compute score (/10) and time-aware competition rank (faster correct time wins ties!)
+      // Compute score using configured scoring rules (default 0.25/q, THPT 2025 TF tiers, per-question overrides)
+      const answeredQsList = activeQs.filter(q => clsResp[q.id] && Object.keys(clsResp[q.id]).length > 0);
       const rankedList = Object.values(stuStats).map(s => {
-        const score = qsWithData > 0 ? Number(((s.correct / qsWithData) * 10).toFixed(2)) : null;
+        const scRes = qsWithData > 0
+          ? computeStudentScore(answeredQsList, q => (clsResp[q.id] || {})[s.stt] || '')
+          : { score: null, maxScore: 0 };
+        const score = qsWithData > 0 ? scRes.score : null;
         const avgTimeSec = s.timedCount > 0 ? (s.totalTimeMs / s.timedCount / 1000) : null;
         const effCorrectTimeMs = s.correctTimedCount > 0 ? s.correctTimeMs : (s.timedCount > 0 ? s.totalTimeMs : Infinity);
-        return { ...s, score, avgTimeSec, effCorrectTimeMs };
+        return { ...s, score, maxScore: scRes.maxScore, avgTimeSec, effCorrectTimeMs };
       });
       const sortedForRank = [...rankedList].sort((a, b) => {
+        const sa = a.score === null ? -1 : a.score;
+        const sb = b.score === null ? -1 : b.score;
+        if (sb !== sa) return sb - sa;
         if (b.correct !== a.correct) return b.correct - a.correct;
         if (a.effCorrectTimeMs !== b.effCorrectTimeMs) return a.effCorrectTimeMs - b.effCorrectTimeMs;
         if (b.answered !== a.answered) return b.answered - a.answered;
@@ -4134,14 +4277,16 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
         }
       });
 
+      const answeredAwardsQs = activeQs.filter(q => clsResp[q.id] && Object.keys(clsResp[q.id]).length > 0);
       const scored = Object.values(stuMap)
         .filter(s => s.answered > 0)
         .map(s => ({
           ...s,
-          score: qsWithData > 0 ? Number(((s.correct / qsWithData) * 10).toFixed(2)) : 0,
+          score: qsWithData > 0 ? computeStudentScore(answeredAwardsQs, q => (clsResp[q.id] || {})[s.stt] || '').score : 0,
           effCorrectTimeMs: s.correctTimedCount > 0 ? s.correctTimeMs : (s.timedCount > 0 ? s.totalTimeMs : Infinity)
         }))
         .sort((a, b) => {
+          if (b.score !== a.score) return b.score - a.score;
           if (b.correct !== a.correct) return b.correct - a.correct;
           if (a.effCorrectTimeMs !== b.effCorrectTimeMs) return a.effCorrectTimeMs - b.effCorrectTimeMs;
           if (b.answered !== a.answered) return b.answered - a.answered;
@@ -4219,25 +4364,25 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
       const roster = getCurrentRoster();
       const clsResp = state.responses[getRespBucketKey()] || {};
       const answeredQs = getActiveQuestions().filter(q => clsResp[q.id] && Object.keys(clsResp[q.id]).length > 0);
-      const header = ['Hạng', 'STT', 'Họ và tên', 'Số câu làm', 'Số câu đúng', 'Điểm (/10)', 'Tỉ lệ đúng (%)', ...answeredQs.map(q => `B${q.lesson_num}.C${q.q_num_in_lesson} (${q.answer})`)];
+      const header = ['Hạng', 'STT', 'Họ và tên', 'Số câu làm', 'Số câu đúng', 'Tổng điểm', 'Tỉ lệ đúng (%)', ...answeredQs.map(q => `B${q.lesson_num}.C${q.q_num_in_lesson} (${q.answer})`)];
       const items = roster.map(st => {
         let done = 0, corr = 0;
         const qCols = answeredQs.map(q => {
           const a = (clsResp[q.id] || {})[st.stt] || '';
-          if (a) { done++; if (a === q.answer) corr++; }
+          if (a) { done++; if (isAnswerCorrect(a, q)) corr++; }
           return a;
         });
         const totalQ = answeredQs.length;
-        const score = totalQ > 0 && done > 0 ? Number(((corr / totalQ) * 10).toFixed(2)) : 0;
+        const score = totalQ > 0 && done > 0 ? computeStudentScore(answeredQs, q => (clsResp[q.id] || {})[st.stt] || '').score : 0;
         const rate = totalQ > 0 ? Math.round((corr / totalQ) * 100) : 0;
         return { stt: st.stt, name: st.name, done, corr, score, rate, qCols };
       });
-      const byScore = [...items].sort((a, b) => (b.corr - a.corr) || (b.done - a.done) || (a.stt - b.stt));
-      let rk = 0, prevC = null;
+      const byScore = [...items].sort((a, b) => (b.score - a.score) || (b.corr - a.corr) || (b.done - a.done) || (a.stt - b.stt));
+      let rk = 0, prevScore = null;
       const rkMap = {};
       byScore.forEach((it, idx) => {
         if (it.done === 0) { rkMap[it.stt] = ''; return; }
-        if (prevC === null || it.corr < prevC) { rk = idx + 1; prevC = it.corr; }
+        if (prevScore === null || it.score < prevScore) { rk = idx + 1; prevScore = it.score; }
         rkMap[it.stt] = rk;
       });
       const outItems = state.statsSortMode === 'rank' ? byScore : items;
@@ -4255,6 +4400,18 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
       showToast(`Đã xuất file Excel (.CSV) cho lớp ${cls}`, 'success');
     }
 
+    /* ==================== APP VERSION & COPYRIGHT METADATA ==================== */
+    const APP_START_YEAR = 2026;
+    const APP_VERSION = 'v2.5';
+    function updateCopyrightMetadata() {
+      const nowYear = new Date().getFullYear();
+      const yearText = nowYear > APP_START_YEAR ? `${APP_START_YEAR}-${nowYear}` : String(APP_START_YEAR);
+      const yEl = document.getElementById('app-copyright-years');
+      const vEl = document.getElementById('app-version-label');
+      if (yEl) yEl.textContent = yearText;
+      if (vEl) vEl.textContent = APP_VERSION;
+    }
+
     /* ==================== REALTIME CLOUD RELAY (MQTT WSS) ==================== */
     const MQTT_BROKER = 'wss://broker.emqx.io:8084/mqtt';
     const TOPIC_PREFIX = 'bioscan11/v2/';
@@ -4267,6 +4424,38 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
       const el = document.getElementById('pair-room-code');
       if (el) el.textContent = state.roomCode;
       renderPairQR();
+    }
+
+    function rotateRoomCodeForNewSession() {
+      const oldCode = state.roomCode;
+      let newCode = oldCode;
+      for (let tries = 0; tries < 8 && newCode === oldCode; tries++) {
+        const rand = Math.random().toString(36).substring(2, 6).toUpperCase();
+        newCode = `BIO${rand}`;
+      }
+      if (state.tvClient && state.tvConnected && oldCode) {
+        try { state.tvClient.unsubscribe(`${TOPIC_PREFIX}${oldCode}/to_tv`); } catch (e) {}
+      }
+      state.roomCode = newCode;
+      state.phoneCount = 0;
+      state.cheatingStudents = {};
+      _lastBroadcastQId = null;
+      renderCheatAlertsUI();
+      try {
+        if (typeof BroadcastChannel !== 'undefined') {
+          if (state.bc) state.bc.close();
+          state.bc = new BroadcastChannel(`bioscan11_${state.roomCode}`);
+          state.bc.onmessage = e => handleRemoteMessage(e.data);
+        }
+      } catch (e) {}
+      if (state.tvClient && state.tvConnected) {
+        try { state.tvClient.subscribe(`${TOPIC_PREFIX}${state.roomCode}/to_tv`); } catch (e) {}
+      }
+      const el = document.getElementById('pair-room-code');
+      if (el) el.textContent = state.roomCode;
+      renderPairQR();
+      updateTVPeerUI();
+      broadcastTVState(true);
     }
 
     function initTVPeer() {
@@ -4466,6 +4655,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
           locked: state.scanLocked || !state.quizStarted || !q,
           paused: !!state.questionPaused,
           antiCheat: !!state.antiCheat,
+          qPoints: q ? getQuestionDefaultPoints(q) : 0.25,
           qStartTs: state.questionStartTime || Date.now()
         };
         if (sameQ) {
@@ -4612,24 +4802,42 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
       const box = document.getElementById('tv-cheat-alert');
       const listEl = document.getElementById('tv-cheat-list');
       const cntEl = document.getElementById('tv-cheat-count');
-      if (!box || !listEl) return;
+      const badgeBtn = document.getElementById('btn-cheat-badge');
+      const badgeCnt = document.getElementById('cheat-badge-count');
+      const popBox = document.getElementById('popover-cheat-alerts');
+      const popList = document.getElementById('popover-cheat-list');
+      const popCnt = document.getElementById('popover-cheat-count');
       const items = Object.values(state.cheatingStudents || {});
+
       if (cntEl) cntEl.textContent = String(items.length);
-      box.classList.toggle('hidden', items.length === 0);
-      listEl.innerHTML = '';
-      items.forEach(item => {
-        const row = document.createElement('div');
-        row.className = 'flex items-center justify-between gap-2 bg-white rounded-lg px-2 py-1.5 border border-rose-200 text-xs';
-        row.innerHTML = `
-          <div class="min-w-0">
-            <div class="font-bold text-rose-800 truncate">${escapeHtml(item.name)}</div>
-            <div class="text-[10px] text-slate-500 truncate">${escapeHtml(item.reason)}</div>
-          </div>
-          <button type="button" class="shrink-0 px-2 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-bold transition">🔓 Cho thi tiếp</button>
-        `;
-        row.querySelector('button').addEventListener('click', () => unlockCheatingStudent(item.key));
-        listEl.appendChild(row);
-      });
+      if (box) box.classList.toggle('hidden', items.length === 0);
+      if (badgeCnt) badgeCnt.textContent = String(items.length);
+      if (popCnt) popCnt.textContent = String(items.length);
+      if (badgeBtn) badgeBtn.classList.toggle('hidden', items.length === 0);
+      if (popBox && items.length === 0) popBox.classList.add('hidden');
+
+      const fillList = (targetEl) => {
+        if (!targetEl) return;
+        targetEl.innerHTML = '';
+        items.forEach(item => {
+          const row = document.createElement('div');
+          row.className = 'flex items-center justify-between gap-2 bg-white rounded-lg px-2 py-1.5 border border-rose-200 text-xs';
+          row.innerHTML = `
+            <div class="min-w-0">
+              <div class="font-bold text-rose-800 truncate">${escapeHtml(item.name)}</div>
+              <div class="text-[10px] text-slate-500 truncate">${escapeHtml(item.reason)}</div>
+            </div>
+            <button type="button" class="shrink-0 px-2 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-bold transition">🔓 Cho thi tiếp</button>
+          `;
+          row.querySelector('button').addEventListener('click', (e) => {
+            e.stopPropagation();
+            unlockCheatingStudent(item.key);
+          });
+          targetEl.appendChild(row);
+        });
+      };
+      fillList(listEl);
+      fillList(popList);
     }
 
     function unlockCheatingStudent(key) {
@@ -5992,19 +6200,26 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
           delete cur.tfItems;
           delete cur.tfKey;
           parsed.push(cur);
-        } else if (Object.keys(cur.options).length === 0) {
-          // Case 3: Short-Answer numeric question (THPT 2025: "Đáp án: 1234" or "*3,75*")
+        } else if (Object.keys(cur.options).length === 0 || (Object.keys(cur.options).length === 1 && cur.options.A !== undefined)) {
+          // Case 3: Short-Answer numeric question (THPT 2025: "Đáp án: 1234", "*1234*", "*3,75*", or "A. 1234")
+          if (cur.options.A !== undefined) {
+            const aVal = String(cur.options.A || '').trim();
+            const mOptA = aVal.match(/^\*?\s*([+-]?\d+(?:[.,]\d+)?)\s*\*?$/);
+            if (mOptA) {
+              cur.answer = mOptA[1].trim();
+            }
+          }
           if (!cur.answer && globalKey[cur.q_num_in_lesson]) {
             cur.answer = String(globalKey[cur.q_num_in_lesson]).trim();
           }
           if (!cur.answer && cur.question) {
-            const mStarInline = cur.question.match(/\*([+-]?\d+(?:[.,]\d+)?)\*/);
+            const mStarInline = cur.question.match(/\*\s*([+-]?\d+(?:[.,]\d+)?)\s*\*/);
             if (mStarInline) {
               cur.answer = mStarInline[1].trim();
               cur.question = cur.question.replace(mStarInline[0], '').replace(/\s{2,}/g, ' ').trim();
             }
           }
-          if (cur.answer) {
+          if (cur.answer && /^[+-]?\d+(?:[.,]\d+)?$/.test(String(cur.answer).trim())) {
             cur.type = 'short';
             cur.lesson = 'Trả lời ngắn';
             cur.level = 'TLN';
@@ -6019,8 +6234,8 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
 
       const qStartRe = /^(?:Câu|Bài|Question)?\s*(\d+)\s*(?:\(([^)]+)\))?\s*[.:)]\s*(.*)$/i;
       const ansLineRe = /^(?:Đáp\s*án|ĐA|Answer|Key|=>)\s*[:=\-]?\s*([A-D])\*?\b\s*$/i;
-      const shortAnsLineRe = /^(?:Đáp\s*án|ĐA|Answer|Key|=>)\s*[:=\-]?\s*\*?([+-]?\d+(?:[.,]\d+)?)\*?\s*$/i;
-      const standaloneStarNumRe = /^\*([+-]?\d+(?:[.,]\d+)?)\*$/;
+      const shortAnsLineRe = /^(?:Đáp\s*án|ĐA|Answer|Key|=>)\s*[:=\-]?\s*\*?\s*([+-]?\d+(?:[.,]\d+)?)\s*\*?\s*$/i;
+      const standaloneStarNumRe = /^\*\s*([+-]?\d+(?:[.,]\d+)?)\s*\*$/;
       const tfAnsLineRe = /^(?:Đáp\s*án|ĐA|Key)\s*[:=\-]?\s*(.*)$/i;
       const tfStmtRe = /^(\*?)\s*([a-d])\s*[.)]\s+(.*)$/;
 
@@ -6288,10 +6503,16 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
         const lbl = numInfo[idx] ? numInfo[idx].shortLabel : `Câu ${idx + 1}`;
 
         const renderReadView = () => {
+          const scCfg = getScoringConfig();
+          const hasCustomPts = (typeof q.points === 'number' && isFinite(q.points) && q.points >= 0);
+          const ptsBadgeText = hasCustomPts
+            ? `${q.points}đ`
+            : (q.type === 'tf' && scCfg.tfMode === 'thpt2025' ? 'THPT 2025' : `${getQuestionDefaultPoints(q, scCfg)}đ`);
           row.innerHTML = `
             <div class="flex items-start justify-between gap-2">
               <div class="font-bold text-slate-900">${escapeHtml(lbl)}: ${escapeHtml(q.question)}</div>
               <div class="flex items-center gap-1 shrink-0">
+                <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 font-bold" title="Điểm của câu này">${ptsBadgeText}</span>
                 <span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-extrabold">ĐA: ${q.answer}</span>
                 <button data-edit-q="1" type="button" class="px-2 py-0.5 rounded bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 font-bold">✏️ Sửa</button>
                 <button data-del-q="1" type="button" class="px-1.5 py-0.5 rounded bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold">✕</button>
@@ -6322,13 +6543,20 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
               ${letters.map(l => `<div class="flex items-center gap-1.5"><span class="font-extrabold text-slate-700 w-4">${l}.</span><input data-opt="${l}" type="text" value="${escapeHtml((q.options && q.options[l]) || '')}" class="flex-1 px-2 py-1 rounded-lg border border-slate-300 text-xs" /></div>`).join('')}
             </div>
-            <div class="flex items-center justify-between gap-2 pt-1">
-              <label class="flex items-center gap-1.5 font-bold text-slate-700">
-                Đáp án đúng:
-                <select data-f="answer" class="px-2 py-1 rounded-lg border border-slate-300 bg-white font-extrabold text-emerald-700">
-                  ${letters.map(l => `<option value="${l}" ${l === q.answer ? 'selected' : ''}>${l}</option>`).join('')}
-                </select>
-              </label>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <div class="flex flex-wrap items-center gap-3">
+                <label class="flex items-center gap-1.5 font-bold text-slate-700">
+                  Đáp án đúng:
+                  ${isShort
+                    ? `<input data-f="answer" type="text" value="${escapeHtml(q.answer || '')}" class="w-24 px-2 py-1 rounded-lg border border-slate-300 bg-white font-mono font-extrabold text-emerald-700 text-center" />`
+                    : `<select data-f="answer" class="px-2 py-1 rounded-lg border border-slate-300 bg-white font-extrabold text-emerald-700">${letters.map(l => `<option value="${l}" ${l === q.answer ? 'selected' : ''}>${l}</option>`).join('')}</select>`
+                  }
+                </label>
+                <label class="flex items-center gap-1.5 font-bold text-slate-700" title="Để trống để dùng điểm mặc định theo phần">
+                  Điểm câu này:
+                  <input data-f="points" type="number" min="0" max="10" step="0.05" placeholder="Mặc định" value="${typeof q.points === 'number' && isFinite(q.points) ? q.points : ''}" class="w-24 px-2 py-1 rounded-lg border border-slate-300 bg-white font-mono font-bold text-amber-700 text-center" />
+                </label>
+              </div>
               <div class="flex items-center gap-1.5">
                 <button data-cancel-edit="1" type="button" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold">Hủy</button>
                 <button data-save-edit="1" type="button" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold">💾 Lưu câu</button>
@@ -6350,8 +6578,19 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
               const inp = row.querySelector(`[data-opt="${l}"]`);
               if (inp) q.options[l] = inp.value.trim();
             });
-            q.answer = row.querySelector('[data-f="answer"]').value;
-            saveState();
+            q.answer = row.querySelector('[data-f="answer"]').value.trim();
+            const ptsEl = row.querySelector('[data-f="points"]');
+            if (ptsEl) {
+              const rawPts = ptsEl.value.trim();
+              if (rawPts === '') {
+                delete q.points;
+              } else {
+                const parsedPts = parseFloat(rawPts);
+                if (isFinite(parsedPts) && parsedPts >= 0) q.points = parsedPts;
+              }
+            }
+            saveState(true);
+            renderStats();
             populateSelectors();
             renderTV();
             row.className = 'rounded-xl border border-slate-200 p-2.5 bg-slate-50/60 space-y-1.5 text-xs';
@@ -6433,6 +6672,9 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
               qNum: idx + 1,
               qDisplayLabel: disp ? disp.shortLabel : `Câu ${idx + 1}`,
               qType: q.type || 'mcq',
+              tfGroupId: q.tfGroupId || null,
+              q_num_in_lesson: q.q_num_in_lesson || null,
+              points: (typeof q.points === 'number' && isFinite(q.points) && q.points >= 0) ? q.points : null,
               question: String(q.question || '').slice(0, 160),
               answer: String(q.answer || '').trim()
             };
@@ -6441,6 +6683,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
             type: 'session_end',
             answerKey,
             tvResponses: clsResp,
+            scoring: getScoringConfig(),
             ts: Date.now()
           }), { qos: 1 });
         } catch (e) {}
@@ -6456,6 +6699,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
       _lastBroadcastQId = null;
       renderTV();
       notifyPhoneSessionEnd();
+      setTimeout(() => rotateRoomCodeForNewSession(), 450);
     }
 
     function openFinishModal(isEndOfSet = false) {
@@ -6792,6 +7036,10 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
       document.getElementById('nav-stats').addEventListener('click', () => switchTab('stats'));
 
       document.getElementById('select-set').addEventListener('change', e => {
+        const hadActiveSession = !!(state.quizStarted || state.phoneCount > 0);
+        if (hadActiveSession) {
+          notifyPhoneSessionEnd();
+        }
         state.activeSetId = e.target.value || null;
         state.selectedLesson = 'all';
         state.currentQIndex = 0;
@@ -6800,6 +7048,11 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
         saveState();
         populateSelectors();
         renderTV();
+        if (hadActiveSession) {
+          setTimeout(() => rotateRoomCodeForNewSession(), 450);
+        } else {
+          rotateRoomCodeForNewSession();
+        }
       });
 
       document.getElementById('btn-back-create-set').addEventListener('click', () => {
@@ -7106,6 +7359,23 @@ d) Hô hấp hiếu khí không cần khí O₂.`;
       document.addEventListener('click', () => { if (timerQuickMenu) timerQuickMenu.classList.add('hidden'); });
       const btnPauseQ = document.getElementById('btn-pause-q');
       if (btnPauseQ) btnPauseQ.addEventListener('click', toggleQuestionPause);
+      const btnCheatBadge = document.getElementById('btn-cheat-badge');
+      const popCheat = document.getElementById('popover-cheat-alerts');
+      if (btnCheatBadge && popCheat) {
+        btnCheatBadge.addEventListener('click', (e) => {
+          e.stopPropagation();
+          popCheat.classList.toggle('hidden');
+        });
+        popCheat.addEventListener('click', (e) => e.stopPropagation());
+        document.addEventListener('click', () => popCheat.classList.add('hidden'));
+      }
+      const btnPopUnlockAll = document.getElementById('btn-popover-unlock-all');
+      if (btnPopUnlockAll) {
+        btnPopUnlockAll.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (typeof unlockAllCheatingStudents === 'function') unlockAllCheatingStudents();
+        });
+      }
       document.getElementById('btn-unlock-scan').addEventListener('click', () => {
         const q = getCurrentQuestion();
         if (q) state.revealed[getRevealKey(q)] = false;
@@ -7178,13 +7448,57 @@ d) Hô hấp hiếu khí không cần khí O₂.`;
           showToast(state.antiCheat ? '🛡️ Đã bật chế độ chống gian lận.' : 'Đã tắt chế độ chống gian lận.', 'info');
         });
       }
+      const inpScoreMcq = document.getElementById('input-score-mcq');
+      const inpScoreShort = document.getElementById('input-score-short');
+      const selScoreTfMode = document.getElementById('select-score-tf-mode');
+      const inpScoreTfItem = document.getElementById('input-score-tf-item');
+      const wrapScoreTfItem = document.getElementById('wrap-score-tf-item');
+      function syncScoringUI() {
+        const sc = getScoringConfig();
+        if (inpScoreMcq) inpScoreMcq.value = String(sc.mcqPoints);
+        if (inpScoreShort) inpScoreShort.value = String(sc.shortPoints);
+        if (selScoreTfMode) selScoreTfMode.value = sc.tfMode;
+        if (inpScoreTfItem) inpScoreTfItem.value = String(sc.tfItemPoints);
+        if (wrapScoreTfItem) wrapScoreTfItem.classList.toggle('hidden', sc.tfMode === 'thpt2025');
+      }
+      function onScoringChange() {
+        const mcq = parseFloat(inpScoreMcq ? inpScoreMcq.value : '0.25');
+        const sh = parseFloat(inpScoreShort ? inpScoreShort.value : '0.25');
+        const tfItem = parseFloat(inpScoreTfItem ? inpScoreTfItem.value : '0.25');
+        const tfMode = (selScoreTfMode && selScoreTfMode.value === 'thpt2025') ? 'thpt2025' : 'per_item';
+        state.scoring = {
+          mcqPoints: (isFinite(mcq) && mcq >= 0) ? mcq : 0.25,
+          shortPoints: (isFinite(sh) && sh >= 0) ? sh : 0.25,
+          tfMode,
+          tfItemPoints: (isFinite(tfItem) && tfItem >= 0) ? tfItem : 0.25
+        };
+        syncScoringUI();
+        saveState();
+        renderStats();
+        renderSetQuestionsList();
+        broadcastTVState(false);
+      }
+      syncScoringUI();
+      if (inpScoreMcq) inpScoreMcq.addEventListener('change', onScoringChange);
+      if (inpScoreShort) inpScoreShort.addEventListener('change', onScoringChange);
+      if (selScoreTfMode) selScoreTfMode.addEventListener('change', onScoringChange);
+      if (inpScoreTfItem) inpScoreTfItem.addEventListener('change', onScoringChange);
       const btnUnlockAll = document.getElementById('btn-unlock-all-cheats');
       if (btnUnlockAll) btnUnlockAll.addEventListener('click', unlockAllCheatingStudents);
       document.getElementById('btn-open-settings').addEventListener('click', () => {
         document.getElementById('modal-settings').classList.remove('hidden');
       });
+      updateCopyrightMetadata();
+      const btnAboutApp = document.getElementById('btn-about-app');
+      const panelAboutApp = document.getElementById('settings-about-panel');
+      if (btnAboutApp && panelAboutApp) {
+        btnAboutApp.addEventListener('click', () => {
+          panelAboutApp.classList.toggle('hidden');
+        });
+      }
       document.getElementById('btn-close-settings').addEventListener('click', () => {
         document.getElementById('modal-settings').classList.add('hidden');
+        if (panelAboutApp) panelAboutApp.classList.add('hidden');
       });
       document.getElementById('btn-done-settings').addEventListener('click', () => {
         document.getElementById('modal-settings').classList.add('hidden');
@@ -7335,6 +7649,8 @@ d) Hô hấp hiếu khí không cần khí O₂.`;
         state.tvFontLevel = 1;
         state.darkTheme = true;
         state.antiCheat = true;
+        state.scoring = { mcqPoints: 0.25, shortPoints: 0.25, tfMode: 'per_item', tfItemPoints: 0.25 };
+        syncScoringUI();
         state.autoFit = true;
         state.hideLiveBars = false;
         state.autoTimer = true;
@@ -7991,9 +8307,10 @@ d) Hô hấp hiếu khí không cần khí O₂.`;
           // Feedback banner on reveal or lock
           if (tv.revealed && tv.correctAnswer) {
             const isCorrect = stuState.myAnswer && isAnswerCorrect(stuState.myAnswer, fakeQ);
+            const qPts = (typeof tv.qPoints === 'number' && isFinite(tv.qPoints) && tv.qPoints >= 0) ? tv.qPoints : 0.25;
             if (isCorrect && !stuState.scoredQIds[tv.qId]) {
               stuState.scoredQIds[tv.qId] = true;
-              stuState.score += 10;
+              stuState.score = roundScore2((stuState.score || 0) + qPts);
               saveStuSession();
               const sb = document.getElementById('stu-score-badge');
               sb.textContent = `${stuState.score} điểm`;
@@ -8002,7 +8319,7 @@ d) Hô hấp hiếu khí không cần khí O₂.`;
             fb.classList.remove('hidden');
             if (isCorrect) {
               fb.className = 'rounded-2xl px-4 py-3 text-center font-extrabold text-base bg-emerald-500 text-slate-950';
-              fb.textContent = '🎉 Chính xác! +10 điểm';
+              fb.textContent = `🎉 Chính xác! +${qPts} điểm`;
             } else if (stuState.myAnswer) {
               fb.className = 'rounded-2xl px-4 py-3 text-center font-extrabold text-base bg-rose-500 text-white';
               fb.textContent = `❌ Chưa đúng — Đáp án đúng là ${tv.correctAnswer}`;
@@ -8017,7 +8334,7 @@ d) Hô hấp hiếu khí không cần khí O₂.`;
           } else if (tv.locked) {
             fb.classList.remove('hidden');
             fb.className = 'rounded-2xl px-4 py-2.5 text-center font-extrabold text-sm bg-amber-500/20 border border-amber-400/40 text-amber-200';
-            fb.textContent = stuState.myAnswer ? `🔒 Đã khóa — Em đã chọn ${stuState.myAnswer}` : '⏰ Hết giờ trả lời!';
+            fb.textContent = stuState.myAnswer ? `🔒 Đã khóa — Bạn đã chọn ${stuState.myAnswer}` : '⏰ Hết giờ trả lời!';
           } else if (stuState.myAnswer) {
             fb.classList.remove('hidden');
             fb.className = 'rounded-2xl px-4 py-2.5 text-center font-bold text-sm bg-sky-500/20 border border-sky-400/40 text-sky-200';
@@ -8038,29 +8355,13 @@ d) Hô hấp hiếu khí không cần khí O₂.`;
             const wrap = document.createElement('div');
             wrap.className = 'bg-slate-900 border border-slate-700 rounded-2xl p-4 space-y-3';
             wrap.innerHTML = `
-              <div class="text-xs font-bold uppercase tracking-wider text-sky-300 text-center">🔢 Nhập đáp án số (Trả lời ngắn THPT 2025)</div>
-              <input id="stu-short-input" type="text" inputmode="decimal" autocomplete="off" ${disabled ? 'disabled' : ''} value="${escapeHtml(stuState.myAnswer || '')}" placeholder="VD: 1234 hoặc 3,75" class="w-full px-4 py-3.5 rounded-xl bg-slate-800 border-2 border-slate-600 focus:border-emerald-400 text-white text-center font-mono font-black text-2xl tracking-widest focus:outline-none disabled:opacity-60" />
-              <div class="grid grid-cols-3 gap-2">
-                <button type="button" data-ins="-" ${disabled ? 'disabled' : ''} class="py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-mono font-black text-lg disabled:opacity-40">− (Âm)</button>
-                <button type="button" data-ins="," ${disabled ? 'disabled' : ''} class="py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-mono font-black text-lg disabled:opacity-40">, (Phẩy)</button>
-                <button type="button" data-ins="CLR" ${disabled ? 'disabled' : ''} class="py-2 rounded-xl bg-slate-800 hover:bg-rose-700 border border-slate-700 text-rose-300 font-bold text-sm disabled:opacity-40">Xóa</button>
-              </div>
+              <input id="stu-short-input" type="text" inputmode="decimal" autocomplete="off" ${disabled ? 'disabled' : ''} value="${escapeHtml(stuState.myAnswer || '')}" class="w-full px-4 py-3.5 rounded-xl bg-slate-800 border-2 border-slate-600 focus:border-emerald-400 text-white text-center font-mono font-black text-2xl tracking-widest focus:outline-none disabled:opacity-60" />
               <button id="btn-stu-short-submit" type="button" ${disabled ? 'disabled' : ''} class="w-full py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-[0.99] text-slate-950 font-black text-base shadow-lg transition disabled:opacity-50">
                 ${stuState.myAnswer ? 'Cập nhật đáp án ✓' : 'Gửi đáp án ✓'}
               </button>
             `;
             grid.appendChild(wrap);
             const inp = wrap.querySelector('#stu-short-input');
-            wrap.querySelectorAll('[data-ins]').forEach(hb => {
-              hb.addEventListener('click', () => {
-                if (disabled || !inp) return;
-                const v = hb.getAttribute('data-ins');
-                if (v === 'CLR') inp.value = '';
-                else if (v === '-') inp.value = inp.value.startsWith('-') ? inp.value.slice(1) : ('-' + inp.value);
-                else if (v === ',' && !inp.value.includes(',') && !inp.value.includes('.')) inp.value += ',';
-                inp.focus();
-              });
-            });
             const submitShort = () => {
               if (disabled || !inp) return;
               const raw = inp.value.trim().replace(/\s+/g, '');
@@ -8105,7 +8406,7 @@ d) Hô hấp hiếu khí không cần khí O₂.`;
           }
         };
 
-        const renderPostQuizReview = (answerKey, tvResponses) => {
+        const renderPostQuizReview = (answerKey, tvResponses, scoringCfg = null) => {
           const revWrap = document.getElementById('stu-review-wrap');
           const revList = document.getElementById('stu-review-list');
           if (!revWrap || !revList || !Array.isArray(answerKey) || !answerKey.length) return;
@@ -8137,14 +8438,20 @@ d) Hô hấp hiếu khí không cần khí O₂.`;
               </div>
               <div class="text-slate-300 line-clamp-2">${escapeHtml(item.question)}</div>
               <div class="flex items-center justify-between text-[11px] pt-0.5 border-t border-white/10">
-                <span>Em chọn: <strong class="text-sky-300 font-mono">${escapeHtml(fmtAns(recorded))}</strong></span>
+                <span>Bạn chọn: <strong class="text-sky-300 font-mono">${escapeHtml(fmtAns(recorded))}</strong></span>
                 <span>Đáp án đúng: <strong class="text-emerald-300 font-mono">${escapeHtml(fmtAns(item.answer))}</strong></span>
               </div>
             `;
             revList.appendChild(row);
           });
           revWrap.classList.remove('hidden');
-          document.getElementById('stu-final-score').textContent = `${stuState.name}: Đúng ${okCnt}/${answerKey.length} câu (${okCnt * 10} điểm)`;
+          const scSummary = computeStudentScore(answerKey, item => {
+            const tvMap = (tvResponses && tvResponses[item.qId]) ? tvResponses[item.qId] : null;
+            return (tvMap && stuState.stt && tvMap[stuState.stt] !== undefined)
+              ? tvMap[stuState.stt]
+              : (stuState.myAnswers[item.qId] || '');
+          }, scoringCfg || getScoringConfig());
+          document.getElementById('stu-final-score').textContent = `${stuState.name}: Đúng ${okCnt}/${answerKey.length} câu (${scSummary.score} điểm)`;
         };
 
         // Try auto-rejoin from saved session if student reloaded / lost network!
@@ -8162,7 +8469,7 @@ d) Hô hấp hiếu khí không cần khí O₂.`;
             name = parts[1] || '';
           }
           if (!name) {
-            alert(sel && sel.options.length > 1 ? 'Em vui lòng chọn đúng họ tên của mình trong danh sách lớp!' : 'Em vui lòng nhập họ tên!');
+            alert(sel && sel.options.length > 1 ? 'Bạn vui lòng chọn đúng họ tên của mình trong danh sách lớp!' : 'Bạn vui lòng nhập họ tên!');
             return;
           }
           stuState.stt = stt;
@@ -8241,6 +8548,7 @@ d) Hô hấp hiếu khí không cần khí O₂.`;
               } else if (msg.type === 'session_end') {
                 if (stuState.joined) {
                   stuState.sessionEnded = true;
+                  try { localStorage.removeItem(STU_SESS_KEY); } catch (e) {}
                   stuState.cheatLocked = false;
                   const ov = document.getElementById('stu-cheat-overlay');
                   if (ov) ov.classList.add('hidden');
@@ -8251,7 +8559,7 @@ d) Hô hấp hiếu khí không cần khí O₂.`;
                   if (badgeEl) badgeEl.textContent = 'Đã kết thúc bài thi';
                   document.getElementById('stu-final-score').textContent = `Tổng điểm của ${stuState.name}: ${stuState.score} điểm`;
                   if (Array.isArray(msg.answerKey) && msg.answerKey.length) {
-                    renderPostQuizReview(msg.answerKey, msg.tvResponses || null);
+                    renderPostQuizReview(msg.answerKey, msg.tvResponses || null, msg.scoring || null);
                   }
                 }
               }
