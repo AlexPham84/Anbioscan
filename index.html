@@ -19,7 +19,8 @@
     body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
     .card-print-item { break-inside: avoid; page-break-inside: avoid; }
     .card-extra-hidden { display: none !important; }
-    body.clean-fullscreen #app-copyright-footer { display: none !important; }
+    body.clean-fs #app-copyright-footer, body.clean-fullscreen #app-copyright-footer, :fullscreen #app-copyright-footer { display: none !important; }
+    @media (display-mode: fullscreen) { #app-copyright-footer { display: none !important; } }
     body.dark-tv #app-copyright-footer { color: #94a3b8 !important; border-color: #1e293b !important; }
     body.dark-tv #modal-about-card { background: #0f172a !important; border-color: #334155 !important; color: #e2e8f0 !important; }
     body.dark-tv #modal-about-card strong { color: #f8fafc !important; }
@@ -972,7 +973,7 @@
               <h2 id="editor-heading" class="font-bold text-slate-900 text-base">Tạo bộ đề mới (hoặc Dán nhanh)</h2>
               <p class="text-xs text-slate-500">Hỗ trợ cả <strong>Trắc nghiệm 4 lựa chọn (A–D)</strong> lẫn <strong>Đúng/Sai 4 ý (a, b, c, d — xoay A = Đúng, B = Sai)</strong> từ Word (.docx), PowerPoint (.pptx), Excel (.xlsx), PDF (.pdf), Ảnh chụp hoặc dán trực tiếp (tự nhận đáp án tô đỏ/gạch chân).</p>
             </div>
-            <button id="btn-back-create-set" type="button" class="hidden px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition shrink-0">
+            <button id="btn-back-create-set" type="button" class="hidden px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-sm transition shrink-0">
               ← Tạo bộ đề mới
             </button>
           </div>
@@ -1041,7 +1042,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
             <div id="set-scoring-card" class="bg-slate-50 rounded-xl p-3 border border-slate-200 space-y-2.5">
               <div class="flex items-center justify-between gap-2">
                 <div class="text-xs font-bold text-slate-700 uppercase tracking-wide whitespace-nowrap">⚖️ Thang điểm theo từng phần</div>
-                <span id="set-total-points-badge" class="px-2 py-0.5 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-extrabold whitespace-nowrap">Tổng: 0 điểm</span>
+                <span id="set-total-points-badge" class="hidden px-2 py-0.5 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-extrabold whitespace-nowrap"></span>
               </div>
               <div class="flex flex-wrap md:flex-nowrap items-center gap-2.5">
                 <label class="inline-flex items-center gap-1.5 shrink-0">
@@ -1051,8 +1052,8 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
                 <label class="inline-flex items-center gap-1.5 flex-1 min-w-0">
                   <span class="text-[11px] font-semibold text-slate-600 whitespace-nowrap shrink-0">Trắc nghiệm Đ/S:</span>
                   <select id="select-score-tf-mode" class="w-full min-w-0 bg-white border border-slate-300 rounded-lg px-2 py-1 text-[11px] font-semibold text-slate-700 focus:outline-none truncate">
+                    <option value="thpt2025" selected>Đúng 1 ý: 0.1 • 2 ý: 0.25 • 3 ý: 0.5 • 4 ý: 1.0</option>
                     <option value="per_item">Mỗi ý đúng 0.25</option>
-                    <option value="thpt2025">Đúng 1 ý: 0.1 • 2 ý: 0.25 • 3 ý: 0.5 • 4 ý: 1.0</option>
                   </select>
                 </label>
                 <label class="inline-flex items-center gap-1.5 shrink-0">
@@ -1924,7 +1925,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
       scoring: {
         mcqPoints: 0.25,
         shortPoints: 0.25,
-        tfMode: 'per_item', // 'per_item' | 'thpt2025'
+        tfMode: 'thpt2025', // 'thpt2025' | 'per_item'
         tfItemPoints: 0.25
       },
       cheatingStudents: {}, // key stt -> { stt, name, reason, ts }
@@ -2008,7 +2009,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
           state.scoring = {
             mcqPoints: (typeof sc.mcqPoints === 'number' && isFinite(sc.mcqPoints) && sc.mcqPoints >= 0) ? sc.mcqPoints : 0.25,
             shortPoints: (typeof sc.shortPoints === 'number' && isFinite(sc.shortPoints) && sc.shortPoints >= 0) ? sc.shortPoints : 0.25,
-            tfMode: sc.tfMode === 'thpt2025' ? 'thpt2025' : 'per_item',
+            tfMode: sc.tfMode === 'per_item' ? 'per_item' : 'thpt2025',
             tfItemPoints: (typeof sc.tfItemPoints === 'number' && isFinite(sc.tfItemPoints) && sc.tfItemPoints >= 0) ? sc.tfItemPoints : 0.25
           };
         }
@@ -2083,7 +2084,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
       return {
         mcqPoints: (typeof sc.mcqPoints === 'number' && isFinite(sc.mcqPoints) && sc.mcqPoints >= 0) ? sc.mcqPoints : 0.25,
         shortPoints: (typeof sc.shortPoints === 'number' && isFinite(sc.shortPoints) && sc.shortPoints >= 0) ? sc.shortPoints : 0.25,
-        tfMode: sc.tfMode === 'thpt2025' ? 'thpt2025' : 'per_item',
+        tfMode: sc.tfMode === 'per_item' ? 'per_item' : 'thpt2025',
         tfItemPoints: 0.25
       };
     }
@@ -2868,6 +2869,8 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
       const leftCol0 = document.getElementById('tv-left-col');
       const rightCol0 = document.getElementById('tv-right-col');
       const edgeBtn0 = document.getElementById('btn-expand-roster-edge');
+      const cpFooter0 = document.getElementById('app-copyright-footer');
+      if (cpFooter0) cpFooter0.classList.toggle('hidden', !!(state.cleanFullscreen || (state.tvWideMode && state.quizStarted)));
       if (state.tvWideMode) {
         if (mainEl0) mainEl0.className = state.cleanFullscreen ? 'flex-1 w-full min-h-screen flex flex-col justify-center mx-auto px-4 sm:px-8 py-6' : 'flex-1 w-full mx-auto px-3 sm:px-6 py-4';
         leftCol0.className = 'flex-1 min-w-0 bg-white rounded-2xl border border-slate-200 p-5 sm:p-8 shadow-sm space-y-5';
@@ -4403,7 +4406,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
 
     /* ==================== APP VERSION & COPYRIGHT METADATA ==================== */
     const APP_START_YEAR = 2026;
-    const APP_VERSION = 'v2.18';
+    const APP_VERSION = 'v2.20';
     function updateCopyrightMetadata() {
       const nowYear = new Date().getFullYear();
       const yearText = nowYear > APP_START_YEAR ? `${APP_START_YEAR}-${nowYear}` : String(APP_START_YEAR);
@@ -6571,8 +6574,14 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
       if (iShort) iShort.value = String(setSc.shortPoints);
       if (sTf) sTf.value = setSc.tfMode;
       if (totBadge) {
-        const totInfo = computeStudentScore(qs, q => q.answer, setSc);
-        totBadge.textContent = `Tổng: ${totInfo.maxScore} điểm`;
+        if (qs.length > 0) {
+          const totInfo = computeStudentScore(qs, q => q.answer, setSc);
+          totBadge.textContent = `Tổng: ${totInfo.maxScore} điểm`;
+          totBadge.classList.remove('hidden');
+        } else {
+          totBadge.textContent = '';
+          totBadge.classList.add('hidden');
+        }
       }
       document.getElementById('btn-add-single-q').classList.remove('hidden');
 
@@ -7385,6 +7394,8 @@ d) Hô hấp hiếu khí không cần khí O₂.`;
             : '<svg class="w-4 h-4 sm:w-[18px] sm:h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>';
         }
         if (strip) strip.style.display = active ? 'none' : '';
+        const cpFooterFs = document.getElementById('app-copyright-footer');
+        if (cpFooterFs) cpFooterFs.classList.toggle('hidden', !!(active || (state.tvWideMode && state.quizStarted)));
         if (mainEl) {
           if (active) {
             mainEl.className = 'flex-1 w-full min-h-screen flex flex-col justify-center mx-auto px-4 sm:px-8 py-6';
@@ -7779,7 +7790,7 @@ d) Hô hấp hiếu khí không cần khí O₂.`;
         state.tvFontLevel = 1;
         state.darkTheme = true;
         state.antiCheat = true;
-        state.scoring = { mcqPoints: 0.25, shortPoints: 0.25, tfMode: 'per_item', tfItemPoints: 0.25 };
+        state.scoring = { mcqPoints: 0.25, shortPoints: 0.25, tfMode: 'thpt2025', tfItemPoints: 0.25 };
         syncScoringUI();
         state.autoFit = true;
         state.hideLiveBars = false;
