@@ -485,6 +485,10 @@
                 <svg id="icon-bgm-on" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
                 <svg id="icon-bgm-off" class="w-4 h-4 hidden text-rose-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
               </button>
+              <button id="btn-pause-q" type="button" class="inline-flex items-center justify-center px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-amber-100 text-slate-600 hover:text-amber-900 border border-slate-200 text-sm transition shadow-xs" title="Tạm dừng câu hỏi (tạm khóa điện thoại HS)">
+                <svg id="icon-pause-q" class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+                <svg id="icon-resume-q" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              </button>
               <div class="inline-flex items-center rounded-xl overflow-hidden shadow-xs border border-slate-200 bg-slate-100">
                 <button id="btn-timer" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-100 hover:bg-amber-100 text-slate-700 hover:text-amber-900 text-sm font-extrabold transition" title="Bấm để bắt đầu đếm ngược">
                   <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5"/><path d="M9 2h6"/><path d="M12 2v3"/></svg>
@@ -2780,11 +2784,12 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
       const ctxBox = document.getElementById('q-context-box');
       if (ctxBox) {
         if (hasTFContext) {
-          ctxBox.textContent = String(q.context)
+          const cleanCtx = String(q.context)
             .replace(/^Câu\s*\d+\s*[:.)]\s*/i, '')
             .replace(/\s*\([^)]*\)/g, '')
             .replace(/\s{2,}/g, ' ')
             .trim();
+          if (ctxBox.textContent !== cleanCtx) ctxBox.textContent = cleanCtx;
           ctxBox.style.fontSize = '34pt';
           // Main question stem of Đúng/Sai: LARGER & BOLD (34pt)
           ctxBox.className = 'rounded-xl bg-slate-100 border border-slate-200 px-4 py-3 text-slate-900 font-extrabold leading-snug whitespace-pre-line';
@@ -3359,18 +3364,22 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
         return Math.ceil(total);
       };
 
+      const isStableTfTable = (stemEl.dataset.isTfSub === '1' && !!tbl && !state.textFitMode);
+      textCol.style.scrollbarGutter = isStableTfTable ? 'stable' : '';
+
       // Primary target: 34pt bold main question, 32pt sub-statements & answers (main ALWAYS > sub & bolder)
       const applyScalePt = (mainPt, subPt, compact = false) => {
         const isTfSub = stemEl.dataset.isTfSub === '1';
         const mainLines = stemEl.querySelectorAll('.stem-main-line');
         const subLines = stemEl.querySelectorAll('.stem-sub-line');
-        const lh = compact ? '1.16' : '1.22';
+        const effCompact = isStableTfTable ? false : compact;
+        const lh = effCompact ? '1.16' : '1.22';
 
-        textCol.style.rowGap = compact ? '6px' : '10px';
+        textCol.style.rowGap = effCompact ? '6px' : '10px';
         if (ctxEl && !ctxEl.classList.contains('hidden')) {
           ctxEl.style.fontSize = mainPt + 'pt';
           ctxEl.style.lineHeight = lh;
-          ctxEl.style.padding = compact ? '8px 12px' : '10px 14px';
+          ctxEl.style.padding = effCompact ? '8px 12px' : '10px 14px';
         }
         if (isTfSub) {
           stemEl.style.fontSize = subPt + 'pt';
@@ -3396,10 +3405,15 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
           oc.style.padding = compact ? '6px 12px' : '8px 14px';
         });
         if (tbl) {
-          tbl.style.fontSize = Math.max(14, Math.min(22, Math.round(subPt * 0.72))) + 'pt';
-          tbl.querySelectorAll('th, td').forEach(cell => {
-            cell.style.padding = compact ? '4px 8px' : '6px 10px';
-          });
+          const targetTblSize = isStableTfTable ? '18pt' : (Math.max(14, Math.min(22, Math.round(subPt * 0.72))) + 'pt');
+          const targetCellPad = isStableTfTable ? '6px 10px' : (compact ? '4px 8px' : '6px 10px');
+          if (tbl.style.fontSize !== targetTblSize) tbl.style.fontSize = targetTblSize;
+          if (tbl.dataset.cellPad !== targetCellPad) {
+            tbl.querySelectorAll('th, td').forEach(cell => {
+              cell.style.padding = targetCellPad;
+            });
+            tbl.dataset.cellPad = targetCellPad;
+          }
         }
         if (!isSideBySide) {
           imgs.forEach(img => {
@@ -3431,12 +3445,12 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
           textCol.classList.remove('justify-center');
           textCol.style.maxHeight = bodyAvailH + 'px';
           textCol.style.overflowY = 'auto';
-          textCol.style.paddingRight = '4px';
+          textCol.style.paddingRight = isStableTfTable ? '' : '4px';
         } else {
           textCol.style.maxHeight = '';
           textCol.style.overflowY = '';
           textCol.style.paddingRight = '';
-          if (isSideBySide && h <= targetH - 16) textCol.classList.add('justify-center');
+          if (isSideBySide && !isStableTfTable && h <= targetH - 16) textCol.classList.add('justify-center');
           else textCol.classList.remove('justify-center');
         }
         syncFitBtn(overflows);
@@ -4450,6 +4464,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
           lesson: q && q.lesson ? q.lesson.split(':')[0] : '',
           className: state.selectedClass,
           locked: state.scanLocked || !state.quizStarted || !q,
+          paused: !!state.questionPaused,
           antiCheat: !!state.antiCheat,
           qStartTs: state.questionStartTime || Date.now()
         };
@@ -4526,6 +4541,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
         if (!state.quizStarted) return;
         const curQ = getCurrentQuestion();
         const isRevCur = curQ ? !!state.revealed[getRevealKey(curQ)] : false;
+        if (state.questionPaused) return;
         // Allow 1.5s network grace period if scanLocked just fired and answer is not yet revealed
         const withinGrace = state.scanLocked && !isRevCur && (Date.now() - (state.scanLockedAt || 0) <= 1500);
         if (state.scanLocked && !withinGrace) return;
@@ -6410,19 +6426,23 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
           const qs = getActiveQuestions();
           const bk = getRespBucketKey();
           const clsResp = state.responses[bk] || {};
-          const answerKey = qs.map((q, idx) => ({
-            qId: q.id,
-            qNum: idx + 1,
-            qType: q.type || 'mcq',
-            question: String(q.question || '').slice(0, 140),
-            answer: String(q.answer || '').trim()
-          }));
+          const answerKey = qs.map((q, idx) => {
+            const disp = (typeof getQuestionDisplayInfo === 'function') ? getQuestionDisplayInfo(qs, idx) : null;
+            return {
+              qId: q.id,
+              qNum: idx + 1,
+              qDisplayLabel: disp ? disp.shortLabel : `Câu ${idx + 1}`,
+              qType: q.type || 'mcq',
+              question: String(q.question || '').slice(0, 160),
+              answer: String(q.answer || '').trim()
+            };
+          });
           state.tvClient.publish(`${TOPIC_PREFIX}${state.roomCode}/to_phone`, JSON.stringify({
             type: 'session_end',
             answerKey,
             tvResponses: clsResp,
             ts: Date.now()
-          }));
+          }), { qos: 1 });
         } catch (e) {}
       }
       state.phoneCount = 0;
@@ -6434,8 +6454,8 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
       state.quizStarted = false;
       state.currentQIndex = 0;
       _lastBroadcastQId = null;
-      notifyPhoneSessionEnd();
       renderTV();
+      notifyPhoneSessionEnd();
     }
 
     function openFinishModal(isEndOfSet = false) {
@@ -6481,11 +6501,59 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
       }
     }
 
+    function updatePauseBtnUI() {
+      const btn = document.getElementById('btn-pause-q');
+      const icPause = document.getElementById('icon-pause-q');
+      const icResume = document.getElementById('icon-resume-q');
+      if (!btn) return;
+      const paused = !!state.questionPaused;
+      if (icPause) icPause.classList.toggle('hidden', paused);
+      if (icResume) icResume.classList.toggle('hidden', !paused);
+      if (paused) {
+        btn.className = 'inline-flex items-center justify-center px-2.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white border border-amber-500 text-sm transition shadow-sm';
+        btn.title = 'Tiếp tục câu hỏi (mở lại điện thoại HS)';
+      } else {
+        btn.className = 'inline-flex items-center justify-center px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-amber-100 text-slate-600 hover:text-amber-900 border border-slate-200 text-sm transition shadow-xs';
+        btn.title = 'Tạm dừng câu hỏi (tạm khóa điện thoại HS)';
+      }
+    }
+
+    function toggleQuestionPause() {
+      if (!state.quizStarted) return;
+      if (!state.questionPaused) {
+        if (state.scanLocked) {
+          showToast('Câu hỏi đang bị khóa. Bấm "Mở khóa" nếu muốn cho HS làm tiếp.', 'info');
+          return;
+        }
+        state._resumeTimerAfterPause = !!(state.timerRunning && state.timerSeconds > 0);
+        state.questionPaused = true;
+        stopTimer(false);
+        updatePauseBtnUI();
+        broadcastTVState(false);
+        showToast('⏸ Đã tạm dừng câu hỏi và tạm khóa điện thoại HS.', 'info');
+      } else {
+        state.questionPaused = false;
+        const shouldResume = !!state._resumeTimerAfterPause;
+        state._resumeTimerAfterPause = false;
+        updatePauseBtnUI();
+        broadcastTVState(false);
+        if (shouldResume && !state.scanLocked && state.timerSeconds > 0 && !state.timerRunning) {
+          toggleTimer();
+        }
+        showToast('▶ Đã tiếp tục câu hỏi và mở lại điện thoại HS.', 'success');
+      }
+    }
+
     function toggleReveal() {
       const q = getCurrentQuestion();
       if (!q) return;
       state.revealed[getRevealKey(q)] = !state.revealed[getRevealKey(q)];
-      if (state.revealed[getRevealKey(q)]) stopTimer(false);
+      if (state.revealed[getRevealKey(q)]) {
+        state.questionPaused = false;
+        state._resumeTimerAfterPause = false;
+        updatePauseBtnUI();
+        stopTimer(false);
+      }
       renderTV();
     }
 
@@ -6558,6 +6626,9 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
       state.timerRunning = false;
       stopBgm();
       if (reset) {
+        state.questionPaused = false;
+        state._resumeTimerAfterPause = false;
+        updatePauseBtnUI();
         state.timerSeconds = getConfiguredTimerSeconds();
         setScanLocked(false);
       }
@@ -6597,6 +6668,12 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
     }
 
     function toggleTimer() {
+      if (state.questionPaused) {
+        state.questionPaused = false;
+        state._resumeTimerAfterPause = false;
+        updatePauseBtnUI();
+        broadcastTVState(false);
+      }
       if (state.timerRunning) {
         stopTimer(false);
         return;
@@ -6908,9 +6985,6 @@ d) Hô hấp hiếu khí không cần khí O₂.`;
         } else if (e.key === 'ArrowLeft') {
           e.preventDefault();
           changeQuestion(-1);
-        } else if (e.code === 'Space' || e.key === ' ') {
-          e.preventDefault();
-          openFinishModal();
         }
       });
       let _fsBarHideTimer = null;
@@ -7030,6 +7104,8 @@ d) Hô hấp hiếu khí không cần khí O₂.`;
         });
       }
       document.addEventListener('click', () => { if (timerQuickMenu) timerQuickMenu.classList.add('hidden'); });
+      const btnPauseQ = document.getElementById('btn-pause-q');
+      if (btnPauseQ) btnPauseQ.addEventListener('click', toggleQuestionPause);
       document.getElementById('btn-unlock-scan').addEventListener('click', () => {
         const q = getCurrentQuestion();
         if (q) state.revealed[getRevealKey(q)] = false;
@@ -7822,13 +7898,22 @@ d) Hô hấp hiếu khí không cần khí O₂.`;
           const badge = document.getElementById('stu-q-badge');
           const fb = document.getElementById('stu-feedback-banner');
 
-          finBox.classList.add('hidden');
           if (!tv.quizStarted || !tv.qId) {
+            if (stuState.sessionEnded) {
+              waitBox.classList.add('hidden');
+              qBox.classList.add('hidden');
+              finBox.classList.remove('hidden');
+              badge.textContent = 'Đã kết thúc bài thi';
+              return;
+            }
+            finBox.classList.add('hidden');
             waitBox.classList.remove('hidden');
             qBox.classList.add('hidden');
             badge.textContent = 'Đang chờ câu hỏi...';
             return;
           }
+          stuState.sessionEnded = false;
+          finBox.classList.add('hidden');
 
           // Cache full question text/options/media per qId so delta lock/reveal packets never wipe images!
           if (!tv.sameMedia) {
@@ -7925,6 +8010,10 @@ d) Hô hấp hiếu khí không cần khí O₂.`;
               fb.className = 'rounded-2xl px-4 py-3 text-center font-extrabold text-base bg-amber-400 text-slate-950';
               fb.textContent = `⏰ Hết giờ — Đáp án đúng là ${tv.correctAnswer}`;
             }
+          } else if (tv.paused) {
+            fb.classList.remove('hidden');
+            fb.className = 'rounded-2xl px-4 py-2.5 text-center font-extrabold text-sm bg-amber-500/25 border border-amber-400/50 text-amber-200';
+            fb.textContent = '⏸ Giáo viên đang tạm dừng câu hỏi — vui lòng chờ tiếp tục...';
           } else if (tv.locked) {
             fb.classList.remove('hidden');
             fb.className = 'rounded-2xl px-4 py-2.5 text-center font-extrabold text-sm bg-amber-500/20 border border-amber-400/40 text-amber-200';
@@ -7940,7 +8029,7 @@ d) Hô hấp hiếu khí không cần khí O₂.`;
           }
 
           const grid = document.getElementById('stu-options-grid');
-          const disabled = !!(tv.locked || tv.revealed || stuState.cheatLocked);
+          const disabled = !!(tv.locked || tv.paused || tv.revealed || stuState.cheatLocked);
           const isShort = tv.qType === 'short';
 
           if (isShort) {
@@ -8030,17 +8119,26 @@ d) Hô hấp hiếu khí không cần khí O₂.`;
             if (recorded) answeredCnt++;
             const isOk = recorded ? isAnswerCorrect(recorded, { type: item.qType, answer: item.answer }) : false;
             if (isOk) okCnt++;
+            const fmtAns = (val) => {
+              if (!val) return '—';
+              if (item.qType === 'tf') {
+                const up = String(val).trim().toUpperCase();
+                if (up === 'A' || up === 'Đ' || up === 'ĐÚNG') return 'Đúng';
+                if (up === 'B' || up === 'S' || up === 'SAI') return 'Sai';
+              }
+              return String(val);
+            };
             const row = document.createElement('div');
             row.className = `rounded-xl p-2.5 border text-xs space-y-1 ${isOk ? 'bg-emerald-950/50 border-emerald-700/60' : (recorded ? 'bg-rose-950/50 border-rose-700/60' : 'bg-slate-800/60 border-slate-700')}`;
             row.innerHTML = `
               <div class="flex items-center justify-between gap-2">
-                <span class="font-extrabold text-white">Câu ${item.qNum}</span>
+                <span class="font-extrabold text-white">${escapeHtml(item.qDisplayLabel || ('Câu ' + item.qNum))}</span>
                 <span class="font-extrabold ${isOk ? 'text-emerald-400' : (recorded ? 'text-rose-400' : 'text-slate-400')}">${isOk ? '✅ Đúng' : (recorded ? '❌ Sai' : '⬜ Chưa làm')}</span>
               </div>
               <div class="text-slate-300 line-clamp-2">${escapeHtml(item.question)}</div>
               <div class="flex items-center justify-between text-[11px] pt-0.5 border-t border-white/10">
-                <span>Em chọn: <strong class="text-sky-300 font-mono">${escapeHtml(recorded || '—')}</strong></span>
-                <span>Đáp án đúng: <strong class="text-emerald-300 font-mono">${escapeHtml(item.answer || '—')}</strong></span>
+                <span>Em chọn: <strong class="text-sky-300 font-mono">${escapeHtml(fmtAns(recorded))}</strong></span>
+                <span>Đáp án đúng: <strong class="text-emerald-300 font-mono">${escapeHtml(fmtAns(item.answer))}</strong></span>
               </div>
             `;
             revList.appendChild(row);
@@ -8142,12 +8240,15 @@ d) Hô hấp hiếu khí không cần khí O₂.`;
                 }
               } else if (msg.type === 'session_end') {
                 if (stuState.joined) {
+                  stuState.sessionEnded = true;
                   stuState.cheatLocked = false;
                   const ov = document.getElementById('stu-cheat-overlay');
                   if (ov) ov.classList.add('hidden');
                   document.getElementById('stu-waiting-box').classList.add('hidden');
                   document.getElementById('stu-question-box').classList.add('hidden');
                   document.getElementById('stu-finish-box').classList.remove('hidden');
+                  const badgeEl = document.getElementById('stu-q-badge');
+                  if (badgeEl) badgeEl.textContent = 'Đã kết thúc bài thi';
                   document.getElementById('stu-final-score').textContent = `Tổng điểm của ${stuState.name}: ${stuState.score} điểm`;
                   if (Array.isArray(msg.answerKey) && msg.answerKey.length) {
                     renderPostQuizReview(msg.answerKey, msg.tvResponses || null);
