@@ -1037,6 +1037,30 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
                 Lưu tên
               </button>
             </div>
+            <!-- Per-Set Scoring Config -->
+            <div id="set-scoring-card" class="bg-slate-50 rounded-xl p-3 border border-slate-200 space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <div class="text-xs font-bold text-slate-700 uppercase tracking-wide whitespace-nowrap">⚖️ Thang điểm theo từng phần</div>
+                <span id="set-total-points-badge" class="px-2 py-0.5 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-extrabold whitespace-nowrap">Tổng: 0 điểm</span>
+              </div>
+              <div class="flex flex-wrap md:flex-nowrap items-center gap-2.5">
+                <label class="inline-flex items-center gap-1.5 shrink-0">
+                  <span class="text-[11px] font-semibold text-slate-600 whitespace-nowrap">Trắc nghiệm NLC:</span>
+                  <input id="input-score-mcq" type="number" min="0" max="10" step="0.05" value="0.25" class="w-14 text-center bg-white rounded-lg px-1 py-1 text-xs font-mono font-bold text-emerald-700 border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+                </label>
+                <label class="inline-flex items-center gap-1.5 flex-1 min-w-0">
+                  <span class="text-[11px] font-semibold text-slate-600 whitespace-nowrap shrink-0">Trắc nghiệm Đ/S:</span>
+                  <select id="select-score-tf-mode" class="w-full min-w-0 bg-white border border-slate-300 rounded-lg px-2 py-1 text-[11px] font-semibold text-slate-700 focus:outline-none truncate">
+                    <option value="per_item">Mỗi ý đúng 0.25</option>
+                    <option value="thpt2025">Đúng 1 ý: 0.1 • 2 ý: 0.25 • 3 ý: 0.5 • 4 ý: 1.0</option>
+                  </select>
+                </label>
+                <label class="inline-flex items-center gap-1.5 shrink-0">
+                  <span class="text-[11px] font-semibold text-slate-600 whitespace-nowrap">Trắc nghiệm TLN:</span>
+                  <input id="input-score-short" type="number" min="0" max="10" step="0.05" value="0.25" class="w-14 text-center bg-white rounded-lg px-1 py-1 text-xs font-mono font-bold text-emerald-700 border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+                </label>
+              </div>
+            </div>
             <div class="flex items-center justify-between">
               <span id="list-mode-count" class="text-xs font-semibold text-slate-600">0 câu hỏi trong bộ đề đang chọn</span>
               <button id="btn-add-single-q" type="button" class="px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold">
@@ -1105,35 +1129,6 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
           <span class="text-xs font-semibold text-slate-600">🛡️ Chống gian lận (Khóa khi rời màn hình)</span>
           <input id="chk-anti-cheat" type="checkbox" checked class="w-4 h-4 accent-rose-600 rounded cursor-pointer" />
         </label>
-      </div>
-
-      <!-- Scoring Config -->
-      <div class="bg-slate-50 rounded-xl p-3 border border-slate-200 space-y-2.5">
-        <div class="flex items-center justify-between gap-2">
-          <div class="text-xs font-bold text-slate-700 uppercase tracking-wide">⚖️ Thang điểm theo từng phần</div>
-          <span class="text-[11px] font-medium text-slate-500">Chỉnh riêng từng câu ở tab Bộ đề</span>
-        </div>
-        <div class="grid grid-cols-2 gap-2">
-          <label class="flex items-center justify-between gap-1.5 bg-white rounded-lg px-2.5 py-1.5 border border-slate-200">
-            <span class="text-xs font-semibold text-slate-700">Trắc nghiệm:</span>
-            <input id="input-score-mcq" type="number" min="0" max="10" step="0.05" value="0.25" class="w-16 text-center bg-slate-50 rounded px-1.5 py-0.5 text-xs font-mono font-bold text-emerald-700 border border-slate-300" />
-          </label>
-          <label class="flex items-center justify-between gap-1.5 bg-white rounded-lg px-2.5 py-1.5 border border-slate-200">
-            <span class="text-xs font-semibold text-slate-700">Trả lời ngắn:</span>
-            <input id="input-score-short" type="number" min="0" max="10" step="0.05" value="0.25" class="w-16 text-center bg-slate-50 rounded px-1.5 py-0.5 text-xs font-mono font-bold text-emerald-700 border border-slate-300" />
-          </label>
-        </div>
-        <div class="space-y-1.5">
-          <label class="block text-xs font-semibold text-slate-600">Cách tính điểm phần Đúng / Sai:</label>
-          <select id="select-score-tf-mode" class="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-700 focus:outline-none">
-            <option value="per_item">Mỗi ý đúng cộng điểm đều (mặc định 0.25đ/ý)</option>
-            <option value="thpt2025">Chuẩn THPT 2025 (1 ý: 0.1 • 2 ý: 0.25 • 3 ý: 0.5 • 4 ý: 1.0)</option>
-          </select>
-          <div id="wrap-score-tf-item" class="flex items-center justify-between gap-2 bg-white rounded-lg px-2.5 py-1.5 border border-slate-200">
-            <span class="text-xs font-semibold text-slate-700">Điểm mỗi ý Đúng/Sai:</span>
-            <input id="input-score-tf-item" type="number" min="0" max="10" step="0.05" value="0.25" class="w-16 text-center bg-slate-50 rounded px-1.5 py-0.5 text-xs font-mono font-bold text-emerald-700 border border-slate-300" />
-          </div>
-        </div>
       </div>
 
       <!-- Timer & Sound -->
@@ -2080,13 +2075,16 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
       return s.toUpperCase();
     }
 
-    function getScoringConfig() {
-      const sc = (state && state.scoring) ? state.scoring : {};
+    function getScoringConfig(targetSet = null) {
+      const refSet = targetSet || (typeof getActiveSet === 'function' ? getActiveSet() : null);
+      const sc = (refSet && refSet.scoring && typeof refSet.scoring === 'object')
+        ? refSet.scoring
+        : ((state && state.scoring) ? state.scoring : {});
       return {
         mcqPoints: (typeof sc.mcqPoints === 'number' && isFinite(sc.mcqPoints) && sc.mcqPoints >= 0) ? sc.mcqPoints : 0.25,
         shortPoints: (typeof sc.shortPoints === 'number' && isFinite(sc.shortPoints) && sc.shortPoints >= 0) ? sc.shortPoints : 0.25,
         tfMode: sc.tfMode === 'thpt2025' ? 'thpt2025' : 'per_item',
-        tfItemPoints: (typeof sc.tfItemPoints === 'number' && isFinite(sc.tfItemPoints) && sc.tfItemPoints >= 0) ? sc.tfItemPoints : 0.25
+        tfItemPoints: 0.25
       };
     }
 
@@ -4405,7 +4403,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
 
     /* ==================== APP VERSION & COPYRIGHT METADATA ==================== */
     const APP_START_YEAR = 2026;
-    const APP_VERSION = 'v2.10';
+    const APP_VERSION = 'v2.16';
     function updateCopyrightMetadata() {
       const nowYear = new Date().getFullYear();
       const yearText = nowYear > APP_START_YEAR ? `${APP_START_YEAR}-${nowYear}` : String(APP_START_YEAR);
@@ -6564,6 +6562,18 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
       if (nameInput) nameInput.value = activeSet.name || '';
       const qs = activeSet.questions || [];
       document.getElementById('list-mode-count').textContent = `${qs.length} câu hỏi trong "${activeSet.name}"`;
+      const setSc = getScoringConfig(activeSet);
+      const iMcq = document.getElementById('input-score-mcq');
+      const iShort = document.getElementById('input-score-short');
+      const sTf = document.getElementById('select-score-tf-mode');
+      const totBadge = document.getElementById('set-total-points-badge');
+      if (iMcq) iMcq.value = String(setSc.mcqPoints);
+      if (iShort) iShort.value = String(setSc.shortPoints);
+      if (sTf) sTf.value = setSc.tfMode;
+      if (totBadge) {
+        const totInfo = computeStudentScore(qs, q => q.answer, setSc);
+        totBadge.textContent = `Tổng: ${totInfo.maxScore} điểm`;
+      }
       document.getElementById('btn-add-single-q').classList.remove('hidden');
 
       const numInfo = getQuestionNumberingInfo(qs);
@@ -6576,7 +6586,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
         const lbl = numInfo[idx] ? numInfo[idx].shortLabel : `Câu ${idx + 1}`;
 
         const renderReadView = () => {
-          const scCfg = getScoringConfig();
+          const scCfg = getScoringConfig(activeSet);
           const hasCustomPts = (typeof q.points === 'number' && isFinite(q.points) && q.points >= 0);
           const ptsBadgeText = hasCustomPts
             ? `${q.points}đ`
@@ -7524,38 +7534,35 @@ d) Hô hấp hiếu khí không cần khí O₂.`;
       const inpScoreMcq = document.getElementById('input-score-mcq');
       const inpScoreShort = document.getElementById('input-score-short');
       const selScoreTfMode = document.getElementById('select-score-tf-mode');
-      const inpScoreTfItem = document.getElementById('input-score-tf-item');
-      const wrapScoreTfItem = document.getElementById('wrap-score-tf-item');
       function syncScoringUI() {
-        const sc = getScoringConfig();
+        const curSet = state.questionSets.find(s => s.id === state.editingSetId) || getActiveSet();
+        const sc = getScoringConfig(curSet);
         if (inpScoreMcq) inpScoreMcq.value = String(sc.mcqPoints);
         if (inpScoreShort) inpScoreShort.value = String(sc.shortPoints);
         if (selScoreTfMode) selScoreTfMode.value = sc.tfMode;
-        if (inpScoreTfItem) inpScoreTfItem.value = String(sc.tfItemPoints);
-        if (wrapScoreTfItem) wrapScoreTfItem.classList.toggle('hidden', sc.tfMode === 'thpt2025');
       }
       function onScoringChange() {
         const mcq = parseFloat(inpScoreMcq ? inpScoreMcq.value : '0.25');
         const sh = parseFloat(inpScoreShort ? inpScoreShort.value : '0.25');
-        const tfItem = parseFloat(inpScoreTfItem ? inpScoreTfItem.value : '0.25');
         const tfMode = (selScoreTfMode && selScoreTfMode.value === 'thpt2025') ? 'thpt2025' : 'per_item';
-        state.scoring = {
+        const nextScoring = {
           mcqPoints: (isFinite(mcq) && mcq >= 0) ? mcq : 0.25,
           shortPoints: (isFinite(sh) && sh >= 0) ? sh : 0.25,
           tfMode,
-          tfItemPoints: (isFinite(tfItem) && tfItem >= 0) ? tfItem : 0.25
+          tfItemPoints: 0.25
         };
-        syncScoringUI();
-        saveState();
-        renderStats();
+        const curSet = state.questionSets.find(s => s.id === state.editingSetId) || getActiveSet();
+        if (curSet) curSet.scoring = nextScoring;
+        state.scoring = nextScoring;
+        saveState(true);
         renderSetQuestionsList();
+        renderStats();
         broadcastTVState(false);
       }
       syncScoringUI();
       if (inpScoreMcq) inpScoreMcq.addEventListener('change', onScoringChange);
       if (inpScoreShort) inpScoreShort.addEventListener('change', onScoringChange);
       if (selScoreTfMode) selScoreTfMode.addEventListener('change', onScoringChange);
-      if (inpScoreTfItem) inpScoreTfItem.addEventListener('change', onScoringChange);
       const btnUnlockAll = document.getElementById('btn-unlock-all-cheats');
       if (btnUnlockAll) btnUnlockAll.addEventListener('click', unlockAllCheatingStudents);
       document.getElementById('btn-open-settings').addEventListener('click', () => {
