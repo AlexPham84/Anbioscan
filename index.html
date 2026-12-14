@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Anbioscan — Quét Thẻ Trắc Nghiệm Lớp Học</title>
+  <title>Anbioscan - Trắc nghiệm cùng bạn</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
@@ -505,14 +505,14 @@
           <!-- Question Text -->
           <div id="timeup-banner" class="hidden rounded-2xl bg-rose-600 text-white px-5 py-3.5 shadow-md flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center gap-3">
-              <span class="text-2xl sm:text-3xl leading-none">⏰</span>
+              <span id="timeup-banner-icon" class="text-2xl sm:text-3xl leading-none">⏰</span>
               <div>
-                <div class="text-2xl sm:text-3xl font-extrabold tracking-wide uppercase leading-tight">HẾT GIỜ TRẢ LỜI!</div>
-                <div class="text-xs sm:text-sm text-rose-100 font-medium">Hệ thống đã tự động khóa nhận thẻ cho câu này.</div>
+                <div id="timeup-banner-title" class="text-2xl sm:text-3xl font-extrabold tracking-wide uppercase leading-tight">HẾT GIỜ TRẢ LỜI!</div>
+                <div id="timeup-banner-sub" class="text-xs sm:text-sm text-rose-100 font-medium">Hệ thống đã tự động khóa câu hỏi này.</div>
               </div>
             </div>
             <button id="btn-unlock-scan" type="button" class="px-3 py-1.5 rounded-xl bg-white/20 hover:bg-white/30 text-white text-xs font-bold transition">
-              Mở khóa quét
+              Mở khóa
             </button>
           </div>
           <div id="q-body-grid" class="flex-1 flex flex-col gap-3 min-h-0">
@@ -1150,7 +1150,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
 
   <!-- ==================== MODAL: PAIR PHONE ==================== -->
   <div id="modal-pair" class="no-print hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-xl space-y-4">
+    <div class="bg-white rounded-2xl max-w-xl w-full p-5 shadow-xl space-y-4">
       <div class="flex items-center justify-between">
         <h3 class="font-bold text-slate-900 text-base">Kết nối Điện thoại</h3>
         <button id="btn-close-pair" type="button" class="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-500 font-bold">✕</button>
@@ -1160,19 +1160,17 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
         <div id="pair-room-code" class="hidden">------</div>
         <div class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2.5 text-left space-y-1">
           <div class="flex items-center justify-between gap-2">
-            <button id="btn-copy-scan-url" type="button" class="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-600 hover:text-indigo-700 transition" title="Bấm để sao chép đường link">
+            <button id="btn-copy-scan-url" type="button" class="inline-flex items-center gap-1.5 text-sm font-bold text-indigo-600 hover:text-indigo-700 transition" title="Bấm để sao chép đường link">
               <span>Sao chép link</span>
               <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
             </button>
           </div>
-          <a id="pair-url-display" href="#" target="_blank" rel="noopener" class="block text-xs font-mono font-semibold text-indigo-600 hover:underline break-all select-all"></a>
+          <a id="pair-url-display" href="#" target="_blank" rel="noopener" class="block text-base sm:text-lg font-mono font-bold text-indigo-600 hover:underline break-all select-all leading-snug pt-0.5"></a>
           <div id="pair-file-warn" class="hidden mt-1.5 text-[11px] font-semibold text-rose-600 bg-rose-50 border border-rose-200 rounded-lg px-2 py-1">
             ⚠️ Bạn đang mở file offline (<code>file://</code>). Để HS quét được, hãy mở bản web trên GitHub Pages (<code>https://alexpham84.github.io/Anbioscan/</code>).
           </div>
         </div>
-        <div id="pair-status-text" class="text-xs font-medium text-amber-700 bg-amber-50 border border-amber-200 px-3 py-1.5 rounded-lg">
-          Đang khởi tạo phòng kết nối...
-        </div>
+        <div id="pair-status-text" class="hidden" style="display:none !important" aria-hidden="true"></div>
       </div>
     </div>
   </div>
@@ -1185,10 +1183,9 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
       </button>
       <div id="qr-zoom-title" class="text-sm sm:text-base font-extrabold text-slate-800 text-center pr-8">Quét mã QR để vào phòng thi</div>
       <div id="qr-zoom-canvas-box" class="bg-white p-4 rounded-2xl border-2 border-slate-200 flex items-center justify-center"></div>
-      <div class="text-center space-y-1 max-w-xl">
+      <div class="hidden" aria-hidden="true">
         <div id="qr-zoom-room" class="hidden">------</div>
-        <div class="text-[11px] font-bold text-slate-500">Hoặc mở trực tiếp đường link:</div>
-        <div id="qr-zoom-url" class="text-xs sm:text-sm font-mono font-bold text-indigo-600 break-all select-all"></div>
+        <div id="qr-zoom-url" class="hidden"></div>
       </div>
     </div>
   </div>
@@ -2832,12 +2829,12 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
       const qSel = document.getElementById('select-question');
       if (qSel.value !== String(state.currentQIndex)) qSel.value = String(state.currentQIndex);
 
-      // Media (Table always above options; Images in right interactive zoom frame when side-by-side, or above options when stacked)
+      // Media (Table reused without DOM rebuild across TF sub-statements to eliminate flicker; Images in right zoom frame or stacked)
       const tableBox = document.getElementById('q-table-box');
       const mediaInlineSlot = document.getElementById('q-media-inline-slot');
       const mediaBox = document.getElementById('q-media');
       const bodyGrid = document.getElementById('q-body-grid');
-      if (tableBox) { tableBox.innerHTML = ''; tableBox.classList.add('hidden'); }
+      const textColEl = document.getElementById('q-text-col');
 
       function openMediaZoom(nodeClone) {
         const zModal = document.getElementById('modal-media-zoom');
@@ -2849,36 +2846,59 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
         zModal.classList.remove('hidden');
       }
 
-      if (q.table && q.table.length && tableBox) {
-        const tblWrap = document.createElement('div');
-        tblWrap.className = 'overflow-x-auto border border-slate-200 rounded-xl cursor-zoom-in';
-        tblWrap.title = 'Bấm vào bảng để phóng to và thu phóng tùy ý';
-        const tbl = document.createElement('table');
-        tbl.className = 'w-full border-collapse';
-        const tblPx = 24;
-        tbl.style.fontSize = tblPx + 'px';
-        q.table.forEach((row, rIdx) => {
-          const tr = document.createElement('tr');
-          tr.className = rIdx === 0 ? 'bg-slate-100 font-extrabold text-slate-900' : 'border-t border-slate-200 font-medium text-slate-900';
-          row.forEach(cell => {
-            const td = document.createElement(rIdx === 0 ? 'th' : 'td');
-            td.className = 'px-4 py-2.5 text-left align-top leading-snug';
-            td.textContent = cell;
-            tr.appendChild(td);
-          });
-          tbl.appendChild(tr);
-        });
-        tblWrap.appendChild(tbl);
-        tblWrap.addEventListener('click', () => {
-          const clone = tbl.cloneNode(true);
-          const basePx = Math.max(28, curScale.stemPx);
-          clone.dataset.zoomable = 'tbl';
-          clone.dataset.basePx = String(basePx);
-          clone.style.fontSize = basePx + 'px';
-          openMediaZoom(clone);
-        });
-        tableBox.appendChild(tblWrap);
-        tableBox.classList.remove('hidden');
+      const hasTable = !!(q.table && q.table.length);
+      const tblSig = hasTable ? JSON.stringify(q.table) : '';
+      if (tableBox) {
+        if (hasTable) {
+          // For True/False questions, keep table right above #q-stem (right below shared #q-context-box) so changing sub-statement length never shifts the table vertically
+          if (textColEl && stemEl) {
+            if (q.type === 'tf') {
+              if (tableBox.nextElementSibling !== stemEl) textColEl.insertBefore(tableBox, stemEl);
+            } else {
+              if (stemEl.nextElementSibling !== tableBox) textColEl.insertBefore(tableBox, stemEl.nextSibling);
+            }
+          }
+          const reuseTable = !!(tableBox.dataset.tblSig === tblSig && tableBox.childElementCount > 0);
+          if (!reuseTable) {
+            tableBox.innerHTML = '';
+            const tblWrap = document.createElement('div');
+            tblWrap.className = 'overflow-x-auto border border-slate-200 rounded-xl cursor-zoom-in';
+            tblWrap.title = 'Bấm vào bảng để phóng to và thu phóng tùy ý';
+            const tbl = document.createElement('table');
+            tbl.className = 'w-full border-collapse';
+            const tblPx = 24;
+            tbl.style.fontSize = tblPx + 'px';
+            q.table.forEach((row, rIdx) => {
+              const tr = document.createElement('tr');
+              tr.className = rIdx === 0 ? 'bg-slate-100 font-extrabold text-slate-900' : 'border-t border-slate-200 font-medium text-slate-900';
+              row.forEach(cell => {
+                const td = document.createElement(rIdx === 0 ? 'th' : 'td');
+                td.className = 'px-4 py-2.5 text-left align-top leading-snug';
+                td.textContent = cell;
+                tr.appendChild(td);
+              });
+              tbl.appendChild(tr);
+            });
+            tblWrap.appendChild(tbl);
+            tblWrap.addEventListener('click', () => {
+              const clone = tbl.cloneNode(true);
+              const basePx = Math.max(28, curScale.stemPx);
+              clone.dataset.zoomable = 'tbl';
+              clone.dataset.basePx = String(basePx);
+              clone.style.fontSize = basePx + 'px';
+              openMediaZoom(clone);
+            });
+            tableBox.appendChild(tblWrap);
+            tableBox.dataset.tblSig = tblSig;
+          }
+          tableBox.classList.remove('hidden');
+        } else {
+          if (tableBox.dataset.tblSig) {
+            tableBox.innerHTML = '';
+            tableBox.dataset.tblSig = '';
+          }
+          tableBox.classList.add('hidden');
+        }
       }
 
       const hasImages = !!(q.images && q.images.length);
@@ -6419,6 +6439,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
     }
 
     function openFinishModal(isEndOfSet = false) {
+      state._resumeTimerAfterFinishX = !isEndOfSet && !!(state.timerRunning && state.timerSeconds > 0);
       stopTimer(false);
       const q = getCurrentQuestion();
       const titleEl = document.getElementById('finish-modal-title');
@@ -6428,7 +6449,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
       if (summary) {
         summary.textContent = isEndOfSet
           ? `Lớp ${state.selectedClass} đã đi hết bộ câu hỏi. Chọn bước tiếp theo bên dưới:`
-          : `Đang ở câu ${state.currentQIndex + 1}. Bạn có thể chỉ kết thúc câu này, đóng (✕) để ở lại câu này, hoặc kết thúc cả phiên thi:`;
+          : `Đang ở câu ${state.currentQIndex + 1}. Bạn có thể chỉ kết thúc câu này, bấm ✕ để tiếp tục câu này, hoặc kết thúc cả phiên thi:`;
       }
       if (singleBtn) singleBtn.classList.toggle('hidden', !q || !state.quizStarted);
       document.getElementById('modal-finish').classList.remove('hidden');
@@ -6451,8 +6472,13 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
       recentScans.clear();
       state.confirmBuffer = {};
       stopTimer(true);
-      renderTV();
-      maybeStartAutoTimer();
+      if (delta < 0) {
+        setScanLocked(true, 'prev');
+        renderTV();
+      } else {
+        renderTV();
+        maybeStartAutoTimer();
+      }
     }
 
     function toggleReveal() {
@@ -6487,11 +6513,27 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
       showToast(`Đã mô phỏng quét thẻ cho ${roster.length} HS lớp ${state.selectedClass}. Bấm "Hiện đáp án" để xem thống kê!`, 'success');
     }
 
-    function setScanLocked(locked) {
+    function setScanLocked(locked, reason = 'timeup') {
       state.scanLocked = locked;
       state.scanLockedAt = locked ? Date.now() : 0;
       const banner = document.getElementById('timeup-banner');
-      if (banner) banner.classList.toggle('hidden', !locked);
+      if (banner) {
+        banner.classList.toggle('hidden', !locked);
+        if (locked) {
+          const iconEl = document.getElementById('timeup-banner-icon');
+          const titleEl = document.getElementById('timeup-banner-title');
+          const subEl = document.getElementById('timeup-banner-sub');
+          if (reason === 'prev') {
+            if (iconEl) iconEl.textContent = '🔒';
+            if (titleEl) titleEl.textContent = 'ĐÃ KHÓA CÂU HỎI';
+            if (subEl) subEl.textContent = 'HS không thể trả lời trừ khi GV bấm "Mở khóa" hoặc "Làm lại".';
+          } else {
+            if (iconEl) iconEl.textContent = '⏰';
+            if (titleEl) titleEl.textContent = 'HẾT GIỜ TRẢ LỜI!';
+            if (subEl) subEl.textContent = 'Hệ thống đã tự động khóa câu hỏi này.';
+          }
+        }
+      }
       broadcastTVState(false);
     }
 
@@ -6852,8 +6894,6 @@ d) Hô hấp hiếu khí không cần khí O₂.`;
       document.getElementById('btn-hide-right-inline').addEventListener('click', toggleTVWideMode);
       document.getElementById('btn-expand-roster-edge').addEventListener('click', toggleTVWideMode);
       document.getElementById('btn-end-early').addEventListener('click', () => {
-        stopTimer(false);
-        setScanLocked(false);
         openFinishModal();
       });
       document.addEventListener('keydown', (e) => {
@@ -6870,8 +6910,6 @@ d) Hô hấp hiếu khí không cần khí O₂.`;
           changeQuestion(-1);
         } else if (e.code === 'Space' || e.key === ' ') {
           e.preventDefault();
-          stopTimer(false);
-          setScanLocked(false);
           openFinishModal();
         }
       });
@@ -6993,8 +7031,13 @@ d) Hô hấp hiếu khí không cần khí O₂.`;
       }
       document.addEventListener('click', () => { if (timerQuickMenu) timerQuickMenu.classList.add('hidden'); });
       document.getElementById('btn-unlock-scan').addEventListener('click', () => {
-        setScanLocked(false);
-        showToast('Đã mở khóa quét thẻ cho câu hiện tại.', 'info');
+        const q = getCurrentQuestion();
+        if (q) state.revealed[getRevealKey(q)] = false;
+        state.questionStartTime = Date.now();
+        stopTimer(true);
+        renderTV();
+        maybeStartAutoTimer();
+        showToast('Đã mở khóa và bắt đầu tính thời gian cho câu hiện tại.', 'info');
       });
       const soundSel = document.getElementById('select-sound-style');
       function rebuildSoundDropdown() {
@@ -7402,30 +7445,35 @@ d) Hô hấp hiếu khí không cần khí O₂.`;
       if (btnFinishX) {
         btnFinishX.addEventListener('click', () => {
           document.getElementById('modal-finish').classList.add('hidden');
+          const shouldResume = !!state._resumeTimerAfterFinishX;
+          state._resumeTimerAfterFinishX = false;
+          if (shouldResume && state.quizStarted && !state.scanLocked && state.timerSeconds > 0 && !state.timerRunning) {
+            toggleTimer();
+          }
         });
       }
       const btnFinishSingleQ = document.getElementById('btn-finish-single-q');
       if (btnFinishSingleQ) {
         btnFinishSingleQ.addEventListener('click', () => {
+          state._resumeTimerAfterFinishX = false;
           document.getElementById('modal-finish').classList.add('hidden');
           const q = getCurrentQuestion();
           if (q && state.quizStarted) {
             stopTimer(false);
-            state.scanLocked = true;
-            state.scanLockedAt = Date.now();
+            setScanLocked(true, 'timeup');
             state.revealed[getRevealKey(q)] = true;
-            const banner = document.getElementById('timeup-banner');
-            if (banner) banner.classList.remove('hidden');
             renderTV();
             showToast('Đã chốt và hiện đáp án câu này. Bấm "Câu tiếp →" để thi tiếp!', 'success');
           }
         });
       }
       document.getElementById('btn-finish-close').addEventListener('click', () => {
+        state._resumeTimerAfterFinishX = false;
         document.getElementById('modal-finish').classList.add('hidden');
         endWholeQuizSession();
       });
       document.getElementById('btn-finish-stats').addEventListener('click', () => {
+        state._resumeTimerAfterFinishX = false;
         document.getElementById('modal-finish').classList.add('hidden');
         endWholeQuizSession();
         if (state.cleanFullscreen) {
@@ -7435,6 +7483,7 @@ d) Hô hấp hiếu khí không cần khí O₂.`;
         switchTab('stats');
       });
       document.getElementById('btn-finish-awards').addEventListener('click', () => {
+        state._resumeTimerAfterFinishX = false;
         document.getElementById('modal-finish').classList.add('hidden');
         endWholeQuizSession();
         openAwardsCeremony();
