@@ -1949,6 +1949,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
       timerDuration: 30,
       timerDurations: { mcq: 30, tf: 30, short: 60 },
       completedBuckets: {},
+      visitedQuestions: {},
       timerSeconds: 30,
       timerRunning: false,
       timerInterval: null,
@@ -4432,7 +4433,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
 
     /* ==================== APP VERSION & COPYRIGHT METADATA ==================== */
     const APP_START_YEAR = 2026;
-    const APP_VERSION = 'v2.24';
+    const APP_VERSION = 'v2.25';
     function updateCopyrightMetadata() {
       const nowYear = new Date().getFullYear();
       const yearText = nowYear > APP_START_YEAR ? `${APP_START_YEAR}-${nowYear}` : String(APP_START_YEAR);
@@ -6825,6 +6826,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
         if (state.completedBuckets && state.completedBuckets[bk]) delete state.completedBuckets[bk];
       }
       state.revealed = {};
+      state.visitedQuestions = {};
       state.cheatingStudents = {};
       renderCheatAlertsUI();
     }
@@ -6858,6 +6860,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
       state.quizStarted = false;
       state.currentQIndex = 0;
       state.revealed = {};
+      state.visitedQuestions = {};
       _lastBroadcastQId = null;
       renderTV();
       renderStats();
@@ -6882,24 +6885,37 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
       document.getElementById('modal-finish').classList.remove('hidden');
     }
 
+    function isQuestionVisitedOrDone(q) {
+      if (!q) return false;
+      return !!(
+        (state.visitedQuestions && state.visitedQuestions[q.id]) ||
+        state.revealed[getRevealKey(q)] ||
+        Object.keys(getQResponses(q.id)).length > 0
+      );
+    }
+
     function changeQuestion(delta) {
       const list = getFilteredQuestions();
+      const prevQ = list[state.currentQIndex];
       const nextIdx = state.currentQIndex + delta;
       if (nextIdx < 0) {
         showToast('Bạn đang ở câu hỏi đầu tiên.', 'info');
         return;
       }
       if (nextIdx >= list.length) {
+        if (prevQ && state.quizStarted) state.visitedQuestions[prevQ.id] = true;
         openFinishModal(true);
         return;
       }
+      if (prevQ && state.quizStarted) state.visitedQuestions[prevQ.id] = true;
       state.currentQIndex = nextIdx;
       state.textFitMode = false;
       state.questionStartTime = Date.now();
       recentScans.clear();
       state.confirmBuffer = {};
       stopTimer(true);
-      if (delta < 0) {
+      const nextQ = list[nextIdx];
+      if (delta < 0 || isQuestionVisitedOrDone(nextQ)) {
         setScanLocked(true, 'prev');
         renderTV();
       } else {
@@ -7357,13 +7373,21 @@ d) Hô hấp hiếu khí không cần khí O₂.`;
         });
       }
       document.getElementById('select-question').addEventListener('change', e => {
+        const prevQ = getCurrentQuestion();
+        if (prevQ && state.quizStarted) state.visitedQuestions[prevQ.id] = true;
         state.currentQIndex = parseInt(e.target.value, 10) || 0;
         state.textFitMode = false;
         if (state.quizStarted) {
           state.questionStartTime = Date.now();
           stopTimer(true);
-          renderTV();
-          maybeStartAutoTimer();
+          const nextQ = getCurrentQuestion();
+          if (isQuestionVisitedOrDone(nextQ)) {
+            setScanLocked(true, 'prev');
+            renderTV();
+          } else {
+            renderTV();
+            maybeStartAutoTimer();
+          }
         } else {
           // Stay on ready screen until teacher presses BẮT ĐẦU!
           const startBtn = document.getElementById('btn-start-quiz');
@@ -7413,6 +7437,7 @@ d) Hô hấp hiếu khí không cần khí O₂.`;
         const q = getCurrentQuestion();
         const bk = getRespBucketKey(); if (state.responses[bk]) delete state.responses[bk][q.id]; if (state.responseTimes[bk]) delete state.responseTimes[bk][q.id]; state.questionStartTime = Date.now();
         state.revealed[getRevealKey(q)] = false;
+        if (state.visitedQuestions && q) delete state.visitedQuestions[q.id];
         saveState();
         stopTimer(true);
         renderTV();
@@ -8342,7 +8367,7 @@ d) Hô hấp hiếu khí không cần khí O₂.`;
         const triggerCheatLock = (reason) => {
           const tv = stuState.lastTvState;
           if (!stuState.joined || stuState.cheatLocked) return;
-          if (!tv || !tv.quizStarted || tv.locked || tv.revealed || !tv.antiCheat) return;
+          if (!tv || !tv.quizStarted || tv.locked || tv.paused || tv.revealed || !tv.antiCheat) return;
           stuState.cheatLocked = true;
           const ov = document.getElementById('stu-cheat-overlay');
           const rs = document.getElementById('stu-cheat-reason');
@@ -8385,10 +8410,37 @@ d) Hô hấp hiếu khí không cần khí O₂.`;
         document.addEventListener('pointerdown', () => {
           if (stuState.joined && !stuState.sessionEnded && !stuWakeLock) acquireStuWakeLock();
         }, { passive: true });
+        let lastInputInteractTs = 0;
+        let lastViewportResizeTs = 0;
+        const markInputInteract = (e) => {
+          const t = e && e.target;
+          const tg = t && t.tagName ? t.tagName.toUpperCase() : '';
+          if (tg === 'INPUT' || tg === 'TEXTAREA' || (t && t.isContentEditable)) {
+            lastInputInteractTs = Date.now();
+          }
+        };
+        document.addEventListener('focusin', markInputInteract, true);
+        document.addEventListener('input', markInputInteract, true);
+        document.addEventListener('pointerdown', markInputInteract, true);
+        if (window.visualViewport) {
+          window.visualViewport.addEventListener('resize', () => {
+            lastViewportResizeTs = Date.now();
+          });
+        }
         window.addEventListener('blur', () => {
           setTimeout(() => {
-            if (!document.hasFocus()) triggerCheatLock('Rời màn hình / mở ứng dụng khác đè lên');
-          }, 250);
+            if (document.hidden) return;
+            if (document.hasFocus()) return;
+            const tv = stuState.lastTvState;
+            const ae = document.activeElement;
+            const aeTag = (ae && ae.tagName) ? ae.tagName.toUpperCase() : '';
+            const isTypingInput = aeTag === 'INPUT' || aeTag === 'TEXTAREA' || !!(ae && ae.isContentEditable);
+            const isShortQ = !!(tv && tv.qType === 'short');
+            const kbOpen = !!(window.visualViewport && window.visualViewport.height < window.innerHeight * 0.85);
+            const recentKb = (Date.now() - lastInputInteractTs < 2500) || (Date.now() - lastViewportResizeTs < 2000);
+            if (isTypingInput || (isShortQ && (kbOpen || recentKb))) return;
+            triggerCheatLock('Rời màn hình / mở ứng dụng khác đè lên');
+          }, 550);
         });
 
         const publishStudentAnswer = (ansVal, tv) => {
