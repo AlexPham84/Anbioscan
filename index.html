@@ -316,7 +316,7 @@
         <button id="nav-classes" type="button" class="nav-btn px-2.5 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition-all flex items-center justify-center" title="Quản lý danh sách" aria-label="Quản lý danh sách">
           <svg class="w-4 h-4 sm:w-[18px] sm:h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
         </button>
-        <button id="nav-sets" type="button" class="nav-btn px-2.5 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition-all flex items-center justify-center" title="Quản lý bộ đề" aria-label="Quản lý bộ đề">
+        <button id="nav-sets" type="button" class="nav-btn px-2.5 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition-all flex items-center justify-center" title="Quản lý đề" aria-label="Quản lý đề">
           <svg class="w-4 h-4 sm:w-[18px] sm:h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
         </button>
         <button id="nav-stats" type="button" class="nav-btn px-2.5 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition-all flex items-center justify-center" title="Thống kê kết quả" aria-label="Thống kê kết quả">
@@ -355,7 +355,7 @@
             <select id="select-class" class="bg-slate-50 border border-slate-300 rounded-xl px-2.5 py-1.5 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500"></select>
           </label>
           <label class="flex items-center gap-1.5 text-xs font-semibold text-slate-600">
-            <span>Bộ đề:</span>
+            <span>Đề:</span>
             <select id="select-set" class="bg-slate-50 border border-slate-300 rounded-xl px-2.5 py-1.5 text-xs sm:text-sm font-bold text-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 max-w-[210px]"></select>
           </label>
           <label class="flex items-center gap-1.5 text-xs font-semibold text-slate-600">
@@ -363,8 +363,8 @@
             <select id="select-question" class="bg-slate-50 border border-slate-300 rounded-xl px-2 py-1.5 text-xs sm:text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500 max-w-[135px]"></select>
           </label>
         </div>
-        <button id="btn-reset-session" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-rose-50 text-slate-600 hover:text-rose-700 border border-slate-200 hover:border-rose-200 text-xs font-bold transition shrink-0" title="Đặt lại bộ đề về Câu 1 và xóa kết quả lượt trước">
-          ↺ Đặt lại
+        <button id="btn-reset-session" type="button" class="inline-flex items-center justify-center p-2 rounded-xl bg-slate-100 hover:bg-rose-50 text-slate-600 hover:text-rose-700 border border-slate-200 hover:border-rose-200 transition shrink-0" title="Đặt lại" aria-label="Đặt lại">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
         </button>
       </div>
 
@@ -443,12 +443,12 @@
             <div class="py-12 px-5 text-center space-y-4">
               <div class="w-16 h-16 rounded-2xl bg-white border border-slate-200 text-slate-400 flex items-center justify-center text-3xl mx-auto shadow-xs">📂</div>
               <div class="space-y-1.5">
-                <h2 class="text-xl sm:text-2xl font-extrabold text-slate-800">Chưa chọn Bộ đề</h2>
-                <p class="text-sm text-slate-500 max-w-none mx-auto sm:whitespace-nowrap">Hãy vào mục <strong>Quản lý bộ đề</strong> để nhập hoặc chọn bộ đề trước khi bắt đầu.</p>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-slate-800">Chưa chọn Đề</h2>
+                <p class="text-sm text-slate-500 max-w-none mx-auto sm:whitespace-nowrap">Hãy vào mục <strong>Quản lý đề</strong> để nhập hoặc chọn đề trước khi bắt đầu.</p>
               </div>
               <div class="flex flex-wrap items-center justify-center gap-2.5 pt-1">
                 <button id="btn-goto-sets" type="button" class="px-5 py-2.5 rounded-xl abs-btn-primary text-white text-sm font-bold shadow-sm transition">
-                  + Nhập Bộ đề
+                  + Nhập Đề
                 </button>
               </div>
             </div>
@@ -504,7 +504,7 @@
                   <div id="popover-cheat-list" class="space-y-1.5 max-h-60 overflow-y-auto"></div>
                 </div>
               </div>
-              <button id="btn-bgm-quick-mute" type="button" class="inline-flex items-center justify-center px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 border border-slate-200 text-sm transition shadow-xs" title="Bật / Tắt nhạc nền thi đấu">
+              <button id="btn-bgm-quick-mute" type="button" class="inline-flex items-center justify-center px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 border border-slate-200 text-sm transition shadow-xs" title="Bật / Tắt toàn bộ âm thanh (nhạc nền &amp; âm báo)">
                 <svg id="icon-bgm-on" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
                 <svg id="icon-bgm-off" class="w-4 h-4 hidden text-rose-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
               </button>
@@ -952,10 +952,10 @@
         <!-- Left: Saved Question Sets (clean list only) -->
         <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-3.5">
           <div>
-            <h2 class="font-bold text-slate-900 text-base">Kho bộ đề đã lưu</h2>
-            <p class="text-xs text-slate-500">Danh sách các bộ đề hiện có để chọn ở Trang chủ.</p>
+            <h2 class="font-bold text-slate-900 text-base">Kho đề đã lưu</h2>
+            <p class="text-xs text-slate-500">Danh sách các đề hiện có để chọn ở Trang chủ.</p>
           </div>
-          <input id="input-search-sets" type="text" placeholder="🔍 Tìm nhanh tên bộ đề..." class="w-full px-3 py-1.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          <input id="input-search-sets" type="text" placeholder="🔍 Tìm nhanh tên đề..." class="w-full px-3 py-1.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
           <div id="sets-list" class="space-y-2 max-h-[420px] overflow-y-auto pr-0.5"></div>
         </div>
 
@@ -963,11 +963,11 @@
         <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
             <div>
-              <h2 id="editor-heading" class="font-bold text-slate-900 text-base">Tạo bộ đề mới (hoặc Dán nhanh)</h2>
+              <h2 id="editor-heading" class="font-bold text-slate-900 text-base">Tạo đề mới (hoặc Dán nhanh)</h2>
               <p class="text-xs text-slate-500">Hỗ trợ cả <strong>Trắc nghiệm 4 lựa chọn (A–D)</strong> lẫn <strong>Đúng/Sai 4 ý (a, b, c, d — xoay A = Đúng, B = Sai)</strong> từ Word (.docx), PowerPoint (.pptx), Excel (.xlsx), PDF (.pdf), Ảnh chụp hoặc dán trực tiếp (tự nhận đáp án tô đỏ/gạch chân).</p>
             </div>
             <button id="btn-back-create-set" type="button" class="hidden px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-sm transition shrink-0">
-              ← Tạo bộ đề mới
+              ← Tạo đề mới
             </button>
           </div>
 
@@ -975,7 +975,7 @@
           <div id="panel-paste-mode" class="space-y-3">
             <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
               <div class="sm:col-span-8">
-                <label class="block text-xs font-semibold text-slate-600 mb-1">Tên bộ đề</label>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Tên đề</label>
                 <input id="input-set-name" type="text" placeholder="VD: Sinh 11 - Ôn tập Bài 11" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
               </div>
               <div class="sm:col-span-4 flex items-end">
@@ -1015,7 +1015,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
                   Kiểm tra tách câu
                 </button>
                 <button id="btn-save-set" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
-                  Lưu bộ đề
+                  Lưu đề
                 </button>
               </div>
             </div>
@@ -1025,7 +1025,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
           <!-- List/Edit Mode Panel -->
           <div id="panel-list-mode" class="hidden space-y-3">
             <div class="flex flex-wrap items-center gap-2 bg-slate-50 border border-slate-200 rounded-xl p-2.5">
-              <label class="text-xs font-bold text-slate-600 shrink-0">Tên bộ đề:</label>
+              <label class="text-xs font-bold text-slate-600 shrink-0">Tên đề:</label>
               <input id="input-edit-set-name" type="text" class="flex-1 min-w-[160px] px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
               <button id="btn-save-edit-set-name" type="button" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
                 Lưu tên
@@ -1056,7 +1056,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
               </div>
             </div>
             <div class="flex items-center justify-between">
-              <span id="list-mode-count" class="text-xs font-semibold text-slate-600">0 câu hỏi trong bộ đề đang chọn</span>
+              <span id="list-mode-count" class="text-xs font-semibold text-slate-600">0 câu hỏi trong đề đang chọn</span>
               <button id="btn-add-single-q" type="button" class="px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold">
                 + Thêm 1 câu thủ công
               </button>
@@ -1078,7 +1078,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
                 </label>
                 <div class="flex items-center gap-1.5">
                   <button id="btn-cancel-sq" type="button" class="px-2.5 py-1 rounded-lg bg-slate-200 text-slate-700 text-xs font-semibold">Hủy</button>
-                  <button id="btn-confirm-sq" type="button" class="px-3 py-1 rounded-lg bg-emerald-600 text-white text-xs font-bold">Thêm vào bộ đề</button>
+                  <button id="btn-confirm-sq" type="button" class="px-3 py-1 rounded-lg bg-emerald-600 text-white text-xs font-bold">Thêm vào đề</button>
                 </div>
               </div>
             </div>
@@ -1162,7 +1162,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
         </div>
         <div class="space-y-1.5 pt-1 border-t border-slate-200/80">
           <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-semibold text-slate-600">Nhạc nền lúc trả lời (Gameshow):</span>
+            <span class="text-xs font-semibold text-slate-600">Nhạc nền lúc trả lời:</span>
             <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
               <span class="text-[11px] font-semibold text-slate-600">Bật nhạc</span>
               <input id="chk-bgm-enabled" type="checkbox" checked class="w-4 h-4 accent-emerald-600 rounded cursor-pointer" />
@@ -1184,7 +1184,13 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
           </div>
         </div>
         <div class="space-y-1 pt-1 border-t border-slate-200/80">
-          <div class="text-xs font-semibold text-slate-600">Âm báo hết giờ:</div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-slate-600">Âm báo hết giờ:</span>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
+              <span class="text-[11px] font-semibold text-slate-600">Bật âm</span>
+              <input id="chk-buzzer-enabled" type="checkbox" checked class="w-4 h-4 accent-emerald-600 rounded cursor-pointer" />
+            </label>
+          </div>
           <div class="flex items-center gap-1.5">
             <select id="select-sound-style" class="flex-1 bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-700 focus:outline-none">
               <option value="tenten">Ten-Ten-Tèn (Gameshow)</option>
@@ -1210,7 +1216,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
           <button id="btn-simulate" type="button" class="px-3 py-2 rounded-xl text-xs font-bold bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 transition">
             Mô phỏng quét
           </button>
-          <button id="btn-reset-settings" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-rose-50 text-slate-700 hover:text-rose-700 border border-slate-200 transition" title="Khôi phục cài đặt giao diện &amp; hẹn giờ mặc định (không xóa bộ đề hay danh sách lớp)">
+          <button id="btn-reset-settings" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-rose-50 text-slate-700 hover:text-rose-700 border border-slate-200 transition" title="Khôi phục cài đặt giao diện &amp; hẹn giờ mặc định (không xóa đề hay danh sách lớp)">
             Cài đặt lại mặc định
           </button>
         </div>
@@ -1956,6 +1962,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
       scanLocked: false,
       manualEditStt: null,
       soundEnabled: true,
+      buzzerEnabled: true,
       soundStyle: 'tenten',
       customSounds: [], // [{ id, name, data }]
       bgmEnabled: true,
@@ -2040,6 +2047,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
           };
         }
         if (typeof saved.bgmEnabled === 'boolean') state.bgmEnabled = saved.bgmEnabled;
+        if (typeof saved.buzzerEnabled === 'boolean') state.buzzerEnabled = saved.buzzerEnabled;
         if (saved.bgmStyle) state.bgmStyle = saved.bgmStyle;
         if (Array.isArray(saved.customSounds)) {
           state.customSounds = saved.customSounds.filter(x => x && x.id && x.data);
@@ -2078,6 +2086,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
           timerDuration: state.timerDuration,
           timerDurations: state.timerDurations,
           bgmEnabled: state.bgmEnabled,
+          buzzerEnabled: state.buzzerEnabled,
           bgmStyle: state.bgmStyle,
           customSounds: state.customSounds.filter(x => x.data && x.data.length < 2200000),
           customBgms: state.customBgms.filter(x => x.data && x.data.length < 2200000)
@@ -2268,7 +2277,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
     }
 
     function playBeep(freq = 880, dur = 0.08) {
-      if (!state.soundEnabled) return;
+      if (!state.soundEnabled || state.bgmMuted) return;
       try {
         const ctx = getSharedAudioCtx();
         if (!ctx) return;
@@ -2285,7 +2294,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
     }
 
     function playCountdownTick() {
-      if (!state.soundEnabled) return;
+      if (!state.soundEnabled || !state.buzzerEnabled || state.bgmMuted) return;
       try {
         const ctx = getSharedAudioCtx();
         if (!ctx) return;
@@ -2443,7 +2452,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
 
     // Multi-style Time's Up Sound Engine (5 built-in presets + custom uploaded MP3/WAV)
     function playTimeUpBuzzer(forceStyle) {
-      if (!state.soundEnabled) return;
+      if (!forceStyle && (!state.soundEnabled || !state.buzzerEnabled || state.bgmMuted)) return;
       const style = forceStyle || state.soundStyle || 'tenten';
 
       // Custom uploaded audio (.mp3, .m4a, .wav, .ogg, .aac...)
@@ -2786,13 +2795,13 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
         if (!state.questionSets.length) {
           const opt = document.createElement('option');
           opt.value = '';
-          opt.textContent = 'Chưa có bộ đề';
+          opt.textContent = 'Chưa có đề';
           setSel.appendChild(opt);
         } else {
           if (!state.activeSetId) {
             const ph = document.createElement('option');
             ph.value = '';
-            ph.textContent = '-- Chọn bộ đề --';
+            ph.textContent = '-- Chọn đề --';
             ph.selected = true;
             setSel.appendChild(ph);
           }
@@ -2853,6 +2862,13 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
         opt.textContent = 'Chưa có danh sách';
         clsSel.appendChild(opt);
       } else {
+        if (!state.selectedClass) {
+          const phCls = document.createElement('option');
+          phCls.value = '';
+          phCls.textContent = 'Chưa có danh sách';
+          phCls.selected = true;
+          clsSel.appendChild(phCls);
+        }
         clsKeys.forEach(cls => {
           const opt = document.createElement('option');
           opt.value = cls;
@@ -2908,9 +2924,11 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
         emptyBox.classList.remove('hidden');
         readyBox.classList.add('hidden');
         contentBox.classList.add('hidden');
-        document.getElementById('kpi-scanned').textContent = `0 / ${roster.length}`;
+        document.getElementById('kpi-scanned').textContent = '0 / 0';
         document.getElementById('kpi-correct').textContent = '—';
         document.getElementById('kpi-rate').textContent = '—';
+        const dHintEmpty = document.getElementById('dist-hint');
+        if (dHintEmpty) dHintEmpty.textContent = 'Cập nhật trực tiếp';
         document.getElementById('dist-bars').innerHTML = '';
         document.getElementById('roster-grid').innerHTML = '';
         broadcastTVState();
@@ -2921,8 +2939,8 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
         emptyBox.classList.add('hidden');
         readyBox.classList.remove('hidden');
         contentBox.classList.add('hidden');
-        document.getElementById('ready-set-title').textContent = activeSet ? activeSet.name : 'Bộ câu hỏi ôn tập';
-        document.getElementById('ready-class-badge').textContent = `Lớp ${state.selectedClass} (${roster.length} HS)`;
+        document.getElementById('ready-set-title').textContent = activeSet ? activeSet.name : 'Đề ôn tập';
+        document.getElementById('ready-class-badge').textContent = state.selectedClass ? `Lớp ${state.selectedClass} (${roster.length} HS)` : 'Chưa có danh sách (0 HS)';
         document.getElementById('ready-count-badge').textContent = `${list.length} câu hỏi`;
         const startBtn0 = document.getElementById('btn-start-quiz');
         if (startBtn0) {
@@ -2930,6 +2948,17 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
           const lbl0 = nInfo0[state.currentQIndex] ? nInfo0[state.currentQIndex].shortLabel : `Câu ${state.currentQIndex + 1}`;
           startBtn0.textContent = state.currentQIndex > 0 ? `▶ BẮT ĐẦU TỪ ${lbl0.toUpperCase()}` : '▶ BẮT ĐẦU';
         }
+        const qSel0 = document.getElementById('select-question');
+        if (qSel0 && qSel0.value !== String(state.currentQIndex)) qSel0.value = String(state.currentQIndex);
+        document.getElementById('kpi-scanned').textContent = '0 / 0';
+        document.getElementById('kpi-correct').textContent = '—';
+        document.getElementById('kpi-rate').textContent = '—';
+        const dHint0 = document.getElementById('dist-hint');
+        if (dHint0) dHint0.textContent = 'Cập nhật trực tiếp';
+        document.getElementById('dist-bars').innerHTML = '';
+        document.getElementById('roster-grid').innerHTML = '';
+        broadcastTVState();
+        return;
       } else {
         emptyBox.classList.add('hidden');
         readyBox.classList.add('hidden');
@@ -4433,7 +4462,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
 
     /* ==================== APP VERSION & COPYRIGHT METADATA ==================== */
     const APP_START_YEAR = 2026;
-    const APP_VERSION = 'v2.25';
+    const APP_VERSION = 'v2.28';
     function updateCopyrightMetadata() {
       const nowYear = new Date().getFullYear();
       const yearText = nowYear > APP_START_YEAR ? `${APP_START_YEAR}-${nowYear}` : String(APP_START_YEAR);
@@ -5526,7 +5555,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
 
     async function handleQuestionFileImport(file) {
       const fname = (file.name || '').toLowerCase();
-      const baseName = file.name.replace(/\.(docx|pptx|xlsx|pdf|jpg|jpeg|png|webp)$/i, '').trim() || 'Bộ đề mới';
+      const baseName = file.name.replace(/\.(docx|pptx|xlsx|pdf|jpg|jpeg|png|webp)$/i, '').trim() || 'Đề mới';
 
       if (fname.endsWith('.docx')) {
         if (typeof JSZip === 'undefined') { showToast('Chưa tải được thư viện đọc Word (JSZip).', 'error'); return; }
@@ -5731,7 +5760,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
         return;
       }
       const stEl = document.getElementById('parse-status');
-      const baseName = imageFiles[0].name.replace(/\.(jpg|jpeg|png|webp|bmp)$/i, '').trim() || 'Bộ đề từ ảnh chụp';
+      const baseName = imageFiles[0].name.replace(/\.(jpg|jpeg|png|webp|bmp)$/i, '').trim() || 'Đề từ ảnh chụp';
       if (stEl) {
         stEl.textContent = `Đang tải bộ OCR tiếng Việt & đọc ${imageFiles.length} ảnh (có thể mất 5–10 giây)...`;
         stEl.className = 'text-xs font-bold text-indigo-700';
@@ -5762,7 +5791,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
       switchSetsEditorSubtab('paste');
       const qs = previewParsedQuestions();
       if (qs.length > 0) {
-        showToast(`Đã đọc "${fileName}" và tách được ${qs.length} câu trắc nghiệm! Bấm "Lưu bộ đề".`, 'success');
+        showToast(`Đã đọc "${fileName}" và tách được ${qs.length} câu trắc nghiệm! Bấm "Lưu đề".`, 'success');
       } else {
         showToast(`Đã đọc nội dung "${fileName}" nhưng chưa tách được đủ 4 phương án A–D. Bạn kiểm tra lại trong khung văn bản nhé.`, 'warn');
       }
@@ -6465,7 +6494,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
           cur = {
             id: parsed.length + 1,
             type: 'mcq',
-            lesson: 'Bộ đề tự nạp',
+            lesson: 'Đề tự nạp',
             lesson_num: 0,
             q_num_in_lesson: qNum,
             level: (mQ[2] || 'NLC').trim(),
@@ -6480,17 +6509,32 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
           continue;
         }
 
+        // Skip standalone exam section headers (PHẦN I/II/III/IV..., I. TRẮC NGHIỆM...)
+        if (/^(?:PHẦN|PART)\s+[IVX0-9]+(?:\s*[.:–-]|$)/i.test(ln) ||
+            /^(?:[IVX]+|[A-D])\.\s*(?:TRẮC\s*NGHIỆM|CÂU\s*HỎI|TỰ\s*LUẬN|ĐÚNG\s*[\/-]?\s*SAI|TRẢ\s*LỜI\s*NGẮN)/i.test(ln)) {
+          flushCur();
+          continue;
+        }
+
         // Continuation of stem or last TF statement
-        if (cur) {
+        const cleanLn = ln.replace(/\s+PHẦN\s+[IVX0-9]+(?:\s*[.:–-].*)?$/i, '').trim();
+        if (cur && cleanLn) {
           if (cur.tfItems.length > 0) {
-            cur.tfItems[cur.tfItems.length - 1].text += ' ' + ln;
+            cur.tfItems[cur.tfItems.length - 1].text += ' ' + cleanLn;
           } else if (Object.keys(cur.options).length === 0) {
-            cur.question = (cur.question ? cur.question + '\n' : '') + ln;
+            cur.question = (cur.question ? cur.question + '\n' : '') + cleanLn;
           }
         }
       }
       flushCur();
-      parsed.forEach((q, idx) => { q.id = idx + 1; });
+      const _stripSecHdr = (txt) => String(txt || '').replace(/\s*(?:\n|^|\s)PHẦN\s+[IVX0-9]+(?:\s*[.:–-].*)?$/i, '').trim();
+      parsed.forEach((q, idx) => {
+        q.id = idx + 1;
+        if (q.question) q.question = _stripSecHdr(q.question);
+        if (q.options && typeof q.options === 'object') {
+          Object.keys(q.options).forEach(k => { q.options[k] = _stripSecHdr(q.options[k]); });
+        }
+      });
       return parsed;
     }
 
@@ -6499,8 +6543,8 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
       listEl.innerHTML = '';
       if (!state.questionSets.length) {
         listEl.innerHTML = `<div class="rounded-xl border border-dashed border-slate-300 p-5 text-center text-xs text-slate-500 space-y-2">
-          <div>Kho bộ đề đang trống.</div>
-          <div>Hãy chọn file Word (.docx) hoặc dán câu hỏi ở khung bên phải để tạo bộ đề mới.</div>
+          <div>Kho đề đang trống.</div>
+          <div>Hãy chọn file Word (.docx) hoặc dán câu hỏi ở khung bên phải để tạo đề mới.</div>
         </div>`;
         renderSetQuestionsList();
         return;
@@ -6508,22 +6552,23 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
       state.questionSets.forEach(s => {
         const isActive = s.id === state.activeSetId;
         const card = document.createElement('div');
-        card.className = `rounded-xl border p-3 transition cursor-pointer ${isActive ? 'border-emerald-500 bg-emerald-50/70 hover:bg-emerald-50' : 'border-slate-200 bg-slate-50/60 hover:bg-emerald-50/40 hover:border-emerald-300'}`;
-        card.title = 'Bấm để chọn bộ đề này và trở về Trang chủ';
+        card.className = `rounded-xl border p-3 transition ${isActive ? 'border-emerald-500 bg-emerald-50/70' : 'border-slate-200 bg-slate-50/60'}`;
         card.innerHTML = `
           <div class="flex items-start justify-between gap-2">
             <div class="min-w-0">
               <div class="font-bold text-sm text-slate-900 truncate">${escapeHtml(s.name)}</div>
-              <div class="text-[11px] text-slate-500 mt-0.5">${s.questions.length} câu hỏi • Bấm để mở thi đấu</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">${s.questions.length} câu hỏi</div>
             </div>
-            ${isActive ? '<span class="px-2 py-0.5 rounded-md bg-emerald-600 text-white text-[10px] font-bold shrink-0">Đang chọn</span>' : ''}
+            ${isActive ? '<span class="px-2 py-0.5 rounded-md bg-emerald-600 text-white text-[10px] font-bold shrink-0">Đang dùng</span>' : ''}
           </div>
           <div class="mt-2.5 flex flex-wrap items-center gap-1.5">
-            <button data-act="view" class="px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 text-xs font-semibold">Xem / Sửa câu</button>
-            <button data-act="del" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold">Xóa</button>
+            <button data-act="view" type="button" class="px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 text-xs font-semibold transition">Chỉnh sửa</button>
+            <button data-act="del" type="button" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold transition">Xóa</button>
+            <button data-act="use" type="button" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition">Sử dụng</button>
           </div>
         `;
-        card.addEventListener('click', () => {
+        card.querySelector('[data-act="use"]').addEventListener('click', e => {
+          e.stopPropagation();
           const prevSetId = state.activeSetId;
           if (prevSetId) clearBucketResults(prevSetId, state.selectedClass);
           state.activeSetId = s.id;
@@ -6531,6 +6576,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
           state.selectedLesson = 'all';
           state.currentQIndex = 0;
           state.quizStarted = false;
+          state.tvWideMode = false;
           _lastBroadcastQId = null;
           stopTimer(true);
           saveState();
@@ -6544,7 +6590,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
           e.stopPropagation();
           state.editingSetId = s.id;
           document.getElementById('input-set-name').value = s.name;
-          document.getElementById('editor-heading').textContent = `Chỉnh sửa bộ đề: ${s.name}`;
+          document.getElementById('editor-heading').textContent = `Chỉnh sửa đề: ${s.name}`;
           switchSetsEditorSubtab('list');
           renderSetQuestionsList();
           renderSetsManager();
@@ -6563,7 +6609,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
           populateSelectors();
           renderSetsManager();
           renderTV();
-          showToast(`Đã xóa bộ đề "${s.name}"`, 'info');
+          showToast(`Đã xóa đề "${s.name}"`, 'info');
         });
         listEl.appendChild(card);
       });
@@ -6577,7 +6623,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
       const backBtn = document.getElementById('btn-back-create-set');
       if (backBtn) backBtn.classList.toggle('hidden', isPaste);
       if (isPaste) {
-        document.getElementById('editor-heading').textContent = 'Tạo bộ đề mới (hoặc Dán nhanh)';
+        document.getElementById('editor-heading').textContent = 'Tạo đề mới (hoặc Dán nhanh)';
       } else {
         renderSetQuestionsList();
       }
@@ -6588,7 +6634,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
       const box = document.getElementById('set-questions-list');
       const nameInput = document.getElementById('input-edit-set-name');
       if (!activeSet) {
-        document.getElementById('list-mode-count').textContent = 'Chưa có bộ đề nào được chọn.';
+        document.getElementById('list-mode-count').textContent = 'Chưa có đề nào được chọn.';
         document.getElementById('btn-add-single-q').classList.add('hidden');
         if (nameInput) nameInput.value = '';
         box.innerHTML = '';
@@ -6649,7 +6695,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
           `;
           row.querySelector('[data-edit-q]').addEventListener('click', () => renderEditView());
           row.querySelector('[data-del-q]').addEventListener('click', () => {
-            if (activeSet.questions.length <= 1) { showToast('Bộ đề cần có ít nhất 1 câu hỏi', 'warn'); return; }
+            if (activeSet.questions.length <= 1) { showToast('Đề cần có ít nhất 1 câu hỏi', 'warn'); return; }
             activeSet.questions.splice(idx, 1);
             activeSet.questions.forEach((item, i) => { item.id = i + 1; item.q_num_in_lesson = i + 1; });
             saveState();
@@ -6837,12 +6883,17 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
         notifyPhoneSessionEnd();
       }
       clearBucketResults(state.activeSetId, state.selectedClass);
+      state.selectedClass = '';
+      state.activeSetId = null;
+      state.selectedLesson = 'all';
       state.currentQIndex = 0;
       state.quizStarted = false;
+      state.tvWideMode = false;
       _lastBroadcastQId = null;
       stopTimer(true);
       saveState();
       populateSelectors();
+      renderSetsManager();
       renderTV();
       renderStats();
       if (hadActiveSession) {
@@ -6850,7 +6901,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
       } else {
         rotateRoomCodeForNewSession();
       }
-      if (showMsg) showToast('↺ Đã đặt lại bộ đề về Câu 1 và xóa kết quả lượt trước.', 'info');
+      if (showMsg) showToast('↺ Đã đặt lại trang chủ về trạng thái ban đầu.', 'info');
     }
 
     function endWholeQuizSession() {
@@ -6988,7 +7039,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
 
     function simulateClassScan() {
       const q = getCurrentQuestion();
-      if (!q) { showToast('Chưa có bộ đề nào để mô phỏng.', 'warn'); return; }
+      if (!q) { showToast('Chưa có đề nào để mô phỏng.', 'warn'); return; }
       if (!state.quizStarted) { state.revealed = {};
         state.quizStarted = true; }
       const roster = getCurrentRoster();
@@ -7301,14 +7352,14 @@ d) Hô hấp hiếu khí không cần khí O₂.`;
       document.getElementById('btn-save-set').addEventListener('click', () => {
         const qs = previewParsedQuestions();
         if (!qs.length) { showToast('Vui lòng dán ít nhất 1 câu hỏi đúng định dạng!', 'warn'); return; }
-        const name = (document.getElementById('input-set-name').value || '').trim() || `Bộ đề mới (${qs.length} câu)`;
+        const name = (document.getElementById('input-set-name').value || '').trim() || `Đề mới (${qs.length} câu)`;
         const setId = 'custom_' + Date.now();
         qs.forEach(q => { q.lesson = name; });
         state.questionSets.push({ id: setId, name, builtIn: false, questions: qs });
         saveState();
         populateSelectors();
         renderSetsManager();
-        showToast(`Đã lưu bộ đề "${name}" (${qs.length} câu)! Bấm chọn bộ đề bên trái để về Trang chủ.`, 'success');
+        showToast(`Đã lưu đề "${name}" (${qs.length} câu)! Bấm "Sử dụng" ở đề bên trái để về Trang chủ.`, 'success');
       });
 
       const btnSaveEditSetName = document.getElementById('btn-save-edit-set-name');
@@ -7316,14 +7367,14 @@ d) Hô hấp hiếu khí không cần khí O₂.`;
         btnSaveEditSetName.addEventListener('click', () => {
           const activeSet = state.questionSets.find(s => s.id === state.editingSetId) || getActiveSet();
           const newName = (document.getElementById('input-edit-set-name')?.value || '').trim();
-          if (!activeSet || !newName) { showToast('Vui lòng nhập tên bộ đề hợp lệ', 'warn'); return; }
+          if (!activeSet || !newName) { showToast('Vui lòng nhập tên đề hợp lệ', 'warn'); return; }
           activeSet.name = newName;
-          document.getElementById('editor-heading').textContent = `Chỉnh sửa bộ đề: ${newName}`;
+          document.getElementById('editor-heading').textContent = `Chỉnh sửa đề: ${newName}`;
           saveState();
           populateSelectors();
           renderSetsManager();
           renderTV();
-          showToast(`Đã đổi tên bộ đề thành "${newName}"!`, 'success');
+          showToast(`Đã đổi tên đề thành "${newName}"!`, 'success');
         });
       }
       document.getElementById('btn-add-single-q').addEventListener('click', () => {
@@ -7334,7 +7385,7 @@ d) Hô hấp hiếu khí không cần khí O₂.`;
       });
       document.getElementById('btn-confirm-sq').addEventListener('click', () => {
         const activeSet = state.questionSets.find(s => s.id === state.editingSetId) || getActiveSet();
-        if (!activeSet) { showToast('Hãy tạo một bộ đề trước khi thêm câu hỏi.', 'warn'); return; }
+        if (!activeSet) { showToast('Hãy tạo một đề trước khi thêm câu hỏi.', 'warn'); return; }
         const stem = document.getElementById('sq-stem').value.trim();
         const a = document.getElementById('sq-a').value.trim();
         const b = document.getElementById('sq-b').value.trim();
@@ -7352,7 +7403,7 @@ d) Hô hấp hiếu khí không cần khí O₂.`;
         saveState();
         populateSelectors();
         renderSetsManager();
-        showToast('Đã thêm câu hỏi mới vào bộ đề!', 'success');
+        showToast('Đã thêm câu hỏi mới vào đề!', 'success');
       });
 
       // TV controls
@@ -7819,18 +7870,24 @@ d) Hô hấp hiếu khí không cần khí O₂.`;
           e.target.value = '';
         });
       }
+      const chkBuzzer = document.getElementById('chk-buzzer-enabled');
+      if (chkBuzzer) {
+        chkBuzzer.checked = state.buzzerEnabled !== false;
+        chkBuzzer.addEventListener('change', () => {
+          state.buzzerEnabled = chkBuzzer.checked;
+          syncBgmQuickMuteUI();
+          saveState();
+        });
+      }
       const btnQuickMute = document.getElementById('btn-bgm-quick-mute');
       if (btnQuickMute) {
         btnQuickMute.addEventListener('click', () => {
-          if (!state.bgmEnabled) {
-            state.bgmEnabled = true;
-            state.bgmMuted = false;
-            if (chkBgm) chkBgm.checked = true;
-          } else {
-            state.bgmMuted = !state.bgmMuted;
+          state.bgmMuted = !state.bgmMuted;
+          if (state.bgmMuted) {
+            stopBgm();
+          } else if (state.timerRunning && state.bgmEnabled) {
+            startBgm();
           }
-          if (state.bgmMuted) stopBgm();
-          else if (state.timerRunning) startBgm();
           syncBgmQuickMuteUI();
           saveState();
         });
@@ -7898,8 +7955,10 @@ d) Hô hấp hiếu khí không cần khí O₂.`;
         syncTimerDurationInputs();
         state.soundStyle = 'tenten';
         state.bgmEnabled = true;
+        state.buzzerEnabled = true;
         state.bgmMuted = false;
         state.bgmStyle = 'wayground';
+        if (chkBuzzer) chkBuzzer.checked = true;
         if (chkAntiCheat) chkAntiCheat.checked = true;
         if (chkAutoTimer) chkAutoTimer.checked = true;
         if (chkBgm) chkBgm.checked = true;
