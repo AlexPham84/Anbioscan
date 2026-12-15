@@ -363,8 +363,9 @@
             <select id="select-question" class="bg-slate-50 border border-slate-300 rounded-xl px-2 py-1.5 text-xs sm:text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500 max-w-[135px]"></select>
           </label>
         </div>
-
-
+        <button id="btn-reset-session" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-rose-50 text-slate-600 hover:text-rose-700 border border-slate-200 hover:border-rose-200 text-xs font-bold transition shrink-0" title="Đặt lại bộ đề về Câu 1 và xóa kết quả lượt trước">
+          ↺ Đặt lại
+        </button>
       </div>
 
       <!-- Collapsible Left Roster + Main Question Stage -->
@@ -1134,14 +1135,30 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
           </label>
         </div>
         <div class="space-y-1.5">
-          <div class="flex items-center justify-between gap-2">
-            <label class="text-xs font-semibold text-slate-600">Thời gian mặc định mỗi câu:</label>
-            <div class="inline-flex items-center gap-1">
-              <input id="input-timer-sec" type="number" min="1" max="600" value="30" class="w-16 text-center bg-white rounded-lg py-1 text-sm font-mono font-bold text-emerald-700 border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-              <span class="text-xs font-semibold text-slate-500">s</span>
-            </div>
+          <div class="text-xs font-semibold text-slate-600">Thời gian mặc định theo dạng câu (giây):</div>
+          <div class="grid grid-cols-3 gap-2">
+            <label class="flex flex-col items-center gap-1 bg-white rounded-xl p-2 border border-slate-200">
+              <span class="text-[11px] font-bold text-slate-600">NLC</span>
+              <div class="inline-flex items-center gap-0.5">
+                <input id="input-timer-mcq" type="number" min="1" max="600" value="30" class="w-14 text-center bg-slate-50 rounded-lg py-1 text-xs sm:text-sm font-mono font-bold text-emerald-700 border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+                <span class="text-[11px] font-semibold text-slate-400">s</span>
+              </div>
+            </label>
+            <label class="flex flex-col items-center gap-1 bg-white rounded-xl p-2 border border-slate-200">
+              <span class="text-[11px] font-bold text-slate-600">Đúng/Sai</span>
+              <div class="inline-flex items-center gap-0.5">
+                <input id="input-timer-tf" type="number" min="1" max="600" value="30" class="w-14 text-center bg-slate-50 rounded-lg py-1 text-xs sm:text-sm font-mono font-bold text-emerald-700 border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+                <span class="text-[11px] font-semibold text-slate-400">s</span>
+              </div>
+            </label>
+            <label class="flex flex-col items-center gap-1 bg-white rounded-xl p-2 border border-slate-200">
+              <span class="text-[11px] font-bold text-slate-600">Trả lời ngắn</span>
+              <div class="inline-flex items-center gap-0.5">
+                <input id="input-timer-short" type="number" min="1" max="600" value="60" class="w-14 text-center bg-slate-50 rounded-lg py-1 text-xs sm:text-sm font-mono font-bold text-emerald-700 border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+                <span class="text-[11px] font-semibold text-slate-400">s</span>
+              </div>
+            </label>
           </div>
-          <input id="range-timer-sec" type="range" min="5" max="120" step="1" value="30" class="w-full accent-emerald-600 cursor-pointer" />
         </div>
         <div class="space-y-1.5 pt-1 border-t border-slate-200/80">
           <div class="flex items-center justify-between gap-2">
@@ -1930,6 +1947,8 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
       hasHardwareZoom: false,
       autoTimer: true,
       timerDuration: 30,
+      timerDurations: { mcq: 30, tf: 30, short: 60 },
+      completedBuckets: {},
       timerSeconds: 30,
       timerRunning: false,
       timerInterval: null,
@@ -2011,6 +2030,14 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
           state.timerDuration = saved.timerDuration;
           state.timerSeconds = saved.timerDuration;
         }
+        if (saved.timerDurations && typeof saved.timerDurations === 'object') {
+          const td = saved.timerDurations;
+          state.timerDurations = {
+            mcq: (typeof td.mcq === 'number' && td.mcq >= 1 && td.mcq <= 600) ? td.mcq : 30,
+            tf: (typeof td.tf === 'number' && td.tf >= 1 && td.tf <= 600) ? td.tf : 30,
+            short: (typeof td.short === 'number' && td.short >= 1 && td.short <= 600) ? td.short : 60
+          };
+        }
         if (typeof saved.bgmEnabled === 'boolean') state.bgmEnabled = saved.bgmEnabled;
         if (saved.bgmStyle) state.bgmStyle = saved.bgmStyle;
         if (Array.isArray(saved.customSounds)) {
@@ -2048,6 +2075,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
           autoFit: true,
           autoTimer: state.autoTimer,
           timerDuration: state.timerDuration,
+          timerDurations: state.timerDurations,
           bgmEnabled: state.bgmEnabled,
           bgmStyle: state.bgmStyle,
           customSounds: state.customSounds.filter(x => x.data && x.data.length < 2200000),
@@ -2895,6 +2923,12 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
         document.getElementById('ready-set-title').textContent = activeSet ? activeSet.name : 'Bộ câu hỏi ôn tập';
         document.getElementById('ready-class-badge').textContent = `Lớp ${state.selectedClass} (${roster.length} HS)`;
         document.getElementById('ready-count-badge').textContent = `${list.length} câu hỏi`;
+        const startBtn0 = document.getElementById('btn-start-quiz');
+        if (startBtn0) {
+          const nInfo0 = getQuestionNumberingInfo(list);
+          const lbl0 = nInfo0[state.currentQIndex] ? nInfo0[state.currentQIndex].shortLabel : `Câu ${state.currentQIndex + 1}`;
+          startBtn0.textContent = state.currentQIndex > 0 ? `▶ BẮT ĐẦU TỪ ${lbl0.toUpperCase()}` : '▶ BẮT ĐẦU';
+        }
       } else {
         emptyBox.classList.add('hidden');
         readyBox.classList.add('hidden');
@@ -4398,7 +4432,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
 
     /* ==================== APP VERSION & COPYRIGHT METADATA ==================== */
     const APP_START_YEAR = 2026;
-    const APP_VERSION = 'v2.23';
+    const APP_VERSION = 'v2.24';
     function updateCopyrightMetadata() {
       const nowYear = new Date().getFullYear();
       const yearText = nowYear > APP_START_YEAR ? `${APP_START_YEAR}-${nowYear}` : String(APP_START_YEAR);
@@ -6489,15 +6523,20 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
           </div>
         `;
         card.addEventListener('click', () => {
+          const prevSetId = state.activeSetId;
+          if (prevSetId) clearBucketResults(prevSetId, state.selectedClass);
           state.activeSetId = s.id;
+          clearBucketResults(s.id, state.selectedClass);
           state.selectedLesson = 'all';
           state.currentQIndex = 0;
           state.quizStarted = false;
+          _lastBroadcastQId = null;
           stopTimer(true);
           saveState();
           populateSelectors();
           renderSetsManager();
           renderTV();
+          renderStats();
           switchTab('tv');
         });
         card.querySelector('[data-act="view"]').addEventListener('click', e => {
@@ -6776,12 +6815,52 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
       updateTVPeerUI();
     }
 
+    function clearBucketResults(setId, className) {
+      const sId = setId || state.activeSetId;
+      const cls = className || state.selectedClass;
+      if (sId && cls) {
+        const bk = `${sId}::${cls}`;
+        if (state.responses && state.responses[bk]) delete state.responses[bk];
+        if (state.responseTimes && state.responseTimes[bk]) delete state.responseTimes[bk];
+        if (state.completedBuckets && state.completedBuckets[bk]) delete state.completedBuckets[bk];
+      }
+      state.revealed = {};
+      state.cheatingStudents = {};
+      renderCheatAlertsUI();
+    }
+
+    function resetCurrentSetSession(showMsg = true) {
+      const hadActiveSession = !!(state.quizStarted || state.phoneCount > 0);
+      if (hadActiveSession) {
+        notifyPhoneSessionEnd();
+      }
+      clearBucketResults(state.activeSetId, state.selectedClass);
+      state.currentQIndex = 0;
+      state.quizStarted = false;
+      _lastBroadcastQId = null;
+      stopTimer(true);
+      saveState();
+      populateSelectors();
+      renderTV();
+      renderStats();
+      if (hadActiveSession) {
+        setTimeout(() => rotateRoomCodeForNewSession(), 450);
+      } else {
+        rotateRoomCodeForNewSession();
+      }
+      if (showMsg) showToast('↺ Đã đặt lại bộ đề về Câu 1 và xóa kết quả lượt trước.', 'info');
+    }
+
     function endWholeQuizSession() {
+      const bk = getRespBucketKey();
+      if (bk) state.completedBuckets[bk] = true;
       stopTimer(true);
       state.quizStarted = false;
       state.currentQIndex = 0;
+      state.revealed = {};
       _lastBroadcastQId = null;
       renderTV();
+      renderStats();
       notifyPhoneSessionEnd();
       setTimeout(() => rotateRoomCodeForNewSession(), 450);
     }
@@ -6939,12 +7018,15 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
       broadcastTVState(false);
     }
 
-    function getConfiguredTimerSeconds() {
-      const inp = document.getElementById('input-timer-sec');
-      const v = parseInt(inp ? inp.value : '30', 10);
-      const clean = isNaN(v) ? 30 : Math.max(1, Math.min(600, v));
+    function getConfiguredTimerSeconds(qObj) {
+      const q = qObj || getCurrentQuestion();
+      const qType = (q && q.type) || 'mcq';
+      const td = state.timerDurations || { mcq: 30, tf: 30, short: 60 };
+      let val = td.mcq;
+      if (qType === 'short') val = td.short;
+      else if (qType === 'tf') val = td.tf;
+      const clean = (typeof val === 'number' && isFinite(val)) ? Math.max(1, Math.min(600, Math.round(val))) : (qType === 'short' ? 60 : 30);
       state.timerDuration = clean;
-      if (inp) inp.value = String(clean);
       return clean;
     }
 
@@ -6996,7 +7078,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
       const pBar = document.getElementById('timer-progress-bar');
       if (!pWrap || !pBar) return;
       pWrap.classList.remove('hidden');
-      const total = Math.max(1, state.timerDuration || 30);
+      const total = Math.max(1, getConfiguredTimerSeconds() || 30);
       const pct = Math.max(0, Math.min(100, (state.timerSeconds / total) * 100));
       pBar.style.width = pct + '%';
       if (state.timerSeconds <= 5) {
@@ -7143,18 +7225,23 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
       document.getElementById('nav-stats').addEventListener('click', () => switchTab('stats'));
 
       document.getElementById('select-set').addEventListener('change', e => {
+        const prevSetId = state.activeSetId;
         const hadActiveSession = !!(state.quizStarted || state.phoneCount > 0);
         if (hadActiveSession) {
           notifyPhoneSessionEnd();
         }
+        if (prevSetId) clearBucketResults(prevSetId, state.selectedClass);
         state.activeSetId = e.target.value || null;
+        if (state.activeSetId) clearBucketResults(state.activeSetId, state.selectedClass);
         state.selectedLesson = 'all';
         state.currentQIndex = 0;
         state.quizStarted = false;
+        _lastBroadcastQId = null;
         stopTimer(true);
         saveState();
         populateSelectors();
         renderTV();
+        renderStats();
         if (hadActiveSession) {
           setTimeout(() => rotateRoomCodeForNewSession(), 450);
         } else {
@@ -7290,6 +7377,12 @@ d) Hô hấp hiếu khí không cần khí O₂.`;
       document.getElementById('btn-start-quiz').addEventListener('click', () => {
         const list = getFilteredQuestions();
         if (state.currentQIndex < 0 || state.currentQIndex >= list.length) state.currentQIndex = 0;
+        const bk = getRespBucketKey();
+        if (bk && state.completedBuckets && state.completedBuckets[bk]) {
+          clearBucketResults(state.activeSetId, state.selectedClass);
+          saveState();
+          renderStats();
+        }
         state.quizStarted = true;
         state.questionStartTime = Date.now();
         _lastBroadcastQId = null;
@@ -7298,6 +7391,10 @@ d) Hô hấp hiếu khí không cần khí O₂.`;
         renderTV();
         maybeStartAutoTimer();
       });
+      const btnResetSession = document.getElementById('btn-reset-session');
+      if (btnResetSession) {
+        btnResetSession.addEventListener('click', () => resetCurrentSetSession(true));
+      }
       document.getElementById('btn-goto-sets').addEventListener('click', () => {
         switchTab('sets');
         switchSetsEditorSubtab('paste');
@@ -7437,22 +7534,36 @@ d) Hô hấp hiếu khí không cần khí O₂.`;
       document.getElementById('btn-zoom-1').addEventListener('click', () => applyCameraZoom(1));
       document.getElementById('btn-zoom-2').addEventListener('click', () => applyCameraZoom(2));
       document.getElementById('btn-zoom-3').addEventListener('click', () => applyCameraZoom(3));
-      function syncTimerDurationInputs(secVal) {
-        const clean = Math.max(1, Math.min(600, parseInt(secVal, 10) || 30));
-        state.timerDuration = clean;
-        const sInp = document.getElementById('input-timer-sec');
-        const rInp = document.getElementById('range-timer-sec');
-        if (sInp) sInp.value = String(clean);
-        if (rInp) rInp.value = String(clean);
+      function syncTimerDurationInputs() {
+        const td = state.timerDurations || { mcq: 30, tf: 30, short: 60 };
+        const iMcq = document.getElementById('input-timer-mcq');
+        const iTf = document.getElementById('input-timer-tf');
+        const iShort = document.getElementById('input-timer-short');
+        if (iMcq) iMcq.value = String(td.mcq);
+        if (iTf) iTf.value = String(td.tf);
+        if (iShort) iShort.value = String(td.short);
         if (!state.timerRunning) {
-          state.timerSeconds = clean;
-          document.getElementById('timer-display').textContent = `${clean}s`;
+          const curSec = getConfiguredTimerSeconds();
+          state.timerSeconds = curSec;
+          const dispEl = document.getElementById('timer-display');
+          if (dispEl) dispEl.textContent = `${curSec}s`;
         }
+      }
+      function updateTimerDurationForType(typeKey, rawVal) {
+        const fallback = typeKey === 'short' ? 60 : 30;
+        const clean = Math.max(1, Math.min(600, parseInt(rawVal, 10) || fallback));
+        if (!state.timerDurations) state.timerDurations = { mcq: 30, tf: 30, short: 60 };
+        state.timerDurations[typeKey] = clean;
+        syncTimerDurationInputs();
         saveState();
       }
-      syncTimerDurationInputs(state.timerDuration);
-      document.getElementById('input-timer-sec').addEventListener('change', e => syncTimerDurationInputs(e.target.value));
-      document.getElementById('range-timer-sec').addEventListener('input', e => syncTimerDurationInputs(e.target.value));
+      syncTimerDurationInputs();
+      const inpTimerMcq = document.getElementById('input-timer-mcq');
+      const inpTimerTf = document.getElementById('input-timer-tf');
+      const inpTimerShort = document.getElementById('input-timer-short');
+      if (inpTimerMcq) inpTimerMcq.addEventListener('change', e => updateTimerDurationForType('mcq', e.target.value));
+      if (inpTimerTf) inpTimerTf.addEventListener('change', e => updateTimerDurationForType('tf', e.target.value));
+      if (inpTimerShort) inpTimerShort.addEventListener('change', e => updateTimerDurationForType('short', e.target.value));
       const btnPauseQ = document.getElementById('btn-pause-q');
       if (btnPauseQ) btnPauseQ.addEventListener('click', toggleQuestionPause);
       const btnCheatBadge = document.getElementById('btn-cheat-badge');
@@ -7758,14 +7869,12 @@ d) Hô hấp hiếu khí không cần khí O₂.`;
         state.hideLiveBars = false;
         state.autoTimer = true;
         state.timerDuration = 30;
+        state.timerDurations = { mcq: 30, tf: 30, short: 60 };
+        syncTimerDurationInputs();
         state.soundStyle = 'tenten';
         state.bgmEnabled = true;
         state.bgmMuted = false;
         state.bgmStyle = 'wayground';
-        const tInp = document.getElementById('input-timer-sec');
-        if (tInp) tInp.value = '30';
-        const rInp = document.getElementById('range-timer-sec');
-        if (rInp) rInp.value = '30';
         if (chkAntiCheat) chkAntiCheat.checked = true;
         if (chkAutoTimer) chkAutoTimer.checked = true;
         if (chkBgm) chkBgm.checked = true;
@@ -8252,9 +8361,30 @@ d) Hô hấp hiếu khí không cần khí O₂.`;
           }
         };
 
+        let stuWakeLock = null;
+        const acquireStuWakeLock = async () => {
+          try {
+            if (!('wakeLock' in navigator) || !stuState.joined || stuState.sessionEnded || document.hidden) return;
+            if (stuWakeLock) return;
+            stuWakeLock = await navigator.wakeLock.request('screen');
+            stuWakeLock.addEventListener('release', () => { stuWakeLock = null; });
+          } catch (e) {}
+        };
+        const releaseStuWakeLock = () => {
+          try {
+            if (stuWakeLock) { stuWakeLock.release(); stuWakeLock = null; }
+          } catch (e) {}
+        };
         document.addEventListener('visibilitychange', () => {
-          if (document.hidden) triggerCheatLock('Chuyển tab hoặc thu nhỏ trình duyệt');
+          if (document.hidden) {
+            triggerCheatLock('Chuyển tab hoặc thu nhỏ trình duyệt');
+          } else if (stuState.joined && !stuState.sessionEnded) {
+            acquireStuWakeLock();
+          }
         });
+        document.addEventListener('pointerdown', () => {
+          if (stuState.joined && !stuState.sessionEnded && !stuWakeLock) acquireStuWakeLock();
+        }, { passive: true });
         window.addEventListener('blur', () => {
           setTimeout(() => {
             if (!document.hasFocus()) triggerCheatLock('Rời màn hình / mở ứng dụng khác đè lên');
@@ -8579,6 +8709,7 @@ d) Hô hấp hiếu khí không cần khí O₂.`;
           stuState.name = name;
           stuState.joined = true;
           saveStuSession();
+          acquireStuWakeLock();
           document.getElementById('stu-join-panel').classList.add('hidden');
           document.getElementById('stu-play-panel').classList.remove('hidden');
           document.getElementById('stu-player-label').textContent = `👤 ${name}`;
@@ -8651,6 +8782,7 @@ d) Hô hấp hiếu khí không cần khí O₂.`;
               } else if (msg.type === 'session_end') {
                 if (stuState.joined) {
                   stuState.sessionEnded = true;
+                  releaseStuWakeLock();
                   try { localStorage.removeItem(STU_SESS_KEY); } catch (e) {}
                   stuState.cheatLocked = false;
                   const ov = document.getElementById('stu-cheat-overlay');
