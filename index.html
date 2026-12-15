@@ -4462,7 +4462,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
 
     /* ==================== APP VERSION & COPYRIGHT METADATA ==================== */
     const APP_START_YEAR = 2026;
-    const APP_VERSION = 'v2.28';
+    const APP_VERSION = 'v2.30';
     function updateCopyrightMetadata() {
       const nowYear = new Date().getFullYear();
       const yearText = nowYear > APP_START_YEAR ? `${APP_START_YEAR}-${nowYear}` : String(APP_START_YEAR);
@@ -4697,7 +4697,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
       const q = getCurrentQuestion();
       const qId = q ? q.id : null;
       const isRev = q ? !!state.revealed[getRevealKey(q)] : false;
-      const sameQ = !forceFull && qId !== null && qId === _lastBroadcastQId;
+      const sameQ = !forceFull && !!state.quizStarted && qId !== null && qId === _lastBroadcastQId;
 
       const publishPayload = (imgList) => {
         const payload = {
@@ -4726,8 +4726,8 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
           payload.options = (state.quizStarted && q) ? (q.options || {}) : {};
           payload.images = imgList || [];
           payload.table = (state.quizStarted && q && q.table && q.table.length) ? q.table : null;
-          payload.roster = roster.slice(0, 80);
-          _lastBroadcastQId = qId;
+          payload.roster = roster;
+          if (state.quizStarted && qId !== null) _lastBroadcastQId = qId;
         }
         try {
           state.tvClient.publish(`${TOPIC_PREFIX}${state.roomCode}/to_phone`, JSON.stringify(payload));
@@ -4759,7 +4759,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
         showToast('Đã kết nối với Máy quét Điện thoại!', 'success');
       } else if (msg.type === 'student_hello') {
         // Debounce so 35 students opening QR together only trigger 1 broadcast
-        scheduleBroadcastTVState(true, 650);
+        scheduleBroadcastTVState(true, 200);
       } else if (msg.type === 'student_join') {
         if (!state.selectedClass) {
           state.selectedClass = 'Lớp trực tuyến';
@@ -6899,7 +6899,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
       if (hadActiveSession) {
         setTimeout(() => rotateRoomCodeForNewSession(), 450);
       } else {
-        rotateRoomCodeForNewSession();
+        broadcastTVState(true);
       }
       if (showMsg) showToast('↺ Đã đặt lại trang chủ về trạng thái ban đầu.', 'info');
     }
@@ -7312,7 +7312,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
         if (hadActiveSession) {
           setTimeout(() => rotateRoomCodeForNewSession(), 450);
         } else {
-          rotateRoomCodeForNewSession();
+          broadcastTVState(true);
         }
       });
 
@@ -7409,8 +7409,10 @@ d) Hô hấp hiếu khí không cần khí O₂.`;
       // TV controls
       document.getElementById('select-class').addEventListener('change', e => {
         state.selectedClass = e.target.value;
+        _lastBroadcastQId = null;
         saveState();
         renderTV();
+        broadcastTVState(true);
       });
       const selLessonEl = document.getElementById('select-lesson');
       if (selLessonEl) {
@@ -8538,13 +8540,18 @@ d) Hô hấp hiếu khí không cần khí O₂.`;
             rWrap.classList.remove('hidden');
             if (orDiv) orDiv.classList.add('hidden');
             if (nameInp) { nameInp.classList.add('hidden'); nameInp.value = ''; }
-            if (sel.options.length <= 1) {
+            const rSig = `${tv.className || ''}:${tv.roster.length}:${tv.roster[0] ? tv.roster[0].name : ''}`;
+            if (stuState.lastRosterSig !== rSig || sel.options.length <= 1) {
+              stuState.lastRosterSig = rSig;
+              const prevVal = sel.value;
+              sel.innerHTML = '<option value="">-- Chọn họ tên / STT --</option>';
               tv.roster.forEach(s => {
                 const opt = document.createElement('option');
                 opt.value = `${s.stt}||${s.name}`;
                 opt.textContent = `${String(s.stt).padStart(2, '0')}. ${s.name}`;
                 sel.appendChild(opt);
               });
+              if (prevVal) sel.value = prevVal;
             }
           } else if (nameInp) {
             nameInp.classList.remove('hidden');
@@ -8861,7 +8868,19 @@ d) Hô hấp hiếu khí không cần khí O₂.`;
               connEl.className = 'text-xs text-emerald-400 font-bold';
             }
             client.subscribe(`${TOPIC_PREFIX}${roomCode}/to_phone`);
-            client.publish(`${TOPIC_PREFIX}${roomCode}/to_tv`, JSON.stringify({ type: 'student_hello', ts: Date.now() }));
+            const sendHello = () => {
+              try { client.publish(`${TOPIC_PREFIX}${roomCode}/to_tv`, JSON.stringify({ type: 'student_hello', ts: Date.now() })); } catch (e) {}
+            };
+            sendHello();
+            if (stuState._helloRetryTimer) clearInterval(stuState._helloRetryTimer);
+            stuState._helloRetryTimer = setInterval(() => {
+              if (stuState.lastTvState && (stuState.lastTvState.quizStarted || (Array.isArray(stuState.lastTvState.roster) && stuState.lastTvState.roster.length))) {
+                clearInterval(stuState._helloRetryTimer);
+                stuState._helloRetryTimer = null;
+                return;
+              }
+              sendHello();
+            }, 2200);
             if (restored && stuState.joined) {
               client.publish(`${TOPIC_PREFIX}${roomCode}/to_tv`, JSON.stringify({
                 type: 'student_join', stt: stuState.stt, name: stuState.name, rejoin: true, ts: Date.now()
