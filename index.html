@@ -278,6 +278,10 @@
     body.dark-tv .text-emerald-800 {
       color: #34d399 !important;
     }
+    body.dark-tv .text-emerald-900,
+    body.dark-tv .text-emerald-950 {
+      color: #a7f3d0 !important;
+    }
     body.dark-tv .text-indigo-700,
     body.dark-tv .text-indigo-600 {
       color: #a5b4fc !important;
@@ -743,16 +747,22 @@
     <div class="w-full max-w-2xl max-h-[88vh] bg-white text-slate-900 rounded-2xl shadow-2xl border border-slate-200 flex flex-col overflow-hidden">
       <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between gap-3 bg-slate-50">
         <div>
-          <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-2">🛡️ Quản lý tài khoản Giáo viên</h3>
-          <p class="text-[11px] text-slate-500">Tài khoản đăng nhập bằng Gmail được vào tự động. Bạn có thể chặn hoặc mở khóa bất cứ lúc nào.</p>
+          <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-2">🛡️ Quản lý người dùng</h3>
+          <p class="text-[11px] text-slate-500">Tài khoản đăng nhập bằng Gmail được vào tự động. Bạn có thể buộc thoát, chặn hoặc mở khóa bất cứ lúc nào.</p>
         </div>
         <button id="btn-close-admin-users" type="button" class="w-8 h-8 rounded-lg hover:bg-slate-200 text-slate-500 hover:text-slate-800 font-bold text-lg flex items-center justify-center">×</button>
       </div>
-      <div class="px-5 py-3 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 bg-white">
-        <input id="admin-users-search" type="text" placeholder="Tìm theo tên hoặc email..." class="flex-1 min-w-[200px] px-3 py-1.5 rounded-lg border border-slate-300 text-xs focus:outline-none focus:border-emerald-500" />
-        <div class="flex items-center gap-2 text-xs">
-          <span id="admin-users-count" class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 font-bold">0 tài khoản</span>
-          <button id="btn-refresh-admin-users" type="button" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold transition">↻ Làm mới</button>
+      <div class="px-5 py-3 border-b border-slate-200 space-y-2.5 bg-white">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <input id="admin-users-search" type="text" placeholder="Tìm theo tên hoặc email..." class="flex-1 min-w-[200px] px-3 py-1.5 rounded-lg border border-slate-300 text-xs focus:outline-none focus:border-emerald-500" />
+          <div class="flex items-center gap-2 text-xs">
+            <span id="admin-users-count" class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 font-bold">0 tài khoản</span>
+            <button id="btn-refresh-admin-users" type="button" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold transition">↻ Làm mới</button>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center justify-end gap-2">
+          <button id="btn-admin-force-logout-all" type="button" class="px-3 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-800 border border-amber-300/70 text-xs font-bold transition">🚪 Buộc thoát tất cả</button>
+          <button id="btn-admin-block-all" type="button" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition shadow-xs">🚫 Chặn tất cả</button>
         </div>
       </div>
       <div id="admin-users-list" class="flex-1 overflow-y-auto divide-y divide-slate-100 p-2">
@@ -848,11 +858,11 @@
           <div class="p-2 space-y-1">
             <button id="btn-admin-users" type="button" class="hidden w-full px-3 py-2 rounded-xl text-left text-xs font-bold text-amber-700 hover:bg-amber-50 transition flex items-center gap-2.5">
               <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
-              <span>Quản lý danh sách giáo viên</span>
+              <span>Quản lý người dùng</span>
             </button>
             <button id="btn-account-about" type="button" class="w-full px-3 py-2 rounded-xl text-left text-xs font-bold text-slate-700 hover:bg-slate-100 transition flex items-center gap-2.5">
               <svg class="w-4 h-4 shrink-0 text-indigo-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-              <span>Thông tin &amp; Bản quyền</span>
+              <span>Về ABS</span>
             </button>
             <button id="btn-gv-logout" type="button" class="w-full px-3 py-2 rounded-xl text-left text-xs font-bold text-rose-600 hover:bg-rose-50 transition flex items-center gap-2.5">
               <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
@@ -860,7 +870,7 @@
             </button>
           </div>
           <div class="px-3.5 py-2 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
-            <span class="font-bold text-slate-600">Anbioscan <span id="account-menu-version">v4.6</span></span>
+            <span class="font-bold text-slate-600">Anbioscan <span id="account-menu-version">v4.8</span></span>
             <span>© <span id="account-menu-year">2026</span></span>
           </div>
         </div>
@@ -1794,7 +1804,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
         <div class="grid grid-cols-2 gap-2">
           <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
             <div class="text-[11px] text-slate-500">Phiên bản</div>
-            <div id="about-app-version" class="font-extrabold text-emerald-700 text-sm">v4.6</div>
+            <div id="about-app-version" class="font-extrabold text-emerald-700 text-sm">v4.8</div>
           </div>
           <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
             <div class="text-[11px] text-slate-500">Năm phát hành</div>
@@ -1827,7 +1837,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
       <div class="flex-1 min-h-0 overflow-y-auto space-y-4 py-3.5 pr-1">
       <!-- Display Controls -->
       <div class="bg-slate-50 rounded-xl p-3 border border-slate-200 space-y-2.5">
-        <div class="text-xs font-bold text-slate-700 uppercase tracking-wide">Giao diện &amp; Phiên thi</div>
+        <div class="text-xs font-bold text-slate-700 uppercase tracking-wide">GIAO DIỆN VÀ PHIÊN LÀM BÀI</div>
         <div class="relative flex items-center justify-between gap-2 bg-white border border-slate-200 rounded-xl px-3 py-2">
           <span class="text-xs font-semibold text-slate-700">Chế độ giao diện</span>
           <div class="relative">
@@ -1868,9 +1878,12 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
       <div class="bg-slate-50 rounded-xl p-3 border border-slate-200 space-y-2.5">
         <div class="flex items-center justify-between gap-2">
           <div class="text-xs font-bold text-slate-700 uppercase tracking-wide">Đồng hồ &amp; Nhạc nền thi đấu</div>
-          <label class="inline-flex items-center gap-1.5 cursor-pointer select-none" title="Tự động đếm ngược mỗi khi mở câu hỏi mới">
+          <label class="inline-flex items-center gap-2 cursor-pointer select-none" title="Tự động đếm ngược mỗi khi mở câu hỏi mới">
             <span class="text-[11px] font-semibold text-slate-600">Tự đếm ngược</span>
-            <input id="chk-auto-timer" type="checkbox" checked class="w-4 h-4 accent-emerald-600 rounded cursor-pointer" />
+            <span class="relative inline-flex items-center shrink-0">
+              <input id="chk-auto-timer" type="checkbox" checked class="sr-only peer" />
+              <div class="w-9 h-5 bg-slate-300 peer-checked:bg-emerald-500 rounded-full transition-colors after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:w-4 after:h-4 after:bg-white after:rounded-full after:shadow-xs after:transition-transform peer-checked:after:translate-x-4"></div>
+            </span>
           </label>
         </div>
         <div class="space-y-1.5">
@@ -1902,9 +1915,12 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
         <div class="space-y-1.5 pt-1 border-t border-slate-200/80">
           <div class="flex items-center justify-between gap-2">
             <span class="text-xs font-semibold text-slate-600">Nhạc nền lúc trả lời:</span>
-            <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
+            <label class="inline-flex items-center gap-2 cursor-pointer select-none">
               <span class="text-[11px] font-semibold text-slate-600">Bật nhạc</span>
-              <input id="chk-bgm-enabled" type="checkbox" checked class="w-4 h-4 accent-emerald-600 rounded cursor-pointer" />
+              <span class="relative inline-flex items-center shrink-0">
+                <input id="chk-bgm-enabled" type="checkbox" checked class="sr-only peer" />
+                <div class="w-9 h-5 bg-slate-300 peer-checked:bg-emerald-500 rounded-full transition-colors after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:w-4 after:h-4 after:bg-white after:rounded-full after:shadow-xs after:transition-transform peer-checked:after:translate-x-4"></div>
+              </span>
             </label>
           </div>
           <div class="flex items-center gap-1.5">
@@ -1925,9 +1941,12 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
         <div class="space-y-1 pt-1 border-t border-slate-200/80">
           <div class="flex items-center justify-between gap-2">
             <span class="text-xs font-semibold text-slate-600">Âm báo hết giờ:</span>
-            <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
+            <label class="inline-flex items-center gap-2 cursor-pointer select-none">
               <span class="text-[11px] font-semibold text-slate-600">Bật âm</span>
-              <input id="chk-buzzer-enabled" type="checkbox" checked class="w-4 h-4 accent-emerald-600 rounded cursor-pointer" />
+              <span class="relative inline-flex items-center shrink-0">
+                <input id="chk-buzzer-enabled" type="checkbox" checked class="sr-only peer" />
+                <div class="w-9 h-5 bg-slate-300 peer-checked:bg-emerald-500 rounded-full transition-colors after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:w-4 after:h-4 after:bg-white after:rounded-full after:shadow-xs after:transition-transform peer-checked:after:translate-x-4"></div>
+              </span>
             </label>
           </div>
           <div class="flex items-center gap-1.5">
@@ -1951,17 +1970,13 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
 
       <!-- Google Account & Personal Drive Sync -->
       <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2.5">
-        <div class="flex items-center justify-between gap-2">
-          <div class="text-xs font-bold text-slate-800">☁️ Tài khoản Google &amp; Google Drive cá nhân</div>
-          <span id="settings-auth-user" class="text-[11px] font-mono font-bold text-emerald-700 truncate max-w-[200px]">Chưa đăng nhập</span>
-        </div>
         <label class="flex items-center justify-between gap-2 bg-white border border-slate-200 rounded-lg px-2.5 py-2 cursor-pointer select-none">
           <span class="text-xs font-semibold text-slate-700">Tự động đồng bộ lên Google Drive</span>
-          <input id="chk-drive-auto-sync" type="checkbox" checked class="w-4 h-4 accent-emerald-600 rounded cursor-pointer" />
+          <span class="relative inline-flex items-center shrink-0">
+            <input id="chk-drive-auto-sync" type="checkbox" checked class="sr-only peer" />
+            <div class="w-9 h-5 bg-slate-300 peer-checked:bg-emerald-500 rounded-full transition-colors after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:w-4 after:h-4 after:bg-white after:rounded-full after:shadow-xs after:transition-transform peer-checked:after:translate-x-4"></div>
+          </span>
         </label>
-        <div id="settings-drive-status" class="text-[11px] text-slate-600 bg-white border border-slate-200 rounded-lg px-2.5 py-1.5">
-          Chưa đồng bộ với Google Drive.
-        </div>
         <div class="flex flex-wrap items-center gap-2">
           <button id="btn-drive-push-now" type="button" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition shadow-xs">
             ☁️ Lưu lên Drive ngay
@@ -5675,7 +5690,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
 
     /* ==================== APP VERSION & COPYRIGHT METADATA ==================== */
     const APP_START_YEAR = 2026;
-    const APP_VERSION = 'v4.6';
+    const APP_VERSION = 'v4.8';
     /* ==================== TEACHER LOGIN GATE (SHA-256) ==================== */
     /* ==================== FIREBASE GOOGLE AUTH + ADMIN BLACKLIST + GOOGLE DRIVE SYNC ==================== */
     const FIREBASE_CONFIG = {
@@ -5806,6 +5821,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
         renderTV();
         renderStats();
         if (typeof populateSoundSelectors === 'function') populateSoundSelectors();
+        ['chk-anti-cheat', 'chk-ready-anti-cheat', 'chk-sp-anti-cheat'].forEach(id => { const el = document.getElementById(id); if (el) el.checked = !!state.antiCheat; });
       } finally {
         _suppressDriveAutoSync = false;
       }
@@ -6061,7 +6077,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
         !q || (u.email || '').toLowerCase().includes(q) || (u.displayName || '').toLowerCase().includes(q)
       );
       const blockedCnt = _adminUsersCache.filter(u => u.blocked).length;
-      if (cntEl) cntEl.textContent = `${_adminUsersCache.length} GV • ${blockedCnt} bị chặn`;
+      if (cntEl) cntEl.textContent = `${_adminUsersCache.length} người dùng • ${blockedCnt} bị chặn`;
       if (!filtered.length) {
         listEl.innerHTML = '<div class="py-8 text-center text-xs text-slate-400">Không có tài khoản nào phù hợp.</div>';
         return;
@@ -6074,6 +6090,9 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
           : (u.blocked
             ? '<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[10px] font-bold">Đã chặn</span>'
             : '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[10px] font-bold">Hoạt động</span>');
+        const forceLogoutBtn = (!isMe && !u.blocked)
+          ? `<button type="button" data-uid="${escapeHtml(u.uid)}" class="btn-force-logout-user px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-800 border border-amber-300/70 text-xs font-bold transition" title="Đăng xuất ngay phiên hiện tại (vẫn đăng nhập lại được)">Buộc thoát</button>`
+          : '';
         const actionBtn = isMe ? '' : (
           u.blocked
             ? `<button type="button" data-uid="${escapeHtml(u.uid)}" data-block="0" class="btn-toggle-user-block px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">Mở khóa</button>`
@@ -6083,22 +6102,41 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
           <div class="px-3 py-2.5 flex items-center justify-between gap-3 hover:bg-slate-50 rounded-xl">
             <div class="min-w-0">
               <div class="flex items-center gap-2 flex-wrap">
-                <span class="font-bold text-xs text-slate-900 truncate">${escapeHtml(u.displayName || 'Giáo viên')}</span>
+                <span class="font-bold text-xs text-slate-900 truncate">${escapeHtml(u.displayName || 'Người dùng')}</span>
                 ${badge}
               </div>
               <div class="text-[11px] font-mono text-slate-600 truncate">${escapeHtml(u.email || '')}</div>
               <div class="text-[10px] text-slate-400">Đăng nhập gần nhất: ${escapeHtml(lastStr)}</div>
             </div>
-            <div class="shrink-0">${actionBtn}</div>
+            <div class="shrink-0 flex items-center gap-1.5">${forceLogoutBtn}${actionBtn}</div>
           </div>`;
       }).join('');
+      listEl.querySelectorAll('.btn-force-logout-user').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const uid = btn.getAttribute('data-uid');
+          const target = _adminUsersCache.find(x => x.uid === uid);
+          if (!confirm(`Buộc đăng xuất tài khoản ${target ? target.email : uid}?
+
+Người này sẽ bị thoát khỏi Anbioscan ngay lập tức nhưng vẫn có thể đăng nhập lại bình thường.`)) return;
+          btn.disabled = true;
+          try {
+            const nonce = `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+            await fbDb.collection('users').doc(uid).set({ forceLogoutNonce: nonce, forceLogoutAt: Date.now() }, { merge: true });
+            showToast(`🚪 Đã buộc thoát ${target ? target.email : ''}`, 'info');
+          } catch (err) {
+            showToast('Lỗi buộc thoát: ' + (err.message || err), 'warn');
+          } finally {
+            btn.disabled = false;
+          }
+        });
+      });
       listEl.querySelectorAll('.btn-toggle-user-block').forEach(btn => {
         btn.addEventListener('click', async () => {
           const uid = btn.getAttribute('data-uid');
           const willBlock = btn.getAttribute('data-block') === '1';
           const target = _adminUsersCache.find(x => x.uid === uid);
           const msg = willBlock
-            ? `Chặn tài khoản ${target ? target.email : uid}? Người này sẽ bị đăng xuất khỏi Anbioscan ngay lập tức.`
+            ? `Chặn tài khoản ${target ? target.email : uid}? Người này sẽ bị đăng xuất khỏi Anbioscan ngay lập tức và không thể đăng nhập lại cho đến khi bạn mở khóa.`
             : `Mở khóa lại cho tài khoản ${target ? target.email : uid}?`;
           if (!confirm(msg)) return;
           btn.disabled = true;
@@ -6114,10 +6152,20 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
       });
     }
 
+    async function batchUpdateAdminUsers(targets, patchObj) {
+      for (let i = 0; i < targets.length; i += 400) {
+        const batch = fbDb.batch();
+        targets.slice(i, i + 400).forEach(u => {
+          batch.set(fbDb.collection('users').doc(u.uid), patchObj, { merge: true });
+        });
+        await batch.commit();
+      }
+    }
+
     async function loadAdminUsersList() {
       if (!fbDb || !isAdminUser(currentAuthUser)) return;
       const listEl = document.getElementById('admin-users-list');
-      if (listEl) listEl.innerHTML = '<div class="py-8 text-center text-xs text-slate-400">Đang tải danh sách giáo viên...</div>';
+      if (listEl) listEl.innerHTML = '<div class="py-8 text-center text-xs text-slate-400">Đang tải danh sách người dùng...</div>';
       try {
         const snap = await fbDb.collection('users').get();
         _adminUsersCache = snap.docs.map(doc => {
@@ -6318,9 +6366,11 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
         }
         showGateState(true, 'Đang xác minh quyền truy cập...');
         const userRef = fbDb.collection('users').doc(user.uid);
+        let initialForceLogoutNonce = '';
         try {
           const snap = await userRef.get();
           const data = snap.exists ? (snap.data() || {}) : null;
+          initialForceLogoutNonce = (data && data.forceLogoutNonce) ? String(data.forceLogoutNonce) : '';
           if (data && data.blocked === true && !isAdminUser(user)) {
             clearStoredDriveToken();
             await fbAuth.signOut();
@@ -6364,10 +6414,18 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
         if (!isAdminUser(user)) {
           _userBlockUnsub = userRef.onSnapshot(docSnap => {
             const d = docSnap.exists ? docSnap.data() : null;
-            if (d && d.blocked === true) {
+            if (!d) return;
+            if (d.blocked === true) {
               clearStoredDriveToken();
               fbAuth.signOut();
               showGateState(false, '', 'Tài khoản của bạn vừa bị quản trị viên ngừng cấp quyền truy cập Anbioscan.');
+              return;
+            }
+            const curNonce = d.forceLogoutNonce ? String(d.forceLogoutNonce) : '';
+            if (curNonce && curNonce !== initialForceLogoutNonce) {
+              clearStoredDriveToken();
+              fbAuth.signOut();
+              showGateState(false, '', 'Quản trị viên đã yêu cầu đăng xuất phiên làm việc này. Bạn có thể đăng nhập lại bình thường.');
             }
           }, () => {});
         }
@@ -6461,6 +6519,48 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
       }
       if (btnRefreshAdmin) btnRefreshAdmin.addEventListener('click', loadAdminUsersList);
       if (inpAdminSearch) inpAdminSearch.addEventListener('input', renderAdminUsersList);
+      const btnBlockAll = document.getElementById('btn-admin-block-all');
+      const btnForceLogoutAll = document.getElementById('btn-admin-force-logout-all');
+      if (btnBlockAll) {
+        btnBlockAll.addEventListener('click', async () => {
+          const targets = _adminUsersCache.filter(u => (u.email || '').toLowerCase() !== ADMIN_EMAIL && !u.blocked);
+          if (!targets.length) {
+            showToast('Hiện không có người dùng nào đang hoạt động để chặn.', 'info');
+            return;
+          }
+          if (!confirm(`Chặn tất cả ${targets.length} người dùng đang hoạt động (trừ tài khoản Admin)?\n\nHọ sẽ bị đăng xuất ngay lập tức và không thể đăng nhập lại cho đến khi bạn mở khóa.`)) return;
+          btnBlockAll.disabled = true;
+          try {
+            await batchUpdateAdminUsers(targets, { blocked: true });
+            showToast(`🚫 Đã chặn tất cả ${targets.length} người dùng.`, 'warn');
+            await loadAdminUsersList();
+          } catch (err) {
+            showToast('Lỗi chặn hàng loạt: ' + (err.message || err), 'warn');
+          } finally {
+            btnBlockAll.disabled = false;
+          }
+        });
+      }
+      if (btnForceLogoutAll) {
+        btnForceLogoutAll.addEventListener('click', async () => {
+          const targets = _adminUsersCache.filter(u => (u.email || '').toLowerCase() !== ADMIN_EMAIL && !u.blocked);
+          if (!targets.length) {
+            showToast('Hiện không có người dùng nào đang hoạt động để buộc thoát.', 'info');
+            return;
+          }
+          if (!confirm(`Buộc đăng xuất tất cả ${targets.length} người dùng (trừ tài khoản Admin)?\n\nHọ sẽ bị thoát ngay lập tức nhưng vẫn có thể đăng nhập lại bình thường.`)) return;
+          btnForceLogoutAll.disabled = true;
+          try {
+            const nonce = `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+            await batchUpdateAdminUsers(targets, { forceLogoutNonce: nonce, forceLogoutAt: Date.now() });
+            showToast(`🚪 Đã buộc thoát tất cả ${targets.length} người dùng.`, 'info');
+          } catch (err) {
+            showToast('Lỗi buộc thoát hàng loạt: ' + (err.message || err), 'warn');
+          } finally {
+            btnForceLogoutAll.disabled = false;
+          }
+        });
+      }
     }
     function parseStudentParamsFromUrl() {
       const href = String(window.location.href || '');
@@ -11205,6 +11305,7 @@ d) Hô hấp hiếu khí không cần khí O₂.`;
               renderTV();
               renderStats();
               if (typeof populateSoundSelectors === 'function') populateSoundSelectors();
+              ['chk-anti-cheat', 'chk-ready-anti-cheat', 'chk-sp-anti-cheat'].forEach(id => { const el = document.getElementById(id); if (el) el.checked = !!state.antiCheat; });
               showToast(`✅ Đã khôi phục thành công ${state.questionSets.length} đề và ${Object.keys(state.rosters).length} lớp!`, 'success');
             } catch (err) {
               showToast('Không đọc được file sao lưu (.json). Vui lòng kiểm tra lại file!', 'warn');
