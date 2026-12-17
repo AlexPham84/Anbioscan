@@ -787,7 +787,7 @@
 
     <!-- Bottom-Center Footer: Year + Version + Legal Links -->
     <div id="login-bottom-footer" class="absolute bottom-3 sm:bottom-4 inset-x-4 z-20 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs font-semibold select-none" style="color:#1e293b !important;">
-      <span>© <span id="login-footer-year">2026</span> Anbioscan <span id="login-footer-version">v6.5</span></span>
+      <span>© <span id="login-footer-year">2026</span> Anbioscan <span id="login-footer-version">v6.8</span></span>
       <span aria-hidden="true" style="color:#64748b !important;">•</span>
       <a href="https://anbioscan.com/privacy.html" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 hover:opacity-75 transition" style="color:#0f172a !important;">Chính sách bảo mật</a>
       <span aria-hidden="true" style="color:#64748b !important;">•</span>
@@ -931,7 +931,7 @@
             </button>
           </div>
           <div class="px-3.5 py-2 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
-            <span class="font-bold text-slate-600">Anbioscan <span id="account-menu-version">v6.5</span></span>
+            <span class="font-bold text-slate-600">Anbioscan <span id="account-menu-version">v6.8</span></span>
             <span>© <span id="account-menu-year">2026</span></span>
           </div>
         </div>
@@ -1043,7 +1043,6 @@
               <div class="w-16 h-16 rounded-2xl bg-white border border-slate-200 text-slate-400 flex items-center justify-center text-3xl mx-auto shadow-xs">📂</div>
               <div class="space-y-1.5">
                 <h2 class="text-xl sm:text-2xl font-extrabold text-slate-800">Chưa chọn Đề</h2>
-                <p class="text-sm text-slate-500 max-w-none mx-auto sm:whitespace-nowrap">Hãy vào mục <strong>Quản lý đề</strong> để nhập hoặc chọn đề trước khi bắt đầu.</p>
               </div>
               <div class="flex flex-wrap items-center justify-center gap-2.5 pt-1">
                 <button id="btn-goto-sets" type="button" class="px-5 py-2.5 rounded-xl abs-btn-primary text-white text-sm font-bold shadow-sm transition">
@@ -1954,7 +1953,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
         <div class="grid grid-cols-2 gap-2">
           <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
             <div class="text-[11px] text-slate-500">Phiên bản</div>
-            <div id="about-app-version" class="font-extrabold text-emerald-700 text-sm">v6.5</div>
+            <div id="about-app-version" class="font-extrabold text-emerald-700 text-sm">v6.8</div>
           </div>
           <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
             <div class="text-[11px] text-slate-500">Năm phát hành</div>
@@ -2017,38 +2016,28 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
           </div>
         </div>
 
-        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
-          <label class="flex items-center justify-between gap-3 cursor-pointer select-none">
-            <div>
-              <div class="text-xs sm:text-sm font-bold text-slate-800">☁️ Tự động đồng bộ Google Drive</div>
-              <div class="text-[11px] text-slate-500">Lưu tại <strong>Anbioscan/anbioscan-data.json</strong> trên Google Drive cá nhân</div>
-            </div>
-            <span class="relative inline-flex items-center shrink-0">
-              <input id="chk-drive-auto-sync" type="checkbox" checked class="sr-only peer" />
-              <div class="w-10 h-5 bg-slate-300 peer-checked:bg-emerald-500 rounded-full transition-colors after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:w-4 after:h-4 after:bg-white after:rounded-full after:shadow-xs after:transition-transform peer-checked:after:translate-x-5"></div>
-            </span>
-          </label>
-          <div class="grid grid-cols-2 gap-2">
-            <button id="btn-drive-push-now" type="button" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition shadow-xs cursor-pointer">
-              ☁️ Lưu lên Drive ngay
-            </button>
-            <button id="btn-drive-pull-now" type="button" class="px-3 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs font-bold transition cursor-pointer">
-              ⬇ Tải từ Drive về
-            </button>
-          </div>
-        </div>
-
-        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
+        <label class="flex items-center justify-between gap-3 bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3.5 cursor-pointer select-none">
           <div>
-            <div class="text-xs sm:text-sm font-bold text-slate-800">💾 Sao lưu &amp; Khôi phục ngoại tuyến</div>
-            <div class="text-[11px] text-slate-500">Xuất hoặc nhập toàn bộ Đề, Lớp và Cài đặt dưới dạng tệp .json</div>
+            <div class="text-xs sm:text-sm font-bold text-slate-800">☁️ Tự động đồng bộ Google Drive</div>
+            <div class="text-[11px] text-slate-500">Tự động lưu Đề và Danh sách lên Drive cá nhân</div>
           </div>
-          <div class="grid grid-cols-2 gap-2">
-            <button id="btn-backup-all" type="button" class="px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition shadow-xs cursor-pointer">
-              ⬇ Sao lưu (.json)
+          <span class="relative inline-flex items-center shrink-0">
+            <input id="chk-drive-auto-sync" type="checkbox" checked class="sr-only peer" />
+            <div class="w-10 h-5 bg-slate-300 peer-checked:bg-emerald-500 rounded-full transition-colors after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:w-4 after:h-4 after:bg-white after:rounded-full after:shadow-xs after:transition-transform peer-checked:after:translate-x-5"></div>
+          </span>
+        </label>
+
+        <div class="flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3.5">
+          <div>
+            <div class="text-xs sm:text-sm font-bold text-slate-800">💾 Dự phòng ngoại tuyến</div>
+            <div class="text-[11px] text-slate-500">Xuất hoặc nhập tệp sao lưu (.json) trên máy</div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button id="btn-backup-all" type="button" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition shadow-xs cursor-pointer">
+              ⬇ Xuất file
             </button>
-            <label class="px-3 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs font-bold cursor-pointer transition text-center">
-              ⬆ Khôi phục (.json)
+            <label class="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs font-bold cursor-pointer transition text-center">
+              ⬆ Nhập file
               <input id="input-restore-all" type="file" accept=".json,application/json" class="hidden" />
             </label>
           </div>
@@ -3329,7 +3318,6 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
       grid.innerHTML = `
         <div class="roster-empty-state col-span-full py-6 px-3 text-center space-y-2.5">
           <div class="text-xs font-extrabold text-slate-700">Chưa chọn danh sách</div>
-          <div class="text-[11px] text-slate-500 leading-relaxed">Hãy vào mục <strong>Quản lý danh sách</strong> để nhập hoặc chọn lớp.</div>
           <button id="btn-goto-classes" type="button" class="px-4 py-2 rounded-xl abs-btn-primary text-white text-xs font-bold shadow-sm transition cursor-pointer">
             + Nhập danh sách
           </button>
@@ -6341,7 +6329,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
 
     /* ==================== APP VERSION & COPYRIGHT METADATA ==================== */
     const APP_START_YEAR = 2026;
-    const APP_VERSION = 'v6.5';
+    const APP_VERSION = 'v6.8';
     (function syncAppVersionAndYearUI() {
       const y = String(new Date().getFullYear());
       ['login-footer-year', 'about-app-year', 'about-copyright-years'].forEach(id => {
@@ -7240,6 +7228,11 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
         }
       };
 
+      fbAuth.getRedirectResult().then(res => {
+        const token = res && res.credential ? res.credential.accessToken : null;
+        if (token && res.user) saveStoredDriveToken(token, res.user.uid);
+      }).catch(() => {});
+
       fbAuth.onAuthStateChanged(user => {
         handleAuthenticatedUser(user);
       });
@@ -7257,22 +7250,37 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
       if (btnGoogle) {
         btnGoogle.addEventListener('click', async () => {
           if (btnGoogle.disabled) return;
-          btnGoogle.disabled = true;
+          const provider = new firebase.auth.GoogleAuthProvider();
+          provider.addScope(GDRIVE_SCOPE);
+          provider.setCustomParameters({ prompt: 'select_account' });
           window._absFreshLoginFlag = true;
+          // Invoke signInWithPopup immediately on click so browser preserves user-gesture activation
+          const popupPromise = fbAuth.signInWithPopup(provider);
+          btnGoogle.disabled = true;
           if (errBox) errBox.classList.add('hidden');
           closeLoginMenu();
           setLoginPillBusy(true, 'Đang đăng nhập...');
           try {
-            const provider = new firebase.auth.GoogleAuthProvider();
-            provider.addScope(GDRIVE_SCOPE);
-            provider.setCustomParameters({ prompt: 'select_account' });
-            const res = await fbAuth.signInWithPopup(provider);
+            const res = await popupPromise;
             const token = res && res.credential ? res.credential.accessToken : null;
             if (token && res.user) saveStoredDriveToken(token, res.user.uid);
           } catch (err) {
+            window._absFreshLoginFlag = false;
             const code = err && err.code ? String(err.code) : '';
             if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
               showGateState(false, '', '');
+            } else if (code === 'auth/popup-blocked') {
+              let redirected = false;
+              if (window.top === window.self) {
+                try {
+                  localStorage.setItem('anbioscan_fresh_login_clear', '1');
+                  await fbAuth.signInWithRedirect(provider);
+                  redirected = true;
+                } catch (e2) {}
+              }
+              if (!redirected) {
+                showGateState(false, '', 'Trình duyệt đang chặn cửa sổ bật lên (popup). Hãy mở trực tiếp tại anbioscan.com hoặc cho phép popup trên thanh địa chỉ rồi thử lại.');
+              }
             } else {
               let msg = 'Đăng nhập thất bại. Vui lòng thử lại.';
               if (code === 'auth/unauthorized-domain') msg = 'Tên miền hiện tại chưa được thêm vào Authorized domains trên Firebase.';
