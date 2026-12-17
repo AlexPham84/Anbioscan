@@ -7,11 +7,11 @@
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.2/dist/jszip.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/jszip@3.10.2/dist/jszip.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
@@ -409,8 +409,8 @@
     .abs-login-orb {
       position: absolute;
       border-radius: 9999px;
-      filter: blur(86px);
-      will-change: transform, opacity;
+      filter: blur(28px);
+      pointer-events: none;
     }
     .abs-login-orb-1 {
       width: 500px; height: 500px;
@@ -728,7 +728,8 @@
     <!-- Top-Right Dropdown Menu for Login & Student Entry -->
     <div id="gv-login-menu-wrap" class="fixed top-4 right-4 sm:top-6 sm:right-6 z-30">
       <button id="btn-login-hamburger" type="button" class="abs-login-hamburger-btn h-11 px-4 sm:px-5 rounded-full flex items-center justify-center gap-2 font-bold text-sm tracking-tight transition cursor-pointer select-none" title="Mở tùy chọn đăng nhập hoặc nhập mã phòng" aria-label="Đăng nhập" aria-haspopup="true" aria-expanded="false">
-        <span>Đăng nhập</span>
+        <span id="login-btn-spinner" class="hidden w-4 h-4 rounded-full border-2 border-emerald-700 border-t-transparent animate-spin shrink-0"></span>
+        <span id="login-btn-label">Đăng nhập</span>
         <svg id="login-dropdown-chevron" class="w-4 h-4 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <polyline points="6 9 12 15 18 9"/>
         </svg>
@@ -782,7 +783,7 @@
 
     <!-- Bottom-Center Footer: Year + Version + Legal Links -->
     <div id="login-bottom-footer" class="absolute bottom-3 sm:bottom-4 inset-x-4 z-20 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs font-semibold select-none" style="color:#1e293b !important;">
-      <span>© <span id="login-footer-year">2026</span> Anbioscan <span id="login-footer-version">v6.0</span></span>
+      <span>© <span id="login-footer-year">2026</span> Anbioscan <span id="login-footer-version">v6.1</span></span>
       <span aria-hidden="true" style="color:#64748b !important;">•</span>
       <a href="https://anbioscan.com/privacy.html" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 hover:opacity-75 transition" style="color:#0f172a !important;">Chính sách bảo mật</a>
       <span aria-hidden="true" style="color:#64748b !important;">•</span>
@@ -926,7 +927,7 @@
             </button>
           </div>
           <div class="px-3.5 py-2 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
-            <span class="font-bold text-slate-600">Anbioscan <span id="account-menu-version">v6.0</span></span>
+            <span class="font-bold text-slate-600">Anbioscan <span id="account-menu-version">v6.1</span></span>
             <span>© <span id="account-menu-year">2026</span></span>
           </div>
         </div>
@@ -1949,7 +1950,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
         <div class="grid grid-cols-2 gap-2">
           <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
             <div class="text-[11px] text-slate-500">Phiên bản</div>
-            <div id="about-app-version" class="font-extrabold text-emerald-700 text-sm">v6.0</div>
+            <div id="about-app-version" class="font-extrabold text-emerald-700 text-sm">v6.1</div>
           </div>
           <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
             <div class="text-[11px] text-slate-500">Năm phát hành</div>
@@ -6304,7 +6305,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
 
     /* ==================== APP VERSION & COPYRIGHT METADATA ==================== */
     const APP_START_YEAR = 2026;
-    const APP_VERSION = 'v6.0';
+    const APP_VERSION = 'v6.1';
     (function syncAppVersionAndYearUI() {
       const y = String(new Date().getFullYear());
       ['login-footer-year', 'about-app-year', 'about-copyright-years'].forEach(id => {
@@ -7068,38 +7069,50 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
           showGateState(false, '', kickMsg);
           return;
         }
-        showGateState(true, 'Đang xác minh quyền truy cập...');
         const userRef = fbDb.collection('users').doc(user.uid);
         let initialForceLogoutNonce = '';
-        try {
-          const snap = await userRef.get();
-          const data = snap.exists ? (snap.data() || {}) : null;
-          initialForceLogoutNonce = (data && data.forceLogoutNonce) ? String(data.forceLogoutNonce) : '';
-          if (data && data.blocked === true && !isAdminUser(user)) {
-            clearStoredDriveToken();
-            await fbAuth.signOut();
-            showGateState(false, '', 'Tài khoản Gmail này đã bị quản trị viên tạm khóa quyền truy cập Anbioscan.');
-            return;
-          }
-          const payload = {
+        if (isAdminUser(user)) {
+          // Admin enters immediately without waiting for Firestore round-trip
+          userRef.set({
             email: user.email || '',
             displayName: user.displayName || '',
             photoURL: user.photoURL || '',
             forcedOut: false,
+            blocked: false,
             lastLoginAt: firebase.firestore.FieldValue.serverTimestamp()
-          };
-          if (!snap.exists) {
-            payload.blocked = false;
-            payload.createdAt = firebase.firestore.FieldValue.serverTimestamp();
-          }
-          userRef.set(payload, { merge: true }).catch(() => {});
-        } catch (err) {
-          console.warn('Firestore user check error:', err);
-          if (!isAdminUser(user) && String(err.code || '').includes('permission-denied')) {
-            clearStoredDriveToken();
-            await fbAuth.signOut();
-            showGateState(false, '', 'Không thể xác minh tài khoản (kiểm tra lại Firestore Rules).');
-            return;
+          }, { merge: true }).catch(() => {});
+        } else {
+          showGateState(true, 'Đang xác minh quyền truy cập...');
+          try {
+            const snap = await userRef.get();
+            const data = snap.exists ? (snap.data() || {}) : null;
+            initialForceLogoutNonce = (data && data.forceLogoutNonce) ? String(data.forceLogoutNonce) : '';
+            if (data && data.blocked === true) {
+              clearStoredDriveToken();
+              await fbAuth.signOut();
+              showGateState(false, '', 'Tài khoản Gmail này đã bị quản trị viên tạm khóa quyền truy cập Anbioscan.');
+              return;
+            }
+            const payload = {
+              email: user.email || '',
+              displayName: user.displayName || '',
+              photoURL: user.photoURL || '',
+              forcedOut: false,
+              lastLoginAt: firebase.firestore.FieldValue.serverTimestamp()
+            };
+            if (!snap.exists) {
+              payload.blocked = false;
+              payload.createdAt = firebase.firestore.FieldValue.serverTimestamp();
+            }
+            userRef.set(payload, { merge: true }).catch(() => {});
+          } catch (err) {
+            console.warn('Firestore user check error:', err);
+            if (String(err.code || '').includes('permission-denied')) {
+              clearStoredDriveToken();
+              await fbAuth.signOut();
+              showGateState(false, '', 'Không thể xác minh tài khoản (kiểm tra lại Firestore Rules).');
+              return;
+            }
           }
         }
 
@@ -7156,12 +7169,23 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
         handleAuthenticatedUser(user);
       });
 
+      const setLoginPillBusy = (busy, label = 'Đăng nhập') => {
+        const sp = document.getElementById('login-btn-spinner');
+        const lb = document.getElementById('login-btn-label');
+        const ch = document.getElementById('login-dropdown-chevron');
+        if (sp) sp.classList.toggle('hidden', !busy);
+        if (ch) ch.classList.toggle('hidden', busy);
+        if (lb) lb.textContent = busy ? label : 'Đăng nhập';
+        if (btnLoginHam) btnLoginHam.disabled = !!busy;
+      };
+
       if (btnGoogle) {
         btnGoogle.addEventListener('click', async () => {
           if (btnGoogle.disabled) return;
           btnGoogle.disabled = true;
-          btnGoogle.style.opacity = '0.75';
           if (errBox) errBox.classList.add('hidden');
+          closeLoginMenu();
+          setLoginPillBusy(true, 'Đang đăng nhập...');
           try {
             const provider = new firebase.auth.GoogleAuthProvider();
             provider.addScope(GDRIVE_SCOPE);
@@ -7170,14 +7194,18 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
             const token = res && res.credential ? res.credential.accessToken : null;
             if (token && res.user) saveStoredDriveToken(token, res.user.uid);
           } catch (err) {
-            let msg = 'Đăng nhập thất bại. Vui lòng thử lại.';
-            if (err && err.code === 'auth/popup-closed-by-user') msg = 'Bạn đã đóng cửa sổ đăng nhập Google.';
-            else if (err && err.code === 'auth/unauthorized-domain') msg = 'Tên miền hiện tại chưa được thêm vào Authorized domains trên Firebase.';
-            else if (err && err.message) msg = err.message;
-            showGateState(false, '', msg);
+            const code = err && err.code ? String(err.code) : '';
+            if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
+              showGateState(false, '', '');
+            } else {
+              let msg = 'Đăng nhập thất bại. Vui lòng thử lại.';
+              if (code === 'auth/unauthorized-domain') msg = 'Tên miền hiện tại chưa được thêm vào Authorized domains trên Firebase.';
+              else if (err && err.message) msg = err.message;
+              showGateState(false, '', msg);
+            }
           } finally {
             btnGoogle.disabled = false;
-            btnGoogle.style.opacity = '';
+            setLoginPillBusy(false);
           }
         });
       }
