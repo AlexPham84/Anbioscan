@@ -787,7 +787,7 @@
 
     <!-- Bottom-Center Footer: Year + Version + Legal Links -->
     <div id="login-bottom-footer" class="absolute bottom-3 sm:bottom-4 inset-x-4 z-20 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs font-semibold select-none" style="color:#1e293b !important;">
-      <span>© <span id="login-footer-year">2026</span> Anbioscan <span id="login-footer-version">v6.8</span></span>
+      <span>© <span id="login-footer-year">2026</span> Anbioscan <span id="login-footer-version">v6.13</span></span>
       <span aria-hidden="true" style="color:#64748b !important;">•</span>
       <a href="https://anbioscan.com/privacy.html" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 hover:opacity-75 transition" style="color:#0f172a !important;">Chính sách bảo mật</a>
       <span aria-hidden="true" style="color:#64748b !important;">•</span>
@@ -921,17 +921,18 @@
               <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
               <span>Quản lý người dùng</span>
             </button>
-            <button id="btn-account-about" type="button" class="w-full px-3 py-2 rounded-xl text-left text-xs font-bold text-slate-700 hover:bg-slate-100 transition flex items-center gap-2.5">
-              <svg class="w-4 h-4 shrink-0 text-indigo-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-              <span>Về ABS</span>
-            </button>
             <button id="btn-gv-logout" type="button" class="w-full px-3 py-2 rounded-xl text-left text-xs font-bold text-rose-600 hover:bg-rose-50 transition flex items-center gap-2.5">
               <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
               <span>Đăng xuất</span>
             </button>
           </div>
           <div class="px-3.5 py-2 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
-            <span class="font-bold text-slate-600">Anbioscan <span id="account-menu-version">v6.8</span></span>
+            <div class="inline-flex items-center gap-1.5">
+              <span class="font-bold text-slate-600">Anbioscan <span id="account-menu-version">v6.13</span></span>
+              <button id="btn-account-about" type="button" class="inline-flex items-center justify-center w-5 h-5 rounded-full text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 transition cursor-pointer" title="Về Anbioscan" aria-label="Về Anbioscan">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              </button>
+            </div>
             <span>© <span id="account-menu-year">2026</span></span>
           </div>
         </div>
@@ -1618,7 +1619,7 @@
       <div class="max-w-5xl mx-auto bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="font-bold text-slate-900 text-base sm:text-lg">Thống kê kết quả — <span id="stats-class-name">11A5</span></h2>
+            <h2 class="font-bold text-slate-900 text-base sm:text-lg">Thống kê kết quả<span id="stats-class-name"></span></h2>
             <p class="text-xs text-slate-500">Tổng hợp điểm số, bảng xếp hạng và câu hỏi học sinh hay sai nhất trong phiên hiện tại.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
@@ -1806,11 +1807,16 @@
     <!-- ==================== VIEW 5: QUESTION SETS MANAGER ==================== -->
     <section id="view-sets" class="hidden space-y-4">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-        <!-- Left: Saved Question Sets (clean list only) -->
+        <!-- Left: Saved Question Sets (clean list + "+ Tạo đề mới" action) -->
         <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-3.5">
-          <div>
-            <h2 class="font-bold text-slate-900 text-base">Kho đề đã lưu</h2>
-            <p class="text-xs text-slate-500">Danh sách các đề hiện có để chọn ở Trang chủ.</p>
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 class="font-bold text-slate-900 text-base">Kho đề đã lưu</h2>
+              <p class="text-xs text-slate-500">Danh sách các đề hiện có để chọn ở Trang chủ.</p>
+            </div>
+            <button id="btn-back-create-set" type="button" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition shrink-0 cursor-pointer">
+              + Tạo đề mới
+            </button>
           </div>
           <input id="input-search-sets" type="text" placeholder="🔍 Tìm nhanh tên đề..." class="w-full px-3 py-1.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
           <div id="sets-list" class="space-y-2 max-h-[420px] overflow-y-auto pr-0.5"></div>
@@ -1818,14 +1824,8 @@
 
         <!-- Right: Create New Set (Word, Excel, PDF or Paste) & View/Edit Questions -->
         <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
-            <div>
-              <h2 id="editor-heading" class="font-bold text-slate-900 text-base">Tạo đề mới (hoặc Dán nhanh)</h2>
-              <p class="text-xs text-slate-500">Hỗ trợ cả <strong>Trắc nghiệm 4 lựa chọn (A–D)</strong> lẫn <strong>Đúng/Sai 4 ý (a, b, c, d — xoay A = Đúng, B = Sai)</strong> từ Word (.docx), PowerPoint (.pptx), Excel (.xlsx), PDF (.pdf), Ảnh chụp hoặc dán trực tiếp (tự nhận đáp án tô đỏ/gạch chân).</p>
-            </div>
-            <button id="btn-back-create-set" type="button" class="hidden px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-sm transition shrink-0">
-              ← Tạo đề mới
-            </button>
+          <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-100">
+            <h2 id="editor-heading" class="font-bold text-slate-900 text-base">Tạo đề mới (hoặc Dán nhanh)</h2>
           </div>
 
           <!-- Create / Paste Mode Panel -->
@@ -1953,7 +1953,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
         <div class="grid grid-cols-2 gap-2">
           <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
             <div class="text-[11px] text-slate-500">Phiên bản</div>
-            <div id="about-app-version" class="font-extrabold text-emerald-700 text-sm">v6.8</div>
+            <div id="about-app-version" class="font-extrabold text-emerald-700 text-sm">v6.13</div>
           </div>
           <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
             <div class="text-[11px] text-slate-500">Năm phát hành</div>
@@ -1984,7 +1984,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
           <span class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-600 flex items-center justify-center text-lg">⚙️</span>
           <div>
             <h3 class="font-extrabold text-slate-900 text-base leading-tight">Cài đặt hệ thống</h3>
-            <p class="text-[11px] text-slate-500">Giao diện hiển thị, đồng bộ Google Drive và sao lưu dữ liệu</p>
+            <p class="text-[11px] text-slate-500">Giao diện hiển thị và dự phòng dữ liệu ngoại tuyến</p>
           </div>
         </div>
         <button id="btn-close-settings" type="button" class="w-8 h-8 rounded-full hover:bg-slate-100 text-slate-500 hover:text-slate-800 font-bold flex items-center justify-center transition" aria-label="Đóng">✕</button>
@@ -2015,17 +2015,6 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
             </div>
           </div>
         </div>
-
-        <label class="flex items-center justify-between gap-3 bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3.5 cursor-pointer select-none">
-          <div>
-            <div class="text-xs sm:text-sm font-bold text-slate-800">☁️ Tự động đồng bộ Google Drive</div>
-            <div class="text-[11px] text-slate-500">Tự động lưu Đề và Danh sách lên Drive cá nhân</div>
-          </div>
-          <span class="relative inline-flex items-center shrink-0">
-            <input id="chk-drive-auto-sync" type="checkbox" checked class="sr-only peer" />
-            <div class="w-10 h-5 bg-slate-300 peer-checked:bg-emerald-500 rounded-full transition-colors after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:w-4 after:h-4 after:bg-white after:rounded-full after:shadow-xs after:transition-transform peer-checked:after:translate-x-5"></div>
-          </span>
-        </label>
 
         <div class="flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3.5">
           <div>
@@ -4007,41 +3996,6 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
         }
       }
 
-      const lesSel = document.getElementById('select-lesson');
-      const allQs = getActiveQuestions();
-      if (lesSel) {
-        lesSel.innerHTML = '';
-        const optAll = document.createElement('option');
-        optAll.value = 'all';
-        optAll.textContent = `Tất cả (${allQs.length} câu)`;
-        lesSel.appendChild(optAll);
-        if (state.activeSetId === BUILTIN_SET_ID) {
-          [
-            ['6', 'Bài 6: Hô hấp ở thực vật (6 câu)'],
-            ['8', 'Bài 8: Dinh dưỡng & Tiêu hoá ĐV (12 câu)'],
-            ['9', 'Bài 9: Hô hấp ở động vật (12 câu)'],
-            ['10', 'Bài 10: Tuần hoàn ở động vật (18 câu)']
-          ].forEach(([val, lbl]) => {
-            const o = document.createElement('option');
-            o.value = val; o.textContent = lbl;
-            if (state.selectedLesson === val) o.selected = true;
-            lesSel.appendChild(o);
-          });
-        } else {
-          const uniqueLessons = [...new Set(allQs.map(q => q.lesson).filter(Boolean))];
-          if (uniqueLessons.length > 1) {
-            uniqueLessons.forEach(l => {
-              const cnt = allQs.filter(q => q.lesson === l).length;
-              const o = document.createElement('option');
-              o.value = l; o.textContent = `${l} (${cnt} câu)`;
-              if (state.selectedLesson === l) o.selected = true;
-              lesSel.appendChild(o);
-            });
-          } else {
-            state.selectedLesson = 'all';
-          }
-        }
-      }
 
       const clsSel = document.getElementById('select-class');
       clsSel.innerHTML = '';
@@ -4087,8 +4041,6 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
       const leftCol0 = document.getElementById('tv-left-col');
       const rightCol0 = document.getElementById('tv-right-col');
       const edgeBtn0 = document.getElementById('btn-expand-roster-edge');
-      const cpFooter0 = document.getElementById('app-copyright-footer');
-      if (cpFooter0) cpFooter0.classList.toggle('hidden', !!(state.cleanFullscreen || (state.tvWideMode && state.quizStarted)));
       if (state.tvWideMode) {
         if (mainEl0) mainEl0.className = state.cleanFullscreen ? 'flex-1 w-full min-h-screen flex flex-col justify-center mx-auto px-4 sm:px-8 py-6' : 'flex-1 w-full mx-auto px-3 sm:px-6 py-4';
         leftCol0.className = 'flex-1 min-w-0 bg-white rounded-2xl border border-slate-200 p-5 sm:p-8 shadow-sm space-y-5';
@@ -4179,8 +4131,6 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
       const curNum = numInfo[state.currentQIndex];
       document.getElementById('q-index-badge').textContent = curNum ? curNum.badgeLabel : `Câu ${state.currentQIndex + 1} / ${list.length}`;
       const curScale = { label: '34pt', stemPt: 34, subPt: 32, optPt: 32, badgePx: 46, badgeFont: 22 };
-      const fsBadge = document.getElementById('font-size-badge');
-      if (fsBadge) fsBadge.textContent = curScale.label;
 
       const isTF = q.type === 'tf';
       const hasTFContext = !!(isTF && q.context);
@@ -4528,7 +4478,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
           }).join('');
           card.className = 'option-card-correct rounded-2xl border-2 border-emerald-500 bg-emerald-50 p-5 text-center space-y-3 shadow-md';
           card.innerHTML = `
-            <div class="text-xs font-extrabold uppercase tracking-widest text-emerald-700">✓ Đáp án đúng (Trả lời ngắn THPT 2025)</div>
+            <div class="text-xs font-extrabold uppercase tracking-widest text-emerald-700">✓ Đáp án đúng (Trả lời ngắn)</div>
             <div class="font-mono font-black text-emerald-700 tracking-wider" style="font-size:44pt;line-height:1.1">${escapeHtml(String(q.answer || ''))}</div>
             <div class="text-sm font-bold text-slate-600" data-short-count>${totalScanned} / ${roster.length} HS đã gửi đáp án • Đúng: ${correctCount}</div>
             ${pills ? `<div class="flex flex-wrap items-center justify-center gap-2 pt-1">${pills}</div>` : ''}
@@ -4601,10 +4551,6 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
       revBtn.className = isRevealed
         ? 'px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-sm font-bold shadow-sm transition'
         : 'px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-sm transition';
-
-      if (document.getElementById('btn-toggle-live-bars')) document.getElementById('btn-toggle-live-bars').textContent = state.hideLiveBars
-        ? 'Đang ẩn tỉ lệ trước khi chốt'
-        : 'Đang hiện tỉ lệ trực tiếp';
 
       // KPIs
       document.getElementById('kpi-scanned').textContent = `${totalScanned} / ${roster.length}`;
@@ -5080,8 +5026,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
           }
         }
       }
-      if (!setId && sets.length) setId = sets[0].id;
-      const setObj = sets.find(s => s.id === setId) || null;
+      const setObj = setId ? (sets.find(s => s.id === setId) || null) : null;
       const questions = (setObj && Array.isArray(setObj.questions)) ? setObj.questions : [];
       const bk = !setId ? cls : (setId === BUILTIN_SET_ID ? cls : `${setId}::${cls}`);
       let roster = (cls && state.rosters && Array.isArray(state.rosters[cls])) ? state.rosters[cls] : [];
@@ -5097,10 +5042,9 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
       const tgt = getStatsTarget();
       if (selSet) {
         const sets = state.questionSets || [];
-        selSet.innerHTML = sets.length
-          ? sets.map(s => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.name)}</option>`).join('')
-          : '<option value="">(Chưa có đề)</option>';
-        if (tgt.setId && sets.some(s => s.id === tgt.setId)) selSet.value = tgt.setId;
+        const phSet = sets.length ? '<option value="">-- Chọn đề --</option>' : '<option value="">(Chưa có đề)</option>';
+        selSet.innerHTML = phSet + sets.map(s => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.name)}</option>`).join('');
+        selSet.value = (tgt.setId && sets.some(s => s.id === tgt.setId)) ? tgt.setId : '';
       }
       if (selCls) {
         const clsNames = new Set(Object.keys(state.rosters || {}).filter(c => c !== 'Lớp trực tuyến' || (state.rosters[c] && state.rosters[c].length > 0)));
@@ -5114,10 +5058,9 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
           }
         });
         const arr = Array.from(clsNames);
-        selCls.innerHTML = arr.length
-          ? arr.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('')
-          : '<option value="">(Chưa có lớp)</option>';
-        if (tgt.className && arr.includes(tgt.className)) selCls.value = tgt.className;
+        const phCls = arr.length ? '<option value="">-- Chọn lớp --</option>' : '<option value="">(Chưa có lớp)</option>';
+        selCls.innerHTML = phCls + arr.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+        selCls.value = (tgt.className && arr.includes(tgt.className)) ? tgt.className : '';
       }
     }
 
@@ -5129,7 +5072,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
       const bk = tgt.bucketKey;
       const clsResp = state.responses[bk] || {};
       const clsTimes = state.responseTimes[bk] || {};
-      document.getElementById('stats-class-name').textContent = cls || '(Chưa chọn lớp)';
+      document.getElementById('stats-class-name').textContent = cls ? (' — ' + cls) : '';
 
       // Aggregate per student & per question (including response times!)
       const stuStats = {};
@@ -5298,6 +5241,9 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
       const bkCheatLogMap = (state.cheatLogs && state.cheatLogs[bkStatsKey]) || {};
       const tbody = document.getElementById('stats-student-tbody');
       tbody.innerHTML = '';
+      if (totalAns === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-xs sm:text-sm text-slate-400 font-medium">${cls ? `Chưa có dữ liệu kết quả thi cho lớp ${escapeHtml(cls)}.` : 'Chưa có dữ liệu kết quả thi.'}</td></tr>`;
+      } else {
       filteredDisplay.forEach(s => {
         const rk = rankByStt[s.stt];
         const rkLabel = rk === 1 ? '🥇 1' : rk === 2 ? '🥈 2' : rk === 3 ? '🥉 3' : (rk !== null ? String(rk) : '—');
@@ -5333,6 +5279,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
         `;
         tbody.appendChild(tr);
       });
+      }
 
       // Roster Editor Pills (defaults to earliest created class; click active pill to rename inline)
       const managedCls = getManagedRosterClass();
@@ -5650,11 +5597,6 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
       const clsResp = state.responses[bk] || {};
       const clsTimes = state.responseTimes[bk] || {};
       const activeSet = tgt.setObj;
-
-      const awClsEl = document.getElementById('awards-class-label');
-      if (awClsEl) awClsEl.textContent = `Lớp ${cls}`;
-      const awSetEl = document.getElementById('awards-set-label');
-      if (awSetEl) awSetEl.textContent = activeSet ? activeSet.name : '';
 
       // Aggregate scores & response times
       const stuMap = {};
@@ -6329,7 +6271,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
 
     /* ==================== APP VERSION & COPYRIGHT METADATA ==================== */
     const APP_START_YEAR = 2026;
-    const APP_VERSION = 'v6.8';
+    const APP_VERSION = 'v6.13';
     (function syncAppVersionAndYearUI() {
       const y = String(new Date().getFullYear());
       ['login-footer-year', 'about-app-year', 'about-copyright-years'].forEach(id => {
@@ -6374,8 +6316,6 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
     }
     function setDriveAutoSyncEnabled(enabled) {
       try { localStorage.setItem(DRIVE_AUTO_SYNC_KEY, enabled ? '1' : '0'); } catch (_) {}
-      const chk = document.getElementById('chk-drive-auto-sync');
-      if (chk) chk.checked = !!enabled;
       const chkMenu = document.getElementById('chk-menu-drive-auto-sync');
       if (chkMenu) chkMenu.checked = !!enabled;
       if (!enabled) {
@@ -6485,11 +6425,9 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
     }
 
     function updateDriveStatusUI(statusText, tone = 'idle') {
-      const stEl = document.getElementById('settings-drive-status');
       const menuStEl = document.getElementById('account-drive-status');
       const iconEl = document.getElementById('icon-drive-sync');
       const dotEl = document.getElementById('account-drive-dot');
-      if (stEl) stEl.textContent = statusText;
       if (menuStEl) {
         const shortSt = String(statusText || '')
           .replace(/\s*\(Anbioscan\/anbioscan-data\.json\)/gi, '')
@@ -6996,7 +6934,6 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
       const btnLogout = document.getElementById('btn-gv-logout');
       const btnDriveSync = document.getElementById('btn-drive-sync');
       const btnAdminUsers = document.getElementById('btn-admin-users');
-      const authUserLbl = document.getElementById('settings-auth-user');
 
       const showGateState = (isLoading, msg = '', errMsg = '') => {
         document.documentElement.classList.remove('abs-auth-pending');
@@ -7060,7 +6997,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
         }
         const name = (user.displayName || '').trim() || (user.email ? user.email.split('@')[0] : 'Giáo viên');
         const email = user.email || '';
-        const initials = name.split(/s+/).filter(Boolean).slice(-2).map(w => w[0]).join('').toUpperCase() || 'GV';
+        const initials = name.split(/\s+/).filter(Boolean).slice(-2).map(w => w[0]).join('').toUpperCase() || 'GV';
         if (mName) mName.textContent = name;
         if (mEmail) mEmail.textContent = email;
         if (mAdmin) mAdmin.classList.toggle('hidden', !isAdminUser(user));
@@ -7098,8 +7035,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
           if (dd) dd.classList.add('hidden');
           if (btnDriveSync) btnDriveSync.classList.add('hidden');
           if (btnAdminUsers) btnAdminUsers.classList.add('hidden');
-          if (authUserLbl) authUserLbl.textContent = 'Chưa đăng nhập';
-          const kickMsg = _pendingGateErrMsg;
+            const kickMsg = _pendingGateErrMsg;
           _pendingGateErrMsg = '';
           showGateState(false, '', kickMsg);
           return;
@@ -7163,7 +7099,6 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
         if (gate) gate.classList.add('hidden');
         if (btnDriveSync) btnDriveSync.classList.add('hidden');
         if (btnAdminUsers) btnAdminUsers.classList.toggle('hidden', !isAdminUser(user));
-        if (authUserLbl) authUserLbl.textContent = user.email || user.displayName || 'Đã đăng nhập';
 
         if (!isAdminUser(user)) {
           const enforceUserDoc = (d) => {
@@ -7202,6 +7137,8 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
           _suppressDriveAutoSync = true;
           state.activeSetId = null;
           state.selectedClass = '';
+          state.statsSetId = null;
+          state.statsClass = '';
           state.selectedLesson = 'all';
           state.isFreeJoinRoster = false;
           state.quizStarted = false;
@@ -7219,7 +7156,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
           _suppressDriveAutoSync = false;
         }
 
-        const chkDriveAuto = document.getElementById('chk-drive-auto-sync');
+        const chkDriveAuto = document.getElementById('chk-menu-drive-auto-sync');
         if (chkDriveAuto) chkDriveAuto.checked = isDriveAutoSyncEnabled();
         if (isDriveAutoSyncEnabled()) {
           pullFromGoogleDrive(false, false, switchedAccount, mustClearHome);
@@ -7305,6 +7242,8 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
           _suppressDriveAutoSync = true;
           state.activeSetId = null;
           state.selectedClass = '';
+          state.statsSetId = null;
+          state.statsClass = '';
           state.selectedLesson = 'all';
           state.isFreeJoinRoster = false;
           state.quizStarted = false;
@@ -7334,7 +7273,6 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
           showToast(e.target.checked ? '☁️ Đã bật tự động đồng bộ Google Drive.' : '⏸ Đã tắt tự động đồng bộ Drive (chỉ lưu trên máy này).', 'info');
         });
       };
-      bindDriveAutoToggle(document.getElementById('chk-drive-auto-sync'));
       bindDriveAutoToggle(document.getElementById('chk-menu-drive-auto-sync'));
       if (btnDriveSync) {
         btnDriveSync.addEventListener('click', () => {
@@ -7342,15 +7280,6 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
             if (!confirm('Tự động đồng bộ Drive đang tắt. Bạn có muốn đẩy bản sao lưu thủ công lên Google Drive ngay bây giờ không?')) return;
           }
           pushToGoogleDrive(true, false);
-        });
-      }
-      const btnPushNow = document.getElementById('btn-drive-push-now');
-      if (btnPushNow) btnPushNow.addEventListener('click', () => pushToGoogleDrive(true, false));
-      const btnPullNow = document.getElementById('btn-drive-pull-now');
-      if (btnPullNow) {
-        btnPullNow.addEventListener('click', () => {
-          if (!confirm('Tải dữ liệu từ thư mục Anbioscan trên Google Drive về máy này? Dữ liệu chưa lưu trên máy hiện tại sẽ được thay thế bằng bản trên Drive.')) return;
-          pullFromGoogleDrive(true, true, false);
         });
       }
 
@@ -7658,7 +7587,6 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
     function openQRZoomModal() {
       const modal = document.getElementById('modal-qr-zoom');
       const box = document.getElementById('qr-zoom-canvas-box');
-      const titleEl = document.getElementById('qr-zoom-title');
       const roomEl = document.getElementById('qr-zoom-room');
       const urlEl = document.getElementById('qr-zoom-url');
       if (!modal || !box || !state.roomCode) return;
@@ -7675,7 +7603,6 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
           correctLevel: (QRCode.CorrectLevel && QRCode.CorrectLevel.M) ? QRCode.CorrectLevel.M : 0
         });
       }
-      if (titleEl) titleEl.textContent = '';
       if (roomEl) roomEl.textContent = state.roomCode;
       if (urlEl) {
         urlEl.textContent = targetUrl;
@@ -10909,7 +10836,7 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
       document.getElementById('panel-paste-mode').classList.toggle('hidden', !isPaste);
       document.getElementById('panel-list-mode').classList.toggle('hidden', isPaste);
       const backBtn = document.getElementById('btn-back-create-set');
-      if (backBtn) backBtn.classList.toggle('hidden', isPaste);
+      if (backBtn) backBtn.classList.toggle('opacity-60', isPaste);
       if (isPaste) {
         document.getElementById('editor-heading').textContent = 'Tạo đề mới (hoặc Dán nhanh)';
       } else {
@@ -10963,14 +10890,18 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
         const renderReadView = () => {
           const scCfg = getScoringConfig(activeSet);
           const hasCustomPts = (typeof q.points === 'number' && isFinite(q.points) && q.points >= 0);
+          const isGraduatedTf = !hasCustomPts && q.type === 'tf' && scCfg.tfMode === 'thpt2025';
           const ptsBadgeText = hasCustomPts
             ? `${q.points}đ`
-            : (q.type === 'tf' && scCfg.tfMode === 'thpt2025' ? 'THPT 2025' : `${getQuestionDefaultPoints(q, scCfg)}đ`);
+            : (isGraduatedTf ? 'Lũy tiến 1đ' : `${getQuestionDefaultPoints(q, scCfg)}đ`);
+          const ptsBadgeTitle = isGraduatedTf
+            ? 'Đúng 1 ý: 0,1đ • 2 ý: 0,25đ • 3 ý: 0,5đ • 4 ý: 1,0đ'
+            : 'Điểm của câu này';
           row.innerHTML = `
             <div class="flex items-start justify-between gap-2">
               <div class="font-bold text-slate-900">${escapeHtml(lbl)}: ${renderMathHtml(q.question)}</div>
               <div class="flex items-center gap-1 shrink-0">
-                <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 font-bold" title="Điểm của câu này">${ptsBadgeText}</span>
+                <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 font-bold" title="${ptsBadgeTitle}">${ptsBadgeText}</span>
                 <span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-extrabold">ĐA: ${q.answer}</span>
                 <button data-edit-q="1" type="button" class="px-2 py-0.5 rounded bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 font-bold">✏️ Sửa</button>
                 <button data-del-q="1" type="button" class="px-1.5 py-0.5 rounded bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold">✕</button>
@@ -12079,8 +12010,6 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
           if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); goHomeView(); }
         });
       }
-      const navCardsEl = document.getElementById('nav-cards');
-      if (navCardsEl) navCardsEl.addEventListener('click', () => switchTab('cards'));
       document.getElementById('nav-sets').addEventListener('click', () => switchTab('sets'));
       document.getElementById('nav-classes').addEventListener('click', () => switchTab('classes'));
       document.getElementById('nav-stats').addEventListener('click', () => switchTab('stats'));
@@ -12229,17 +12158,6 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
         renderTV();
         broadcastTVState(true);
       });
-      const selLessonEl = document.getElementById('select-lesson');
-      if (selLessonEl) {
-        selLessonEl.addEventListener('change', e => {
-          state.selectedLesson = e.target.value;
-          state.currentQIndex = 0;
-          state.quizStarted = false;
-          stopTimer(true);
-          populateSelectors();
-          renderTV();
-        });
-      }
       document.getElementById('select-question').addEventListener('change', e => {
         const prevQ = getCurrentQuestion();
         if (prevQ && state.quizStarted) state.visitedQuestions[prevQ.id] = true;
@@ -12405,8 +12323,6 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
             : '<svg class="w-4 h-4 sm:w-[18px] sm:h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>';
         }
         if (strip) strip.style.display = active ? 'none' : '';
-        const cpFooterFs = document.getElementById('app-copyright-footer');
-        if (cpFooterFs) cpFooterFs.classList.toggle('hidden', !!(active || (state.tvWideMode && state.quizStarted)));
         if (mainEl) {
           if (active) {
             mainEl.className = 'flex-1 w-full min-h-screen flex flex-col justify-center mx-auto px-4 sm:px-8 py-6';
@@ -12513,55 +12429,6 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
         maybeStartAutoTimer();
         showToast('Đã mở khóa và bắt đầu tính thời gian cho câu hiện tại.', 'info');
       });
-      const soundSel = document.getElementById('select-sound-style');
-      function rebuildSoundDropdown() {
-        if (!soundSel) return;
-        // Remove previous custom options
-        Array.from(soundSel.querySelectorAll('option[data-custom="1"]')).forEach(o => o.remove());
-        state.customSounds.forEach(s => {
-          const opt = document.createElement('option');
-          opt.value = s.id;
-          opt.textContent = `🎵 ${s.name}`;
-          opt.setAttribute('data-custom', '1');
-          soundSel.appendChild(opt);
-        });
-        soundSel.value = state.soundStyle || 'tenten';
-        if (!soundSel.value) { state.soundStyle = 'tenten'; soundSel.value = 'tenten'; }
-      }
-      rebuildSoundDropdown();
-
-      if (soundSel) {
-        soundSel.addEventListener('change', e => {
-          state.soundStyle = e.target.value;
-          saveState();
-          playTimeUpBuzzer(state.soundStyle);
-        });
-      }
-      const _btnPrevSound = document.getElementById('btn-preview-sound');
-      if (_btnPrevSound) _btnPrevSound.addEventListener('click', () => {
-        playTimeUpBuzzer(state.soundStyle);
-      });
-      const _inpCustomAudio = document.getElementById('input-custom-audio');
-      if (_inpCustomAudio) _inpCustomAudio.addEventListener('change', e => {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => {
-          const id = 'snd_' + Date.now();
-          state.customSounds.push({ id, name: file.name, data: reader.result });
-          state.soundStyle = id;
-          rebuildSoundDropdown();
-          saveState();
-          playTimeUpBuzzer(id);
-          showToast(`Đã thêm âm thanh "${file.name}" vào danh sách!`, 'success');
-        };
-        reader.readAsDataURL(file);
-        e.target.value = '';
-      });
-      const _btnLiveBars = document.getElementById('btn-toggle-live-bars'); if (_btnLiveBars) _btnLiveBars.addEventListener('click', () => {
-        state.hideLiveBars = !state.hideLiveBars;
-        renderTV();
-      });
 
       // Settings Modal & Dark / Light Theme buttons + Anti-Cheat toggle
       const btnThemeDd = document.getElementById('btn-theme-dropdown');
@@ -12622,16 +12489,6 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
         const el = document.getElementById(id);
         if (el) el.addEventListener('change', e => setAntiCheatEnabled(e.target.checked, true));
       });
-      const chkAllowRetake = document.getElementById('chk-allow-retake');
-      if (chkAllowRetake) {
-        chkAllowRetake.checked = !!state.allowRetake;
-        chkAllowRetake.addEventListener('change', e => {
-          state.allowRetake = !!e.target.checked;
-          saveState();
-          broadcastTVState(true);
-          showToast(state.allowRetake ? '🔁 Đã bật: Học sinh có thể làm lại nhiều lần trong phiên.' : '🔒 Đã tắt: Mỗi học sinh chỉ tham gia làm bài 1 lần.', 'info');
-        });
-      }
       const inpScoreMcq = document.getElementById('input-score-mcq');
       const inpScoreShort = document.getElementById('input-score-short');
       const selScoreTfMode = document.getElementById('select-score-tf-mode');
@@ -12733,81 +12590,7 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
           showToast(state.autoTimer ? 'Đã bật tự động đếm ngược mỗi câu.' : 'Đã tắt tự động đếm ngược (bấm đồng hồ để chạy thủ công).', 'info');
         });
       }
-      const chkBgm = document.getElementById('chk-bgm-enabled');
-      const bgmSel = document.getElementById('select-bgm-style');
-      function rebuildBgmDropdown() {
-        if (!bgmSel) return;
-        Array.from(bgmSel.querySelectorAll('option[data-custom="1"]')).forEach(o => o.remove());
-        state.customBgms.forEach(s => {
-          const opt = document.createElement('option');
-          opt.value = s.id;
-          opt.dataset.custom = '1';
-          opt.textContent = '🎵 ' + s.name;
-          bgmSel.appendChild(opt);
-        });
-        bgmSel.value = state.bgmStyle || 'wayground';
-        if (!bgmSel.value) bgmSel.value = 'wayground';
-      }
-      rebuildBgmDropdown();
       syncBgmQuickMuteUI();
-      if (chkBgm) {
-        chkBgm.checked = !!state.bgmEnabled;
-        chkBgm.addEventListener('change', e => {
-          state.bgmEnabled = !!e.target.checked;
-          if (!state.bgmEnabled) stopBgm();
-          else if (state.timerRunning && !state.bgmMuted) startBgm();
-          syncBgmQuickMuteUI();
-          saveState();
-        });
-      }
-      if (bgmSel) {
-        bgmSel.addEventListener('change', e => {
-          state.bgmStyle = e.target.value;
-          saveState();
-          startBgm(state.bgmStyle, 3500);
-        });
-      }
-      const btnPrevBgm = document.getElementById('btn-preview-bgm');
-      if (btnPrevBgm) {
-        btnPrevBgm.addEventListener('click', () => startBgm(bgmSel ? bgmSel.value : state.bgmStyle, 4000));
-      }
-      const inpCustomBgm = document.getElementById('input-custom-bgm');
-      if (inpCustomBgm) {
-        inpCustomBgm.addEventListener('change', e => {
-          const file = e.target.files && e.target.files[0];
-          if (!file) return;
-          if (file.size > 4 * 1024 * 1024) {
-            showToast('File nhạc nền nên nhỏ hơn 4MB để trình duyệt lưu mượt.', 'warn');
-            e.target.value = '';
-            return;
-          }
-          const reader = new FileReader();
-          reader.onload = () => {
-            const id = 'cbgm_' + Date.now();
-            const cleanName = file.name.replace(/\.[^.]+$/, '').slice(0, 32);
-            state.customBgms.push({ id, name: cleanName, data: reader.result });
-            state.bgmStyle = id;
-            state.bgmEnabled = true;
-            if (chkBgm) chkBgm.checked = true;
-            rebuildBgmDropdown();
-            syncBgmQuickMuteUI();
-            saveState();
-            startBgm(id, 4000);
-            showToast(`Đã thêm nhạc nền "${cleanName}"!`, 'success');
-          };
-          reader.readAsDataURL(file);
-          e.target.value = '';
-        });
-      }
-      const chkBuzzer = document.getElementById('chk-buzzer-enabled');
-      if (chkBuzzer) {
-        chkBuzzer.checked = state.buzzerEnabled !== false;
-        chkBuzzer.addEventListener('change', () => {
-          state.buzzerEnabled = chkBuzzer.checked;
-          syncBgmQuickMuteUI();
-          saveState();
-        });
-      }
       const toggleAllSoundMute = () => {
         state.bgmMuted = !state.bgmMuted;
         if (state.bgmMuted) {
@@ -12877,8 +12660,6 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
       if (chkGvBgm) {
         chkGvBgm.addEventListener('change', (e) => {
           state.bgmEnabled = !!e.target.checked;
-          const bgmToggleMain = document.getElementById('chk-bgm-enabled');
-          if (bgmToggleMain) bgmToggleMain.checked = state.bgmEnabled;
           if (state.bgmEnabled) {
             if (state.bgmMuted) state.bgmMuted = false;
             if (state.timerRunning) startBgm();
@@ -13031,16 +12812,12 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
         state.buzzerEnabled = true;
         state.bgmMuted = false;
         state.bgmStyle = 'lyria_focus';
-        if (chkBuzzer) chkBuzzer.checked = true;
         if (chkAntiCheat) chkAntiCheat.checked = true;
         if (chkAutoTimer) chkAutoTimer.checked = true;
-        if (chkBgm) chkBgm.checked = true;
         stopTimer(true);
         applyTheme();
         syncAutoFitBtn();
         syncBgmQuickMuteUI();
-        if (typeof rebuildSoundDropdown === 'function') rebuildSoundDropdown();
-        rebuildBgmDropdown();
         saveState();
         renderTV();
         showToast('Đã khôi phục cài đặt giao diện & hẹn giờ về mặc định!', 'success');
@@ -13064,10 +12841,6 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
         });
       }
       document.getElementById('btn-close-pair').addEventListener('click', () => document.getElementById('modal-pair').classList.add('hidden'));
-      const btnOkPair = document.getElementById('btn-ok-pair');
-      if (btnOkPair) btnOkPair.addEventListener('click', () => document.getElementById('modal-pair').classList.add('hidden'));
-      const btnZoomQr = document.getElementById('btn-zoom-pair-qr');
-      if (btnZoomQr) btnZoomQr.addEventListener('click', openQRZoomModal);
       const qrBoxClick = document.getElementById('pair-qr-box');
       if (qrBoxClick) qrBoxClick.addEventListener('click', openQRZoomModal);
       const btnCloseQrZoom = document.getElementById('btn-close-qr-zoom');
@@ -13076,20 +12849,6 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
         btnCloseQrZoom.addEventListener('click', () => modalQrZoom.classList.add('hidden'));
         modalQrZoom.addEventListener('click', (e) => { if (e.target === modalQrZoom) modalQrZoom.classList.add('hidden'); });
       }
-      const btnPairGv = document.getElementById('btn-pair-tab-gv');
-      const btnPairHs = document.getElementById('btn-pair-tab-hs');
-      function setPairQrTab(mode) {
-        activePairQrMode = mode;
-        if (btnPairGv) btnPairGv.className = mode === 'gv'
-          ? 'py-1.5 px-2 rounded-lg text-xs font-bold bg-white text-indigo-700 shadow-xs transition'
-          : 'py-1.5 px-2 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition';
-        if (btnPairHs) btnPairHs.className = mode === 'hs'
-          ? 'py-1.5 px-2 rounded-lg text-xs font-bold bg-white text-emerald-700 shadow-xs transition'
-          : 'py-1.5 px-2 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition';
-        renderPairQR();
-      }
-      if (btnPairGv) btnPairGv.addEventListener('click', () => setPairQrTab('gv'));
-      if (btnPairHs) btnPairHs.addEventListener('click', () => setPairQrTab('hs'));
 
       document.getElementById('btn-copy-scan-url').addEventListener('click', () => {
         const url = getStudentJoinUrl();
@@ -13206,8 +12965,6 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
       }
 
       // Stats & Roster controls
-      const btnExportCsvEl = document.getElementById('btn-export-csv');
-      if (btnExportCsvEl) btnExportCsvEl.addEventListener('click', exportCSV);
       const btnExportXlsx = document.getElementById('btn-export-xlsx');
       if (btnExportXlsx) btnExportXlsx.addEventListener('click', exportExcelXLSX);
 
@@ -13419,12 +13176,6 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
         endWholeQuizSession({ clearHome: false });
         openAwardsCeremony();
       });
-      const btnReplayConfettiEl = document.getElementById('btn-replay-confetti');
-      if (btnReplayConfettiEl) {
-        btnReplayConfettiEl.addEventListener('click', () => {
-          openAwardsCeremony();
-        });
-      }
       const menuRank = document.getElementById('menu-sort-rank');
       const menuStt = document.getElementById('menu-sort-stt');
       function closeSortMenus() {
@@ -13965,8 +13716,6 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
         view.classList.remove('hidden');
         const roomBadge = document.getElementById('stu-room-badge');
         if (roomBadge) roomBadge.textContent = hwId;
-        const connEl = document.getElementById('stu-conn-status');
-        if (connEl) { connEl.textContent = '🏠 Bài tập về nhà'; connEl.className = 'text-xs font-bold text-amber-300'; }
         const leaveBtnHw = document.getElementById('btn-stu-leave');
         if (leaveBtnHw) leaveBtnHw.classList.add('hidden');
 
