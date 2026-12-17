@@ -548,7 +548,11 @@
         if (hasJoin || hasHw) {
           document.documentElement.classList.add('abs-student-mode');
         } else if (!hasScan && !hasRoom && !hasMode) {
-          document.documentElement.classList.add('abs-auth-pending');
+          var hasAuthHint = false;
+          try { hasAuthHint = localStorage.getItem('anbioscan_auth_hint') === '1'; } catch (e) {}
+          if (!hasAuthHint) {
+            document.documentElement.classList.add('abs-auth-pending');
+          }
         }
       } catch (e) {}
     })();
@@ -783,7 +787,7 @@
 
     <!-- Bottom-Center Footer: Year + Version + Legal Links -->
     <div id="login-bottom-footer" class="absolute bottom-3 sm:bottom-4 inset-x-4 z-20 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs font-semibold select-none" style="color:#1e293b !important;">
-      <span>© <span id="login-footer-year">2026</span> Anbioscan <span id="login-footer-version">v6.3</span></span>
+      <span>© <span id="login-footer-year">2026</span> Anbioscan <span id="login-footer-version">v6.5</span></span>
       <span aria-hidden="true" style="color:#64748b !important;">•</span>
       <a href="https://anbioscan.com/privacy.html" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 hover:opacity-75 transition" style="color:#0f172a !important;">Chính sách bảo mật</a>
       <span aria-hidden="true" style="color:#64748b !important;">•</span>
@@ -927,7 +931,7 @@
             </button>
           </div>
           <div class="px-3.5 py-2 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
-            <span class="font-bold text-slate-600">Anbioscan <span id="account-menu-version">v6.3</span></span>
+            <span class="font-bold text-slate-600">Anbioscan <span id="account-menu-version">v6.5</span></span>
             <span>© <span id="account-menu-year">2026</span></span>
           </div>
         </div>
@@ -1950,7 +1954,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
         <div class="grid grid-cols-2 gap-2">
           <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
             <div class="text-[11px] text-slate-500">Phiên bản</div>
-            <div id="about-app-version" class="font-extrabold text-emerald-700 text-sm">v6.3</div>
+            <div id="about-app-version" class="font-extrabold text-emerald-700 text-sm">v6.5</div>
           </div>
           <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
             <div class="text-[11px] text-slate-500">Năm phát hành</div>
@@ -2202,36 +2206,21 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
   </div>
 
   <!-- ==================== MODAL: TOP 3 AWARD CEREMONY STAGE ==================== -->
-  <div id="modal-awards" class="no-print hidden fixed inset-0 z-50 bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-900 text-white flex flex-col items-center justify-center p-4 sm:p-8 overflow-y-auto">
-    <div class="w-full max-w-5xl mx-auto flex flex-col items-center space-y-6 sm:space-y-8">
-      <!-- Top controls -->
-      <div class="w-full flex items-center justify-between gap-3">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-amber-200">
-          <span>ABS • Anbioscan</span>
-          <span>•</span>
-          <span id="awards-class-label">Lớp 11A5</span>
-        </div>
-        <div class="flex items-center gap-2">
-          <button id="btn-replay-confetti" type="button" class="px-3.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs sm:text-sm font-extrabold shadow-md transition">
-            🎉 Bắn pháo giấy
-          </button>
-          <button id="btn-close-awards" type="button" class="px-3.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs sm:text-sm font-bold transition">
-            ✕ Đóng
-          </button>
-        </div>
-      </div>
-
+  <div id="modal-awards" class="no-print hidden fixed inset-0 z-50 h-screen bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-900 text-white flex flex-col items-center justify-center p-4 sm:p-6 overflow-hidden">
+    <button id="btn-close-awards" type="button" title="Đóng" aria-label="Đóng" class="fixed top-4 right-4 sm:top-5 sm:right-5 z-20 w-10 h-10 rounded-full bg-white/10 hover:bg-white/25 border border-white/15 text-white text-lg font-bold flex items-center justify-center transition cursor-pointer">
+      ✕
+    </button>
+    <div class="w-full max-w-5xl mx-auto flex flex-col items-center space-y-4 sm:space-y-6">
       <!-- Ceremony Title -->
-      <div class="text-center space-y-2">
+      <div class="text-center space-y-1">
         <div class="text-amber-400 text-xs sm:text-sm font-extrabold uppercase tracking-[0.25em]">Vinh danh thành tích xuất sắc</div>
-        <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight bg-gradient-to-r from-amber-200 via-yellow-400 to-amber-200 bg-clip-text text-transparent">
+        <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-normal py-1 bg-gradient-to-r from-amber-200 via-yellow-400 to-amber-200 bg-clip-text text-transparent">
           BẢNG VÀNG TOP 3
         </h2>
-        <p id="awards-set-label" class="text-xs sm:text-base text-slate-300 font-medium"></p>
       </div>
 
       <!-- 3-Step Olympic Podium (2nd Left - 1st Center - 3rd Right) -->
-      <div id="awards-podium-stage" class="w-full grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 items-end pt-4"></div>
+      <div id="awards-podium-stage" class="w-full grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 items-end pt-2"></div>
 
       <!-- Empty fallback if no data -->
       <div id="awards-empty-msg" class="hidden text-center bg-white/10 border border-white/15 rounded-2xl p-6 max-w-md space-y-2">
@@ -3032,7 +3021,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
         if (saved.cheatLogs && typeof saved.cheatLogs === 'object') state.cheatLogs = saved.cheatLogs;
         if (saved.completedBuckets && typeof saved.completedBuckets === 'object') state.completedBuckets = saved.completedBuckets;
         if (saved.selectedClass && state.rosters[saved.selectedClass]) state.selectedClass = saved.selectedClass;
-        else state.selectedClass = Object.keys(state.rosters)[0] || '';
+        else state.selectedClass = '';
         let loadedSets = null;
         try {
           const rawSets = localStorage.getItem(SETS_STORAGE_KEY);
@@ -5674,8 +5663,10 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
       const clsTimes = state.responseTimes[bk] || {};
       const activeSet = tgt.setObj;
 
-      document.getElementById('awards-class-label').textContent = `Lớp ${cls}`;
-      document.getElementById('awards-set-label').textContent = activeSet ? activeSet.name : '';
+      const awClsEl = document.getElementById('awards-class-label');
+      if (awClsEl) awClsEl.textContent = `Lớp ${cls}`;
+      const awSetEl = document.getElementById('awards-set-label');
+      if (awSetEl) awSetEl.textContent = activeSet ? activeSet.name : '';
 
       // Aggregate scores & response times
       const stuMap = {};
@@ -6350,7 +6341,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
 
     /* ==================== APP VERSION & COPYRIGHT METADATA ==================== */
     const APP_START_YEAR = 2026;
-    const APP_VERSION = 'v6.3';
+    const APP_VERSION = 'v6.5';
     (function syncAppVersionAndYearUI() {
       const y = String(new Date().getFullYear());
       ['login-footer-year', 'about-app-year', 'about-copyright-years'].forEach(id => {
@@ -7037,7 +7028,11 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
         }
       };
 
-      showGateState(true, 'Đang kiểm tra phiên đăng nhập...');
+      let _hasAuthHint = false;
+      try { _hasAuthHint = localStorage.getItem('anbioscan_auth_hint') === '1'; } catch (e) {}
+      if (!_hasAuthHint) {
+        showGateState(true, 'Đang kiểm tra phiên đăng nhập...');
+      }
 
       if (typeof firebase === 'undefined' || !firebase.auth || !firebase.firestore) {
         showGateState(false, '', 'Không tải được dịch vụ đăng nhập Google. Vui lòng kiểm tra kết nối mạng và mở qua anbioscan.com.');
@@ -7108,6 +7103,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
           _userActiveVisibilityCheck = null;
         }
         if (!user) {
+          try { localStorage.removeItem('anbioscan_auth_hint'); } catch (e) {}
           currentAuthUser = null;
           updateAccountMenuUI(null);
           const dd = document.getElementById('account-menu-dropdown');
@@ -7172,6 +7168,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
         const switchedAccount = !!(prevUid && prevUid !== user.uid);
         try { localStorage.setItem(LAST_AUTH_UID_KEY, user.uid); } catch (e) {}
 
+        try { localStorage.setItem('anbioscan_auth_hint', '1'); } catch (e) {}
         currentAuthUser = user;
         updateAccountMenuUI(user);
         document.documentElement.classList.remove('abs-auth-pending');
@@ -7293,7 +7290,10 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
         btnLogout.addEventListener('click', async () => {
           if (!confirm('Bạn có muốn đăng xuất khỏi tài khoản Google hiện tại không?')) return;
           if (_userBlockUnsub) { _userBlockUnsub(); _userBlockUnsub = null; }
-          try { localStorage.setItem('anbioscan_fresh_login_clear', '1'); } catch (e) {}
+          try {
+            localStorage.setItem('anbioscan_fresh_login_clear', '1');
+            localStorage.removeItem('anbioscan_auth_hint');
+          } catch (e) {}
           _suppressDriveAutoSync = true;
           state.activeSetId = null;
           state.selectedClass = '';
@@ -10424,7 +10424,7 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
         }
 
         if (importedCount > 0 && lastClassName) {
-          state.selectedClass = lastClassName;
+          state.editingRosterClass = lastClassName;
           document.getElementById('input-new-class').value = '';
           saveState();
           populateSelectors();
@@ -13411,9 +13411,12 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
         endWholeQuizSession({ clearHome: false });
         openAwardsCeremony();
       });
-      document.getElementById('btn-replay-confetti').addEventListener('click', () => {
-        openAwardsCeremony();
-      });
+      const btnReplayConfettiEl = document.getElementById('btn-replay-confetti');
+      if (btnReplayConfettiEl) {
+        btnReplayConfettiEl.addEventListener('click', () => {
+          openAwardsCeremony();
+        });
+      }
       const menuRank = document.getElementById('menu-sort-rank');
       const menuStt = document.getElementById('menu-sort-stt');
       function closeSortMenus() {
