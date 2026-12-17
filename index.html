@@ -787,7 +787,7 @@
 
     <!-- Bottom-Center Footer: Year + Version + Legal Links -->
     <div id="login-bottom-footer" class="absolute bottom-3 sm:bottom-4 inset-x-4 z-20 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs font-semibold select-none" style="color:#1e293b !important;">
-      <span>© <span id="login-footer-year">2026</span> Anbioscan <span id="login-footer-version">v6.14</span></span>
+      <span>© <span id="login-footer-year">2026</span> Anbioscan <span id="login-footer-version">v7.0</span></span>
       <span aria-hidden="true" style="color:#64748b !important;">•</span>
       <a href="https://anbioscan.com/privacy.html" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 hover:opacity-75 transition" style="color:#0f172a !important;">Chính sách bảo mật</a>
       <span aria-hidden="true" style="color:#64748b !important;">•</span>
@@ -928,7 +928,7 @@
           </div>
           <div class="px-3.5 py-2 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
             <div class="inline-flex items-center gap-1.5">
-              <span class="font-bold text-slate-600">Anbioscan <span id="account-menu-version">v6.14</span></span>
+              <span class="font-bold text-slate-600">Anbioscan <span id="account-menu-version">v7.0</span></span>
               <button id="btn-account-about" type="button" class="inline-flex items-center justify-center w-5 h-5 rounded-full text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 transition cursor-pointer" title="Về Anbioscan" aria-label="Về Anbioscan">
                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
               </button>
@@ -1893,7 +1893,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
               </div>
 
               <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-                <div id="parse-status" class="text-xs font-semibold text-slate-500">Dán câu hỏi vào ô trên để hệ thống tự nhận diện.</div>
+                <div id="parse-status" class="text-xs font-bold text-emerald-700">Dán câu hỏi vào ô trên để hệ thống tự nhận diện.</div>
                 <button id="btn-save-set" type="button" class="shrink-0 px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition cursor-pointer flex items-center justify-center gap-1.5">
                   <span>💾</span><span id="btn-save-set-label">Lưu đề</span>
                 </button>
@@ -1986,7 +1986,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
         <div class="grid grid-cols-2 gap-2">
           <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
             <div class="text-[11px] text-slate-500">Phiên bản</div>
-            <div id="about-app-version" class="font-extrabold text-emerald-700 text-sm">v6.14</div>
+            <div id="about-app-version" class="font-extrabold text-emerald-700 text-sm">v7.0</div>
           </div>
           <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
             <div class="text-[11px] text-slate-500">Năm phát hành</div>
@@ -5037,25 +5037,42 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
 
     /* ==================== STATS & ROSTERS VIEW ==================== */
     function getStatsTarget() {
-      let setId = state.statsSetId || state.activeSetId || (state.lastCompletedSession && state.lastCompletedSession.setId) || null;
-      let cls = state.statsClass || state.selectedClass || (state.lastCompletedSession && state.lastCompletedSession.className) || '';
       const sets = state.questionSets || [];
-      if (setId && !sets.some(s => s.id === setId)) setId = null;
-      // Fallback: pick any bucket that has recorded responses
-      if (!setId || !cls) {
-        const respKeys = Object.keys(state.responses || {}).filter(k => {
-          const obj = state.responses[k];
-          return obj && Object.values(obj).some(qMap => qMap && Object.keys(qMap).length > 0);
-        });
-        if (respKeys.length) {
-          const lastKey = respKeys[respKeys.length - 1];
-          if (lastKey.includes('::')) {
-            const parts = lastKey.split('::');
-            if (!setId && sets.some(s => s.id === parts[0])) setId = parts[0];
-            if (!cls) cls = parts.slice(1).join('::');
-          } else {
-            if (!setId && sets.some(s => s.id === BUILTIN_SET_ID)) setId = BUILTIN_SET_ID;
-            if (!cls) cls = lastKey;
+      const hasBucketData = (sId, cName) => {
+        if (!sId || !cName) return false;
+        const k = sId === BUILTIN_SET_ID ? cName : `${sId}::${cName}`;
+        const obj = (state.responses || {})[k];
+        return !!(obj && Object.values(obj).some(qMap => qMap && Object.keys(qMap).length > 0));
+      };
+
+      // Respect explicit user selection in Stats dropdowns first
+      let setId = (state.statsSetId && sets.some(s => s.id === state.statsSetId)) ? state.statsSetId : null;
+      let cls = state.statsClass || '';
+
+      // Only auto-pick active/last session when it actually has recorded test responses
+      if (!setId && !cls) {
+        if (state.activeSetId && state.selectedClass && sets.some(s => s.id === state.activeSetId) && hasBucketData(state.activeSetId, state.selectedClass)) {
+          setId = state.activeSetId;
+          cls = state.selectedClass;
+        } else if (state.lastCompletedSession && state.lastCompletedSession.setId && state.lastCompletedSession.className && sets.some(s => s.id === state.lastCompletedSession.setId) && hasBucketData(state.lastCompletedSession.setId, state.lastCompletedSession.className)) {
+          setId = state.lastCompletedSession.setId;
+          cls = state.lastCompletedSession.className;
+        } else {
+          // Fallback: pick the most recent bucket that actually has recorded responses
+          const respKeys = Object.keys(state.responses || {}).filter(k => {
+            const obj = state.responses[k];
+            return obj && Object.values(obj).some(qMap => qMap && Object.keys(qMap).length > 0);
+          });
+          if (respKeys.length) {
+            const lastKey = respKeys[respKeys.length - 1];
+            if (lastKey.includes('::')) {
+              const parts = lastKey.split('::');
+              if (sets.some(s => s.id === parts[0])) setId = parts[0];
+              cls = parts.slice(1).join('::');
+            } else {
+              if (sets.some(s => s.id === BUILTIN_SET_ID)) setId = BUILTIN_SET_ID;
+              cls = lastKey;
+            }
           }
         }
       }
@@ -5153,7 +5170,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
 
       const hardBox = document.getElementById('hardest-qs-list');
       if (qStats.length === 0) {
-        hardBox.textContent = 'Chưa có dữ liệu trả lời cho lớp này.';
+        hardBox.textContent = cls ? `Chưa có dữ liệu trả lời cho lớp ${cls}.` : 'Chưa có dữ liệu trả lời.';
       } else {
         qStats.sort((a, b) => a.rate - b.rate);
         const top3 = qStats.slice(0, 3);
@@ -6304,7 +6321,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
 
     /* ==================== APP VERSION & COPYRIGHT METADATA ==================== */
     const APP_START_YEAR = 2026;
-    const APP_VERSION = 'v6.14';
+    const APP_VERSION = 'v7.0';
     (function syncAppVersionAndYearUI() {
       const y = String(new Date().getFullYear());
       ['login-footer-year', 'about-app-year', 'about-copyright-years'].forEach(id => {
@@ -12162,7 +12179,8 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
         document.getElementById('input-set-name').value = '';
         document.getElementById('textarea-word-paste').value = '';
         document.getElementById('parse-preview-box').classList.add('hidden');
-        document.getElementById('parse-status').textContent = 'Dán câu hỏi vào ô trên để hệ thống tự nhận diện.';
+        const pst = document.getElementById('parse-status');
+        if (pst) { pst.textContent = 'Dán câu hỏi vào ô trên để hệ thống tự nhận diện.'; pst.className = 'text-xs font-bold text-emerald-700'; }
         switchSetsEditorSubtab('paste');
         switchCreateSourceTab('file');
         renderSetsManager();
@@ -12186,6 +12204,10 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
           _pasteParseTimer = setTimeout(() => {
             const raw = pasteAreaEl.value.trim();
             if (!raw) {
+              const pst = document.getElementById('parse-status');
+              if (pst) { pst.textContent = 'Dán câu hỏi vào ô trên để hệ thống tự nhận diện.'; pst.className = 'text-xs font-bold text-emerald-700'; }
+              const pv = document.getElementById('parse-preview-box');
+              if (pv) pv.classList.add('hidden');
               if (saveSetLabelEl) saveSetLabelEl.textContent = 'Lưu đề';
               if (saveSetBtnEl) saveSetBtnEl.classList.remove('ring-2', 'ring-amber-300', 'animate-pulse');
               return;
