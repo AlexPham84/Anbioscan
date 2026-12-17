@@ -878,7 +878,7 @@
             </button>
           </div>
           <div class="px-3.5 py-2 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
-            <span class="font-bold text-slate-600">Anbioscan <span id="account-menu-version">v5.6</span></span>
+            <span class="font-bold text-slate-600">Anbioscan <span id="account-menu-version">v5.7</span></span>
             <span>© <span id="account-menu-year">2026</span></span>
           </div>
         </div>
@@ -1221,10 +1221,36 @@
                   <div id="popover-cheat-list" class="space-y-1.5 max-h-72 overflow-y-auto"></div>
                 </div>
               </div>
-              <button id="btn-bgm-quick-mute" type="button" class="inline-flex items-center justify-center px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 border border-slate-200 text-sm transition shadow-xs" title="Bật / Tắt toàn bộ âm thanh (nhạc nền &amp; âm báo)">
-                <svg id="icon-bgm-on" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
-                <svg id="icon-bgm-off" class="w-4 h-4 hidden text-rose-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
-              </button>
+              <div id="gv-sound-menu-wrap" class="relative inline-flex">
+                <button id="btn-bgm-quick-mute" type="button" class="inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 border border-slate-200 text-sm transition shadow-xs cursor-pointer" title="Tùy chọn âm thanh (nhạc nền &amp; âm báo HS)" aria-haspopup="true" aria-expanded="false">
+                  <svg id="icon-bgm-on" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                  <svg id="icon-bgm-off" class="w-4 h-4 hidden text-rose-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+                  <span class="text-[10px] opacity-75">▾</span>
+                </button>
+                <div id="gv-sound-dropdown" class="hidden absolute right-0 top-full mt-2 w-60 bg-white rounded-2xl border border-slate-200 shadow-2xl p-3 z-50 space-y-2.5 text-left">
+                  <label class="flex items-center justify-between gap-2 cursor-pointer select-none">
+                    <span class="text-xs font-bold text-slate-700">🔊 Tất cả âm thanh</span>
+                    <span class="relative inline-flex items-center shrink-0">
+                      <input id="chk-gv-sound-all" type="checkbox" checked class="sr-only peer" />
+                      <div class="w-9 h-5 bg-slate-300 peer-checked:bg-emerald-500 rounded-full transition-colors after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:w-4 after:h-4 after:bg-white after:rounded-full after:shadow-xs after:transition-transform peer-checked:after:translate-x-4"></div>
+                    </span>
+                  </label>
+                  <label class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100 cursor-pointer select-none">
+                    <span class="text-xs font-semibold text-slate-700">🔔 Âm báo HS chọn đáp án</span>
+                    <span class="relative inline-flex items-center shrink-0">
+                      <input id="chk-gv-sound-sfx" type="checkbox" checked class="sr-only peer" />
+                      <div class="w-9 h-5 bg-slate-300 peer-checked:bg-emerald-500 rounded-full transition-colors after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:w-4 after:h-4 after:bg-white after:rounded-full after:shadow-xs after:transition-transform peer-checked:after:translate-x-4"></div>
+                    </span>
+                  </label>
+                  <label class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100 cursor-pointer select-none">
+                    <span class="text-xs font-semibold text-slate-700">🎵 Nhạc nền</span>
+                    <span class="relative inline-flex items-center shrink-0">
+                      <input id="chk-gv-sound-bgm" type="checkbox" checked class="sr-only peer" />
+                      <div class="w-9 h-5 bg-slate-300 peer-checked:bg-indigo-500 rounded-full transition-colors after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:w-4 after:h-4 after:bg-white after:rounded-full after:shadow-xs after:transition-transform peer-checked:after:translate-x-4"></div>
+                    </span>
+                  </label>
+                </div>
+              </div>
               <button id="btn-pause-q" type="button" class="inline-flex items-center justify-center px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-amber-100 text-slate-600 hover:text-amber-900 border border-slate-200 text-sm transition shadow-xs" title="Tạm dừng câu hỏi (tạm khóa điện thoại HS)">
                 <svg id="icon-pause-q" class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
                 <svg id="icon-resume-q" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
@@ -1842,7 +1868,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
         <div class="grid grid-cols-2 gap-2">
           <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
             <div class="text-[11px] text-slate-500">Phiên bản</div>
-            <div id="about-app-version" class="font-extrabold text-emerald-700 text-sm">v5.6</div>
+            <div id="about-app-version" class="font-extrabold text-emerald-700 text-sm">v5.7</div>
           </div>
           <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
             <div class="text-[11px] text-slate-500">Năm phát hành</div>
@@ -3639,7 +3665,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
     function syncBgmQuickMuteUI() {
       const onIcon = document.getElementById('icon-bgm-on');
       const offIcon = document.getElementById('icon-bgm-off');
-      const muted = !state.bgmEnabled || state.bgmMuted;
+      const muted = state.bgmMuted || (state.bgmEnabled === false && state.gvAnswerSfxEnabled === false);
       if (onIcon) onIcon.classList.toggle('hidden', muted);
       if (offIcon) offIcon.classList.toggle('hidden', !muted);
     }
@@ -3776,6 +3802,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
       }
       const resp = getQResponses(q.id);
       const times = getQResponseTimes(q.id);
+      const hadPrevAns = resp[stt] !== undefined && String(resp[stt]).trim() !== '';
       const isNew = resp[stt] !== cleanAns;
       if (cleanAns) {
         resp[stt] = cleanAns;
@@ -3788,7 +3815,10 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
         delete times[stt];
       }
       scheduleSaveState(450);
-      if (isNew && fromRemote) playBeep(920, 0.06);
+      const allowAnsSfx = state.quizPaceMode === 'student'
+        ? (state.spSfxEnabled !== false)
+        : (state.gvAnswerSfxEnabled !== false);
+      if (!hadPrevAns && cleanAns && fromRemote && allowAnsSfx) playBeep(920, 0.06);
       if (curQ && String(q.id) === String(curQ.id)) {
         updateLiveVotesUI();
       }
@@ -6241,7 +6271,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
 
     /* ==================== APP VERSION & COPYRIGHT METADATA ==================== */
     const APP_START_YEAR = 2026;
-    const APP_VERSION = 'v5.6';
+    const APP_VERSION = 'v5.7';
     /* ==================== TEACHER LOGIN GATE (SHA-256) ==================== */
     /* ==================== FIREBASE GOOGLE AUTH + ADMIN BLACKLIST + GOOGLE DRIVE SYNC ==================== */
     const FIREBASE_CONFIG = {
@@ -7474,21 +7504,27 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
 
     function compressDataUrlForStudent(dataUrl, maxW = 720, quality = 0.68) {
       return new Promise(resolve => {
-        if (!dataUrl || typeof dataUrl !== 'string' || dataUrl.length < 28000) { resolve(dataUrl); return; }
+        if (!dataUrl || typeof dataUrl !== 'string' || dataUrl.length < 24000) { resolve(dataUrl); return; }
         const img = new Image();
         img.onload = () => {
           try {
-            const scale = img.naturalWidth > maxW ? (maxW / img.naturalWidth) : 1;
-            const w = Math.max(1, Math.round(img.naturalWidth * scale));
-            const h = Math.max(1, Math.round(img.naturalHeight * scale));
-            const c = document.createElement('canvas');
-            c.width = w; c.height = h;
-            const cx = c.getContext('2d');
-            cx.fillStyle = '#ffffff';
-            cx.fillRect(0, 0, w, h);
-            cx.drawImage(img, 0, 0, w, h);
-            const out = c.toDataURL('image/jpeg', quality);
-            resolve(out.length < dataUrl.length ? out : dataUrl);
+            const steps = [[maxW, quality], [560, 0.52], [440, 0.45], [360, 0.40]];
+            let best = dataUrl;
+            for (const [mw, q] of steps) {
+              const scale = img.naturalWidth > mw ? (mw / img.naturalWidth) : 1;
+              const w = Math.max(1, Math.round(img.naturalWidth * scale));
+              const h = Math.max(1, Math.round(img.naturalHeight * scale));
+              const c = document.createElement('canvas');
+              c.width = w; c.height = h;
+              const cx = c.getContext('2d');
+              cx.fillStyle = '#ffffff';
+              cx.fillRect(0, 0, w, h);
+              cx.drawImage(img, 0, 0, w, h);
+              const out = c.toDataURL('image/jpeg', q);
+              if (out.length < best.length) best = out;
+              if (best.length <= 36000) break;
+            }
+            resolve(best);
           } catch (e) { resolve(dataUrl); }
         };
         img.onerror = () => resolve(dataUrl);
@@ -7856,8 +7892,58 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
         if (state.quizStarted && state.quizPaceMode === 'student') scheduleRepublishExamPack(500);
       } else if (msg.type === 'request_exam_pack') {
         if (state.quizStarted && state.quizPaceMode === 'student') {
+          const reqStt = parseInt(msg.stt, 10);
+          if (reqStt && state.selfPacedSubmitted && state.selfPacedSubmitted[reqStt]) {
+            sendAlreadySubmittedAck(reqStt, String(msg.name || '').trim());
+          }
           scheduleBroadcastTVState(true, 200);
           scheduleRepublishExamPack(350);
+        }
+      } else if (msg.type === 'request_exam_img') {
+        if (state.quizStarted && state.quizPaceMode === 'student' && msg.qId !== undefined) {
+          const allQs = getFilteredQuestions();
+          const targetQObj = allQs.find(x => String(x.id) === String(msg.qId));
+          if (targetQObj && targetQObj.images && targetQObj.images.length) {
+            const cacheKey = `${state.activeSetId || 'def'}__${targetQObj.id}`;
+            const sendResp = (imgs) => {
+              if (!state.tvClient || !state.tvConnected || !state.roomCode) return;
+              try {
+                state.tvClient.publish(`${TOPIC_PREFIX}${state.roomCode}/exam_img/${targetQObj.id}`, JSON.stringify({
+                  qId: targetQObj.id, images: imgs
+                }), { qos: 1, retain: true });
+                state.tvClient.publish(`${TOPIC_PREFIX}${state.roomCode}/to_phone`, JSON.stringify({
+                  type: 'exam_img_resp', qId: targetQObj.id, images: imgs, ts: Date.now()
+                }), { qos: 1 });
+              } catch (e) {}
+            };
+            if (_compressedImgCache.has(cacheKey)) {
+              sendResp(_compressedImgCache.get(cacheKey));
+            } else {
+              Promise.all(targetQObj.images.slice(0, 2).map(s => compressDataUrlForStudent(s))).then(compressed => {
+                _compressedImgCache.set(cacheKey, compressed);
+                sendResp(compressed);
+              });
+            }
+          }
+        }
+      } else if (msg.type === 'sp_retake_request') {
+        if (state.quizStarted && state.quizPaceMode === 'student') {
+          let rStt = parseInt(msg.stt, 10) || 0;
+          const rName = String(msg.name || '').trim();
+          const roster = state.rosters[state.selectedClass] || [];
+          if (!rStt && rName) {
+            const found = roster.find(s => s.name.trim().toLowerCase() === rName.toLowerCase());
+            if (found) rStt = found.stt;
+          }
+          if (rStt) {
+            if (!state.spRetakeRequests) state.spRetakeRequests = {};
+            const stuObj = roster.find(s => s.stt === rStt);
+            const dispName = (stuObj && stuObj.name) || rName || `HS #${rStt}`;
+            state.spRetakeRequests[rStt] = { stt: rStt, name: dispName, ts: Date.now() };
+            playBeep(740, 0.08);
+            showToast(`🙋 ${dispName} xin phép làm lại bài!`, 'warning');
+            if (typeof renderSelfPacedBoard === 'function') renderSelfPacedBoard();
+          }
         }
       } else if (msg.type === 'student_join') {
         if (state.quizStarted && state.quizPaceMode === 'student') scheduleRepublishExamPack(450);
@@ -7935,6 +8021,9 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
         if (!state.quizStarted && typeof renderLobbyRosterGrid === 'function') renderLobbyRosterGrid();
         if (addedNew && state.quizStarted) updateLiveVotesUI();
         scheduleBroadcastTVState(true, 450);
+        if (state.quizStarted && state.quizPaceMode === 'student' && stt && state.selfPacedSubmitted && state.selfPacedSubmitted[stt]) {
+          setTimeout(() => sendAlreadySubmittedAck(stt, sName), 300);
+        }
         if (!msg.rejoin) showToast(`🎮 ${sName || ('HS #' + stt)} đã vào phòng thi!`, 'info');
       } else if (msg.type === 'student_leave') {
         let lStt = parseInt(msg.stt, 10) || 0;
@@ -7999,6 +8088,10 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
         if (state.quizPaceMode !== 'student') {
           if (curQ && targetQ !== null && String(targetQ) !== String(curQ.id)) return;
         } else {
+          if (state.selfPacedSubmitted && state.selfPacedSubmitted[stt]) {
+            sendAlreadySubmittedAck(stt, String(msg.name || '').trim());
+            return;
+          }
           const allQs = getFilteredQuestions();
           if (targetQ === null || !allQs.some(x => String(x.id) === String(targetQ))) return;
         }
@@ -11010,16 +11103,21 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
       } catch (e) {}
 
       if (!includeImages) return;
+      let imgIdx = 0;
       list.forEach(q => {
         if (!q.images || !q.images.length) return;
+        const delayMs = imgIdx * 180;
+        imgIdx++;
         const cacheKey = `${state.activeSetId || 'def'}__${q.id}`;
         const sendImgs = (imgs) => {
-          if (!state.tvClient || !state.tvConnected || !state.roomCode || !state.quizStarted) return;
-          try {
-            state.tvClient.publish(`${TOPIC_PREFIX}${state.roomCode}/exam_img/${q.id}`, JSON.stringify({
-              qId: q.id, images: imgs
-            }), { qos: 1, retain: true });
-          } catch (e) {}
+          setTimeout(() => {
+            if (!state.tvClient || !state.tvConnected || !state.roomCode || !state.quizStarted) return;
+            try {
+              state.tvClient.publish(`${TOPIC_PREFIX}${state.roomCode}/exam_img/${q.id}`, JSON.stringify({
+                qId: q.id, images: imgs
+              }), { qos: 1, retain: true });
+            } catch (e) {}
+          }, delayMs);
         };
         if (_compressedImgCache.has(cacheKey)) {
           sendImgs(_compressedImgCache.get(cacheKey));
@@ -11127,9 +11225,12 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
           badgeHtml = '<span class="px-2 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-extrabold animate-pulse">⚠️ Bất thường</span>';
           barColor = 'bg-rose-500';
         } else if (status === 'submitted') {
-          cardBorder = 'sp-card-submitted';
+          const retakeReq = state.spRetakeRequests && state.spRetakeRequests[stu.stt];
+          cardBorder = retakeReq ? 'sp-card-submitted ring-2 ring-amber-400' : 'sp-card-submitted';
           const scStr = Number(sub.score || 0).toFixed(2).replace(/\.00$/, '');
-          badgeHtml = `<span class="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-extrabold shadow-xs">✅ Đã nộp • ${scStr}đ</span>`;
+          badgeHtml = retakeReq
+            ? `<div class="flex flex-col items-end gap-1"><span class="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-extrabold shadow-xs">✅ Đã nộp • ${scStr}đ</span><span class="px-2 py-0.5 rounded-full bg-amber-500 text-white text-[10px] font-extrabold animate-pulse">🙋 Xin làm lại</span></div>`
+            : `<span class="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-extrabold shadow-xs">✅ Đã nộp • ${scStr}đ</span>`;
           barColor = 'bg-emerald-500';
         } else if (status === 'doing') {
           cardBorder = 'border-sky-200 bg-white';
@@ -11158,6 +11259,7 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
             </div>
             ${cheatObj ? `<div class="pt-1 flex items-center gap-1.5"><button type="button" data-sp-unlock-key="${escapeHtml(cheatObj.key)}" class="btn-sp-unlock-one flex-1 py-1.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-xs transition">🔓 Cho tiếp tục làm bài</button><button type="button" data-sp-collect-stt="${stu.stt}" data-sp-collect-name="${escapeHtml(stu.name)}" class="btn-sp-collect-one shrink-0 w-8 h-8 inline-flex items-center justify-center rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-extrabold shadow-xs transition cursor-pointer" title="Thu bài ngay học sinh này" aria-label="Thu bài ngay học sinh này">📥</button></div>` : ''}
             ${(!cheatObj && status === 'doing') ? `<div class="pt-0.5 flex items-center justify-end"><button type="button" data-sp-collect-stt="${stu.stt}" data-sp-collect-name="${escapeHtml(stu.name)}" class="btn-sp-collect-one w-7 h-7 inline-flex items-center justify-center rounded-lg bg-rose-600/90 hover:bg-rose-600 text-white text-xs font-extrabold transition cursor-pointer" title="Thu bài ngay học sinh này" aria-label="Thu bài ngay học sinh này">📥</button></div>` : ''}
+            ${(!cheatObj && status === 'submitted') ? ((state.spRetakeRequests && state.spRetakeRequests[stu.stt]) ? `<div class="pt-1 flex items-center gap-1.5"><button type="button" data-sp-retake-stt="${stu.stt}" data-sp-retake-name="${escapeHtml(stu.name)}" class="btn-sp-approve-retake flex-1 py-1.5 px-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-extrabold shadow-xs transition cursor-pointer">🔄 Duyệt làm lại</button></div>` : `<div class="pt-0.5 flex items-center justify-end"><button type="button" data-sp-retake-stt="${stu.stt}" data-sp-retake-name="${escapeHtml(stu.name)}" class="btn-sp-approve-retake w-7 h-7 inline-flex items-center justify-center rounded-lg bg-slate-200 hover:bg-amber-500 text-slate-600 hover:text-white text-xs font-extrabold transition cursor-pointer" title="Cho phép học sinh này làm lại bài" aria-label="Cho phép học sinh này làm lại bài">🔄</button></div>`) : ''}
           </div>`;
       }).join('');
       grid.querySelectorAll('.btn-sp-unlock-one').forEach(btn => {
@@ -11183,6 +11285,69 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
           if (sStt) forceSubmitOneStudent(sStt, sNm);
         });
       });
+      grid.querySelectorAll('.btn-sp-approve-retake').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const sStt = parseInt(btn.getAttribute('data-sp-retake-stt'), 10);
+          const sNm = btn.getAttribute('data-sp-retake-name') || '';
+          if (sStt) approveStudentRetake(sStt, sNm);
+        });
+      });
+    }
+
+    function sendAlreadySubmittedAck(stt, sName = '') {
+      if (!stt || !state.selfPacedSubmitted || !state.selfPacedSubmitted[stt]) return;
+      if (!state.tvClient || !state.tvConnected || !state.roomCode) return;
+      const sub = state.selfPacedSubmitted[stt];
+      try {
+        state.tvClient.publish(`${TOPIC_PREFIX}${state.roomCode}/to_phone`, JSON.stringify({
+          type: 'submit_ack',
+          alreadySubmitted: true,
+          stt: Number(stt),
+          name: sName || '',
+          score: sub.score || 0,
+          correct: sub.correct || 0,
+          totalQ: sub.totalQ || getFilteredQuestions().length,
+          elapsedMs: sub.elapsedMs || 0,
+          ts: Date.now()
+        }), { qos: 1 });
+      } catch (e) {}
+    }
+
+    function approveStudentRetake(stt, stuName = '') {
+      const displayName = stuName || `HS #${stt}`;
+      if (!confirm(`Phê duyệt cho ${displayName} làm lại bài?\n\nCác đáp án cũ của học sinh này trong lượt hiện tại sẽ được xóa để làm mới từ đầu.`)) return;
+      if (state.selfPacedSubmitted) delete state.selfPacedSubmitted[stt];
+      if (state.spRetakeRequests) delete state.spRetakeRequests[stt];
+      const bk = getRespBucketKey();
+      const allQs = getFilteredQuestions();
+      if (state.responses && state.responses[bk]) {
+        allQs.forEach(q => {
+          if (state.responses[bk][q.id]) delete state.responses[bk][q.id][stt];
+        });
+      }
+      if (state.responseTimes && state.responseTimes[bk]) {
+        allQs.forEach(q => {
+          if (state.responseTimes[bk][q.id]) delete state.responseTimes[bk][q.id][stt];
+        });
+      }
+      if (state.spTotalTimes && state.spTotalTimes[bk]) {
+        delete state.spTotalTimes[bk][stt];
+      }
+      if (state.tvClient && state.tvConnected && state.roomCode) {
+        try {
+          state.tvClient.publish(`${TOPIC_PREFIX}${state.roomCode}/to_phone`, JSON.stringify({
+            type: 'sp_retake_approved',
+            stt: Number(stt),
+            name: displayName,
+            ts: Date.now()
+          }), { qos: 1 });
+        } catch (e) {}
+      }
+      saveState();
+      if (typeof renderSelfPacedBoard === 'function') renderSelfPacedBoard();
+      if (typeof renderStats === 'function') renderStats();
+      showToast(`🔄 Đã phê duyệt cho ${displayName} làm lại bài!`, 'success');
     }
 
     function forceSubmitOneStudent(stt, stuName = '') {
@@ -11908,6 +12073,7 @@ d) Hô hấp hiếu khí không cần khí O₂.`;
           state.selfPacedMinutes = Math.max(1, Math.min(180, parseInt(minsInp ? minsInp.value : 15, 10) || 15));
           state.selfPacedShuffle = shufChk ? !!shufChk.checked : true;
           state.selfPacedSubmitted = {};
+          state.spRetakeRequests = {};
           state.selfPacedStartTs = Date.now();
           state.selfPacedEndTs = state.selfPacedStartTs + state.selfPacedMinutes * 60 * 1000;
           setScanLocked(false, '');
@@ -12437,7 +12603,73 @@ d) Hô hấp hiếu khí không cần khí O₂.`;
         saveState();
       };
       const btnQuickMute = document.getElementById('btn-bgm-quick-mute');
-      if (btnQuickMute) btnQuickMute.addEventListener('click', toggleAllSoundMute);
+      const gvSoundDropdown = document.getElementById('gv-sound-dropdown');
+      const chkGvAll = document.getElementById('chk-gv-sound-all');
+      const chkGvSfx = document.getElementById('chk-gv-sound-sfx');
+      const chkGvBgm = document.getElementById('chk-gv-sound-bgm');
+      const syncGvSoundDropdownUI = () => {
+        if (typeof state.gvAnswerSfxEnabled !== 'boolean') state.gvAnswerSfxEnabled = true;
+        const allOn = !state.bgmMuted && state.soundEnabled !== false;
+        if (chkGvAll) chkGvAll.checked = allOn;
+        if (chkGvSfx) chkGvSfx.checked = allOn && state.gvAnswerSfxEnabled;
+        if (chkGvBgm) chkGvBgm.checked = allOn && state.bgmEnabled !== false;
+        syncBgmQuickMuteUI();
+      };
+      syncGvSoundDropdownUI();
+      if (btnQuickMute && gvSoundDropdown) {
+        btnQuickMute.addEventListener('click', (e) => {
+          e.stopPropagation();
+          syncGvSoundDropdownUI();
+          const willOpen = gvSoundDropdown.classList.contains('hidden');
+          gvSoundDropdown.classList.toggle('hidden', !willOpen);
+          btnQuickMute.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        });
+        gvSoundDropdown.addEventListener('click', (e) => e.stopPropagation());
+        document.addEventListener('click', () => {
+          if (!gvSoundDropdown.classList.contains('hidden')) {
+            gvSoundDropdown.classList.add('hidden');
+            btnQuickMute.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+      if (chkGvAll) {
+        chkGvAll.addEventListener('change', (e) => {
+          state.bgmMuted = !e.target.checked;
+          if (state.bgmMuted) {
+            stopBgm();
+          } else if (state.timerRunning && state.bgmEnabled !== false) {
+            startBgm();
+          }
+          syncGvSoundDropdownUI();
+          if (typeof syncSpSoundDropdownUI === 'function') syncSpSoundDropdownUI();
+          saveState();
+        });
+      }
+      if (chkGvSfx) {
+        chkGvSfx.addEventListener('change', (e) => {
+          state.gvAnswerSfxEnabled = !!e.target.checked;
+          if (state.gvAnswerSfxEnabled && state.bgmMuted) state.bgmMuted = false;
+          syncGvSoundDropdownUI();
+          if (typeof syncSpSoundDropdownUI === 'function') syncSpSoundDropdownUI();
+          saveState();
+        });
+      }
+      if (chkGvBgm) {
+        chkGvBgm.addEventListener('change', (e) => {
+          state.bgmEnabled = !!e.target.checked;
+          const bgmToggleMain = document.getElementById('chk-bgm-enabled');
+          if (bgmToggleMain) bgmToggleMain.checked = state.bgmEnabled;
+          if (state.bgmEnabled) {
+            if (state.bgmMuted) state.bgmMuted = false;
+            if (state.timerRunning) startBgm();
+          } else {
+            stopBgm();
+          }
+          syncGvSoundDropdownUI();
+          if (typeof syncSpSoundDropdownUI === 'function') syncSpSoundDropdownUI();
+          saveState();
+        });
+      }
       const btnSpMute = document.getElementById('btn-sp-bgm-mute');
       const spSoundDropdown = document.getElementById('sp-sound-dropdown');
       const chkSpAll = document.getElementById('chk-sp-sound-all');
@@ -14445,28 +14677,43 @@ d) Hô hấp hiếu khí không cần khí O₂.`;
           if (saveBtn) saveBtn.classList.add('hidden');
           const revWrap = document.getElementById('stu-review-wrap');
           if (revWrap) revWrap.classList.add('hidden');
-          const retakeAllowed = !!(stuState.lastTvState && stuState.lastTvState.allowRetake);
-          let retakeBtn = document.getElementById('btn-stu-retake');
-          if (!retakeBtn && waitBan && waitBan.parentElement) {
-            retakeBtn = document.createElement('button');
-            retakeBtn.id = 'btn-stu-retake';
-            retakeBtn.type = 'button';
-            retakeBtn.className = 'hidden w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-extrabold shadow-sm transition';
-            retakeBtn.textContent = '🔁 Làm lại bài này';
-            retakeBtn.addEventListener('click', () => {
-              if (!confirm('Bắt đầu lượt làm bài mới? Kết quả lượt mới sẽ cập nhật thay thế lượt trước.')) return;
-              stuState.myAnswers = {};
-              stuState.ackedQIds = {};
-              stuState.spSubmitted = false;
-              stuState.spEarlyResult = null;
-              stuState.spCurrentIdx = 0;
-              stuState.spStartedAt = Date.now();
-              saveStuSession();
-              renderStudentSelfPaced();
+          let reqRetakeBtn = document.getElementById('btn-stu-req-retake');
+          if (!reqRetakeBtn && waitBan && waitBan.parentElement) {
+            reqRetakeBtn = document.createElement('button');
+            reqRetakeBtn.id = 'btn-stu-req-retake';
+            reqRetakeBtn.type = 'button';
+            reqRetakeBtn.className = 'hidden w-full py-2.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-600 disabled:opacity-60 disabled:cursor-not-allowed text-white text-sm font-extrabold shadow-sm transition';
+            reqRetakeBtn.textContent = '🙋 Xin GV cho làm lại';
+            reqRetakeBtn.addEventListener('click', () => {
+              if (stuState.spRetakeRequested || stuState.sessionEnded) return;
+              if (!confirm('Gửi yêu cầu xin giáo viên phê duyệt cho bạn làm lại bài này?')) return;
+              stuState.spRetakeRequested = true;
+              reqRetakeBtn.disabled = true;
+              reqRetakeBtn.textContent = '⏳ Đã gửi yêu cầu — chờ GV phê duyệt...';
+              if (stuState.client && stuState.connected && roomCode) {
+                try {
+                  stuState.client.publish(`${TOPIC_PREFIX}${roomCode}/to_tv`, JSON.stringify({
+                    type: 'sp_retake_request',
+                    stt: stuState.stt,
+                    name: stuState.name,
+                    deviceId: stuDeviceId,
+                    ts: Date.now()
+                  }), { qos: 1 });
+                } catch (e) {}
+              }
             });
-            waitBan.insertAdjacentElement('afterend', retakeBtn);
+            waitBan.insertAdjacentElement('afterend', reqRetakeBtn);
           }
-          if (retakeBtn) retakeBtn.classList.toggle('hidden', !retakeAllowed || stuState.sessionEnded);
+          if (reqRetakeBtn) {
+            reqRetakeBtn.classList.toggle('hidden', !!stuState.sessionEnded);
+            if (stuState.spRetakeRequested) {
+              reqRetakeBtn.disabled = true;
+              reqRetakeBtn.textContent = '⏳ Đã gửi yêu cầu — chờ GV phê duyệt...';
+            } else {
+              reqRetakeBtn.disabled = false;
+              reqRetakeBtn.textContent = '🙋 Xin GV cho làm lại';
+            }
+          }
 
           const res = stuState.spEarlyResult;
           const scoreEl = document.getElementById('stu-final-score');
@@ -14481,6 +14728,30 @@ d) Hô hấp hiếu khí không cần khí O₂.`;
           } else {
             if (scoreEl) scoreEl.textContent = '⏳ Đang gửi bài và chấm điểm...';
           }
+        }
+
+        const _stuImgReqTs = {};
+        function requestStudentExamImg(qId) {
+          if (qId === undefined || qId === null) return;
+          const k = String(qId);
+          const now = Date.now();
+          if (_stuImgReqTs[k] && (now - _stuImgReqTs[k]) < 2500) return;
+          _stuImgReqTs[k] = now;
+          const doReq = () => {
+            if (!stuState.client || !stuState.connected || !roomCode) return;
+            try {
+              stuState.client.publish(`${TOPIC_PREFIX}${roomCode}/to_tv`, JSON.stringify({
+                type: 'request_exam_img', qId, stt: stuState.stt || 0, ts: Date.now()
+              }), { qos: 1 });
+            } catch (e) {}
+          };
+          doReq();
+          setTimeout(() => {
+            const curImgs = stuState.spImagesByQId[k] || stuState.spImagesByQId[qId] || [];
+            if (!curImgs.length && stuState.paceMode === 'student' && !stuState.spSubmitted && !stuState.sessionEnded) {
+              doReq();
+            }
+          }, 3000);
         }
 
         let _spSubmitRetryTimer = null;
@@ -14663,7 +14934,7 @@ d) Hô hấp hiếu khí không cần khí O₂.`;
           if (mediaEl) {
             mediaEl.innerHTML = '';
             let hasM = false;
-            const imgs = stuState.spImagesByQId[q.id] || [];
+            const imgs = stuState.spImagesByQId[String(q.id)] || stuState.spImagesByQId[q.id] || [];
             if (imgs.length) {
               hasM = true;
               imgs.forEach(src => {
@@ -14672,6 +14943,13 @@ d) Hô hấp hiếu khí không cần khí O₂.`;
                 im.className = 'w-full max-h-60 object-contain rounded-xl bg-white p-1';
                 mediaEl.appendChild(im);
               });
+            } else if (q.hasImages) {
+              hasM = true;
+              const ph = document.createElement('div');
+              ph.className = 'w-full py-5 px-3 rounded-xl bg-slate-800/80 border border-slate-700 text-center text-xs font-semibold text-slate-300 animate-pulse';
+              ph.textContent = '🖼️ Đang tải hình ảnh câu hỏi...';
+              mediaEl.appendChild(ph);
+              if (typeof requestStudentExamImg === 'function') requestStudentExamImg(q.id);
             }
             if (q.table && q.table.length) {
               hasM = true;
@@ -15626,9 +15904,9 @@ d) Hô hấp hiếu khí không cần khí O₂.`;
               const rawStr = payload.toString();
               if (!rawStr) return;
               const msg = JSON.parse(rawStr);
-              if (topic && topic.includes('/exam_img/')) {
+              if ((topic && topic.includes('/exam_img/')) || msg.type === 'exam_img_resp') {
                 if (msg.qId !== undefined && Array.isArray(msg.images)) {
-                  stuState.spImagesByQId[msg.qId] = msg.images;
+                  stuState.spImagesByQId[String(msg.qId)] = msg.images;
                   const activeSpQ = stuState.spOrder && stuState.spOrder[stuState.spCurrentIdx];
                   if (activeSpQ && String(activeSpQ.id) === String(msg.qId) && stuState.paceMode === 'student' && stuState.joined && !stuState.spSubmitted && !stuState.sessionEnded) {
                     renderStudentSelfPaced();
@@ -15706,6 +15984,10 @@ d) Hô hấp hiếu khí không cần khí O₂.`;
               if (msg.type === 'submit_ack') {
                 const matchMe = (stuState.stt && Number(msg.stt) === stuState.stt) || (stuState.name && msg.name === stuState.name);
                 if (matchMe) {
+                  if (msg.alreadySubmitted) {
+                    stuState.spSubmitted = true;
+                    stopStudentSpTimer();
+                  }
                   stuState.spSubmitAcked = true;
                   if (_spSubmitRetryTimer) { clearInterval(_spSubmitRetryTimer); _spSubmitRetryTimer = null; }
                   stuState.spEarlyResult = {
@@ -15717,6 +15999,25 @@ d) Hô hấp hiếu khí không cần khí O₂.`;
                   stuState.score = stuState.spEarlyResult.score;
                   saveStuSession();
                   if (stuState.spSubmitted && !stuState.sessionEnded) showStudentEarlySubmittedScreen();
+                }
+                return;
+              }
+              if (msg.type === 'sp_retake_approved') {
+                const matchMe = (stuState.stt && Number(msg.stt) === stuState.stt) || (stuState.name && msg.name === stuState.name);
+                if (matchMe && !stuState.sessionEnded) {
+                  stuState.spSubmitted = false;
+                  stuState.spSubmitAcked = false;
+                  stuState.spEarlyResult = null;
+                  stuState.spRetakeRequested = false;
+                  stuState.myAnswers = {};
+                  stuState.ackedQIds = {};
+                  stuState.spCurrentIdx = 0;
+                  stuState.spStartedAt = Date.now();
+                  saveStuSession();
+                  const finBox = document.getElementById('stu-finish-box');
+                  if (finBox) finBox.classList.add('hidden');
+                  renderStudentSelfPaced();
+                  alert('Giáo viên đã phê duyệt cho bạn làm lại bài!');
                 }
                 return;
               }
