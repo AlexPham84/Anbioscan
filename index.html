@@ -489,6 +489,9 @@
     html.abs-auth-pending #app-header,
     html.abs-auth-pending main { visibility: hidden !important; opacity: 0 !important; }
     html.abs-auth-pending #gv-login-gate { display: flex !important; }
+    html.abs-auth-pending, html.abs-auth-pending body,
+    html:has(#gv-login-gate:not(.hidden)),
+    html:has(#gv-login-gate:not(.hidden)) body { overflow: hidden !important; height: 100vh !important; }
     html.abs-student-mode #gv-login-gate,
     html.abs-student-mode #app-header,
     html.abs-student-mode #main-container { display: none !important; }
@@ -883,7 +886,7 @@
             </button>
           </div>
           <div class="px-3.5 py-2 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
-            <span class="font-bold text-slate-600">Anbioscan <span id="account-menu-version">v5.9</span></span>
+            <span class="font-bold text-slate-600">Anbioscan <span id="account-menu-version">v5.11</span></span>
             <span>© <span id="account-menu-year">2026</span></span>
           </div>
         </div>
@@ -1916,7 +1919,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
         <div class="grid grid-cols-2 gap-2">
           <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
             <div class="text-[11px] text-slate-500">Phiên bản</div>
-            <div id="about-app-version" class="font-extrabold text-emerald-700 text-sm">v5.9</div>
+            <div id="about-app-version" class="font-extrabold text-emerald-700 text-sm">v5.11</div>
           </div>
           <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
             <div class="text-[11px] text-slate-500">Năm phát hành</div>
@@ -6226,7 +6229,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
 
     /* ==================== APP VERSION & COPYRIGHT METADATA ==================== */
     const APP_START_YEAR = 2026;
-    const APP_VERSION = 'v5.9';
+    const APP_VERSION = 'v5.11';
     /* ==================== TEACHER LOGIN GATE (SHA-256) ==================== */
     /* ==================== FIREBASE GOOGLE AUTH + ADMIN BLACKLIST + GOOGLE DRIVE SYNC ==================== */
     const FIREBASE_CONFIG = {
@@ -12290,10 +12293,12 @@ d) Hô hấp hiếu khí không cần khí O₂.`;
           playTimeUpBuzzer(state.soundStyle);
         });
       }
-      document.getElementById('btn-preview-sound').addEventListener('click', () => {
+      const _btnPrevSound = document.getElementById('btn-preview-sound');
+      if (_btnPrevSound) _btnPrevSound.addEventListener('click', () => {
         playTimeUpBuzzer(state.soundStyle);
       });
-      document.getElementById('input-custom-audio').addEventListener('change', e => {
+      const _inpCustomAudio = document.getElementById('input-custom-audio');
+      if (_inpCustomAudio) _inpCustomAudio.addEventListener('change', e => {
         const file = e.target.files && e.target.files[0];
         if (!file) return;
         const reader = new FileReader();
