@@ -762,8 +762,10 @@
         </div>
         <div class="flex flex-wrap items-center justify-end gap-2">
           <button id="btn-admin-force-logout-all" type="button" class="px-3 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-800 border border-amber-300/70 text-xs font-bold transition">🚪 Buộc thoát tất cả</button>
+          <button id="btn-admin-unblock-all" type="button" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition shadow-xs">🔓 Mở khóa tất cả</button>
           <button id="btn-admin-block-all" type="button" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition shadow-xs">🚫 Chặn tất cả</button>
         </div>
+        <div id="admin-users-feedback" class="hidden text-xs font-semibold rounded-lg px-3 py-2 border"></div>
       </div>
       <div id="admin-users-list" class="flex-1 overflow-y-auto divide-y divide-slate-100 p-2">
         <div class="py-8 text-center text-xs text-slate-400">Đang tải danh sách...</div>
@@ -870,7 +872,7 @@
             </button>
           </div>
           <div class="px-3.5 py-2 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
-            <span class="font-bold text-slate-600">Anbioscan <span id="account-menu-version">v4.8</span></span>
+            <span class="font-bold text-slate-600">Anbioscan <span id="account-menu-version">v4.9</span></span>
             <span>© <span id="account-menu-year">2026</span></span>
           </div>
         </div>
@@ -880,7 +882,7 @@
   </header>
 
   <!-- Toast Container -->
-  <div id="toast-box" class="no-print fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+  <div id="toast-box" class="no-print fixed bottom-4 right-4 z-[200] flex flex-col gap-2 pointer-events-none"></div>
 
 
   <!-- Main Content -->
@@ -1804,7 +1806,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
         <div class="grid grid-cols-2 gap-2">
           <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
             <div class="text-[11px] text-slate-500">Phiên bản</div>
-            <div id="about-app-version" class="font-extrabold text-emerald-700 text-sm">v4.8</div>
+            <div id="about-app-version" class="font-extrabold text-emerald-700 text-sm">v4.9</div>
           </div>
           <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
             <div class="text-[11px] text-slate-500">Năm phát hành</div>
@@ -5690,7 +5692,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
 
     /* ==================== APP VERSION & COPYRIGHT METADATA ==================== */
     const APP_START_YEAR = 2026;
-    const APP_VERSION = 'v4.8';
+    const APP_VERSION = 'v4.9';
     /* ==================== TEACHER LOGIN GATE (SHA-256) ==================== */
     /* ==================== FIREBASE GOOGLE AUTH + ADMIN BLACKLIST + GOOGLE DRIVE SYNC ==================== */
     const FIREBASE_CONFIG = {
@@ -6115,16 +6117,19 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
         btn.addEventListener('click', async () => {
           const uid = btn.getAttribute('data-uid');
           const target = _adminUsersCache.find(x => x.uid === uid);
-          if (!confirm(`Buộc đăng xuất tài khoản ${target ? target.email : uid}?
-
-Người này sẽ bị thoát khỏi Anbioscan ngay lập tức nhưng vẫn có thể đăng nhập lại bình thường.`)) return;
+          if (!confirm(`Buộc đăng xuất tài khoản ${target ? target.email : uid}?\n\nNgười này sẽ bị thoát khỏi Anbioscan ngay lập tức nhưng vẫn có thể đăng nhập lại bình thường.`)) return;
           btn.disabled = true;
           try {
             const nonce = `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
-            await fbDb.collection('users').doc(uid).set({ forceLogoutNonce: nonce, forceLogoutAt: Date.now() }, { merge: true });
-            showToast(`🚪 Đã buộc thoát ${target ? target.email : ''}`, 'info');
+            await updateAdminUserDoc(uid, { forceLogoutNonce: nonce, forceLogoutAt: Date.now() });
+            const msg = `🚪 Đã gửi lệnh buộc thoát tới ${target ? target.email : uid}.`;
+            showAdminUsersFeedback(msg, 'info');
+            showToast(msg, 'info');
+            await loadAdminUsersList();
           } catch (err) {
-            showToast('Lỗi buộc thoát: ' + (err.message || err), 'warn');
+            const errMsg = 'Lỗi buộc thoát: ' + (err.message || err);
+            showAdminUsersFeedback(errMsg, 'error');
+            showToast(errMsg, 'warn');
           } finally {
             btn.disabled = false;
           }
@@ -6141,22 +6146,52 @@ Người này sẽ bị thoát khỏi Anbioscan ngay lập tức nhưng vẫn c�
           if (!confirm(msg)) return;
           btn.disabled = true;
           try {
-            await fbDb.collection('users').doc(uid).set({ blocked: willBlock }, { merge: true });
-            showToast(willBlock ? `🚫 Đã chặn ${target ? target.email : ''}` : `✅ Đã mở khóa ${target ? target.email : ''}`, willBlock ? 'warn' : 'success');
+            await updateAdminUserDoc(uid, { blocked: willBlock });
+            const okMsg = willBlock ? `🚫 Đã chặn ${target ? target.email : ''}.` : `✅ Đã mở khóa ${target ? target.email : ''}.`;
+            showAdminUsersFeedback(okMsg, willBlock ? 'warn' : 'success');
+            showToast(okMsg, willBlock ? 'warn' : 'success');
             await loadAdminUsersList();
           } catch (err) {
-            showToast('Lỗi cập nhật quyền: ' + (err.message || err), 'warn');
+            const errMsg = 'Lỗi cập nhật quyền: ' + (err.message || err);
+            showAdminUsersFeedback(errMsg, 'error');
+            showToast(errMsg, 'warn');
             btn.disabled = false;
           }
         });
       });
     }
 
+    function showAdminUsersFeedback(text, tone = 'info') {
+      const el = document.getElementById('admin-users-feedback');
+      if (!el) return;
+      el.textContent = text;
+      el.className = 'text-xs font-semibold rounded-lg px-3 py-2 border ' + (
+        tone === 'error' ? 'bg-rose-50 text-rose-700 border-rose-200'
+        : tone === 'warn' ? 'bg-amber-50 text-amber-800 border-amber-200'
+        : tone === 'success' ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+        : 'bg-sky-50 text-sky-700 border-sky-200'
+      );
+      el.classList.remove('hidden');
+    }
+
+    async function updateAdminUserDoc(uid, patchObj) {
+      const ref = fbDb.collection('users').doc(uid);
+      try {
+        await ref.update(patchObj);
+      } catch (e) {
+        if (e && (e.code === 'not-found' || String(e.message || '').includes('No document to update'))) {
+          await ref.set(patchObj, { merge: true });
+        } else {
+          throw e;
+        }
+      }
+    }
+
     async function batchUpdateAdminUsers(targets, patchObj) {
       for (let i = 0; i < targets.length; i += 400) {
         const batch = fbDb.batch();
         targets.slice(i, i + 400).forEach(u => {
-          batch.set(fbDb.collection('users').doc(u.uid), patchObj, { merge: true });
+          batch.update(fbDb.collection('users').doc(u.uid), patchObj);
         });
         await batch.commit();
       }
@@ -6351,8 +6386,15 @@ Người này sẽ bị thoát khỏi Anbioscan ngay lập tức nhưng vẫn c�
         bindAvatar(mAvImg, mAvFb);
       };
 
+      let _pendingGateErrMsg = '';
+      let _userActiveVisibilityCheck = null;
       const handleAuthenticatedUser = async (user) => {
         if (_userBlockUnsub) { _userBlockUnsub(); _userBlockUnsub = null; }
+        if (_userActiveVisibilityCheck) {
+          document.removeEventListener('visibilitychange', _userActiveVisibilityCheck);
+          window.removeEventListener('focus', _userActiveVisibilityCheck);
+          _userActiveVisibilityCheck = null;
+        }
         if (!user) {
           currentAuthUser = null;
           updateAccountMenuUI(null);
@@ -6361,7 +6403,9 @@ Người này sẽ bị thoát khỏi Anbioscan ngay lập tức nhưng vẫn c�
           if (btnDriveSync) btnDriveSync.classList.add('hidden');
           if (btnAdminUsers) btnAdminUsers.classList.add('hidden');
           if (authUserLbl) authUserLbl.textContent = 'Chưa đăng nhập';
-          showGateState(false);
+          const kickMsg = _pendingGateErrMsg;
+          _pendingGateErrMsg = '';
+          showGateState(false, '', kickMsg);
           return;
         }
         showGateState(true, 'Đang xác minh quyền truy cập...');
@@ -6412,22 +6456,30 @@ Người này sẽ bị thoát khỏi Anbioscan ngay lập tức nhưng vẫn c�
         if (authUserLbl) authUserLbl.textContent = user.email || user.displayName || 'Đã đăng nhập';
 
         if (!isAdminUser(user)) {
-          _userBlockUnsub = userRef.onSnapshot(docSnap => {
-            const d = docSnap.exists ? docSnap.data() : null;
+          const enforceUserDoc = (d) => {
             if (!d) return;
             if (d.blocked === true) {
+              _pendingGateErrMsg = 'Tài khoản của bạn vừa bị quản trị viên ngừng cấp quyền truy cập Anbioscan.';
               clearStoredDriveToken();
               fbAuth.signOut();
-              showGateState(false, '', 'Tài khoản của bạn vừa bị quản trị viên ngừng cấp quyền truy cập Anbioscan.');
               return;
             }
             const curNonce = d.forceLogoutNonce ? String(d.forceLogoutNonce) : '';
             if (curNonce && curNonce !== initialForceLogoutNonce) {
+              _pendingGateErrMsg = 'Quản trị viên đã yêu cầu đăng xuất phiên làm việc này. Bạn có thể đăng nhập lại bình thường.';
               clearStoredDriveToken();
               fbAuth.signOut();
-              showGateState(false, '', 'Quản trị viên đã yêu cầu đăng xuất phiên làm việc này. Bạn có thể đăng nhập lại bình thường.');
             }
+          };
+          _userBlockUnsub = userRef.onSnapshot(docSnap => {
+            enforceUserDoc(docSnap.exists ? docSnap.data() : null);
           }, () => {});
+          _userActiveVisibilityCheck = () => {
+            if (document.visibilityState === 'hidden' || !currentAuthUser) return;
+            userRef.get({ source: 'server' }).then(s => enforceUserDoc(s.exists ? s.data() : null)).catch(() => {});
+          };
+          document.addEventListener('visibilitychange', _userActiveVisibilityCheck);
+          window.addEventListener('focus', _userActiveVisibilityCheck);
         }
 
         const chkDriveAuto = document.getElementById('chk-drive-auto-sync');
@@ -6445,7 +6497,10 @@ Người này sẽ bị thoát khỏi Anbioscan ngay lập tức nhưng vẫn c�
 
       if (btnGoogle) {
         btnGoogle.addEventListener('click', async () => {
-          showGateState(true, 'Đang mở cửa sổ đăng nhập Google...');
+          if (btnGoogle.disabled) return;
+          btnGoogle.disabled = true;
+          btnGoogle.style.opacity = '0.75';
+          if (errBox) errBox.classList.add('hidden');
           try {
             const provider = new firebase.auth.GoogleAuthProvider();
             provider.addScope(GDRIVE_SCOPE);
@@ -6459,6 +6514,9 @@ Người này sẽ bị thoát khỏi Anbioscan ngay lập tức nhưng vẫn c�
             else if (err && err.code === 'auth/unauthorized-domain') msg = 'Tên miền hiện tại chưa được thêm vào Authorized domains trên Firebase.';
             else if (err && err.message) msg = err.message;
             showGateState(false, '', msg);
+          } finally {
+            btnGoogle.disabled = false;
+            btnGoogle.style.opacity = '';
           }
         });
       }
@@ -6520,24 +6578,57 @@ Người này sẽ bị thoát khỏi Anbioscan ngay lập tức nhưng vẫn c�
       if (btnRefreshAdmin) btnRefreshAdmin.addEventListener('click', loadAdminUsersList);
       if (inpAdminSearch) inpAdminSearch.addEventListener('input', renderAdminUsersList);
       const btnBlockAll = document.getElementById('btn-admin-block-all');
+      const btnUnblockAll = document.getElementById('btn-admin-unblock-all');
       const btnForceLogoutAll = document.getElementById('btn-admin-force-logout-all');
       if (btnBlockAll) {
         btnBlockAll.addEventListener('click', async () => {
           const targets = _adminUsersCache.filter(u => (u.email || '').toLowerCase() !== ADMIN_EMAIL && !u.blocked);
           if (!targets.length) {
-            showToast('Hiện không có người dùng nào đang hoạt động để chặn.', 'info');
+            const msg = 'Hiện không có người dùng nào đang hoạt động để chặn.';
+            showAdminUsersFeedback(msg, 'info');
+            showToast(msg, 'info');
             return;
           }
           if (!confirm(`Chặn tất cả ${targets.length} người dùng đang hoạt động (trừ tài khoản Admin)?\n\nHọ sẽ bị đăng xuất ngay lập tức và không thể đăng nhập lại cho đến khi bạn mở khóa.`)) return;
           btnBlockAll.disabled = true;
           try {
             await batchUpdateAdminUsers(targets, { blocked: true });
-            showToast(`🚫 Đã chặn tất cả ${targets.length} người dùng.`, 'warn');
+            const msg = `🚫 Đã chặn tất cả ${targets.length} người dùng.`;
+            showAdminUsersFeedback(msg, 'warn');
+            showToast(msg, 'warn');
             await loadAdminUsersList();
           } catch (err) {
-            showToast('Lỗi chặn hàng loạt: ' + (err.message || err), 'warn');
+            const errMsg = 'Lỗi chặn hàng loạt: ' + (err.message || err);
+            showAdminUsersFeedback(errMsg, 'error');
+            showToast(errMsg, 'warn');
           } finally {
             btnBlockAll.disabled = false;
+          }
+        });
+      }
+      if (btnUnblockAll) {
+        btnUnblockAll.addEventListener('click', async () => {
+          const targets = _adminUsersCache.filter(u => (u.email || '').toLowerCase() !== ADMIN_EMAIL && u.blocked);
+          if (!targets.length) {
+            const msg = 'Hiện không có tài khoản nào đang bị chặn.';
+            showAdminUsersFeedback(msg, 'info');
+            showToast(msg, 'info');
+            return;
+          }
+          if (!confirm(`Mở khóa cho tất cả ${targets.length} tài khoản đang bị chặn?`)) return;
+          btnUnblockAll.disabled = true;
+          try {
+            await batchUpdateAdminUsers(targets, { blocked: false });
+            const msg = `🔓 Đã mở khóa cho tất cả ${targets.length} người dùng.`;
+            showAdminUsersFeedback(msg, 'success');
+            showToast(msg, 'success');
+            await loadAdminUsersList();
+          } catch (err) {
+            const errMsg = 'Lỗi mở khóa hàng loạt: ' + (err.message || err);
+            showAdminUsersFeedback(errMsg, 'error');
+            showToast(errMsg, 'warn');
+          } finally {
+            btnUnblockAll.disabled = false;
           }
         });
       }
@@ -6545,7 +6636,9 @@ Người này sẽ bị thoát khỏi Anbioscan ngay lập tức nhưng vẫn c�
         btnForceLogoutAll.addEventListener('click', async () => {
           const targets = _adminUsersCache.filter(u => (u.email || '').toLowerCase() !== ADMIN_EMAIL && !u.blocked);
           if (!targets.length) {
-            showToast('Hiện không có người dùng nào đang hoạt động để buộc thoát.', 'info');
+            const msg = 'Hiện không có người dùng nào đang hoạt động để buộc thoát.';
+            showAdminUsersFeedback(msg, 'info');
+            showToast(msg, 'info');
             return;
           }
           if (!confirm(`Buộc đăng xuất tất cả ${targets.length} người dùng (trừ tài khoản Admin)?\n\nHọ sẽ bị thoát ngay lập tức nhưng vẫn có thể đăng nhập lại bình thường.`)) return;
@@ -6553,9 +6646,14 @@ Người này sẽ bị thoát khỏi Anbioscan ngay lập tức nhưng vẫn c�
           try {
             const nonce = `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
             await batchUpdateAdminUsers(targets, { forceLogoutNonce: nonce, forceLogoutAt: Date.now() });
-            showToast(`🚪 Đã buộc thoát tất cả ${targets.length} người dùng.`, 'info');
+            const msg = `🚪 Đã gửi lệnh buộc thoát tới tất cả ${targets.length} người dùng.`;
+            showAdminUsersFeedback(msg, 'info');
+            showToast(msg, 'info');
+            await loadAdminUsersList();
           } catch (err) {
-            showToast('Lỗi buộc thoát hàng loạt: ' + (err.message || err), 'warn');
+            const errMsg = 'Lỗi buộc thoát hàng loạt: ' + (err.message || err);
+            showAdminUsersFeedback(errMsg, 'error');
+            showToast(errMsg, 'warn');
           } finally {
             btnForceLogoutAll.disabled = false;
           }
