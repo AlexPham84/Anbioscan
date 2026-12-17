@@ -878,7 +878,7 @@
             </button>
           </div>
           <div class="px-3.5 py-2 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
-            <span class="font-bold text-slate-600">Anbioscan <span id="account-menu-version">v5.4</span></span>
+            <span class="font-bold text-slate-600">Anbioscan <span id="account-menu-version">v5.6</span></span>
             <span>© <span id="account-menu-year">2026</span></span>
           </div>
         </div>
@@ -926,7 +926,7 @@
         </button>
 
         <!-- Collapsible Left Panel: Live Stats & Student Roster Grid -->
-        <div id="tv-right-col" class="lg:w-[420px] xl:w-[480px] 2xl:w-[540px] shrink-0 bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3.5">
+        <div id="tv-right-col" class="lg:w-1/3 lg:min-w-[340px] lg:max-w-[540px] shrink-0 bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3.5">
 
           <div class="flex items-center justify-between -mt-1 pb-1 border-b border-slate-100">
             <span class="text-xs font-extrabold text-slate-700 uppercase tracking-wide">TỔNG QUAN</span>
@@ -1497,7 +1497,7 @@
       <div class="max-w-5xl mx-auto bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="font-bold text-slate-900 text-base sm:text-lg">Thống kê kết quả phiên ôn tập — Lớp <span id="stats-class-name">11A5</span></h2>
+            <h2 class="font-bold text-slate-900 text-base sm:text-lg">Thống kê kết quả — <span id="stats-class-name">11A5</span></h2>
             <p class="text-xs text-slate-500">Tổng hợp điểm số, bảng xếp hạng và câu hỏi học sinh hay sai nhất trong phiên hiện tại.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
@@ -1842,7 +1842,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
         <div class="grid grid-cols-2 gap-2">
           <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
             <div class="text-[11px] text-slate-500">Phiên bản</div>
-            <div id="about-app-version" class="font-extrabold text-emerald-700 text-sm">v5.4</div>
+            <div id="about-app-version" class="font-extrabold text-emerald-700 text-sm">v5.6</div>
           </div>
           <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
             <div class="text-[11px] text-slate-500">Năm phát hành</div>
@@ -1865,198 +1865,232 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
   </div>
 
   <!-- ==================== MODAL: SESSION SETTINGS (⚙️ TÙY CHỈNH) ==================== -->
-  <div id="modal-settings" class="no-print hidden fixed inset-0 z-[75] bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
-    <div class="bg-white rounded-2xl max-w-md w-full max-h-[90vh] flex flex-col p-4 sm:p-5 shadow-2xl border border-slate-200">
-      <div class="flex items-center justify-between pb-2.5 border-b border-slate-100 shrink-0">
-        <h3 class="font-extrabold text-slate-900 text-base">⚙️ Cài đặt</h3>
-        <button id="btn-close-settings" type="button" class="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-500 font-bold">✕</button>
-      </div>
-
-      <div class="flex-1 min-h-0 overflow-y-auto space-y-4 py-3.5 pr-1">
-      <!-- Display Controls -->
-      <div class="bg-slate-50 rounded-xl p-3 border border-slate-200 space-y-2.5">
-        <div class="text-xs font-bold text-slate-700 uppercase tracking-wide">GIAO DIỆN VÀ PHIÊN LÀM BÀI</div>
-        <div class="relative flex items-center justify-between gap-2 bg-white border border-slate-200 rounded-xl px-3 py-2">
-          <span class="text-xs font-semibold text-slate-700">Chế độ giao diện</span>
-          <div class="relative">
-            <button id="btn-theme-dropdown" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold border border-slate-200 transition" aria-haspopup="true" aria-expanded="false">
-              <span id="theme-dropdown-label">🖥️ Hệ thống</span>
-              <svg class="w-3.5 h-3.5 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-            </button>
-            <div id="theme-dropdown-menu" class="hidden absolute right-0 top-full mt-1.5 w-48 bg-white rounded-xl shadow-xl border border-slate-200 py-1 z-[90]">
-              <button type="button" data-theme-opt="system" class="btn-theme-opt w-full px-3 py-2 text-left text-xs font-semibold text-slate-700 hover:bg-slate-100 flex items-center justify-between transition">
-                <span>🖥️ Theo hệ thống</span><span class="theme-check text-emerald-600 font-extrabold">✓</span>
-              </button>
-              <button type="button" data-theme-opt="dark" class="btn-theme-opt w-full px-3 py-2 text-left text-xs font-semibold text-slate-700 hover:bg-slate-100 flex items-center justify-between transition">
-                <span>🌙 Giao diện tối</span><span class="theme-check hidden text-emerald-600 font-extrabold">✓</span>
-              </button>
-              <button type="button" data-theme-opt="light" class="btn-theme-opt w-full px-3 py-2 text-left text-xs font-semibold text-slate-700 hover:bg-slate-100 flex items-center justify-between transition">
-                <span>☀️ Giao diện sáng</span><span class="theme-check hidden text-emerald-600 font-extrabold">✓</span>
-              </button>
-            </div>
+  <div id="modal-settings" class="no-print hidden fixed inset-0 z-[75] bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[88vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+      <!-- Clean Header -->
+      <div class="flex items-center justify-between px-5 sm:px-6 pt-5 pb-3.5 border-b border-slate-100 shrink-0">
+        <div class="flex items-center gap-2.5">
+          <span class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-600 flex items-center justify-center text-lg">⚙️</span>
+          <div>
+            <h3 class="font-extrabold text-slate-900 text-base leading-tight">Cài đặt hệ thống</h3>
+            <p class="text-[11px] text-slate-500">Tùy chỉnh giao diện, thời gian, âm thanh và đồng bộ dữ liệu</p>
           </div>
         </div>
-        <label class="flex items-center justify-between gap-2 pt-1.5 border-t border-slate-200/80 cursor-pointer select-none" title="Cảnh báo và tạm khóa bài nếu học sinh rời trình duyệt quá 2,5 giây">
-          <span class="text-xs font-semibold text-slate-600">🛡️ Cảnh báo hành vi bất thường</span>
-          <span class="relative inline-flex items-center shrink-0">
-            <input id="chk-anti-cheat" type="checkbox" checked class="sr-only peer" />
-            <div class="w-9 h-5 bg-slate-300 peer-checked:bg-rose-500 rounded-full transition-colors after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:w-4 after:h-4 after:bg-white after:rounded-full after:shadow-xs after:transition-transform peer-checked:after:translate-x-4"></div>
-          </span>
-        </label>
-        <label class="flex items-center justify-between gap-2 pt-1.5 border-t border-slate-200/80 cursor-pointer select-none" title="Cho phép 1 học sinh làm lại nhiều lần trong cùng một phiên thi (mặc định tắt: mỗi em chỉ làm 1 lần)">
-          <span class="text-xs font-semibold text-slate-600">🔁 Cho phép 1 HS làm lại nhiều lần</span>
-          <span class="relative inline-flex items-center shrink-0">
-            <input id="chk-allow-retake" type="checkbox" class="sr-only peer" />
-            <div class="w-9 h-5 bg-slate-300 peer-checked:bg-emerald-500 rounded-full transition-colors after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:w-4 after:h-4 after:bg-white after:rounded-full after:shadow-xs after:transition-transform peer-checked:after:translate-x-4"></div>
-          </span>
-        </label>
+        <button id="btn-close-settings" type="button" class="w-8 h-8 rounded-full hover:bg-slate-100 text-slate-500 hover:text-slate-800 font-bold flex items-center justify-center transition" aria-label="Đóng">✕</button>
       </div>
 
-      <!-- Timer & Sound -->
-      <div class="bg-slate-50 rounded-xl p-3 border border-slate-200 space-y-2.5">
-        <div class="flex items-center justify-between gap-2">
-          <div class="text-xs font-bold text-slate-700 uppercase tracking-wide">Đồng hồ &amp; Nhạc nền thi đấu</div>
-          <label class="inline-flex items-center gap-2 cursor-pointer select-none" title="Tự động đếm ngược mỗi khi mở câu hỏi mới">
-            <span class="text-[11px] font-semibold text-slate-600">Tự đếm ngược</span>
+      <!-- Segmented Tabs -->
+      <div class="px-5 sm:px-6 pt-3 pb-2 shrink-0">
+        <div class="grid grid-cols-3 gap-1.5 p-1 rounded-2xl bg-slate-100 border border-slate-200/80">
+          <button type="button" data-settings-tab="general" class="settings-tab-btn px-3 py-2 rounded-xl text-xs font-extrabold transition bg-white text-emerald-700 shadow-xs flex items-center justify-center gap-1.5">
+            <span>🎨</span><span>Chung</span>
+          </button>
+          <button type="button" data-settings-tab="media" class="settings-tab-btn px-3 py-2 rounded-xl text-xs font-bold transition text-slate-600 hover:text-slate-900 flex items-center justify-center gap-1.5">
+            <span>⏱️</span><span>Giờ &amp; Âm thanh</span>
+          </button>
+          <button type="button" data-settings-tab="data" class="settings-tab-btn px-3 py-2 rounded-xl text-xs font-bold transition text-slate-600 hover:text-slate-900 flex items-center justify-center gap-1.5">
+            <span>☁️</span><span>Dữ liệu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Tab Panels -->
+      <div class="flex-1 min-h-0 overflow-y-auto px-5 sm:px-6 py-3 space-y-3">
+
+        <!-- TAB 1: GENERAL -->
+        <div id="settings-panel-general" class="settings-tab-panel space-y-2.5">
+          <div class="flex items-center justify-between gap-3 bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3">
+            <div>
+              <div class="text-xs sm:text-sm font-bold text-slate-800">Chế độ hiển thị</div>
+              <div class="text-[11px] text-slate-500">Chọn giao diện tối, sáng hoặc tự động theo máy</div>
+            </div>
+            <div class="relative shrink-0">
+              <button id="btn-theme-dropdown" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 text-slate-800 text-xs font-bold border border-slate-200 shadow-2xs transition" aria-haspopup="true" aria-expanded="false">
+                <span id="theme-dropdown-label">🖥️ Hệ thống</span>
+                <svg class="w-3.5 h-3.5 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div id="theme-dropdown-menu" class="hidden absolute right-0 top-full mt-1.5 w-48 bg-white rounded-xl shadow-xl border border-slate-200 py-1 z-[90]">
+                <button type="button" data-theme-opt="system" class="btn-theme-opt w-full px-3 py-2 text-left text-xs font-semibold text-slate-700 hover:bg-slate-100 flex items-center justify-between transition">
+                  <span>🖥️ Theo hệ thống</span><span class="theme-check text-emerald-600 font-extrabold">✓</span>
+                </button>
+                <button type="button" data-theme-opt="dark" class="btn-theme-opt w-full px-3 py-2 text-left text-xs font-semibold text-slate-700 hover:bg-slate-100 flex items-center justify-between transition">
+                  <span>🌙 Giao diện tối</span><span class="theme-check hidden text-emerald-600 font-extrabold">✓</span>
+                </button>
+                <button type="button" data-theme-opt="light" class="btn-theme-opt w-full px-3 py-2 text-left text-xs font-semibold text-slate-700 hover:bg-slate-100 flex items-center justify-between transition">
+                  <span>☀️ Giao diện sáng</span><span class="theme-check hidden text-emerald-600 font-extrabold">✓</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <label class="flex items-center justify-between gap-3 bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3 cursor-pointer select-none">
+            <div>
+              <div class="text-xs sm:text-sm font-bold text-slate-800">🛡️ Cảnh báo hành vi bất thường</div>
+              <div class="text-[11px] text-slate-500">Tạm khóa bài và báo giáo viên nếu học sinh rời trình duyệt quá 2,5 giây</div>
+            </div>
             <span class="relative inline-flex items-center shrink-0">
-              <input id="chk-auto-timer" type="checkbox" checked class="sr-only peer" />
-              <div class="w-9 h-5 bg-slate-300 peer-checked:bg-emerald-500 rounded-full transition-colors after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:w-4 after:h-4 after:bg-white after:rounded-full after:shadow-xs after:transition-transform peer-checked:after:translate-x-4"></div>
+              <input id="chk-anti-cheat" type="checkbox" checked class="sr-only peer" />
+              <div class="w-10 h-5 bg-slate-300 peer-checked:bg-rose-500 rounded-full transition-colors after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:w-4 after:h-4 after:bg-white after:rounded-full after:shadow-xs after:transition-transform peer-checked:after:translate-x-5"></div>
+            </span>
+          </label>
+
+          <label class="flex items-center justify-between gap-3 bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3 cursor-pointer select-none">
+            <div>
+              <div class="text-xs sm:text-sm font-bold text-slate-800">🔁 Cho phép học sinh làm lại nhiều lần</div>
+              <div class="text-[11px] text-slate-500">Mặc định tắt (mỗi em chỉ nộp bài 1 lần trong cùng một phiên)</div>
+            </div>
+            <span class="relative inline-flex items-center shrink-0">
+              <input id="chk-allow-retake" type="checkbox" class="sr-only peer" />
+              <div class="w-10 h-5 bg-slate-300 peer-checked:bg-emerald-500 rounded-full transition-colors after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:w-4 after:h-4 after:bg-white after:rounded-full after:shadow-xs after:transition-transform peer-checked:after:translate-x-5"></div>
             </span>
           </label>
         </div>
-        <div class="space-y-1.5">
-          <div class="text-xs font-semibold text-slate-600">Thời gian mặc định theo dạng câu (giây):</div>
-          <div class="grid grid-cols-3 gap-2">
-            <label class="flex flex-col items-center gap-1 bg-white rounded-xl p-2 border border-slate-200">
-              <span class="text-[11px] font-bold text-slate-600">NLC</span>
-              <div class="inline-flex items-center gap-0.5">
-                <input id="input-timer-mcq" type="number" min="1" max="600" value="30" class="w-14 text-center bg-slate-50 rounded-lg py-1 text-xs sm:text-sm font-mono font-bold text-emerald-700 border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-                <span class="text-[11px] font-semibold text-slate-400">s</span>
+
+        <!-- TAB 2: TIMER & SOUND -->
+        <div id="settings-panel-media" class="settings-tab-panel hidden space-y-3">
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <div class="text-xs sm:text-sm font-bold text-slate-800">⏱️ Thời gian mặc định (chế độ GV)</div>
+                <div class="text-[11px] text-slate-500">Tự động đếm ngược theo từng dạng câu hỏi (giây)</div>
               </div>
-            </label>
-            <label class="flex flex-col items-center gap-1 bg-white rounded-xl p-2 border border-slate-200">
-              <span class="text-[11px] font-bold text-slate-600">Đúng/Sai</span>
-              <div class="inline-flex items-center gap-0.5">
-                <input id="input-timer-tf" type="number" min="1" max="600" value="30" class="w-14 text-center bg-slate-50 rounded-lg py-1 text-xs sm:text-sm font-mono font-bold text-emerald-700 border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-                <span class="text-[11px] font-semibold text-slate-400">s</span>
+              <label class="inline-flex items-center gap-2 cursor-pointer select-none shrink-0">
+                <span class="text-xs font-semibold text-slate-600">Tự đếm</span>
+                <span class="relative inline-flex items-center">
+                  <input id="chk-auto-timer" type="checkbox" checked class="sr-only peer" />
+                  <div class="w-10 h-5 bg-slate-300 peer-checked:bg-emerald-500 rounded-full transition-colors after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:w-4 after:h-4 after:bg-white after:rounded-full after:shadow-xs after:transition-transform peer-checked:after:translate-x-5"></div>
+                </span>
+              </label>
+            </div>
+            <div class="grid grid-cols-3 gap-2.5">
+              <label class="flex flex-col items-center gap-1.5 bg-white rounded-xl p-2.5 border border-slate-200">
+                <span class="text-[11px] font-bold text-slate-600">Nhiều lựa chọn</span>
+                <div class="inline-flex items-center gap-1">
+                  <input id="input-timer-mcq" type="number" min="1" max="600" value="30" class="w-14 text-center bg-slate-50 rounded-lg py-1 text-sm font-mono font-bold text-emerald-700 border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+                  <span class="text-xs font-semibold text-slate-400">s</span>
+                </div>
+              </label>
+              <label class="flex flex-col items-center gap-1.5 bg-white rounded-xl p-2.5 border border-slate-200">
+                <span class="text-[11px] font-bold text-slate-600">Đúng / Sai</span>
+                <div class="inline-flex items-center gap-1">
+                  <input id="input-timer-tf" type="number" min="1" max="600" value="30" class="w-14 text-center bg-slate-50 rounded-lg py-1 text-sm font-mono font-bold text-emerald-700 border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+                  <span class="text-xs font-semibold text-slate-400">s</span>
+                </div>
+              </label>
+              <label class="flex flex-col items-center gap-1.5 bg-white rounded-xl p-2.5 border border-slate-200">
+                <span class="text-[11px] font-bold text-slate-600">Trả lời ngắn</span>
+                <div class="inline-flex items-center gap-1">
+                  <input id="input-timer-short" type="number" min="1" max="600" value="60" class="w-14 text-center bg-slate-50 rounded-lg py-1 text-sm font-mono font-bold text-emerald-700 border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+                  <span class="text-xs font-semibold text-slate-400">s</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold text-slate-800">🎵 Nhạc nền làm bài</span>
+                <label class="relative inline-flex items-center cursor-pointer select-none shrink-0">
+                  <input id="chk-bgm-enabled" type="checkbox" checked class="sr-only peer" />
+                  <div class="w-9 h-5 bg-slate-300 peer-checked:bg-emerald-500 rounded-full transition-colors after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:w-4 after:h-4 after:bg-white after:rounded-full after:shadow-xs after:transition-transform peer-checked:after:translate-x-4"></div>
+                </label>
               </div>
-            </label>
-            <label class="flex flex-col items-center gap-1 bg-white rounded-xl p-2 border border-slate-200">
-              <span class="text-[11px] font-bold text-slate-600">Trả lời ngắn</span>
-              <div class="inline-flex items-center gap-0.5">
-                <input id="input-timer-short" type="number" min="1" max="600" value="60" class="w-14 text-center bg-slate-50 rounded-lg py-1 text-xs sm:text-sm font-mono font-bold text-emerald-700 border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-                <span class="text-[11px] font-semibold text-slate-400">s</span>
+              <div class="flex items-center gap-1.5">
+                <select id="select-bgm-style" class="flex-1 min-w-0 bg-white border border-slate-300 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-slate-700 focus:outline-none">
+                  <option value="lyria_focus">✨ Tập trung (Lyria AI)</option>
+                  <option value="wayground">Wayground Sôi động</option>
+                  <option value="kahoot">Gameshow Kịch tính</option>
+                  <option value="suspense">Hồi hộp Triệu phú</option>
+                </select>
+                <button id="btn-preview-bgm" type="button" class="w-8 h-8 rounded-xl bg-white hover:bg-emerald-50 border border-slate-300 text-slate-700 text-xs font-bold flex items-center justify-center transition shrink-0" title="Nghe thử nhạc nền">▶</button>
+                <label class="w-8 h-8 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-extrabold cursor-pointer transition flex items-center justify-center shrink-0" title="Thêm nhạc nền riêng (.mp3, .wav...)">
+                  +<input id="input-custom-bgm" type="file" accept=".mp3,.m4a,.wav,.ogg,.aac,.flac,.webm,audio/*" class="hidden" />
+                </label>
               </div>
-            </label>
+            </div>
+
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold text-slate-800">🔔 Âm báo hết giờ</span>
+                <label class="relative inline-flex items-center cursor-pointer select-none shrink-0">
+                  <input id="chk-buzzer-enabled" type="checkbox" checked class="sr-only peer" />
+                  <div class="w-9 h-5 bg-slate-300 peer-checked:bg-emerald-500 rounded-full transition-colors after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:w-4 after:h-4 after:bg-white after:rounded-full after:shadow-xs after:transition-transform peer-checked:after:translate-x-4"></div>
+                </label>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <select id="select-sound-style" class="flex-1 min-w-0 bg-white border border-slate-300 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-slate-700 focus:outline-none">
+                  <option value="tenten">Ten-Ten-Tèn (Gameshow)</option>
+                  <option value="olympia">Cồng vang Olympia</option>
+                  <option value="dingdong">Chuông Đing-Đoong</option>
+                  <option value="boxing">Chuông võ đài</option>
+                  <option value="brass">Kèn Rung chuông vàng</option>
+                </select>
+                <button id="btn-preview-sound" type="button" class="w-8 h-8 rounded-xl bg-white hover:bg-emerald-50 border border-slate-300 text-slate-700 text-xs font-bold flex items-center justify-center transition shrink-0" title="Nghe thử âm báo">🔊</button>
+                <label class="w-8 h-8 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-extrabold cursor-pointer transition flex items-center justify-center shrink-0" title="Thêm âm báo riêng (.mp3, .wav...)">
+                  +<input id="input-custom-audio" type="file" accept=".mp3,.m4a,.wav,.ogg,.aac,.flac,.webm,audio/*" class="hidden" />
+                </label>
+              </div>
+            </div>
           </div>
         </div>
-        <div class="space-y-1.5 pt-1 border-t border-slate-200/80">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-semibold text-slate-600">Nhạc nền lúc trả lời:</span>
-            <label class="inline-flex items-center gap-2 cursor-pointer select-none">
-              <span class="text-[11px] font-semibold text-slate-600">Bật nhạc</span>
+
+        <!-- TAB 3: CLOUD SYNC & BACKUP -->
+        <div id="settings-panel-data" class="settings-tab-panel hidden space-y-3">
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
+            <label class="flex items-center justify-between gap-3 cursor-pointer select-none">
+              <div>
+                <div class="text-xs sm:text-sm font-bold text-slate-800">☁️ Tự động đồng bộ Google Drive</div>
+                <div class="text-[11px] text-slate-500">Lưu tại <strong>Anbioscan/anbioscan-data.json</strong> trên Google Drive cá nhân</div>
+              </div>
               <span class="relative inline-flex items-center shrink-0">
-                <input id="chk-bgm-enabled" type="checkbox" checked class="sr-only peer" />
-                <div class="w-9 h-5 bg-slate-300 peer-checked:bg-emerald-500 rounded-full transition-colors after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:w-4 after:h-4 after:bg-white after:rounded-full after:shadow-xs after:transition-transform peer-checked:after:translate-x-4"></div>
+                <input id="chk-drive-auto-sync" type="checkbox" checked class="sr-only peer" />
+                <div class="w-10 h-5 bg-slate-300 peer-checked:bg-emerald-500 rounded-full transition-colors after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:w-4 after:h-4 after:bg-white after:rounded-full after:shadow-xs after:transition-transform peer-checked:after:translate-x-5"></div>
               </span>
             </label>
+            <div class="grid grid-cols-2 gap-2">
+              <button id="btn-drive-push-now" type="button" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition shadow-xs">
+                ☁️ Lưu lên Drive ngay
+              </button>
+              <button id="btn-drive-pull-now" type="button" class="px-3 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs font-bold transition">
+                ⬇ Tải từ Drive về
+              </button>
+            </div>
           </div>
-          <div class="flex items-center gap-1.5">
-            <select id="select-bgm-style" class="flex-1 bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-700 focus:outline-none">
-              <option value="lyria_focus">✨ Tập trung (Lyria AI)</option>
-              <option value="wayground">Wayground Sôi động</option>
-              <option value="kahoot">Gameshow Kịch tính</option>
-              <option value="suspense">Hồi hộp Triệu phú</option>
-            </select>
-            <button id="btn-preview-bgm" type="button" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-emerald-50 border border-slate-300 text-slate-700 text-xs font-bold transition" title="Nghe thử nhạc nền (4 giây)">
-              🎵
-            </button>
-            <label class="px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-extrabold cursor-pointer transition leading-none flex items-center justify-center" title="Thêm nhạc nền riêng (.mp3, .m4a, .wav...)">
-              +
-              <input id="input-custom-bgm" type="file" accept=".mp3,.m4a,.wav,.ogg,.aac,.flac,.webm,audio/*" class="hidden" />
-            </label>
-          </div>
-        </div>
-        <div class="space-y-1 pt-1 border-t border-slate-200/80">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-semibold text-slate-600">Âm báo hết giờ:</span>
-            <label class="inline-flex items-center gap-2 cursor-pointer select-none">
-              <span class="text-[11px] font-semibold text-slate-600">Bật âm</span>
-              <span class="relative inline-flex items-center shrink-0">
-                <input id="chk-buzzer-enabled" type="checkbox" checked class="sr-only peer" />
-                <div class="w-9 h-5 bg-slate-300 peer-checked:bg-emerald-500 rounded-full transition-colors after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:w-4 after:h-4 after:bg-white after:rounded-full after:shadow-xs after:transition-transform peer-checked:after:translate-x-4"></div>
-              </span>
-            </label>
-          </div>
-          <div class="flex items-center gap-1.5">
-            <select id="select-sound-style" class="flex-1 bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-700 focus:outline-none">
-              <option value="tenten">Ten-Ten-Tèn (Gameshow)</option>
-              <option value="olympia">Cồng vang Olympia</option>
-              <option value="dingdong">Chuông Đing-Đoong</option>
-              <option value="boxing">Chuông võ đài</option>
-              <option value="brass">Kèn Rung chuông vàng</option>
-            </select>
-            <button id="btn-preview-sound" type="button" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-emerald-50 border border-slate-300 text-slate-700 text-xs font-bold transition" title="Nghe thử âm báo">
-              🔊
-            </button>
-            <label class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-extrabold cursor-pointer transition leading-none flex items-center justify-center" title="Thêm file âm báo (.mp3, .m4a, .wav, .ogg, .aac...)">
-              +
-              <input id="input-custom-audio" type="file" accept=".mp3,.m4a,.wav,.ogg,.aac,.flac,.webm,audio/*" class="hidden" />
-            </label>
-          </div>
-        </div>
-      </div>
 
-      <!-- Google Account & Personal Drive Sync -->
-      <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2.5">
-        <label class="flex items-center justify-between gap-2 bg-white border border-slate-200 rounded-lg px-2.5 py-2 cursor-pointer select-none">
-          <span class="text-xs font-semibold text-slate-700">Tự động đồng bộ lên Google Drive</span>
-          <span class="relative inline-flex items-center shrink-0">
-            <input id="chk-drive-auto-sync" type="checkbox" checked class="sr-only peer" />
-            <div class="w-9 h-5 bg-slate-300 peer-checked:bg-emerald-500 rounded-full transition-colors after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:w-4 after:h-4 after:bg-white after:rounded-full after:shadow-xs after:transition-transform peer-checked:after:translate-x-4"></div>
-          </span>
-        </label>
-        <div class="flex flex-wrap items-center gap-2">
-          <button id="btn-drive-push-now" type="button" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition shadow-xs">
-            ☁️ Lưu lên Drive ngay
-          </button>
-          <button id="btn-drive-pull-now" type="button" class="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs font-bold transition">
-            ⬇ Tải dữ liệu từ Drive về
-          </button>
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <div class="text-xs sm:text-sm font-bold text-slate-800">💾 Sao lưu &amp; Khôi phục ngoại tuyến</div>
+                <div class="text-[11px] text-slate-500">Xuất/nhập toàn bộ Đề, Lớp và Cài đặt dưới dạng file .json</div>
+              </div>
+              <span id="storage-engine-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 shrink-0">IndexedDB</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <button id="btn-backup-all" type="button" class="px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition shadow-xs">
+                ⬇ Sao lưu (.json)
+              </button>
+              <label class="px-3 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs font-bold cursor-pointer transition text-center">
+                ⬆ Khôi phục (.json)
+                <input id="input-restore-all" type="file" accept=".json,application/json" class="hidden" />
+              </label>
+            </div>
+          </div>
         </div>
-        <p class="text-[10px] text-slate-500">Dữ liệu (Đề + Lớp + Cài đặt) được lưu tại thư mục <strong>Anbioscan/anbioscan-data.json</strong> trên Google Drive của chính bạn và tự động đồng bộ khi thay đổi.</p>
-      </div>
-
-      <!-- Backup & Restore Data -->
-      <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2">
-        <div class="flex items-center justify-between gap-2">
-          <div class="text-xs font-bold text-slate-800">💾 Sao lưu &amp; Khôi phục dữ liệu (Đề + Lớp + Cài đặt)</div>
-          <span id="storage-engine-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">IndexedDB</span>
-        </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <button id="btn-backup-all" type="button" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition shadow-xs">
-            ⬇ Sao lưu toàn bộ (.json)
-          </button>
-          <label class="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs font-bold cursor-pointer transition">
-            ⬆ Khôi phục từ file (.json)
-            <input id="input-restore-all" type="file" accept=".json,application/json" class="hidden" />
-          </label>
-        </div>
-      </div>
 
       </div>
 
-      <!-- Simulator & Reset Defaults -->
-      <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-100 shrink-0">
+      <!-- Clean Footer -->
+      <div class="flex flex-wrap items-center justify-between gap-2 px-5 sm:px-6 py-3.5 border-t border-slate-100 bg-slate-50/70 shrink-0">
         <div class="flex items-center gap-1.5">
           <button id="btn-simulate" type="button" class="hidden px-3 py-2 rounded-xl text-xs font-bold bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 transition">
             Mô phỏng dữ liệu
           </button>
-          <button id="btn-reset-settings" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-rose-50 text-slate-700 hover:text-rose-700 border border-slate-200 transition" title="Khôi phục cài đặt giao diện &amp; hẹn giờ mặc định (không xóa đề hay danh sách lớp)">
-            Cài đặt lại mặc định
+          <button id="btn-reset-settings" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-rose-50 text-slate-600 hover:text-rose-700 border border-slate-200 transition" title="Khôi phục cài đặt mặc định (không xóa đề hay danh sách lớp)">
+            Khôi phục mặc định
           </button>
         </div>
-        <button id="btn-done-settings" type="button" class="px-5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">
+        <button id="btn-done-settings" type="button" class="px-6 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-xs transition">
           Xong
         </button>
       </div>
@@ -6207,7 +6241,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
 
     /* ==================== APP VERSION & COPYRIGHT METADATA ==================== */
     const APP_START_YEAR = 2026;
-    const APP_VERSION = 'v5.4';
+    const APP_VERSION = 'v5.6';
     /* ==================== TEACHER LOGIN GATE (SHA-256) ==================== */
     /* ==================== FIREBASE GOOGLE AUTH + ADMIN BLACKLIST + GOOGLE DRIVE SYNC ==================== */
     const FIREBASE_CONFIG = {
@@ -12278,6 +12312,20 @@ d) Hô hấp hiếu khí không cần khí O₂.`;
         document.getElementById('modal-settings').classList.add('hidden');
       };
       document.getElementById('btn-close-settings').addEventListener('click', closeSettingsModal);
+      document.querySelectorAll('.settings-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const tab = btn.dataset.settingsTab || 'general';
+          document.querySelectorAll('.settings-tab-btn').forEach(b => {
+            const active = b.dataset.settingsTab === tab;
+            b.className = active
+              ? 'settings-tab-btn px-3 py-2 rounded-xl text-xs font-extrabold transition bg-white text-emerald-700 shadow-xs flex items-center justify-center gap-1.5'
+              : 'settings-tab-btn px-3 py-2 rounded-xl text-xs font-bold transition text-slate-600 hover:text-slate-900 flex items-center justify-center gap-1.5';
+          });
+          document.querySelectorAll('.settings-tab-panel').forEach(p => {
+            p.classList.toggle('hidden', p.id !== 'settings-panel-' + tab);
+          });
+        });
+      });
       document.getElementById('btn-done-settings').addEventListener('click', closeSettingsModal);
       const modalSettingsEl = document.getElementById('modal-settings');
       if (modalSettingsEl) {
@@ -13452,6 +13500,8 @@ d) Hô hấp hiếu khí không cần khí O₂.`;
         if (roomBadge) roomBadge.textContent = hwId;
         const connEl = document.getElementById('stu-conn-status');
         if (connEl) { connEl.textContent = '🏠 Bài tập về nhà'; connEl.className = 'text-xs font-bold text-amber-300'; }
+        const leaveBtnHw = document.getElementById('btn-stu-leave');
+        if (leaveBtnHw) leaveBtnHw.classList.add('hidden');
 
         const loadEl = document.getElementById('stu-join-loading');
         const joinBtn = document.getElementById('btn-stu-join');
@@ -13551,7 +13601,16 @@ d) Hô hấp hiếu khí không cần khí O₂.`;
             const res = await firebase.auth().signInWithPopup(provider);
             if (res && res.user) applyHwAuthUI(res.user);
           } catch (err) {
-            alert('Không đăng nhập được Google: ' + (err.message || err));
+            const code = String((err && err.code) || '');
+            if (code.includes('popup-blocked') || code.includes('operation-not-supported')) {
+              try {
+                const provider = new firebase.auth.GoogleAuthProvider();
+                provider.setCustomParameters({ prompt: 'select_account' });
+                await firebase.auth().signInWithRedirect(provider);
+                return;
+              } catch (e2) {}
+            }
+            alert('Không đăng nhập được Google. Nếu bạn đang mở link trong Zalo hoặc Messenger, hãy bấm dấu "..." ở góc trên rồi chọn "Mở bằng trình duyệt" (Chrome / Safari) nhé!');
           }
         };
         if (btnStuGoogle) btnStuGoogle.onclick = doHwGoogleLogin;
@@ -13575,6 +13634,31 @@ d) Hô hấp hiếu khí không cần khí O₂.`;
 
         const hwState = {
           stt: 0, name: '', className: '', email: '', uid: '', order: [], myAnswers: {}, curIdx: 0, startedAt: 0, attempts: 0, submitted: false, imgCache: {}
+        };
+        const getHwDraftKey = () => `anbioscan_hw_draft_${hwId}_${hwState.uid || stuDevId}`;
+        const saveHwDraft = () => {
+          try {
+            localStorage.setItem(getHwDraftKey(), JSON.stringify({
+              myAnswers: hwState.myAnswers,
+              curIdx: hwState.curIdx,
+              startedAt: hwState.startedAt,
+              ts: Date.now()
+            }));
+          } catch (e) {}
+        };
+        const loadHwDraft = () => {
+          try {
+            const raw = localStorage.getItem(getHwDraftKey());
+            if (!raw) return;
+            const d = JSON.parse(raw);
+            if (!d || (Date.now() - (d.ts || 0) > 7 * 86400000)) return;
+            if (d.myAnswers && typeof d.myAnswers === 'object') hwState.myAnswers = d.myAnswers;
+            if (typeof d.curIdx === 'number' && d.curIdx >= 0) hwState.curIdx = d.curIdx;
+            if (typeof d.startedAt === 'number' && d.startedAt > 0) hwState.startedAt = d.startedAt;
+          } catch (e) {}
+        };
+        const clearHwDraft = () => {
+          try { localStorage.removeItem(getHwDraftKey()); } catch (e) {}
         };
 
         const buildHwOrder = () => {
@@ -13702,6 +13786,7 @@ d) Hô hấp hiếu khí không cần khí O₂.`;
               if (inp) {
                 inp.addEventListener('input', () => {
                   hwState.myAnswers[q.id] = inp.value.trim();
+                  saveHwDraft();
                   const cntNow = hwState.order.filter(x => hwState.myAnswers[x.id] !== undefined && String(hwState.myAnswers[x.id]).trim() !== '').length;
                   if (progEl) progEl.textContent = `Đã làm ${cntNow}/${total}`;
                 });
@@ -13723,6 +13808,7 @@ d) Hô hấp hiếu khí không cần khí O₂.`;
               optWrap.querySelectorAll('.btn-hw-opt').forEach(b => {
                 b.addEventListener('click', () => {
                   hwState.myAnswers[q.id] = b.dataset.hwAns;
+                  saveHwDraft();
                   renderHwQ();
                 });
               });
@@ -13734,11 +13820,92 @@ d) Hô hấp hiếu khí không cần khí O₂.`;
           if (nextB) nextB.textContent = hwState.curIdx >= total - 1 ? 'Xem lại ↺' : 'Câu sau ▶';
         };
 
+        const formatHwAnsLabel = (q, rawVal) => {
+          const v = String(rawVal || '').trim();
+          if (!v) return '—';
+          if (q && q.type === 'tf') {
+            if (v.toUpperCase() === 'A') return 'ĐÚNG';
+            if (v.toUpperCase() === 'B') return 'SAI';
+          }
+          return v;
+        };
+
+        const showHwFinishScreen = (summary, answersObj) => {
+          const total = summary.totalQ || hwState.order.length || (hw.questions || []).length;
+          document.getElementById('stu-waiting-box').classList.add('hidden');
+          document.getElementById('stu-question-box').classList.add('hidden');
+          document.getElementById('stu-self-paced-box').classList.add('hidden');
+          document.getElementById('stu-finish-box').classList.remove('hidden');
+          const titleEl = document.getElementById('stu-finish-title');
+          if (titleEl) titleEl.textContent = '🏠 Đã nộp Bài tập về nhà!';
+          const scoreEl = document.getElementById('stu-final-score');
+          const scStr = Number(summary.score || 0).toFixed(2).replace(/\.00$/, '');
+          const maxStr = Number(summary.maxScore || 10).toFixed(2).replace(/\.00$/, '');
+          if (scoreEl) scoreEl.textContent = `Điểm của bạn: ${scStr}/${maxStr} (${summary.correct || 0}/${total} câu đúng)`;
+          const timeEl = document.getElementById('stu-final-time');
+          if (timeEl) {
+            timeEl.textContent = `⏱ Thời gian làm bài: ${formatDurationVi(summary.elapsedMs || 0)} • Lượt làm thứ ${summary.attempts || hwState.attempts || 1}`;
+            timeEl.classList.remove('hidden');
+          }
+          const waitBan = document.getElementById('stu-wait-review-banner');
+          if (waitBan) waitBan.classList.toggle('hidden', !!hw.showAnswersAfterSubmit);
+
+          const revWrap = document.getElementById('stu-review-wrap');
+          const revList = document.getElementById('stu-review-list');
+          const saveBtn = document.getElementById('btn-stu-save-result');
+          const qListForRev = hwState.order.length ? hwState.order : (hw.questions || []);
+          const ansSrc = answersObj || hwState.myAnswers || {};
+          if (hw.showAnswersAfterSubmit && revWrap && revList) {
+            revWrap.classList.remove('hidden');
+            if (saveBtn) {
+              saveBtn.classList.remove('hidden');
+              saveBtn.onclick = () => window.print();
+            }
+            revList.innerHTML = qListForRev.map((q, i) => {
+              const rawMine = ansSrc[q.id] || '';
+              const ok = isAnswerCorrect(rawMine, q);
+              return `<div class="p-3 rounded-xl border ${ok ? 'border-emerald-500/40 bg-emerald-950/30' : 'border-rose-500/40 bg-rose-950/30'} text-xs space-y-1">
+                <div class="font-bold text-white">${ok ? '✅' : '❌'} Câu ${i + 1}: ${renderMathHtml(q.question || '')}</div>
+                <div class="text-slate-300">Bạn chọn: <strong class="${ok ? 'text-emerald-300' : 'text-rose-300'}">${escapeHtml(formatHwAnsLabel(q, rawMine))}</strong> • Đáp án đúng: <strong class="text-emerald-300">${escapeHtml(formatHwAnsLabel(q, q.answer))}</strong></div>
+              </div>`;
+            }).join('');
+          } else {
+            if (revWrap) revWrap.classList.add('hidden');
+            if (saveBtn) saveBtn.classList.add('hidden');
+          }
+
+          let retakeBtn = document.getElementById('btn-hw-stu-retake');
+          if (!retakeBtn && scoreEl && scoreEl.parentElement) {
+            retakeBtn = document.createElement('button');
+            retakeBtn.id = 'btn-hw-stu-retake';
+            retakeBtn.type = 'button';
+            retakeBtn.className = 'w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-extrabold shadow-sm transition';
+            retakeBtn.textContent = '🔁 Làm lại để cải thiện điểm';
+            retakeBtn.addEventListener('click', () => {
+              hwState.myAnswers = {};
+              hwState.curIdx = 0;
+              hwState.submitted = false;
+              hwState.startedAt = Date.now();
+              clearHwDraft();
+              buildHwOrder();
+              renderHwQ();
+            });
+            scoreEl.insertAdjacentElement('afterend', retakeBtn);
+          }
+          if (retakeBtn) retakeBtn.classList.toggle('hidden', !hw.allowRetake);
+        };
+
+        let _hwSubmitting = false;
         const submitHomework = async () => {
+          if (_hwSubmitting || hwState.submitted) return;
           const total = hwState.order.length;
           const unanswered = hwState.order.filter(q => !hwState.myAnswers[q.id] || !String(hwState.myAnswers[q.id]).trim()).length;
           const msg = unanswered > 0 ? `Bạn còn ${unanswered} câu chưa trả lời. Vẫn nộp bài chứ?` : 'Xác nhận nộp bài tập về nhà?';
           if (!confirm(msg)) return;
+
+          _hwSubmitting = true;
+          const subBtnEl = document.getElementById('btn-stu-sp-submit');
+          if (subBtnEl) { subBtnEl.disabled = true; subBtnEl.textContent = '⏳ Đang gửi bài...'; }
 
           const elapsedMs = Math.max(1000, Date.now() - hwState.startedAt);
           const scCfg = hw.scoring || { mcqPoints: 0.25, shortPoints: 0.25, tfMode: 'thpt2025', tfItemPoints: 0.25 };
@@ -13765,77 +13932,41 @@ d) Hô hấp hiếu khí không cần khí O₂.`;
           });
           score = Math.round(score * 100) / 100;
           maxScore = Math.round(maxScore * 100) / 100;
-          hwState.attempts++;
-          hwState.submitted = true;
+          const nextAttempts = (hwState.attempts || 0) + 1;
 
           const docKey = hwState.uid ? `uid_${hwState.uid}` : (hwState.stt ? `stt_${hwState.stt}` : `dev_${stuDevId}`);
+          const payload = {
+            stt: hwState.stt || 0,
+            name: hwState.name,
+            className: hwState.className || hw.className || '',
+            email: hwState.email || '',
+            uid: hwState.uid || '',
+            score,
+            maxScore,
+            correct,
+            totalQ: total,
+            elapsedMs,
+            attempts: nextAttempts,
+            submittedAt: Date.now(),
+            deviceId: stuDevId,
+            answers: hwState.myAnswers
+          };
           try {
-            await db.collection(HW_COLLECTION).doc(hwId).collection('submissions').doc(docKey).set({
-              stt: hwState.stt || 0,
-              name: hwState.name,
-              className: hwState.className || hw.className || '',
-              email: hwState.email || '',
-              uid: hwState.uid || '',
-              score,
-              maxScore,
-              correct,
-              totalQ: total,
-              elapsedMs,
-              attempts: hwState.attempts,
-              submittedAt: Date.now(),
-              deviceId: stuDevId,
-              answers: hwState.myAnswers
-            }, { merge: true });
-          } catch (e) { console.warn('HW submit save error:', e); }
-
-          document.getElementById('stu-self-paced-box').classList.add('hidden');
-          document.getElementById('stu-finish-box').classList.remove('hidden');
-          const titleEl = document.getElementById('stu-finish-title');
-          if (titleEl) titleEl.textContent = '🏠 Đã nộp Bài tập về nhà!';
-          const scoreEl = document.getElementById('stu-final-score');
-          if (scoreEl) scoreEl.textContent = `Điểm của bạn: ${score.toFixed(2).replace(/\.00$/, '')}/${maxScore.toFixed(2).replace(/\.00$/, '')} (${correct}/${total} câu đúng)`;
-          const timeEl = document.getElementById('stu-final-time');
-          if (timeEl) { timeEl.textContent = `⏱ Thời gian làm bài: ${formatDurationVi(elapsedMs)} • Lượt làm thứ ${hwState.attempts}`; timeEl.classList.remove('hidden'); }
-          const waitBan = document.getElementById('stu-wait-review-banner');
-          if (waitBan) waitBan.classList.toggle('hidden', !!hw.showAnswersAfterSubmit);
-
-          const revWrap = document.getElementById('stu-review-wrap');
-          const revList = document.getElementById('stu-review-list');
-          const saveBtn = document.getElementById('btn-stu-save-result');
-          if (hw.showAnswersAfterSubmit && revWrap && revList) {
-            revWrap.classList.remove('hidden');
-            if (saveBtn) saveBtn.classList.remove('hidden');
-            revList.innerHTML = hwState.order.map((q, i) => {
-              const myA = hwState.myAnswers[q.id] || '—';
-              const ok = isAnswerCorrect(hwState.myAnswers[q.id] || '', q);
-              return `<div class="p-3 rounded-xl border ${ok ? 'border-emerald-500/40 bg-emerald-950/30' : 'border-rose-500/40 bg-rose-950/30'} text-xs space-y-1">
-                <div class="font-bold text-white">${ok ? '✅' : '❌'} Câu ${i + 1}: ${renderMathHtml(q.question || '')}</div>
-                <div class="text-slate-300">Bạn chọn: <strong class="${ok ? 'text-emerald-300' : 'text-rose-300'}">${escapeHtml(String(myA))}</strong> • Đáp án đúng: <strong class="text-emerald-300">${escapeHtml(String(q.answer || ''))}</strong></div>
-              </div>`;
-            }).join('');
-          } else {
-            if (revWrap) revWrap.classList.add('hidden');
-            if (saveBtn) saveBtn.classList.add('hidden');
+            await db.collection(HW_COLLECTION).doc(hwId).collection('submissions').doc(docKey).set(payload, { merge: true });
+          } catch (e) {
+            console.error('HW submit save error:', e);
+            _hwSubmitting = false;
+            if (subBtnEl) { subBtnEl.disabled = false; subBtnEl.textContent = '✅ Nộp bài'; }
+            alert('Không gửi được bài lên máy chủ (mất kết nối mạng hoặc lỗi quyền Firestore). Bài làm của bạn vẫn được giữ nguyên — hãy kiểm tra mạng rồi bấm Nộp bài lại nhé!');
+            return;
           }
 
-          let retakeBtn = document.getElementById('btn-hw-stu-retake');
-          if (!retakeBtn && scoreEl && scoreEl.parentElement) {
-            retakeBtn = document.createElement('button');
-            retakeBtn.id = 'btn-hw-stu-retake';
-            retakeBtn.type = 'button';
-            retakeBtn.className = 'w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-extrabold shadow-sm transition';
-            retakeBtn.textContent = '🔁 Làm lại để cải thiện điểm';
-            retakeBtn.addEventListener('click', () => {
-              hwState.myAnswers = {};
-              hwState.curIdx = 0;
-              hwState.submitted = false;
-              hwState.startedAt = Date.now();
-              buildHwOrder();
-              renderHwQ();
-            });
-            scoreEl.insertAdjacentElement('afterend', retakeBtn);
-          }
-          if (retakeBtn) retakeBtn.classList.toggle('hidden', !hw.allowRetake);
+          _hwSubmitting = false;
+          if (subBtnEl) { subBtnEl.disabled = false; subBtnEl.textContent = '✅ Nộp bài'; }
+          hwState.attempts = nextAttempts;
+          hwState.submitted = true;
+          clearHwDraft();
+          showHwFinishScreen(payload, hwState.myAnswers);
         };
 
         // Wire Self-Paced buttons for Homework mode
@@ -13850,7 +13981,7 @@ d) Hô hấp hiếu khí không cần khí O₂.`;
         if (palBtn && palWrap) palBtn.onclick = () => palWrap.classList.toggle('hidden');
 
         if (joinBtn) {
-          joinBtn.onclick = () => {
+          joinBtn.onclick = async () => {
             let stt = 0, name = '';
             if (hasRoster && sel) {
               stt = parseInt(sel.value, 10) || 0;
@@ -13870,10 +14001,36 @@ d) Hô hấp hiếu khí không cần khí O₂.`;
             hwState.className = (!hasRoster && classInp) ? classInp.value.trim() : (hw.className || '');
             hwState.email = hwStuUser ? (hwStuUser.email || '') : '';
             hwState.uid = hwStuUser ? (hwStuUser.uid || '') : '';
-            hwState.startedAt = Date.now();
+
+            // Check existing submission on Firestore to enforce allowRetake & preserve attempt count
+            const docKey = hwState.uid ? `uid_${hwState.uid}` : (hwState.stt ? `stt_${hwState.stt}` : `dev_${stuDevId}`);
+            joinBtn.disabled = true;
+            joinBtn.textContent = '⏳ Đang kiểm tra trạng thái...';
+            let prevSub = null;
+            try {
+              const prevSnap = await db.collection(HW_COLLECTION).doc(hwId).collection('submissions').doc(docKey).get();
+              if (prevSnap.exists) prevSub = prevSnap.data();
+            } catch (e) {}
+            joinBtn.disabled = false;
+            joinBtn.textContent = 'Bắt đầu làm BTVN 🏠';
+
             document.getElementById('stu-player-label').textContent = stt ? `${String(stt).padStart(2, '0')}. ${name}` : name;
             document.getElementById('stu-join-panel').classList.add('hidden');
             document.getElementById('stu-play-panel').classList.remove('hidden');
+
+            if (prevSub) {
+              hwState.attempts = Number(prevSub.attempts || 1);
+              if (!hw.allowRetake) {
+                hwState.submitted = true;
+                hwState.myAnswers = prevSub.answers || {};
+                buildHwOrder();
+                showHwFinishScreen(prevSub, prevSub.answers || {});
+                return;
+              }
+            }
+
+            hwState.startedAt = Date.now();
+            loadHwDraft();
             buildHwOrder();
             renderHwQ();
           };
