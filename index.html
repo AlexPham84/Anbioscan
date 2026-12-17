@@ -783,7 +783,7 @@
 
     <!-- Bottom-Center Footer: Year + Version + Legal Links -->
     <div id="login-bottom-footer" class="absolute bottom-3 sm:bottom-4 inset-x-4 z-20 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs font-semibold select-none" style="color:#1e293b !important;">
-      <span>© <span id="login-footer-year">2026</span> Anbioscan <span id="login-footer-version">v6.1</span></span>
+      <span>© <span id="login-footer-year">2026</span> Anbioscan <span id="login-footer-version">v6.2</span></span>
       <span aria-hidden="true" style="color:#64748b !important;">•</span>
       <a href="https://anbioscan.com/privacy.html" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 hover:opacity-75 transition" style="color:#0f172a !important;">Chính sách bảo mật</a>
       <span aria-hidden="true" style="color:#64748b !important;">•</span>
@@ -927,7 +927,7 @@
             </button>
           </div>
           <div class="px-3.5 py-2 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
-            <span class="font-bold text-slate-600">Anbioscan <span id="account-menu-version">v6.1</span></span>
+            <span class="font-bold text-slate-600">Anbioscan <span id="account-menu-version">v6.2</span></span>
             <span>© <span id="account-menu-year">2026</span></span>
           </div>
         </div>
@@ -1950,7 +1950,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
         <div class="grid grid-cols-2 gap-2">
           <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
             <div class="text-[11px] text-slate-500">Phiên bản</div>
-            <div id="about-app-version" class="font-extrabold text-emerald-700 text-sm">v6.1</div>
+            <div id="about-app-version" class="font-extrabold text-emerald-700 text-sm">v6.2</div>
           </div>
           <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
             <div class="text-[11px] text-slate-500">Năm phát hành</div>
@@ -3317,6 +3317,23 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
       return state.rosters[state.selectedClass] || [];
     }
 
+    function getEarliestRosterClass() {
+      const keys = Object.keys(state.rosters || {}).filter(k => k !== 'Lớp trực tuyến');
+      return keys[0] || '';
+    }
+
+    function getManagedRosterClass() {
+      if (state.editingRosterClass && state.rosters && state.rosters[state.editingRosterClass]) {
+        return state.editingRosterClass;
+      }
+      return getEarliestRosterClass();
+    }
+
+    function getManagedRoster() {
+      const cls = getManagedRosterClass();
+      return (cls && state.rosters && state.rosters[cls]) ? state.rosters[cls] : [];
+    }
+
     function getRevealKey(qOrId) {
       const qid = (qOrId && typeof qOrId === 'object') ? qOrId.id : qOrId;
       return `${state.activeSetId || 'default'}__${qid}`;
@@ -3897,7 +3914,24 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
       const grid = document.getElementById('roster-grid');
       if (grid) {
         const allList = [...roster, ...extraCards];
-        if (grid.children.length !== allList.length) {
+        if (allList.length === 0) {
+          if (!grid.querySelector('.roster-empty-state')) {
+            grid.innerHTML = `
+              <div class="roster-empty-state col-span-4 py-6 px-3 text-center space-y-2.5">
+                <div class="w-11 h-11 rounded-xl bg-white border border-slate-200 text-slate-400 flex items-center justify-center text-xl mx-auto shadow-xs">👥</div>
+                <div class="space-y-0.5">
+                  <div class="text-xs font-extrabold text-slate-700">Chưa chọn danh sách</div>
+                  <div class="text-[11px] text-slate-500">Vào mục <strong>Quản lý danh sách</strong> để nhập hoặc chọn lớp.</div>
+                </div>
+                <button id="btn-goto-classes" type="button" class="px-4 py-2 rounded-xl abs-btn-primary text-white text-xs font-bold shadow-sm transition cursor-pointer">
+                  + Nhập danh sách
+                </button>
+              </div>`;
+            const btnGoCls = grid.querySelector('#btn-goto-classes');
+            if (btnGoCls) btnGoCls.addEventListener('click', () => switchTab('classes'));
+          }
+        } else {
+        if (grid.querySelector('.roster-empty-state') || grid.children.length !== allList.length) {
           grid.innerHTML = '';
           allList.forEach(st => {
             const btn = document.createElement('button');
@@ -3935,6 +3969,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
             <div class="text-[10px] leading-tight truncate w-full opacity-95">${escapeHtml(shortName(st.name))}</div>
           `;
         });
+        }
       }
     }
 
@@ -5315,11 +5350,13 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
         tbody.appendChild(tr);
       });
 
-      // Roster Editor Pills (click active pill to rename inline & press Enter)
+      // Roster Editor Pills (defaults to earliest created class; click active pill to rename inline)
+      const managedCls = getManagedRosterClass();
+      const managedRoster = getManagedRoster();
       const pills = document.getElementById('roster-class-pills');
       pills.innerHTML = '';
-      Object.keys(state.rosters).forEach(cName => {
-        const isSel = cName === state.selectedClass;
+      Object.keys(state.rosters).filter(k => k !== 'Lớp trực tuyến').forEach(cName => {
+        const isSel = cName === managedCls;
         const b = document.createElement('button');
         b.type = 'button';
         b.className = `px-3 py-1 rounded-lg text-xs font-bold border transition ${isSel ? 'bg-emerald-600 text-white border-emerald-600 hover:bg-emerald-700 cursor-text' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'}`;
@@ -5327,10 +5364,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
         if (isSel) b.title = 'Bấm vào để sửa tên danh sách, nhấn Enter để lưu';
         b.addEventListener('click', () => {
           if (!isSel) {
-            state.selectedClass = cName;
-            saveState();
-            populateSelectors();
-            renderTV();
+            state.editingRosterClass = cName;
             renderStats();
             return;
           }
@@ -5362,23 +5396,25 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
         pills.appendChild(b);
       });
 
-      document.getElementById('roster-count-hint').textContent = roster.length
-        ? `${roster.length} người (STT 001 → ${String(roster.length).padStart(3, '0')}) • Tự động lưu`
+      document.getElementById('roster-count-hint').textContent = managedRoster.length
+        ? `${managedRoster.length} người (STT 001 → ${String(managedRoster.length).padStart(3, '0')}) • Tự động lưu`
         : 'Chưa có danh sách nào';
 
-      renderInteractiveRosterTable(roster);
+      renderInteractiveRosterTable(managedRoster);
     }
 
     function insertNamesAtPosition(namesArr, insertIdx) {
       if (!namesArr || !namesArr.length) return;
-      if (!state.selectedClass) {
+      let targetCls = getManagedRosterClass();
+      if (!targetCls) {
         const typed = (document.getElementById('input-new-class')?.value || '').trim() || 'Danh sách 01';
         state.rosters[typed] = [];
-        state.selectedClass = typed;
+        state.editingRosterClass = typed;
+        targetCls = typed;
         const inpCls = document.getElementById('input-new-class');
         if (inpCls) inpCls.value = '';
       }
-      const arr = state.rosters[state.selectedClass];
+      const arr = state.rosters[targetCls];
       const pos = (typeof insertIdx === 'number' && insertIdx >= 0 && insertIdx <= arr.length) ? insertIdx : arr.length;
       const newObjs = namesArr.map(nm => ({ stt: 0, name: nm }));
       arr.splice(pos, 0, ...newObjs);
@@ -5415,10 +5451,10 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
             if (val) {
               insertNamesAtPosition([val], atIdx);
             }
-            renderInteractiveRosterTable(getCurrentRoster(), null);
+            renderInteractiveRosterTable(getManagedRoster(), null);
           } else if (e.key === 'Escape') {
             handled = true;
-            renderInteractiveRosterTable(getCurrentRoster(), null);
+            renderInteractiveRosterTable(getManagedRoster(), null);
           }
         });
         inp.addEventListener('paste', e => {
@@ -5462,8 +5498,9 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
         const nameInp = tr.querySelector('input');
         nameInp.addEventListener('change', () => {
           const val = nameInp.value.trim();
-          if (val && state.rosters[state.selectedClass]?.[idx]) {
-            state.rosters[state.selectedClass][idx].name = val;
+          const mCls1 = getManagedRosterClass();
+          if (val && mCls1 && state.rosters[mCls1]?.[idx]) {
+            state.rosters[mCls1][idx].name = val;
             saveState();
             renderTV();
           } else {
@@ -5474,8 +5511,9 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
           if (e.key === 'Enter') {
             e.preventDefault();
             const val = nameInp.value.trim();
-            if (val && state.rosters[state.selectedClass]?.[idx]) {
-              state.rosters[state.selectedClass][idx].name = val;
+            const mCls2 = getManagedRosterClass();
+            if (val && mCls2 && state.rosters[mCls2]?.[idx]) {
+              state.rosters[mCls2][idx].name = val;
               saveState();
               renderTV();
             }
@@ -5483,10 +5521,10 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
           }
         });
         tr.querySelector('[data-ins-below]').addEventListener('click', () => {
-          renderInteractiveRosterTable(getCurrentRoster(), idx + 1);
+          renderInteractiveRosterTable(getManagedRoster(), idx + 1);
         });
         tr.querySelector('[data-rm-stu]').addEventListener('click', () => {
-          const arr = getCurrentRoster();
+          const arr = getManagedRoster();
           if (!arr.length) return;
           arr.splice(idx, 1);
           arr.forEach((item, i) => { item.stt = i + 1; });
@@ -5517,7 +5555,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
           </td>
         `;
         emptyTr.querySelector('#btn-empty-add-first').addEventListener('click', () => {
-          renderInteractiveRosterTable(getCurrentRoster(), 0);
+          renderInteractiveRosterTable(getManagedRoster(), 0);
         });
         rtBody.appendChild(emptyTr);
       }
@@ -6305,7 +6343,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
 
     /* ==================== APP VERSION & COPYRIGHT METADATA ==================== */
     const APP_START_YEAR = 2026;
-    const APP_VERSION = 'v6.1';
+    const APP_VERSION = 'v6.2';
     (function syncAppVersionAndYearUI() {
       const y = String(new Date().getFullYear());
       ['login-footer-year', 'about-app-year', 'about-copyright-years'].forEach(id => {
@@ -6422,7 +6460,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
       };
     }
 
-    function applySyncPayload(data) {
+    function applySyncPayload(data, preserveEmptyHome = false) {
       if (!data || data.app !== 'Anbioscan' || !Array.isArray(data.questionSets)) return false;
       _suppressDriveAutoSync = true;
       try {
@@ -6438,8 +6476,14 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
         if (typeof data.buzzerEnabled === 'boolean') state.buzzerEnabled = data.buzzerEnabled;
         if (Array.isArray(data.customSounds)) state.customSounds = data.customSounds;
         if (Array.isArray(data.customBgms)) state.customBgms = data.customBgms;
-        state.selectedClass = (data.selectedClass && state.rosters[data.selectedClass]) ? data.selectedClass : '';
-        state.activeSetId = (data.activeSetId && state.questionSets.some(s => s.id === data.activeSetId)) ? data.activeSetId : null;
+        if (preserveEmptyHome) {
+          state.selectedClass = '';
+          state.activeSetId = null;
+          state.editingRosterClass = getEarliestRosterClass();
+        } else {
+          state.selectedClass = (data.selectedClass && state.rosters[data.selectedClass]) ? data.selectedClass : '';
+          state.activeSetId = (data.activeSetId && state.questionSets.some(s => s.id === data.activeSetId)) ? data.activeSetId : null;
+        }
         saveState(true);
         applyDarkTheme();
         populateSelectors();
@@ -6630,7 +6674,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
       }
     }
 
-    async function pullFromGoogleDrive(interactive = false, forceApply = false, switchedAccount = false) {
+    async function pullFromGoogleDrive(interactive = false, forceApply = false, switchedAccount = false, preserveEmptyHome = false) {
       if (!currentAuthUser) return false;
       let token = getStoredDriveToken();
       if (!token) {
@@ -6680,7 +6724,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
         } catch (e) {}
         const driveSavedAt = Number(data.savedAt || (data.exportedAt ? Date.parse(data.exportedAt) : 0));
         if (forceApply || switchedAccount || driveSavedAt > localSavedAt + 1500) {
-          applySyncPayload(data);
+          applySyncPayload(data, preserveEmptyHome);
           const tStr = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
           updateDriveStatusUI(`Đã tải dữ liệu từ Google Drive (${state.questionSets.length} đề, ${Object.keys(state.rosters).length} lớp) lúc ${tStr}`, 'idle');
           showToast(`☁️ Đã đồng bộ dữ liệu từ Google Drive (${state.questionSets.length} đề, ${Object.keys(state.rosters).length} lớp)!`, 'success');
@@ -7156,10 +7200,37 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
           window.addEventListener('focus', _userActiveVisibilityCheck);
         }
 
+        let mustClearHome = !!window._absFreshLoginFlag;
+        try {
+          if (localStorage.getItem('anbioscan_fresh_login_clear') === '1') mustClearHome = true;
+          localStorage.removeItem('anbioscan_fresh_login_clear');
+        } catch (e) {}
+        window._absFreshLoginFlag = false;
+        if (mustClearHome) {
+          _suppressDriveAutoSync = true;
+          state.activeSetId = null;
+          state.selectedClass = '';
+          state.selectedLesson = 'all';
+          state.isFreeJoinRoster = false;
+          state.quizStarted = false;
+          state.quizPaceMode = 'teacher';
+          state.currentQIndex = 0;
+          state.joinedStudents = {};
+          state.bannedDevices = {};
+          state.editingRosterClass = getEarliestRosterClass();
+          saveState(true);
+          populateSelectors();
+          if (typeof updatePaceModeUI === 'function') updatePaceModeUI();
+          renderTV();
+          renderSetsManager();
+          renderStats();
+          _suppressDriveAutoSync = false;
+        }
+
         const chkDriveAuto = document.getElementById('chk-drive-auto-sync');
         if (chkDriveAuto) chkDriveAuto.checked = isDriveAutoSyncEnabled();
         if (isDriveAutoSyncEnabled()) {
-          pullFromGoogleDrive(false, false, switchedAccount);
+          pullFromGoogleDrive(false, false, switchedAccount, mustClearHome);
         } else {
           setDriveSyncUI('Đã tắt tự động đồng bộ — dữ liệu chỉ lưu trên máy này.', 'paused');
         }
@@ -7183,6 +7254,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
         btnGoogle.addEventListener('click', async () => {
           if (btnGoogle.disabled) return;
           btnGoogle.disabled = true;
+          window._absFreshLoginFlag = true;
           if (errBox) errBox.classList.add('hidden');
           closeLoginMenu();
           setLoginPillBusy(true, 'Đang đăng nhập...');
@@ -7214,6 +7286,22 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
         btnLogout.addEventListener('click', async () => {
           if (!confirm('Bạn có muốn đăng xuất khỏi tài khoản Google hiện tại không?')) return;
           if (_userBlockUnsub) { _userBlockUnsub(); _userBlockUnsub = null; }
+          try { localStorage.setItem('anbioscan_fresh_login_clear', '1'); } catch (e) {}
+          _suppressDriveAutoSync = true;
+          state.activeSetId = null;
+          state.selectedClass = '';
+          state.selectedLesson = 'all';
+          state.isFreeJoinRoster = false;
+          state.quizStarted = false;
+          state.quizPaceMode = 'teacher';
+          state.currentQIndex = 0;
+          state.joinedStudents = {};
+          state.bannedDevices = {};
+          state.editingRosterClass = '';
+          saveState(true);
+          populateSelectors();
+          renderTV();
+          _suppressDriveAutoSync = false;
           clearStoredDriveToken();
           try { await fbAuth.signOut(); } catch (e) {}
           showToast('Đã đăng xuất tài khoản giáo viên.', 'info');
@@ -9968,7 +10056,6 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
         qs.forEach(q => { q.lesson = cleanName; });
         state.questionSets.push({ id: setId, name: cleanName, builtIn: false, questions: qs });
         state.editingSetId = setId;
-        state.activeSetId = setId;
         document.getElementById('input-set-name').value = '';
         document.getElementById('textarea-word-paste').value = '';
         const pvBox = document.getElementById('parse-preview-box');
@@ -9977,7 +10064,7 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
         populateSelectors();
         renderSetsManager();
         switchSetsEditorSubtab('list');
-        showToast(`✅ Đã nhập & tự động lưu đề "${cleanName}" (${qs.length} câu)!`, 'success');
+        showToast(`✅ Đã nhập & lưu đề "${cleanName}" (${qs.length} câu) vào kho đề!`, 'success');
       } else {
         switchSetsEditorSubtab('paste');
         showToast(`Đã đọc nội dung "${fileName}" nhưng chưa tách được câu hỏi. Bạn kiểm tra lại trong khung văn bản rồi bấm "Lưu đề".`, 'warn');
@@ -10153,7 +10240,7 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
         return;
       }
       state.rosters[clsName] = students;
-      state.selectedClass = clsName;
+      state.editingRosterClass = clsName;
       document.getElementById('input-new-class').value = '';
       saveState();
       populateSelectors();
@@ -12057,7 +12144,6 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
         qs.forEach(q => { q.lesson = name; });
         state.questionSets.push({ id: setId, name, builtIn: false, questions: qs });
         state.editingSetId = setId;
-        state.activeSetId = setId;
         document.getElementById('input-set-name').value = '';
         if (pasteAreaEl) pasteAreaEl.value = '';
         const pvBox = document.getElementById('parse-preview-box');
@@ -12068,7 +12154,7 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
         populateSelectors();
         renderSetsManager();
         switchSetsEditorSubtab('list');
-        showToast(`✅ Đã lưu đề "${name}" (${qs.length} câu)!`, 'success');
+        showToast(`✅ Đã lưu đề "${name}" (${qs.length} câu) vào kho đề!`, 'success');
       });
 
       const btnSaveEditSetName = document.getElementById('btn-save-edit-set-name');
@@ -13372,13 +13458,13 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
         const name = (document.getElementById('input-new-class').value || '').trim();
         if (!name) { showToast('Vui lòng nhập tên lớp mới (VD: 12A1)', 'warn'); return; }
         if (state.rosters[name]) {
-          state.selectedClass = name;
-          populateSelectors(); renderTV(); renderStats();
+          state.editingRosterClass = name;
+          populateSelectors(); renderStats();
           showToast(`Lớp "${name}" đã tồn tại — đã chuyển sang lớp này.`, 'info');
           return;
         }
         state.rosters[name] = [];
-        state.selectedClass = name;
+        state.editingRosterClass = name;
         document.getElementById('input-new-class').value = '';
         saveState();
         populateSelectors();
@@ -13459,7 +13545,8 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
             delete state.responses[bk];
           }
         });
-        state.selectedClass = newName;
+        if (state.selectedClass === oldName) state.selectedClass = newName;
+        state.editingRosterClass = newName;
         saveState();
         populateSelectors();
         renderTV();
@@ -13468,10 +13555,12 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
       };
 
       document.getElementById('btn-use-class').addEventListener('click', () => {
-        if (!state.selectedClass || !state.rosters[state.selectedClass]) {
+        const targetCls = getManagedRosterClass();
+        if (!targetCls || !state.rosters[targetCls]) {
           showToast('Chưa có lớp/nhóm nào để chọn.', 'warn');
           return;
         }
+        state.selectedClass = targetCls;
         saveState();
         populateSelectors();
         renderTV();
@@ -13481,13 +13570,14 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
       });
 
       document.getElementById('btn-delete-class').addEventListener('click', () => {
-        if (!state.selectedClass || !state.rosters[state.selectedClass]) {
+        const delName = getManagedRosterClass();
+        if (!delName || !state.rosters[delName]) {
           showToast('Chưa có lớp/nhóm nào để xóa.', 'warn');
           return;
         }
-        const delName = state.selectedClass;
         delete state.rosters[delName];
-        state.selectedClass = Object.keys(state.rosters)[0] || '';
+        if (state.selectedClass === delName) state.selectedClass = '';
+        state.editingRosterClass = getEarliestRosterClass();
         saveState();
         populateSelectors();
         renderTV();
