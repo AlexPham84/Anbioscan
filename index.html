@@ -787,7 +787,7 @@
 
     <!-- Bottom-Center Footer: Year + Version + Legal Links -->
     <div id="login-bottom-footer" class="absolute bottom-3 sm:bottom-4 inset-x-4 z-20 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs font-semibold select-none" style="color:#1e293b !important;">
-      <span>© <span id="login-footer-year">2026</span> Anbioscan <span id="login-footer-version">v6.13</span></span>
+      <span>© <span id="login-footer-year">2026</span> Anbioscan <span id="login-footer-version">v6.14</span></span>
       <span aria-hidden="true" style="color:#64748b !important;">•</span>
       <a href="https://anbioscan.com/privacy.html" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 hover:opacity-75 transition" style="color:#0f172a !important;">Chính sách bảo mật</a>
       <span aria-hidden="true" style="color:#64748b !important;">•</span>
@@ -928,7 +928,7 @@
           </div>
           <div class="px-3.5 py-2 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
             <div class="inline-flex items-center gap-1.5">
-              <span class="font-bold text-slate-600">Anbioscan <span id="account-menu-version">v6.13</span></span>
+              <span class="font-bold text-slate-600">Anbioscan <span id="account-menu-version">v6.14</span></span>
               <button id="btn-account-about" type="button" class="inline-flex items-center justify-center w-5 h-5 rounded-full text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 transition cursor-pointer" title="Về Anbioscan" aria-label="Về Anbioscan">
                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
               </button>
@@ -1807,52 +1807,79 @@
     <!-- ==================== VIEW 5: QUESTION SETS MANAGER ==================== -->
     <section id="view-sets" class="hidden space-y-4">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-        <!-- Left: Saved Question Sets (clean list + "+ Tạo đề mới" action) -->
+        <!-- Left: Saved Question Sets -->
         <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-3.5">
           <div class="flex items-center justify-between gap-2">
             <div>
-              <h2 class="font-bold text-slate-900 text-base">Kho đề đã lưu</h2>
-              <p class="text-xs text-slate-500">Danh sách các đề hiện có để chọn ở Trang chủ.</p>
+              <div class="flex items-center gap-2">
+                <h2 class="font-bold text-slate-900 text-base">Kho đề đã lưu</h2>
+                <span id="sets-count-badge" class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[11px] font-bold">0 đề</span>
+              </div>
+              <p class="text-xs text-slate-500 mt-0.5">Chọn một đề để chỉnh sửa hoặc đưa ra Trang chủ.</p>
             </div>
             <button id="btn-back-create-set" type="button" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition shrink-0 cursor-pointer">
               + Tạo đề mới
             </button>
           </div>
           <input id="input-search-sets" type="text" placeholder="🔍 Tìm nhanh tên đề..." class="w-full px-3 py-1.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-          <div id="sets-list" class="space-y-2 max-h-[420px] overflow-y-auto pr-0.5"></div>
+          <div id="sets-list" class="space-y-2 max-h-[460px] overflow-y-auto pr-0.5"></div>
         </div>
 
-        <!-- Right: Create New Set (Word, Excel, PDF or Paste) & View/Edit Questions -->
+        <!-- Right: Strictly 2 States — Create New Set OR Edit Selected Set -->
         <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-4">
-          <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-100">
-            <h2 id="editor-heading" class="font-bold text-slate-900 text-base">Tạo đề mới (hoặc Dán nhanh)</h2>
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-100">
+            <h2 id="editor-heading" class="font-bold text-slate-900 text-base">Tạo đề mới</h2>
+            <button id="btn-use-editing-set" type="button" class="hidden px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition cursor-pointer">
+              ▶ Sử dụng đề này
+            </button>
           </div>
 
-          <!-- Create / Paste Mode Panel -->
-          <div id="panel-paste-mode" class="space-y-3">
-            <div class="flex flex-col sm:flex-row items-stretch sm:items-end gap-2.5">
-              <div class="flex-1 min-w-0">
-                <label class="block text-xs font-semibold text-slate-600 mb-1">Tên đề</label>
-                <input id="input-set-name" type="text" placeholder="VD: Sinh 11 - Ôn tập Bài 11" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-              </div>
-              <button id="btn-save-set" type="button" class="shrink-0 px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition cursor-pointer flex items-center justify-center gap-1.5">
-                <span>💾</span><span id="btn-save-set-label">Lưu đề</span>
+          <!-- STATE A: Create New Set (Clean 2-Tab Switch: Upload File vs Paste Text) -->
+          <div id="panel-paste-mode" class="space-y-4">
+            <!-- Method Switcher -->
+            <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-slate-100 border border-slate-200">
+              <button id="tab-create-file" type="button" class="py-2 px-3 rounded-lg text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 bg-white text-indigo-700 shadow-xs cursor-pointer">
+                <span>📄</span><span>Nhập từ file</span>
+              </button>
+              <button id="tab-create-paste" type="button" class="py-2 px-3 rounded-lg text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 text-slate-600 hover:text-slate-900 cursor-pointer">
+                <span>📋</span><span>Dán văn bản</span>
               </button>
             </div>
 
-            <!-- Modern Drag & Drop File Zone -->
-            <label id="dropzone-questions" class="block rounded-2xl border-2 border-dashed border-indigo-300 hover:border-indigo-500 bg-indigo-50/40 hover:bg-indigo-50/80 p-4 text-center cursor-pointer transition">
-              <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center text-lg shadow-xs shrink-0">📄</div>
-                <div class="text-left">
-                  <div class="text-xs sm:text-sm font-bold text-slate-800">Kéo thả file đề vào đây hoặc bấm <span class="text-indigo-600 underline">Nhập file</span></div>
-                  <div class="text-[11px] text-slate-500 mt-0.5">Word (.docx) • PowerPoint (.pptx) • Excel (.xlsx) • PDF (.pdf) • Ảnh chụp (.jpg, .png)</div>
+            <!-- Method 1: Upload File (Auto-creates set) -->
+            <div id="create-source-file" class="space-y-3">
+              <label id="dropzone-questions" class="block rounded-2xl border-2 border-dashed border-indigo-300 hover:border-indigo-500 bg-indigo-50/40 hover:bg-indigo-50/80 px-5 py-8 text-center cursor-pointer transition">
+                <div class="flex flex-col items-center justify-center gap-3">
+                  <div class="w-12 h-12 rounded-2xl bg-indigo-600 text-white flex items-center justify-center text-2xl shadow-sm">📄</div>
+                  <div class="space-y-1">
+                    <div class="text-sm sm:text-base font-bold text-slate-800">Kéo thả file đề vào đây hoặc <span class="text-indigo-600 underline">chọn file từ máy</span></div>
+                    <div class="text-xs text-slate-500">Hệ thống tự động tách câu hỏi, lấy tên file làm tên đề và lưu ngay vào kho.</div>
+                  </div>
+                  <div class="flex flex-wrap items-center justify-center gap-1.5 pt-1">
+                    <span class="px-2 py-0.5 rounded-md bg-white border border-slate-200 text-[11px] font-semibold text-slate-600">Word (.docx)</span>
+                    <span class="px-2 py-0.5 rounded-md bg-white border border-slate-200 text-[11px] font-semibold text-slate-600">PDF (.pdf)</span>
+                    <span class="px-2 py-0.5 rounded-md bg-white border border-slate-200 text-[11px] font-semibold text-slate-600">Excel (.xlsx)</span>
+                    <span class="px-2 py-0.5 rounded-md bg-white border border-slate-200 text-[11px] font-semibold text-slate-600">PowerPoint (.pptx)</span>
+                    <span class="px-2 py-0.5 rounded-md bg-white border border-slate-200 text-[11px] font-semibold text-slate-600">Ảnh chụp (.jpg, .png)</span>
+                  </div>
                 </div>
-              </div>
-              <input id="input-import-docx" type="file" multiple accept=".docx,.pptx,.xlsx,.pdf,.jpg,.jpeg,.png,.webp,image/*,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.presentationml.presentation,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" class="hidden" />
-            </label>
+                <input id="input-import-docx" type="file" multiple accept=".docx,.pptx,.xlsx,.pdf,.jpg,.jpeg,.png,.webp,image/*,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.presentationml.presentation,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" class="hidden" />
+              </label>
+            </div>
 
-            <textarea id="textarea-word-paste" rows="11" class="w-full font-mono text-xs sm:text-sm p-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500" placeholder="Chọn file Word (.docx), Excel (.xlsx), PDF (.pdf) ở trên hoặc dán câu hỏi trực tiếp vào đây...
+            <!-- Method 2: Paste Text Manually -->
+            <div id="create-source-paste" class="hidden space-y-3">
+              <div>
+                <label for="input-set-name" class="block text-xs font-bold text-slate-700 mb-1">1. Tên đề</label>
+                <input id="input-set-name" type="text" placeholder="VD: Sinh 11 - Ôn tập Bài 11 (để trống sẽ tự đặt tên)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <label for="textarea-word-paste" class="text-xs font-bold text-slate-700">2. Dán nội dung câu hỏi</label>
+                  <span class="text-[11px] text-slate-500">Đánh dấu <code class="px-1 py-0.5 rounded bg-slate-100 font-mono">*</code> trước đáp án đúng hoặc ghi <code class="px-1 py-0.5 rounded bg-slate-100 font-mono">Đáp án: C</code></span>
+                </div>
+                <textarea id="textarea-word-paste" rows="10" class="w-full font-mono text-xs sm:text-sm p-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500" placeholder="Dán câu hỏi trực tiếp vào đây...
 Ví dụ:
 Câu 1: Cơ quan trao đổi khí của côn trùng là
 A. Phổi.
@@ -1863,19 +1890,25 @@ D. Bề mặt cơ thể.
 Câu 2: Tim người có bao nhiêu ngăn?
 A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
 Đáp án: C"></textarea>
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div id="parse-status" class="text-xs font-semibold text-slate-600">Nhập file ở trên sẽ tự động lưu đề; nếu dán văn bản, bấm <strong>Lưu đề</strong> góc trên bên phải.</div>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                <div id="parse-status" class="text-xs font-semibold text-slate-500">Dán câu hỏi vào ô trên để hệ thống tự nhận diện.</div>
+                <button id="btn-save-set" type="button" class="shrink-0 px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition cursor-pointer flex items-center justify-center gap-1.5">
+                  <span>💾</span><span id="btn-save-set-label">Lưu đề</span>
+                </button>
+              </div>
+              <div id="parse-preview-box" class="hidden max-h-56 overflow-y-auto border border-slate-200 rounded-xl p-3 bg-slate-50 space-y-2 text-xs"></div>
             </div>
-            <div id="parse-preview-box" class="hidden max-h-56 overflow-y-auto border border-slate-200 rounded-xl p-3 bg-slate-50 space-y-2 text-xs"></div>
           </div>
 
-          <!-- List/Edit Mode Panel -->
+          <!-- STATE B: Edit Existing Set -->
           <div id="panel-list-mode" class="hidden space-y-3">
             <div class="flex flex-wrap items-center gap-2 bg-slate-50 border border-slate-200 rounded-xl p-2.5">
-              <label class="text-xs font-bold text-slate-600 shrink-0">Tên đề:</label>
+              <label for="input-edit-set-name" class="text-xs font-bold text-slate-600 shrink-0">Tên đề:</label>
               <input id="input-edit-set-name" type="text" class="flex-1 min-w-[160px] px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-              <button id="btn-save-edit-set-name" type="button" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
-                Lưu tên
+              <button id="btn-save-edit-set-name" type="button" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition cursor-pointer">
+                Đổi tên
               </button>
             </div>
             <!-- Per-Set Scoring Config -->
@@ -1904,7 +1937,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
             </div>
             <div class="flex items-center justify-between">
               <span id="list-mode-count" class="text-xs font-semibold text-slate-600">0 câu hỏi trong đề đang chọn</span>
-              <button id="btn-add-single-q" type="button" class="px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold">
+              <button id="btn-add-single-q" type="button" class="px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold cursor-pointer">
                 + Thêm 1 câu thủ công
               </button>
             </div>
@@ -1953,7 +1986,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
         <div class="grid grid-cols-2 gap-2">
           <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
             <div class="text-[11px] text-slate-500">Phiên bản</div>
-            <div id="about-app-version" class="font-extrabold text-emerald-700 text-sm">v6.13</div>
+            <div id="about-app-version" class="font-extrabold text-emerald-700 text-sm">v6.14</div>
           </div>
           <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
             <div class="text-[11px] text-slate-500">Năm phát hành</div>
@@ -6271,7 +6304,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
 
     /* ==================== APP VERSION & COPYRIGHT METADATA ==================== */
     const APP_START_YEAR = 2026;
-    const APP_VERSION = 'v6.13';
+    const APP_VERSION = 'v6.14';
     (function syncAppVersionAndYearUI() {
       const y = String(new Date().getFullYear());
       ['login-footer-year', 'about-app-year', 'about-copyright-years'].forEach(id => {
@@ -10007,6 +10040,7 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
         showToast(`✅ Đã nhập & lưu đề "${cleanName}" (${qs.length} câu) vào kho đề!`, 'success');
       } else {
         switchSetsEditorSubtab('paste');
+        switchCreateSourceTab('paste');
         showToast(`Đã đọc nội dung "${fileName}" nhưng chưa tách được câu hỏi. Bạn kiểm tra lại trong khung văn bản rồi bấm "Lưu đề".`, 'warn');
       }
     }
@@ -10752,69 +10786,105 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
       return parsed;
     }
 
+    function useQuestionSetNow(s) {
+      if (!s) return;
+      const prevSetId = state.activeSetId;
+      if (prevSetId) clearBucketResults(prevSetId, state.selectedClass);
+      state._clearHomeOnReturn = false;
+      state.activeSetId = s.id;
+      clearBucketResults(s.id, state.selectedClass);
+      state.selectedLesson = 'all';
+      state.currentQIndex = 0;
+      state.quizStarted = false;
+      state.tvWideMode = false;
+      _lastBroadcastQId = null;
+      stopTimer(true);
+      saveState();
+      populateSelectors();
+      renderSetsManager();
+      renderTV();
+      renderStats();
+      switchTab('tv');
+    }
+
+    function switchCreateSourceTab(src) {
+      const isFile = src !== 'paste';
+      const tabFile = document.getElementById('tab-create-file');
+      const tabPaste = document.getElementById('tab-create-paste');
+      const boxFile = document.getElementById('create-source-file');
+      const boxPaste = document.getElementById('create-source-paste');
+      if (boxFile) boxFile.classList.toggle('hidden', !isFile);
+      if (boxPaste) boxPaste.classList.toggle('hidden', isFile);
+      const activeCls = 'py-2 px-3 rounded-lg text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 bg-white text-indigo-700 shadow-xs cursor-pointer';
+      const idleCls = 'py-2 px-3 rounded-lg text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 text-slate-600 hover:text-slate-900 cursor-pointer';
+      if (tabFile) tabFile.className = isFile ? activeCls : idleCls;
+      if (tabPaste) tabPaste.className = !isFile ? activeCls : idleCls;
+    }
+
     function renderSetsManager() {
       const listEl = document.getElementById('sets-list');
+      const countBadge = document.getElementById('sets-count-badge');
+      const searchEl = document.getElementById('input-search-sets');
+      if (countBadge) countBadge.textContent = `${state.questionSets.length} đề`;
+      if (searchEl) searchEl.classList.toggle('hidden', state.questionSets.length === 0);
       listEl.innerHTML = '';
+
       if (!state.questionSets.length) {
-        listEl.innerHTML = `<div class="rounded-xl border border-dashed border-slate-300 p-5 text-center text-xs text-slate-500 space-y-2">
-          <div>Kho đề đang trống.</div>
-          <div>Hãy chọn file Word (.docx) hoặc dán câu hỏi ở khung bên phải để tạo đề mới.</div>
+        state.editingSetId = null;
+        listEl.innerHTML = `<div class="rounded-xl border border-dashed border-slate-300 p-5 text-center text-xs text-slate-500 space-y-1.5">
+          <div class="font-semibold text-slate-600">Kho đề đang trống</div>
+          <div>Chọn file đề hoặc dán câu hỏi ở khung bên phải để tạo đề đầu tiên.</div>
         </div>`;
-        renderSetQuestionsList();
+        switchSetsEditorSubtab('paste');
         return;
       }
+
+      const isListModeVisible = !document.getElementById('panel-list-mode').classList.contains('hidden');
       state.questionSets.forEach(s => {
         const isActive = s.id === state.activeSetId;
+        const isEditing = isListModeVisible && s.id === state.editingSetId;
         const card = document.createElement('div');
-        card.className = `rounded-xl border p-3 transition ${isActive ? 'border-emerald-500 bg-emerald-50/70' : 'border-slate-200 bg-slate-50/60'}`;
+        card.className = `rounded-xl border p-3 transition ${
+          isEditing
+            ? 'border-indigo-500 ring-1 ring-indigo-500/30 bg-indigo-50/40'
+            : (isActive ? 'border-emerald-500 bg-emerald-50/70' : 'border-slate-200 bg-slate-50/60')
+        }`;
         card.innerHTML = `
           <div class="flex items-start justify-between gap-2">
             <div class="min-w-0">
               <div class="font-bold text-sm text-slate-900 truncate">${escapeHtml(s.name)}</div>
               <div class="text-[11px] text-slate-500 mt-0.5">${s.questions.length} câu hỏi</div>
             </div>
-            ${isActive ? '<span class="px-2 py-0.5 rounded-md bg-emerald-600 text-white text-[10px] font-bold shrink-0">Đang dùng</span>' : ''}
+            <div class="flex items-center gap-1 shrink-0">
+              ${isEditing ? '<span class="px-2 py-0.5 rounded-md bg-indigo-600 text-white text-[10px] font-bold">Đang sửa</span>' : ''}
+              ${isActive ? '<span class="px-2 py-0.5 rounded-md bg-emerald-600 text-white text-[10px] font-bold">Đang dùng</span>' : ''}
+            </div>
           </div>
           <div class="mt-2.5 flex flex-wrap items-center gap-1.5">
-            <button data-act="view" type="button" class="px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 text-xs font-semibold transition">Chỉnh sửa</button>
-            <button data-act="del" type="button" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold transition">Xóa</button>
-            <button data-act="use" type="button" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition">Sử dụng</button>
+            <button data-act="view" type="button" class="px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 text-xs font-semibold transition cursor-pointer">Chỉnh sửa</button>
+            <button data-act="del" type="button" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold transition cursor-pointer">Xóa</button>
+            <button data-act="use" type="button" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition cursor-pointer">Sử dụng</button>
           </div>
         `;
         card.querySelector('[data-act="use"]').addEventListener('click', e => {
           e.stopPropagation();
-          const prevSetId = state.activeSetId;
-          if (prevSetId) clearBucketResults(prevSetId, state.selectedClass);
-          state._clearHomeOnReturn = false;
-          state.activeSetId = s.id;
-          clearBucketResults(s.id, state.selectedClass);
-          state.selectedLesson = 'all';
-          state.currentQIndex = 0;
-          state.quizStarted = false;
-          state.tvWideMode = false;
-          _lastBroadcastQId = null;
-          stopTimer(true);
-          saveState();
-          populateSelectors();
-          renderSetsManager();
-          renderTV();
-          renderStats();
-          switchTab('tv');
+          useQuestionSetNow(s);
         });
         card.querySelector('[data-act="view"]').addEventListener('click', e => {
           e.stopPropagation();
           state.editingSetId = s.id;
-          document.getElementById('input-set-name').value = s.name;
-          document.getElementById('editor-heading').textContent = `Chỉnh sửa đề: ${s.name}`;
           switchSetsEditorSubtab('list');
-          renderSetQuestionsList();
           renderSetsManager();
         });
         card.querySelector('[data-act="del"]').addEventListener('click', e => {
           e.stopPropagation();
           state.questionSets = state.questionSets.filter(x => x.id !== s.id);
           if (state.activeSetId === s.id) {
-            state.activeSetId = state.questionSets[0] ? state.questionSets[0].id : null;
+            state.activeSetId = null;
+          }
+          if (state.editingSetId === s.id) {
+            state.editingSetId = state.questionSets[0] ? state.questionSets[0].id : null;
+            if (!state.editingSetId) switchSetsEditorSubtab('paste');
           }
           state.selectedLesson = 'all';
           state.currentQIndex = 0;
@@ -10828,18 +10898,34 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
         });
         listEl.appendChild(card);
       });
-      renderSetQuestionsList();
+
+      if (isListModeVisible) {
+        const validEdit = state.questionSets.find(s => s.id === state.editingSetId);
+        if (!validEdit) {
+          switchSetsEditorSubtab('paste');
+        } else {
+          renderSetQuestionsList();
+        }
+      }
     }
 
     function switchSetsEditorSubtab(mode) {
-      const isPaste = mode === 'paste';
+      let isPaste = mode === 'paste';
+      const targetSet = !isPaste ? (state.questionSets.find(s => s.id === state.editingSetId) || getActiveSet()) : null;
+      if (!isPaste && !targetSet) isPaste = true;
+
       document.getElementById('panel-paste-mode').classList.toggle('hidden', !isPaste);
       document.getElementById('panel-list-mode').classList.toggle('hidden', isPaste);
       const backBtn = document.getElementById('btn-back-create-set');
       if (backBtn) backBtn.classList.toggle('opacity-60', isPaste);
+      const useBtn = document.getElementById('btn-use-editing-set');
+      if (useBtn) useBtn.classList.toggle('hidden', isPaste || !targetSet);
+
       if (isPaste) {
-        document.getElementById('editor-heading').textContent = 'Tạo đề mới (hoặc Dán nhanh)';
+        document.getElementById('editor-heading').textContent = 'Tạo đề mới';
       } else {
+        state.editingSetId = targetSet.id;
+        document.getElementById('editor-heading').textContent = `Chỉnh sửa đề: ${targetSet.name}`;
         renderSetQuestionsList();
       }
     }
@@ -10849,10 +10935,13 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
       const box = document.getElementById('set-questions-list');
       const nameInput = document.getElementById('input-edit-set-name');
       if (!activeSet) {
-        document.getElementById('list-mode-count').textContent = 'Chưa có đề nào được chọn.';
+        const totBadge0 = document.getElementById('set-total-points-badge');
+        if (totBadge0) { totBadge0.textContent = ''; totBadge0.classList.add('hidden'); }
+        document.getElementById('list-mode-count').textContent = '';
         document.getElementById('btn-add-single-q').classList.add('hidden');
         if (nameInput) nameInput.value = '';
         box.innerHTML = '';
+        switchSetsEditorSubtab('paste');
         return;
       }
       if (nameInput) nameInput.value = activeSet.name || '';
@@ -12041,13 +12130,42 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
         }
       });
 
+      const tabCreateFile = document.getElementById('tab-create-file');
+      const tabCreatePaste = document.getElementById('tab-create-paste');
+      if (tabCreateFile) tabCreateFile.addEventListener('click', () => switchCreateSourceTab('file'));
+      if (tabCreatePaste) tabCreatePaste.addEventListener('click', () => {
+        switchCreateSourceTab('paste');
+        const ta = document.getElementById('textarea-word-paste');
+        if (ta && !ta.value.trim()) {
+          const nameEl = document.getElementById('input-set-name');
+          if (nameEl) nameEl.focus();
+        }
+      });
+      const btnUseEditing = document.getElementById('btn-use-editing-set');
+      if (btnUseEditing) {
+        btnUseEditing.addEventListener('click', () => {
+          const s = state.questionSets.find(x => x.id === state.editingSetId);
+          if (s) useQuestionSetNow(s);
+        });
+      }
+      const inpEditName = document.getElementById('input-edit-set-name');
+      if (inpEditName) {
+        inpEditName.addEventListener('keydown', e => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            document.getElementById('btn-save-edit-set-name')?.click();
+          }
+        });
+      }
       document.getElementById('btn-back-create-set').addEventListener('click', () => {
         state.editingSetId = null;
         document.getElementById('input-set-name').value = '';
         document.getElementById('textarea-word-paste').value = '';
         document.getElementById('parse-preview-box').classList.add('hidden');
-        document.getElementById('parse-status').textContent = 'Chưa có câu hỏi nào được nạp.';
+        document.getElementById('parse-status').textContent = 'Dán câu hỏi vào ô trên để hệ thống tự nhận diện.';
         switchSetsEditorSubtab('paste');
+        switchCreateSourceTab('file');
+        renderSetsManager();
       });
       document.getElementById('input-import-docx').addEventListener('change', e => {
         const files = e.target.files ? Array.from(e.target.files) : [];
