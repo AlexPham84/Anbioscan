@@ -797,7 +797,7 @@
 
     <!-- Bottom-Center Footer: Year + Version + Legal Links -->
     <div id="login-bottom-footer" class="absolute bottom-3 sm:bottom-4 inset-x-4 z-20 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs font-semibold select-none" style="color:#1e293b !important;">
-      <span>© <span id="login-footer-year">2026</span> Anbioscan <span id="login-footer-version">v8.0</span></span>
+      <span>© <span id="login-footer-year">2026</span> Anbioscan <span id="login-footer-version">v8.1</span></span>
       <span aria-hidden="true" style="color:#64748b !important;">•</span>
       <a href="https://anbioscan.com/privacy.html" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 hover:opacity-75 transition" style="color:#0f172a !important;">Chính sách bảo mật</a>
       <span aria-hidden="true" style="color:#64748b !important;">•</span>
@@ -937,7 +937,7 @@
           </div>
           <div class="px-3.5 py-2 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
             <div class="inline-flex items-center gap-1.5">
-              <span class="font-bold text-slate-600">Anbioscan <span id="account-menu-version">v8.0</span></span>
+              <span class="font-bold text-slate-600">Anbioscan <span id="account-menu-version">v8.1</span></span>
               <button id="btn-account-about" type="button" class="inline-flex items-center justify-center w-5 h-5 rounded-full text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 transition cursor-pointer" title="Về Anbioscan" aria-label="Về Anbioscan">
                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
               </button>
@@ -2055,7 +2055,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
         <div class="grid grid-cols-2 gap-2">
           <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
             <div class="text-[11px] text-slate-500">Phiên bản</div>
-            <div id="about-app-version" class="font-extrabold text-emerald-700 text-sm">v8.0</div>
+            <div id="about-app-version" class="font-extrabold text-emerald-700 text-sm">v8.1</div>
           </div>
           <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
             <div class="text-[11px] text-slate-500">Năm phát hành</div>
@@ -2464,7 +2464,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
             <button id="btn-stu-sp-palette" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-sky-300 transition">📋 Bảng câu</button>
-            <button id="btn-stu-sp-submit" type="button" class="px-2.5 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs shadow-sm transition">📤 Nộp bài</button>
+            <button id="btn-stu-sp-submit" type="button" class="px-2.5 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 disabled:opacity-35 disabled:cursor-not-allowed disabled:pointer-events-none text-slate-950 font-black text-xs shadow-sm transition">📤 Nộp bài</button>
           </div>
         </div>
         <div id="stu-sp-palette" class="hidden bg-slate-900 border border-slate-800 rounded-2xl p-3">
@@ -6471,7 +6471,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
 
     /* ==================== APP VERSION & COPYRIGHT METADATA ==================== */
     const APP_START_YEAR = 2026;
-    const APP_VERSION = 'v8.0';
+    const APP_VERSION = 'v8.1';
     (function syncAppVersionAndYearUI() {
       const y = String(new Date().getFullYear());
       ['login-footer-year', 'about-app-year', 'about-copyright-years'].forEach(id => {
@@ -13890,8 +13890,12 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
 
         const numInfo = getQuestionNumberingInfo(list);
         const hwQuestions = list.map((q, idx) => {
+          const qTypeNorm = String(q.type || 'mcq').toLowerCase();
           const cleanOpts = {};
-          if (q.options && typeof q.options === 'object') {
+          if (qTypeNorm === 'tf') {
+            cleanOpts.A = 'ĐÚNG';
+            cleanOpts.B = 'SAI';
+          } else if (qTypeNorm !== 'short' && q.options && typeof q.options === 'object') {
             ['A', 'B', 'C', 'D'].forEach(k => {
               if (q.options[k] !== undefined && q.options[k] !== null) cleanOpts[k] = String(q.options[k]);
             });
@@ -13899,7 +13903,7 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
           const pt = Number(getQuestionDefaultPoints(q));
           return {
             id: q.id !== undefined && q.id !== null ? q.id : (idx + 1),
-            type: String(q.type || 'mcq'),
+            type: qTypeNorm,
             qDisplayLabel: numInfo[idx] ? String(numInfo[idx].shortLabel) : `Câu ${idx + 1}`,
             tfGroupId: q.tfGroupId ? String(q.tfGroupId) : null,
             context: q.context ? String(q.context).replace(/^Câu\s*\d+\s*[:.)]\s*/i, '').trim() : '',
@@ -14379,10 +14383,15 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
           orderedGroups.forEach(g => {
             g.items.forEach(q => {
               const copy = Object.assign({}, q);
-              if (hw.shuffle && (q.type === 'mcq' || !q.type) && q.options) {
-                const origKeys = ['A', 'B', 'C', 'D'].filter(k => q.options[k] !== undefined && String(q.options[k]).trim() !== '');
-                const shufKeys = spShuffleArr(origKeys, rng);
-                copy.optOrder = shufKeys;
+              copy.options = (q.options && typeof q.options === 'object') ? Object.assign({}, q.options) : {};
+              delete copy.optOrder;
+              const isTfItem = copy.type === 'tf' || !!copy.tfGroupId || (!copy.options.C && !copy.options.D && /^đúng$/i.test(String(copy.options.A || '').trim()) && /^sai$/i.test(String(copy.options.B || '').trim()));
+              if (isTfItem) {
+                copy.type = 'tf';
+                copy.options = { A: 'ĐÚNG', B: 'SAI' };
+              } else if (hw.shuffle && (copy.type === 'mcq' || !copy.type)) {
+                const origKeys = ['A', 'B', 'C', 'D'].filter(k => copy.options[k] !== undefined && String(copy.options[k]).trim() !== '');
+                if (origKeys.length >= 2) copy.optOrder = spShuffleArr(origKeys, rng);
               }
               flat.push(copy);
             });
@@ -14508,6 +14517,7 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
                 saveHwDraft();
                 const cntNow = hwState.order.filter(x => hwState.myAnswers[x.id] !== undefined && String(hwState.myAnswers[x.id]).trim() !== '').length;
                 if (progEl) progEl.textContent = `Đã làm ${cntNow}/${total}`;
+                syncHwLastQSubmitButtons();
                 if (advance && val) {
                   const snapIdx = hwState.curIdx;
                   renderHwQ();
@@ -14552,13 +14562,29 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
               });
             }
           }
-          const prevB = document.getElementById('btn-stu-sp-prev');
-          const nextB = document.getElementById('btn-stu-sp-next');
-          if (prevB) prevB.disabled = hwState.curIdx === 0;
-          if (nextB) {
-            nextB.textContent = 'Sau ▶';
-            nextB.disabled = hwState.curIdx >= total - 1;
-          }
+          const syncHwLastQSubmitButtons = () => {
+            const prevB = document.getElementById('btn-stu-sp-prev');
+            const nextB = document.getElementById('btn-stu-sp-next');
+            const topSubB = document.getElementById('btn-stu-sp-submit');
+            const isLast = hwState.curIdx >= total - 1;
+            const curVal = hwState.myAnswers[q.id];
+            const isLastDone = isLast && curVal !== undefined && String(curVal).trim() !== '';
+            if (prevB) prevB.disabled = hwState.curIdx === 0;
+            if (topSubB) topSubB.disabled = isLastDone;
+            if (nextB) {
+              nextB.dataset.isFinalSubmit = isLastDone ? '1' : '0';
+              if (isLastDone) {
+                nextB.textContent = '📤 Nộp bài';
+                nextB.disabled = false;
+                nextB.className = 'flex-1 py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm shadow-lg transition';
+              } else {
+                nextB.textContent = 'Sau ▶';
+                nextB.disabled = isLast;
+                nextB.className = 'flex-1 py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-40 text-white font-bold text-sm transition';
+              }
+            }
+          };
+          syncHwLastQSubmitButtons();
         };
 
         const formatHwAnsLabel = (q, rawVal) => {
@@ -14717,7 +14743,11 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
         const palBtn = document.getElementById('btn-stu-sp-palette');
         const palWrap = document.getElementById('stu-sp-palette');
         if (prevBtn) prevBtn.onclick = () => { if (window._hwAutoAdvTimer) { clearTimeout(window._hwAutoAdvTimer); window._hwAutoAdvTimer = null; } if (hwState.curIdx > 0) { hwState.curIdx--; renderHwQ(); } };
-        if (nextBtn) nextBtn.onclick = () => { if (window._hwAutoAdvTimer) { clearTimeout(window._hwAutoAdvTimer); window._hwAutoAdvTimer = null; } hwState.curIdx = (hwState.curIdx + 1) % hwState.order.length; renderHwQ(); };
+        if (nextBtn) nextBtn.onclick = () => {
+          if (window._hwAutoAdvTimer) { clearTimeout(window._hwAutoAdvTimer); window._hwAutoAdvTimer = null; }
+          if (nextBtn.dataset.isFinalSubmit === '1') { submitHomework(); return; }
+          if (hwState.curIdx < hwState.order.length - 1) { hwState.curIdx++; renderHwQ(); }
+        };
         if (subBtn) subBtn.onclick = () => { if (window._hwAutoAdvTimer) { clearTimeout(window._hwAutoAdvTimer); window._hwAutoAdvTimer = null; } submitHomework(); };
         if (palBtn && palWrap) palBtn.onclick = () => palWrap.classList.toggle('hidden');
 
@@ -15582,6 +15612,7 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
                   stuState.myAnswers[q.id] = v;
                   stuState.answerSeq = (stuState.answerSeq || 0) + 1;
                   saveStuSession();
+                  if (typeof syncSpLastQSubmitButtons === 'function') syncSpLastQSubmitButtons();
                   if (stuState.client && stuState.connected) {
                     try {
                       stuState.client.publish(`${TOPIC_PREFIX}${roomCode}/to_tv`, JSON.stringify({
@@ -15594,6 +15625,7 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
               };
               if (inp) {
                 inp.addEventListener('input', () => {
+                  if (typeof syncSpLastQSubmitButtons === 'function') syncSpLastQSubmitButtons(inp.value.trim());
                   if (shortAutoTimer) clearTimeout(shortAutoTimer);
                   shortAutoTimer = setTimeout(() => saveQuietly(false), 250);
                 });
@@ -15626,10 +15658,29 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
             }
           }
 
-          const btnPrev = document.getElementById('btn-stu-sp-prev');
-          const btnNext = document.getElementById('btn-stu-sp-next');
-          if (btnPrev) btnPrev.disabled = stuState.spCurrentIdx <= 0;
-          if (btnNext) btnNext.disabled = stuState.spCurrentIdx >= total - 1;
+          const syncSpLastQSubmitButtons = (liveVal) => {
+            const btnPrev = document.getElementById('btn-stu-sp-prev');
+            const btnNext = document.getElementById('btn-stu-sp-next');
+            const topSubB = document.getElementById('btn-stu-sp-submit');
+            const isLast = stuState.spCurrentIdx >= total - 1;
+            const curVal = (liveVal !== undefined) ? liveVal : stuState.myAnswers[q.id];
+            const isLastDone = isLast && curVal !== undefined && String(curVal).trim() !== '';
+            if (btnPrev) btnPrev.disabled = stuState.spCurrentIdx <= 0;
+            if (topSubB) topSubB.disabled = isLastDone;
+            if (btnNext) {
+              btnNext.dataset.isFinalSubmit = isLastDone ? '1' : '0';
+              if (isLastDone) {
+                btnNext.textContent = '📤 Nộp bài';
+                btnNext.disabled = false;
+                btnNext.className = 'flex-1 py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm shadow-lg transition';
+              } else {
+                btnNext.textContent = 'Sau ▶';
+                btnNext.disabled = isLast;
+                btnNext.className = 'flex-1 py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-40 text-white font-bold text-sm transition';
+              }
+            }
+          };
+          syncSpLastQSubmitButtons();
         }
 
         const btnStuSpPal = document.getElementById('btn-stu-sp-palette');
@@ -15651,6 +15702,7 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
         if (btnStuSpNext) btnStuSpNext.addEventListener('click', () => {
           flushActiveSpShort();
           if (window._spAutoAdvTimer) { clearTimeout(window._spAutoAdvTimer); window._spAutoAdvTimer = null; }
+          if (btnStuSpNext.dataset.isFinalSubmit === '1') { submitStudentSelfPaced(false); return; }
           if (stuState.spCurrentIdx < stuState.spOrder.length - 1) { stuState.spCurrentIdx++; saveStuSession(); renderStudentSelfPaced(); }
         });
         const btnStuSpSubmit = document.getElementById('btn-stu-sp-submit');
