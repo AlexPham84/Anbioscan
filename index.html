@@ -3,6 +3,30 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style id="abs-early-theme-style">
+    html.abs-early-dark,
+    html.abs-early-dark body {
+      background-color: #0b1120 !important;
+      color: #f1f5f9 !important;
+      color-scheme: dark;
+    }
+  </style>
+  <script>
+    (function () {
+      try {
+        var mode = 'system';
+        var raw = localStorage.getItem('anbioscan_state_v2');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && (parsed.themeMode === 'dark' || parsed.themeMode === 'light' || parsed.themeMode === 'system')) {
+            mode = parsed.themeMode;
+          }
+        }
+        var isDark = mode === 'dark' || (mode === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        if (isDark) document.documentElement.classList.add('abs-early-dark');
+      } catch (e) {}
+    })();
+  </script>
   <title>Anbioscan - Trắc nghiệm cùng bạn</title>
   <meta name="description" content="Anbioscan - Ứng dụng tổ chức kiểm tra trắc nghiệm trực tuyến trong lớp học và giao bài tập về nhà nhanh gọn, hỗ trợ trắc nghiệm nhiều lựa chọn, Đúng/Sai và trả lời ngắn." />
   <link rel="icon" type="image/png" sizes="192x192" href="https://anbioscan.com/favicon.png" />
@@ -569,6 +593,7 @@
   </script>
 </head>
 <body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+  <script>if(document.documentElement.classList.contains('abs-early-dark'))document.body.classList.add('dark-tv');</script>
 
   <!-- Teacher Login Gate (Hidden automatically for Student/Phone QR links) -->
   <div id="gv-login-gate" class="no-print hidden fixed inset-0 z-[120] text-white flex flex-col items-center justify-center p-5 overflow-hidden">
@@ -797,7 +822,7 @@
 
     <!-- Bottom-Center Footer: Year + Version + Legal Links -->
     <div id="login-bottom-footer" class="absolute bottom-3 sm:bottom-4 inset-x-4 z-20 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs font-semibold select-none" style="color:#1e293b !important;">
-      <span>© <span id="login-footer-year">2026</span> Anbioscan <span id="login-footer-version">v8.4</span></span>
+      <span>© <span id="login-footer-year">2026</span> Anbioscan <span id="login-footer-version">v8.5</span></span>
       <span aria-hidden="true" style="color:#64748b !important;">•</span>
       <a href="https://anbioscan.com/privacy.html" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 hover:opacity-75 transition" style="color:#0f172a !important;">Chính sách bảo mật</a>
       <span aria-hidden="true" style="color:#64748b !important;">•</span>
@@ -937,7 +962,7 @@
           </div>
           <div class="px-3.5 py-2 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
             <div class="inline-flex items-center gap-1.5">
-              <span class="font-bold text-slate-600">Anbioscan <span id="account-menu-version">v8.4</span></span>
+              <span class="font-bold text-slate-600">Anbioscan <span id="account-menu-version">v8.5</span></span>
               <button id="btn-account-about" type="button" class="inline-flex items-center justify-center w-5 h-5 rounded-full text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 transition cursor-pointer" title="Về Anbioscan" aria-label="Về Anbioscan">
                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
               </button>
@@ -2055,7 +2080,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
         <div class="grid grid-cols-2 gap-2">
           <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
             <div class="text-[11px] text-slate-500">Phiên bản</div>
-            <div id="about-app-version" class="font-extrabold text-emerald-700 text-sm">v8.4</div>
+            <div id="about-app-version" class="font-extrabold text-emerald-700 text-sm">v8.5</div>
           </div>
           <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
             <div class="text-[11px] text-slate-500">Năm phát hành</div>
@@ -6476,7 +6501,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
 
     /* ==================== APP VERSION & COPYRIGHT METADATA ==================== */
     const APP_START_YEAR = 2026;
-    const APP_VERSION = 'v8.4';
+    const APP_VERSION = 'v8.5';
     (function syncAppVersionAndYearUI() {
       const y = String(new Date().getFullYear());
       ['login-footer-year', 'about-app-year', 'about-copyright-years'].forEach(id => {
@@ -6519,16 +6544,26 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
     function isDriveAutoSyncEnabled() {
       try { return localStorage.getItem(DRIVE_AUTO_SYNC_KEY) !== '0'; } catch (_) { return true; }
     }
-    function setDriveAutoSyncEnabled(enabled) {
+    async function setDriveAutoSyncEnabled(enabled, fromUserAction = false) {
       try { localStorage.setItem(DRIVE_AUTO_SYNC_KEY, enabled ? '1' : '0'); } catch (_) {}
       const chkMenu = document.getElementById('chk-menu-drive-auto-sync');
       if (chkMenu) chkMenu.checked = !!enabled;
       if (!enabled) {
         if (_driveSyncTimer) { clearTimeout(_driveSyncTimer); _driveSyncTimer = null; }
-        setDriveSyncUI('Đã tắt tự động đồng bộ — dữ liệu chỉ lưu trên máy này.', 'paused');
+        updateDriveStatusUI('Đã tắt tự động đồng bộ — dữ liệu chỉ lưu trên máy này.', 'paused');
       } else {
-        setDriveSyncUI('Đã bật tự động đồng bộ Google Drive.', 'ok');
-        scheduleDriveAutoSync();
+        if (getStoredDriveToken()) {
+          updateDriveStatusUI('Đã bật tự động đồng bộ Google Drive.', 'idle');
+          scheduleDriveAutoSync();
+        } else if (fromUserAction && currentAuthUser) {
+          const isLocalEmpty = (!state.questionSets || state.questionSets.length === 0) && (!state.rosters || Object.keys(state.rosters).length === 0);
+          const okPull = await pullFromGoogleDrive(true, isLocalEmpty, false, true);
+          if (okPull && !isLocalEmpty) {
+            await pushToGoogleDrive(false, false);
+          }
+        } else {
+          updateDriveStatusUI('Chưa kết nối Drive trên thiết bị này.', 'idle');
+        }
       }
     }
     let _adminUsersCache = [];
@@ -6802,11 +6837,15 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
         try {
           token = await requestFreshDriveTokenInteractive();
         } catch (e) {
+          updateDriveStatusUI('Chưa kết nối Drive trên thiết bị này.', 'idle');
           showToast('Chưa cấp quyền kết nối Google Drive.', 'warn');
           return false;
         }
       }
-      if (!token) return false;
+      if (!token) {
+        updateDriveStatusUI('Chưa kết nối Drive trên thiết bị này.', 'idle');
+        return false;
+      }
       updateDriveStatusUI('Đang kiểm tra thư mục Anbioscan trên Google Drive...', 'syncing');
       try {
         const folderId = await ensureDriveAnbioscanFolder(token);
@@ -7354,7 +7393,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
         if (isDriveAutoSyncEnabled()) {
           pullFromGoogleDrive(false, false, switchedAccount, mustClearHome);
         } else {
-          setDriveSyncUI('Đã tắt tự động đồng bộ — dữ liệu chỉ lưu trên máy này.', 'paused');
+          updateDriveStatusUI('Đã tắt tự động đồng bộ — dữ liệu chỉ lưu trên máy này.', 'paused');
         }
       };
 
@@ -7461,9 +7500,15 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
       const bindDriveAutoToggle = (el) => {
         if (!el) return;
         el.checked = isDriveAutoSyncEnabled();
-        el.addEventListener('change', (e) => {
-          setDriveAutoSyncEnabled(e.target.checked);
-          showToast(e.target.checked ? '☁️ Đã bật tự động đồng bộ Google Drive.' : '⏸ Đã tắt tự động đồng bộ Drive (chỉ lưu trên máy này).', 'info');
+        el.addEventListener('change', async (e) => {
+          const enabled = !!e.target.checked;
+          if (!enabled) {
+            setDriveAutoSyncEnabled(false, true);
+            showToast('⏸ Đã tắt tự động đồng bộ Drive (chỉ lưu trên máy này).', 'info');
+          } else {
+            showToast('☁️ Đã bật tự động đồng bộ Google Drive.', 'info');
+            await setDriveAutoSyncEnabled(true, true);
+          }
         });
       };
       bindDriveAutoToggle(document.getElementById('chk-menu-drive-auto-sync'));
@@ -12227,6 +12272,7 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
         const mode = state.themeMode || 'system';
         const isDark = getResolvedDarkTheme();
         state.darkTheme = isDark;
+        document.documentElement.classList.toggle('abs-early-dark', isDark);
         document.body.classList.toggle('dark-tv', isDark);
         const lblMap = { system: '🖥️ Hệ thống', dark: '🌙 Giao diện tối', light: '☀️ Giao diện sáng' };
         const ddLbl = document.getElementById('theme-dropdown-label');
