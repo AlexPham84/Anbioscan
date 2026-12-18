@@ -797,7 +797,7 @@
 
     <!-- Bottom-Center Footer: Year + Version + Legal Links -->
     <div id="login-bottom-footer" class="absolute bottom-3 sm:bottom-4 inset-x-4 z-20 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs font-semibold select-none" style="color:#1e293b !important;">
-      <span>© <span id="login-footer-year">2026</span> Anbioscan <span id="login-footer-version">v7.4</span></span>
+      <span>© <span id="login-footer-year">2026</span> Anbioscan <span id="login-footer-version">v7.6</span></span>
       <span aria-hidden="true" style="color:#64748b !important;">•</span>
       <a href="https://anbioscan.com/privacy.html" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 hover:opacity-75 transition" style="color:#0f172a !important;">Chính sách bảo mật</a>
       <span aria-hidden="true" style="color:#64748b !important;">•</span>
@@ -937,7 +937,7 @@
           </div>
           <div class="px-3.5 py-2 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
             <div class="inline-flex items-center gap-1.5">
-              <span class="font-bold text-slate-600">Anbioscan <span id="account-menu-version">v7.4</span></span>
+              <span class="font-bold text-slate-600">Anbioscan <span id="account-menu-version">v7.6</span></span>
               <button id="btn-account-about" type="button" class="inline-flex items-center justify-center w-5 h-5 rounded-full text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 transition cursor-pointer" title="Về Anbioscan" aria-label="Về Anbioscan">
                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
               </button>
@@ -2060,7 +2060,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
         <div class="grid grid-cols-2 gap-2">
           <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
             <div class="text-[11px] text-slate-500">Phiên bản</div>
-            <div id="about-app-version" class="font-extrabold text-emerald-700 text-sm">v7.4</div>
+            <div id="about-app-version" class="font-extrabold text-emerald-700 text-sm">v7.6</div>
           </div>
           <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
             <div class="text-[11px] text-slate-500">Năm phát hành</div>
@@ -2461,13 +2461,16 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
 
       <!-- Self-Paced Student Exam View -->
       <div id="stu-self-paced-box" class="hidden flex-1 flex flex-col gap-3">
-        <div class="flex items-center justify-between gap-2 bg-slate-900 border border-slate-800 rounded-2xl px-3.5 py-2.5">
-          <div class="flex items-center gap-2">
-            <span id="stu-sp-timer" class="font-mono text-base font-black text-emerald-400">15:00</span>
-            <span class="text-slate-600">•</span>
-            <span id="stu-sp-progress" class="text-xs font-bold text-slate-300">Đã làm 0/0</span>
+        <div class="flex items-center justify-between gap-2 bg-slate-900 border border-slate-800 rounded-2xl px-3 py-2.5">
+          <div class="flex items-center gap-1.5 min-w-0">
+            <span id="stu-sp-timer" class="font-mono text-sm sm:text-base font-black text-emerald-400 shrink-0">15:00</span>
+            <span class="text-slate-600 shrink-0">•</span>
+            <span id="stu-sp-progress" class="text-xs font-bold text-slate-300 truncate">Đã làm 0/0</span>
           </div>
-          <button id="btn-stu-sp-palette" type="button" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-sky-300">📋 Bảng câu</button>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button id="btn-stu-sp-palette" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-sky-300 transition">📋 Bảng câu</button>
+            <button id="btn-stu-sp-submit" type="button" class="px-2.5 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs shadow-sm transition">📤 Nộp bài</button>
+          </div>
         </div>
         <div id="stu-sp-palette" class="hidden bg-slate-900 border border-slate-800 rounded-2xl p-3">
           <div class="text-[11px] font-bold text-slate-400 mb-2">Chọn nhanh câu hỏi (xanh: đã làm • xám: chưa làm):</div>
@@ -2480,10 +2483,9 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
           <div id="stu-sp-q-media" class="hidden space-y-2 pt-1"></div>
         </div>
         <div id="stu-sp-options" class="grid grid-cols-1 gap-2.5"></div>
-        <div class="flex items-center justify-between gap-2 pt-2 mt-auto">
-          <button id="btn-stu-sp-prev" type="button" class="px-4 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-40 text-white font-bold text-sm transition">◀ Trước</button>
-          <button id="btn-stu-sp-submit" type="button" class="px-4 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm shadow-lg transition">📤 Nộp bài</button>
-          <button id="btn-stu-sp-next" type="button" class="px-4 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-40 text-white font-bold text-sm transition">Sau ▶</button>
+        <div class="flex items-center justify-between gap-3 pt-2 mt-auto">
+          <button id="btn-stu-sp-prev" type="button" class="flex-1 py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-40 text-white font-bold text-sm transition">◀ Trước</button>
+          <button id="btn-stu-sp-next" type="button" class="flex-1 py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-40 text-white font-bold text-sm transition">Sau ▶</button>
         </div>
       </div>
 
@@ -5777,6 +5779,11 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
     }
 
     function openAwardsCeremony() {
+      // Unlock Web Audio synchronously inside the user click gesture so podium fanfare always plays
+      try {
+        const preCtx = ensureAudioCtx();
+        if (preCtx && preCtx.state === 'suspended') preCtx.resume().catch(() => {});
+      } catch (e) {}
       const tgt = getStatsTarget();
       const cls = tgt.className || 'Lớp';
       const roster = tgt.roster;
@@ -5869,11 +5876,14 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
         window._awardsSeqTimers = [];
 
         const playPodiumTierFanfare = (place) => {
-          if (!state.soundEnabled || state.bgmMuted) return;
+          if (state.soundEnabled === false) return;
           try {
             const ctx = ensureAudioCtx();
             if (!ctx) return;
-            const now = ctx.currentTime;
+            if (ctx.state === 'suspended') {
+              ctx.resume().catch(() => {});
+            }
+            const now = ctx.currentTime + 0.02;
             const seqs = {
               3: [[523.25, 0, 0.14, 0.16], [659.25, 0.13, 0.16, 0.18], [783.99, 0.27, 0.36, 0.20]],
               2: [[523.25, 0, 0.13, 0.16], [659.25, 0.12, 0.14, 0.18], [783.99, 0.25, 0.18, 0.20], [1046.5, 0.42, 0.55, 0.24]],
@@ -6458,7 +6468,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
 
     /* ==================== APP VERSION & COPYRIGHT METADATA ==================== */
     const APP_START_YEAR = 2026;
-    const APP_VERSION = 'v7.4';
+    const APP_VERSION = 'v7.6';
     (function syncAppVersionAndYearUI() {
       const y = String(new Date().getFullYear());
       ['login-footer-year', 'about-app-year', 'about-copyright-years'].forEach(id => {
@@ -7864,14 +7874,14 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
             }
           }
         });
-        const scRes = answeredQsList.length > 0
-          ? computeStudentScore(answeredQsList, q => (clsResp[q.id] || {})[st.stt] || '')
+        const scRes = activeQs.length > 0
+          ? computeStudentScore(activeQs, q => (clsResp[q.id] || {})[st.stt] || '')
           : { score: 0, maxScore: 0 };
         byStt[st.stt] = {
           score: answered > 0 ? scRes.score : 0,
           correct,
           answered,
-          totalQs: answeredQsList.length,
+          totalQs: activeQs.length,
           totalTimeMs,
           avgTimeSec: timedCount > 0 ? (totalTimeMs / timedCount / 1000) : null,
           cheatCount: Number(clsCheats[st.stt]) || 0
@@ -13862,6 +13872,11 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
         const dueInp = document.getElementById('inp-hw-due');
         const dueAt = (hasDue && dueInp && dueInp.value) ? new Date(dueInp.value).getTime() : 0;
         const openMode = !!(document.getElementById('chk-hw-open') && document.getElementById('chk-hw-open').checked);
+        const curRoster = getCurrentRoster();
+        if (!openMode && (!state.selectedClass || !curRoster.length)) {
+          showToast('Vui lòng chọn một Lớp có danh sách HS ở phía trên, hoặc tích vào ô "Mở tự do" trước khi giao BTVN!', 'warn');
+          return;
+        }
         const shuffle = !!(document.getElementById('chk-hw-shuffle') && document.getElementById('chk-hw-shuffle').checked);
         const allowRetake = !!(document.getElementById('chk-hw-retake') && document.getElementById('chk-hw-retake').checked);
         const showAnswersAfterSubmit = !!(document.getElementById('chk-hw-review') && document.getElementById('chk-hw-review').checked);
@@ -13889,19 +13904,28 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
         });
 
         const numInfo = getQuestionNumberingInfo(list);
-        const hwQuestions = list.map((q, idx) => ({
-          id: q.id,
-          type: q.type || 'mcq',
-          qDisplayLabel: numInfo[idx] ? numInfo[idx].shortLabel : `Câu ${idx + 1}`,
-          tfGroupId: q.tfGroupId || null,
-          context: q.context ? String(q.context).replace(/^Câu\s*\d+\s*[:.)]\s*/i, '').trim() : '',
-          question: q.question || '',
-          options: q.options || {},
-          answer: q.answer || '',
-          table: (q.table && q.table.length) ? q.table : null,
-          hasImages: !!(q.images && q.images.length),
-          points: getQuestionDefaultPoints(q)
-        }));
+        const hwQuestions = list.map((q, idx) => {
+          const cleanOpts = {};
+          if (q.options && typeof q.options === 'object') {
+            ['A', 'B', 'C', 'D'].forEach(k => {
+              if (q.options[k] !== undefined && q.options[k] !== null) cleanOpts[k] = String(q.options[k]);
+            });
+          }
+          const pt = Number(getQuestionDefaultPoints(q));
+          return {
+            id: q.id !== undefined && q.id !== null ? q.id : (idx + 1),
+            type: String(q.type || 'mcq'),
+            qDisplayLabel: numInfo[idx] ? String(numInfo[idx].shortLabel) : `Câu ${idx + 1}`,
+            tfGroupId: q.tfGroupId ? String(q.tfGroupId) : null,
+            context: q.context ? String(q.context).replace(/^Câu\s*\d+\s*[:.)]\s*/i, '').trim() : '',
+            question: String(q.question || ''),
+            options: cleanOpts,
+            answer: String(q.answer || ''),
+            tableJson: (Array.isArray(q.table) && q.table.length) ? JSON.stringify(q.table) : null,
+            hasImages: !!(q.images && q.images.length),
+            points: isFinite(pt) ? pt : 0.25
+          };
+        });
 
         const hwId = generateHwCode();
         const docData = {
@@ -13926,7 +13950,8 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
         const btn = document.getElementById('btn-create-hw');
         if (btn) { btn.disabled = true; btn.textContent = '⏳ Đang nén ảnh & tạo BTVN...'; }
         try {
-          await db.collection(HW_COLLECTION).doc(hwId).set(docData);
+          const safeDocData = JSON.parse(JSON.stringify(docData));
+          await db.collection(HW_COLLECTION).doc(hwId).set(safeDocData);
           const imgQs = list.filter(q => q.images && q.images.length);
           for (let i = 0; i < imgQs.length; i++) {
             const q = imgQs[i];
@@ -14383,8 +14408,14 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
           if (mediaEl) {
             mediaEl.innerHTML = '';
             let hasMedia = false;
-            if (q.table && q.table.length) {
-              mediaEl.innerHTML += buildRichTableHtml(q.table, true);
+            let hwTableData = null;
+            if (Array.isArray(q.table) && q.table.length) {
+              hwTableData = q.table;
+            } else if (typeof q.tableJson === 'string' && q.tableJson) {
+              try { const parsedTbl = JSON.parse(q.tableJson); if (Array.isArray(parsedTbl) && parsedTbl.length) hwTableData = parsedTbl; } catch (e) {}
+            }
+            if (hwTableData) {
+              mediaEl.innerHTML += buildRichTableHtml(hwTableData, true);
               hasMedia = true;
             }
             const renderHwImgs = (imgs) => {
@@ -14417,25 +14448,48 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
             mediaEl.classList.toggle('hidden', !hasMedia);
           }
 
+          const scheduleHwAutoAdvance = (fromIdx, delayMs = 260) => {
+            if (window._hwAutoAdvTimer) { clearTimeout(window._hwAutoAdvTimer); window._hwAutoAdvTimer = null; }
+            if (fromIdx < total - 1) {
+              window._hwAutoAdvTimer = setTimeout(() => {
+                window._hwAutoAdvTimer = null;
+                if (hwState.curIdx === fromIdx && hwState.curIdx < total - 1) {
+                  hwState.curIdx++;
+                  renderHwQ();
+                }
+              }, delayMs);
+            }
+          };
           const optWrap = document.getElementById('stu-sp-options');
           const curAns = hwState.myAnswers[q.id] || '';
           if (q.type === 'short') {
             if (optWrap) {
+              const isLastHwQ = hwState.curIdx >= total - 1;
               optWrap.classList.remove('hidden');
               optWrap.innerHTML = `
                 <div class="bg-slate-900 border border-slate-700 rounded-2xl p-4 space-y-2.5">
-                  <div class="text-xs font-bold text-sky-300">Nhập đáp án số (VD: 12 hoặc 3,5):</div>
-                  <div class="flex items-center gap-2">
-                    <input id="inp-hw-short-ans" type="text" inputmode="decimal" maxlength="12" value="${escapeHtml(curAns)}" placeholder="Nhập đáp án..." class="flex-1 px-4 py-3 rounded-xl bg-slate-950 border border-slate-600 text-white font-mono text-lg font-extrabold text-center focus:outline-none focus:ring-2 focus:ring-emerald-400" />
-                  </div>
+                  <div class="text-xs font-bold text-sky-300">Nhập đáp án số (VD: 12 hoặc 3,5) rồi bấm Enter hoặc Câu sau ▶:</div>
+                  <input id="inp-hw-short-ans" type="text" inputmode="decimal" enterkeyhint="${isLastHwQ ? 'done' : 'next'}" maxlength="12" value="${escapeHtml(curAns)}" placeholder="Nhập đáp án..." class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-600 text-white font-mono text-lg font-extrabold text-center focus:outline-none focus:ring-2 focus:ring-emerald-400" />
+                  ${curAns ? `<div class="text-xs font-bold text-emerald-400 text-center">✓ Đã lưu: ${escapeHtml(curAns)}</div>` : ''}
                 </div>`;
               const inp = document.getElementById('inp-hw-short-ans');
+              const commitHwShort = (advance) => {
+                if (!inp) return;
+                const val = inp.value.trim();
+                hwState.myAnswers[q.id] = val;
+                saveHwDraft();
+                const cntNow = hwState.order.filter(x => hwState.myAnswers[x.id] !== undefined && String(hwState.myAnswers[x.id]).trim() !== '').length;
+                if (progEl) progEl.textContent = `Đã làm ${cntNow}/${total}`;
+                if (advance && val) {
+                  const snapIdx = hwState.curIdx;
+                  renderHwQ();
+                  scheduleHwAutoAdvance(snapIdx, 220);
+                }
+              };
               if (inp) {
-                inp.addEventListener('input', () => {
-                  hwState.myAnswers[q.id] = inp.value.trim();
-                  saveHwDraft();
-                  const cntNow = hwState.order.filter(x => hwState.myAnswers[x.id] !== undefined && String(hwState.myAnswers[x.id]).trim() !== '').length;
-                  if (progEl) progEl.textContent = `Đã làm ${cntNow}/${total}`;
+                inp.addEventListener('input', () => commitHwShort(false));
+                inp.addEventListener('keydown', (e) => {
+                  if (e.key === 'Enter') { e.preventDefault(); commitHwShort(true); }
                 });
               }
             }
@@ -14454,9 +14508,11 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
               }).join('');
               optWrap.querySelectorAll('.btn-hw-opt').forEach(b => {
                 b.addEventListener('click', () => {
+                  const snapIdx = hwState.curIdx;
                   hwState.myAnswers[q.id] = b.dataset.hwAns;
                   saveHwDraft();
                   renderHwQ();
+                  scheduleHwAutoAdvance(snapIdx, 260);
                 });
               });
             }
@@ -14622,9 +14678,9 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
         const subBtn = document.getElementById('btn-stu-sp-submit');
         const palBtn = document.getElementById('btn-stu-sp-palette');
         const palWrap = document.getElementById('stu-sp-palette');
-        if (prevBtn) prevBtn.onclick = () => { if (hwState.curIdx > 0) { hwState.curIdx--; renderHwQ(); } };
-        if (nextBtn) nextBtn.onclick = () => { hwState.curIdx = (hwState.curIdx + 1) % hwState.order.length; renderHwQ(); };
-        if (subBtn) subBtn.onclick = submitHomework;
+        if (prevBtn) prevBtn.onclick = () => { if (window._hwAutoAdvTimer) { clearTimeout(window._hwAutoAdvTimer); window._hwAutoAdvTimer = null; } if (hwState.curIdx > 0) { hwState.curIdx--; renderHwQ(); } };
+        if (nextBtn) nextBtn.onclick = () => { if (window._hwAutoAdvTimer) { clearTimeout(window._hwAutoAdvTimer); window._hwAutoAdvTimer = null; } hwState.curIdx = (hwState.curIdx + 1) % hwState.order.length; renderHwQ(); };
+        if (subBtn) subBtn.onclick = () => { if (window._hwAutoAdvTimer) { clearTimeout(window._hwAutoAdvTimer); window._hwAutoAdvTimer = null; } submitHomework(); };
         if (palBtn && palWrap) palBtn.onclick = () => palWrap.classList.toggle('hidden');
 
         if (joinBtn) {
@@ -15454,7 +15510,21 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
           if (optBox) {
             optBox.innerHTML = '';
             const curAns = stuState.myAnswers[q.id] || '';
-            const sendSpAns = (canonicalVal) => {
+            const scheduleSpAutoAdvance = (fromIdx, delayMs = 260) => {
+              if (window._spAutoAdvTimer) { clearTimeout(window._spAutoAdvTimer); window._spAutoAdvTimer = null; }
+              if (fromIdx < stuState.spOrder.length - 1) {
+                window._spAutoAdvTimer = setTimeout(() => {
+                  window._spAutoAdvTimer = null;
+                  if (!stuState.spSubmitted && !stuState.sessionEnded && stuState.spCurrentIdx === fromIdx && stuState.spCurrentIdx < stuState.spOrder.length - 1) {
+                    stuState.spCurrentIdx++;
+                    saveStuSession();
+                    renderStudentSelfPaced();
+                  }
+                }, delayMs);
+              }
+            };
+            const sendSpAns = (canonicalVal, autoAdvance = true) => {
+              const curIdxSnap = stuState.spCurrentIdx;
               stuState.myAnswers[q.id] = canonicalVal;
               stuState.answerSeq = (stuState.answerSeq || 0) + 1;
               saveStuSession();
@@ -15473,30 +15543,29 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
                 } catch (e) {}
               }
               renderStudentSelfPaced();
+              if (autoAdvance) scheduleSpAutoAdvance(curIdxSnap, 260);
             };
 
             if (q.type === 'short') {
+              const isLastSpQ = stuState.spCurrentIdx >= total - 1;
               const wrap = document.createElement('div');
-              wrap.className = 'bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3';
+              wrap.className = 'bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-2.5';
               wrap.innerHTML = `
-                <label class="block text-xs font-bold text-slate-300">Nhập kết quả số (tối đa 4 ký tự, VD: -2,5 hoặc 120):</label>
-                <div class="flex items-center gap-2">
-                  <input id="inp-stu-sp-short" type="text" inputmode="decimal" maxlength="10" value="${escapeHtml(curAns)}" placeholder="Nhập đáp án..." class="flex-1 px-3.5 py-3 rounded-xl bg-slate-800 border border-slate-700 text-white font-mono text-lg font-extrabold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-                  <button id="btn-stu-sp-short-save" type="button" class="px-4 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm">Lưu</button>
-                </div>
-                ${curAns ? `<div class="text-xs font-bold text-emerald-400">✓ Đã lưu đáp án: ${escapeHtml(curAns)}</div>` : ''}
+                <label class="block text-xs font-bold text-slate-300">Nhập kết quả số (VD: -2,5 hoặc 120) rồi bấm Enter hoặc Sau ▶:</label>
+                <input id="inp-stu-sp-short" type="text" inputmode="decimal" enterkeyhint="${isLastSpQ ? 'done' : 'next'}" maxlength="10" value="${escapeHtml(curAns)}" placeholder="Nhập đáp án..." class="w-full px-4 py-3 rounded-xl bg-slate-800 border border-slate-700 text-white font-mono text-lg font-extrabold text-center focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+                ${curAns ? `<div class="text-xs font-bold text-emerald-400 text-center">✓ Đã lưu: ${escapeHtml(curAns)}</div>` : ''}
               `;
               optBox.appendChild(wrap);
               const inp = wrap.querySelector('#inp-stu-sp-short');
-              const btnSave = wrap.querySelector('#btn-stu-sp-short-save');
               let shortAutoTimer = null;
-              const saveQuietly = (rerender = false) => {
+              const saveQuietly = (submitAndNext = false) => {
                 const v = (inp ? inp.value : '').trim();
-                if (v === String(stuState.myAnswers[q.id] || '')) return;
                 if (!v) return;
-                if (rerender) {
-                  sendSpAns(v);
+                if (submitAndNext) {
+                  if (shortAutoTimer) { clearTimeout(shortAutoTimer); shortAutoTimer = null; }
+                  sendSpAns(v, true);
                 } else {
+                  if (v === String(stuState.myAnswers[q.id] || '')) return;
                   stuState.myAnswers[q.id] = v;
                   stuState.answerSeq = (stuState.answerSeq || 0) + 1;
                   saveStuSession();
@@ -15510,11 +15579,10 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
                   }
                 }
               };
-              if (btnSave) btnSave.addEventListener('click', () => saveQuietly(true));
               if (inp) {
                 inp.addEventListener('input', () => {
                   if (shortAutoTimer) clearTimeout(shortAutoTimer);
-                  shortAutoTimer = setTimeout(() => saveQuietly(false), 300);
+                  shortAutoTimer = setTimeout(() => saveQuietly(false), 250);
                 });
                 inp.addEventListener('blur', () => saveQuietly(false));
                 inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); saveQuietly(true); } });
@@ -15556,16 +15624,27 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
           const p = document.getElementById('stu-sp-palette');
           if (p) p.classList.toggle('hidden');
         });
+        const flushActiveSpShort = () => {
+          const inp = document.getElementById('inp-stu-sp-short');
+          if (inp) inp.dispatchEvent(new Event('blur'));
+        };
         const btnStuSpPrev = document.getElementById('btn-stu-sp-prev');
         if (btnStuSpPrev) btnStuSpPrev.addEventListener('click', () => {
+          flushActiveSpShort();
+          if (window._spAutoAdvTimer) { clearTimeout(window._spAutoAdvTimer); window._spAutoAdvTimer = null; }
           if (stuState.spCurrentIdx > 0) { stuState.spCurrentIdx--; saveStuSession(); renderStudentSelfPaced(); }
         });
         const btnStuSpNext = document.getElementById('btn-stu-sp-next');
         if (btnStuSpNext) btnStuSpNext.addEventListener('click', () => {
+          flushActiveSpShort();
+          if (window._spAutoAdvTimer) { clearTimeout(window._spAutoAdvTimer); window._spAutoAdvTimer = null; }
           if (stuState.spCurrentIdx < stuState.spOrder.length - 1) { stuState.spCurrentIdx++; saveStuSession(); renderStudentSelfPaced(); }
         });
         const btnStuSpSubmit = document.getElementById('btn-stu-sp-submit');
-        if (btnStuSpSubmit) btnStuSpSubmit.addEventListener('click', () => submitStudentSelfPaced(false));
+        if (btnStuSpSubmit) btnStuSpSubmit.addEventListener('click', () => {
+          if (window._spAutoAdvTimer) { clearTimeout(window._spAutoAdvTimer); window._spAutoAdvTimer = null; }
+          submitStudentSelfPaced(false);
+        });
         const btnStuLeave = document.getElementById('btn-stu-leave');
         if (btnStuLeave) {
           btnStuLeave.addEventListener('click', () => {
