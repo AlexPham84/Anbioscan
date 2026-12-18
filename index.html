@@ -822,7 +822,7 @@
 
     <!-- Bottom-Center Footer: Year + Version + Legal Links -->
     <div id="login-bottom-footer" class="absolute bottom-3 sm:bottom-4 inset-x-4 z-20 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs font-semibold select-none" style="color:#1e293b !important;">
-      <span>© <span id="login-footer-year">2026</span> Anbioscan <span id="login-footer-version">v8.5</span></span>
+      <span>© <span id="login-footer-year">2026</span> Anbioscan <span id="login-footer-version">v8.6</span></span>
       <span aria-hidden="true" style="color:#64748b !important;">•</span>
       <a href="https://anbioscan.com/privacy.html" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 hover:opacity-75 transition" style="color:#0f172a !important;">Chính sách bảo mật</a>
       <span aria-hidden="true" style="color:#64748b !important;">•</span>
@@ -910,7 +910,7 @@
         <button id="btn-account-menu" type="button" class="relative w-9 h-9 rounded-full p-0.5 ring-2 ring-slate-200 hover:ring-emerald-400 focus:outline-none focus:ring-emerald-500 transition flex items-center justify-center bg-emerald-600 text-white font-bold text-xs shadow-xs" title="Tài khoản Google" aria-label="Tài khoản Google" aria-haspopup="true" aria-expanded="false">
           <img id="account-avatar-img" src="" alt="Avatar" referrerpolicy="no-referrer" class="hidden w-full h-full rounded-full object-cover" />
           <span id="account-avatar-fallback" class="w-full h-full rounded-full flex items-center justify-center bg-gradient-to-br from-emerald-500 to-teal-600 text-white font-extrabold text-xs">GV</span>
-          <span id="account-drive-dot" class="hidden absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-emerald-500 ring-2 ring-white" title="Google Drive"></span>
+          <span id="account-drive-dot" class="hidden absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-emerald-500 ring-2 ring-white" title="Đồng bộ đám mây"></span>
         </button>
 
         <div id="account-menu-dropdown" class="hidden absolute right-0 top-full mt-2 w-72 sm:w-80 max-w-[92vw] bg-white rounded-2xl shadow-2xl border border-slate-200 z-[95] overflow-hidden text-left">
@@ -929,23 +929,20 @@
             </div>
           </div>
 
-          <!-- Cloud Sync Block (Minimal Google-style) -->
-          <div class="px-3.5 py-3 border-b border-slate-100 space-y-2">
+          <!-- Cloud Sync Block (Firebase Auto-Sync) -->
+          <div class="px-3.5 py-3 border-b border-slate-100 space-y-1.5">
             <div class="flex items-center justify-between gap-2">
               <div class="flex items-center gap-2 text-xs font-bold text-slate-800">
                 <svg id="icon-drive-sync" class="w-4 h-4 text-emerald-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
-                <span>Tự động đồng bộ Drive</span>
+                <span>Tự động đồng bộ</span>
               </div>
-              <label class="relative inline-flex items-center cursor-pointer select-none" title="Bật/tắt tự động lưu dữ liệu lên Google Drive">
+              <label class="relative inline-flex items-center cursor-pointer select-none" title="Bật/tắt tự động đồng bộ dữ liệu theo tài khoản Google">
                 <input id="chk-menu-drive-auto-sync" type="checkbox" checked class="sr-only peer" />
                 <div class="w-9 h-5 bg-slate-300 peer-checked:bg-emerald-500 rounded-full transition-colors after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:w-4 after:h-4 after:bg-white after:rounded-full after:shadow-xs after:transition-transform peer-checked:after:translate-x-4"></div>
               </label>
             </div>
-            <div class="flex items-center justify-between gap-2">
-              <span id="account-drive-status" class="text-[11px] text-slate-500 leading-snug">Đang kiểm tra...</span>
-              <button id="btn-drive-sync" type="button" class="hidden shrink-0 px-2 py-0.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-[11px] font-bold text-emerald-700 transition cursor-pointer">
-                Kết nối lại
-              </button>
+            <div>
+              <span id="account-drive-status" class="text-[11px] text-slate-500 leading-snug block">Đang kiểm tra...</span>
             </div>
           </div>
 
@@ -962,7 +959,7 @@
           </div>
           <div class="px-3.5 py-2 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
             <div class="inline-flex items-center gap-1.5">
-              <span class="font-bold text-slate-600">Anbioscan <span id="account-menu-version">v8.5</span></span>
+              <span class="font-bold text-slate-600">Anbioscan <span id="account-menu-version">v8.6</span></span>
               <button id="btn-account-about" type="button" class="inline-flex items-center justify-center w-5 h-5 rounded-full text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 transition cursor-pointer" title="Về Anbioscan" aria-label="Về Anbioscan">
                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
               </button>
@@ -2080,7 +2077,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
         <div class="grid grid-cols-2 gap-2">
           <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
             <div class="text-[11px] text-slate-500">Phiên bản</div>
-            <div id="about-app-version" class="font-extrabold text-emerald-700 text-sm">v8.5</div>
+            <div id="about-app-version" class="font-extrabold text-emerald-700 text-sm">v8.6</div>
           </div>
           <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
             <div class="text-[11px] text-slate-500">Năm phát hành</div>
@@ -6501,7 +6498,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
 
     /* ==================== APP VERSION & COPYRIGHT METADATA ==================== */
     const APP_START_YEAR = 2026;
-    const APP_VERSION = 'v8.5';
+    const APP_VERSION = 'v8.6';
     (function syncAppVersionAndYearUI() {
       const y = String(new Date().getFullYear());
       ['login-footer-year', 'about-app-year', 'about-copyright-years'].forEach(id => {
@@ -6550,19 +6547,12 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
       if (chkMenu) chkMenu.checked = !!enabled;
       if (!enabled) {
         if (_driveSyncTimer) { clearTimeout(_driveSyncTimer); _driveSyncTimer = null; }
-        updateDriveStatusUI('Đã tắt tự động đồng bộ — dữ liệu chỉ lưu trên máy này.', 'paused');
+        updateDriveStatusUI('Đang tắt — chỉ lưu trên máy', 'paused');
       } else {
-        if (getStoredDriveToken()) {
-          updateDriveStatusUI('Đã bật tự động đồng bộ Google Drive.', 'idle');
-          scheduleDriveAutoSync();
-        } else if (fromUserAction && currentAuthUser) {
-          const isLocalEmpty = (!state.questionSets || state.questionSets.length === 0) && (!state.rosters || Object.keys(state.rosters).length === 0);
-          const okPull = await pullFromGoogleDrive(true, isLocalEmpty, false, true);
-          if (okPull && !isLocalEmpty) {
-            await pushToGoogleDrive(false, false);
-          }
+        if (currentAuthUser && fbDb) {
+          await pullFromGoogleDrive(false, false, false, true);
         } else {
-          updateDriveStatusUI('Chưa kết nối Drive trên thiết bị này.', 'idle');
+          updateDriveStatusUI('Đã bật tự động đồng bộ.', 'idle');
         }
       }
     }
@@ -6661,20 +6651,9 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
       const dotEl = document.getElementById('account-drive-dot');
       if (menuStEl) {
         const shortSt = String(statusText || '')
-          .replace(/\s*\(Anbioscan\/anbioscan-data\.json\)/gi, '')
-          .replace(/^Đã đồng bộ lên Google Drive/i, 'Đã đồng bộ')
           .replace(/^Đã tắt tự động đồng bộ.*$/i, 'Đang tắt — chỉ lưu trên máy');
         menuStEl.textContent = shortSt;
         menuStEl.title = statusText;
-      }
-      const btnDrive = document.getElementById('btn-drive-sync');
-      if (btnDrive && currentAuthUser) {
-        if (tone === 'error' || (tone === 'idle' && !getStoredDriveToken() && isDriveAutoSyncEnabled())) {
-          btnDrive.textContent = tone === 'error' ? 'Kết nối lại' : 'Kết nối Drive';
-          btnDrive.classList.remove('hidden');
-        } else {
-          btnDrive.classList.add('hidden');
-        }
       }
       if (iconEl) {
         iconEl.classList.remove('text-emerald-600', 'text-amber-500', 'text-rose-500', 'text-slate-400', 'animate-pulse');
@@ -6693,133 +6672,55 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
       }
     }
 
-    async function requestFreshDriveTokenInteractive() {
-      if (!fbAuth || typeof firebase === 'undefined') return null;
-      const provider = new firebase.auth.GoogleAuthProvider();
-      provider.addScope(GDRIVE_SCOPE);
-      if (currentAuthUser && currentAuthUser.email) {
-        provider.setCustomParameters({ login_hint: currentAuthUser.email });
-      }
-      const res = await fbAuth.signInWithPopup(provider);
-      const token = res && res.credential ? res.credential.accessToken : null;
-      if (token) saveStoredDriveToken(token, res.user ? res.user.uid : '');
-      return token;
-    }
+    const CLOUD_SYNC_CHUNK_SIZE = 350000;
 
-    async function driveFetchJson(url, token, options = {}) {
-      const headers = Object.assign({}, options.headers || {}, {
-        Authorization: `Bearer ${token}`
-      });
-      const resp = await fetch(url, Object.assign({}, options, { headers }));
-      if (resp.status === 401) {
-        clearStoredDriveToken();
-        const err = new Error('DRIVE_TOKEN_EXPIRED');
-        err.code = 401;
-        throw err;
-      }
-      if (!resp.ok) {
-        const txt = await resp.text().catch(() => '');
-        throw new Error(`Drive API ${resp.status}: ${txt.slice(0, 180)}`);
-      }
-      return resp.json();
-    }
-
-    async function ensureDriveAnbioscanFolder(token) {
-      if (_driveFolderId) return _driveFolderId;
-      const q = encodeURIComponent(`name = '${GDRIVE_FOLDER_NAME}' and mimeType = 'application/vnd.google-apps.folder' and trashed = false`);
-      const list = await driveFetchJson(`https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id,name)&spaces=drive`, token);
-      if (list.files && list.files.length > 0) {
-        _driveFolderId = list.files[0].id;
-        return _driveFolderId;
-      }
-      const created = await driveFetchJson('https://www.googleapis.com/drive/v3/files?fields=id', token, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: GDRIVE_FOLDER_NAME,
-          mimeType: 'application/vnd.google-apps.folder'
-        })
-      });
-      _driveFolderId = created.id;
-      return _driveFolderId;
-    }
-
-    async function findDriveDataFile(token, folderId) {
-      if (_driveFileId) return _driveFileId;
-      const q = encodeURIComponent(`name = '${GDRIVE_DATA_FILENAME}' and '${folderId}' in parents and trashed = false`);
-      const list = await driveFetchJson(`https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id,name,modifiedTime)&spaces=drive`, token);
-      if (list.files && list.files.length > 0) {
-        _driveFileId = list.files[0].id;
-        return _driveFileId;
-      }
-      return null;
+    function getUserSyncCollection() {
+      if (!fbDb || !currentAuthUser || !currentAuthUser.uid) return null;
+      return fbDb.collection('users').doc(currentAuthUser.uid).collection('sync_data');
     }
 
     async function pushToGoogleDrive(interactive = false, silent = false) {
-      if (!currentAuthUser || _driveSyncInFlight) return false;
-      let token = getStoredDriveToken();
-      if (!token) {
-        if (!interactive) {
-          updateDriveStatusUI('Phiên kết nối Drive đã hết hạn (60 phút). Bấm nút đám mây để đồng bộ lại.', 'error');
-          return false;
-        }
-        try {
-          token = await requestFreshDriveTokenInteractive();
-        } catch (e) {
-          if (!silent) showToast('Không thể kết nối lại Google Drive.', 'warn');
-          return false;
-        }
-      }
-      if (!token) return false;
+      if (!currentAuthUser || !fbDb) return false;
+      if (_driveSyncInFlight) return false;
+      const syncCol = getUserSyncCollection();
+      if (!syncCol) return false;
       _driveSyncInFlight = true;
-      updateDriveStatusUI('Đang lưu lên thư mục Anbioscan trên Google Drive...', 'syncing');
+      updateDriveStatusUI('Đang đồng bộ lên đám mây...', 'syncing');
       try {
-        const folderId = await ensureDriveAnbioscanFolder(token);
-        const existingId = await findDriveDataFile(token, folderId);
-        const jsonBody = JSON.stringify(buildSyncPayload());
-        if (existingId) {
-          const resp = await fetch(`https://www.googleapis.com/upload/drive/v3/files/${existingId}?uploadType=media&fields=id,modifiedTime`, {
-            method: 'PATCH',
-            headers: {
-              Authorization: `Bearer ${token}`,
-              'Content-Type': 'application/json; charset=UTF-8'
-            },
-            body: jsonBody
-          });
-          if (resp.status === 401) { clearStoredDriveToken(); throw new Error('DRIVE_TOKEN_EXPIRED'); }
-          if (!resp.ok) throw new Error(`Upload error ${resp.status}`);
-        } else {
-          const boundary = 'anbioscan_boundary_' + Date.now();
-          const metadata = JSON.stringify({
-            name: GDRIVE_DATA_FILENAME,
-            mimeType: 'application/json',
-            parents: [folderId]
-          });
-          const multipart =
-            `--${boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${metadata}\r\n` +
-            `--${boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${jsonBody}\r\n` +
-            `--${boundary}--`;
-          const resp = await fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,modifiedTime', {
-            method: 'POST',
-            headers: {
-              Authorization: `Bearer ${token}`,
-              'Content-Type': `multipart/related; boundary=${boundary}`
-            },
-            body: multipart
-          });
-          if (resp.status === 401) { clearStoredDriveToken(); throw new Error('DRIVE_TOKEN_EXPIRED'); }
-          if (!resp.ok) throw new Error(`Create error ${resp.status}`);
-          const created = await resp.json();
-          _driveFileId = created.id;
+        const payload = buildSyncPayload();
+        const jsonStr = JSON.stringify(payload);
+        const chunks = [];
+        for (let i = 0; i < jsonStr.length; i += CLOUD_SYNC_CHUNK_SIZE) {
+          chunks.push(jsonStr.slice(i, i + CLOUD_SYNC_CHUNK_SIZE));
         }
+        if (chunks.length === 0) chunks.push('{}');
+        await Promise.all(chunks.map((data, idx) =>
+          syncCol.doc(`chunk_${idx}`).set({ idx, data })
+        ));
+        await syncCol.doc('meta').set({
+          app: 'Anbioscan',
+          version: APP_VERSION,
+          savedAt: payload.savedAt,
+          exportedAt: payload.exportedAt,
+          chunkCount: chunks.length,
+          setCount: Array.isArray(state.questionSets) ? state.questionSets.length : 0,
+          rosterCount: state.rosters ? Object.keys(state.rosters).length : 0,
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+        try {
+          const rawSt = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+          rawSt.savedAt = payload.savedAt;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(rawSt));
+        } catch (e) {}
         const tStr = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
-        updateDriveStatusUI(`Đã đồng bộ lên Google Drive (Anbioscan/${GDRIVE_DATA_FILENAME}) lúc ${tStr}`, 'idle');
-        if (!silent) showToast(`☁️ Đã lưu ${state.questionSets.length} đề và ${Object.keys(state.rosters).length} lớp lên Google Drive!`, 'success');
+        updateDriveStatusUI(`Đã đồng bộ (${state.questionSets.length} đề, ${Object.keys(state.rosters).length} lớp) lúc ${tStr}`, 'idle');
+        if (!silent) showToast(`☁️ Đã đồng bộ ${state.questionSets.length} đề và ${Object.keys(state.rosters).length} lớp!`, 'success');
         return true;
       } catch (err) {
-        console.warn('pushToGoogleDrive error:', err);
-        updateDriveStatusUI('Chưa kết nối được Google Drive.', 'error');
-        if (!silent) showToast('Không lưu được lên Google Drive. Kiểm tra lại kết nối hoặc đã bật Google Drive API chưa nhé!', 'warn');
+        console.warn('pushToCloudSync error:', err);
+        const isPerm = err && (err.code === 'permission-denied' || String(err.message || '').includes('permission'));
+        updateDriveStatusUI(isPerm ? 'Chưa bật quyền đồng bộ Firestore Rules.' : 'Lỗi kết nối đồng bộ đám mây.', 'error');
+        if (!silent) showToast(isPerm ? 'Cần cập nhật Firestore Rules cho mục sync_data để bật đồng bộ!' : 'Không thể đồng bộ lên đám mây. Kiểm tra mạng nhé!', 'warn');
         return false;
       } finally {
         _driveSyncInFlight = false;
@@ -6827,30 +6728,13 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
     }
 
     async function pullFromGoogleDrive(interactive = false, forceApply = false, switchedAccount = false, preserveEmptyHome = false) {
-      if (!currentAuthUser) return false;
-      let token = getStoredDriveToken();
-      if (!token) {
-        if (!interactive) {
-          updateDriveStatusUI('Chưa kết nối Drive trên thiết bị này.', 'idle');
-          return false;
-        }
-        try {
-          token = await requestFreshDriveTokenInteractive();
-        } catch (e) {
-          updateDriveStatusUI('Chưa kết nối Drive trên thiết bị này.', 'idle');
-          showToast('Chưa cấp quyền kết nối Google Drive.', 'warn');
-          return false;
-        }
-      }
-      if (!token) {
-        updateDriveStatusUI('Chưa kết nối Drive trên thiết bị này.', 'idle');
-        return false;
-      }
-      updateDriveStatusUI('Đang kiểm tra thư mục Anbioscan trên Google Drive...', 'syncing');
+      if (!currentAuthUser || !fbDb) return false;
+      const syncCol = getUserSyncCollection();
+      if (!syncCol) return false;
+      updateDriveStatusUI('Đang đồng bộ dữ liệu...', 'syncing');
       try {
-        const folderId = await ensureDriveAnbioscanFolder(token);
-        const fileId = await findDriveDataFile(token, folderId);
-        if (!fileId) {
+        const metaSnap = await syncCol.doc('meta').get();
+        if (!metaSnap.exists) {
           if (switchedAccount) {
             _suppressDriveAutoSync = true;
             state.questionSets = JSON.parse(JSON.stringify(DEFAULT_SETS));
@@ -6867,43 +6751,65 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
           await pushToGoogleDrive(false, true);
           return true;
         }
-        const resp = await fetch(`https://www.googleapis.com/drive/v3/files/${fileId}?alt=media`, {
-          headers: { Authorization: `Bearer ${token}` }
-        });
-        if (resp.status === 401) { clearStoredDriveToken(); throw new Error('DRIVE_TOKEN_EXPIRED'); }
-        if (!resp.ok) throw new Error(`Download error ${resp.status}`);
-        const data = await resp.json();
+        const meta = metaSnap.data() || {};
+        const chunkCount = Math.max(0, Number(meta.chunkCount || 0));
+        if (chunkCount <= 0) {
+          await pushToGoogleDrive(false, true);
+          return true;
+        }
         let localSavedAt = 0;
         try {
           const rawSt = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
           localSavedAt = Number(rawSt.savedAt || 0);
         } catch (e) {}
-        const driveSavedAt = Number(data.savedAt || (data.exportedAt ? Date.parse(data.exportedAt) : 0));
-        if (forceApply || switchedAccount || driveSavedAt > localSavedAt + 1500) {
-          applySyncPayload(data, preserveEmptyHome);
-          const tStr = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
-          updateDriveStatusUI(`Đã tải dữ liệu từ Google Drive (${state.questionSets.length} đề, ${Object.keys(state.rosters).length} lớp) lúc ${tStr}`, 'idle');
-          showToast(`☁️ Đã đồng bộ dữ liệu từ Google Drive (${state.questionSets.length} đề, ${Object.keys(state.rosters).length} lớp)!`, 'success');
+        const cloudSavedAt = Number(meta.savedAt || 0);
+        const isLocalEmpty = (!state.questionSets || state.questionSets.length === 0) && (!state.rosters || Object.keys(state.rosters).length === 0);
+
+        if (forceApply || switchedAccount || isLocalEmpty || cloudSavedAt > localSavedAt + 1500) {
+          const chunkSnaps = await Promise.all(
+            Array.from({ length: chunkCount }, (_, i) => syncCol.doc(`chunk_${i}`).get())
+          );
+          let fullJson = '';
+          for (const snap of chunkSnaps) {
+            if (snap.exists && snap.data() && typeof snap.data().data === 'string') {
+              fullJson += snap.data().data;
+            }
+          }
+          const data = JSON.parse(fullJson);
+          if (applySyncPayload(data, preserveEmptyHome)) {
+            try {
+              const rawSt = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+              rawSt.savedAt = cloudSavedAt || Date.now();
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(rawSt));
+            } catch (e) {}
+            const tStr = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+            updateDriveStatusUI(`Đã đồng bộ (${state.questionSets.length} đề, ${Object.keys(state.rosters).length} lớp) lúc ${tStr}`, 'idle');
+            showToast(`☁️ Đã đồng bộ dữ liệu (${state.questionSets.length} đề, ${Object.keys(state.rosters).length} lớp)!`, 'success');
+          } else {
+            await pushToGoogleDrive(false, true);
+          }
+        } else if (localSavedAt > cloudSavedAt + 1500) {
+          await pushToGoogleDrive(false, true);
         } else {
           const tStr = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
-          updateDriveStatusUI(`Đã kết nối Google Drive (dữ liệu trên máy đang mới nhất — ${tStr})`, 'idle');
+          updateDriveStatusUI(`Đã đồng bộ (${state.questionSets.length} đề, ${Object.keys(state.rosters).length} lớp) lúc ${tStr}`, 'idle');
         }
         return true;
       } catch (err) {
-        console.warn('pullFromGoogleDrive error:', err);
-        updateDriveStatusUI('Phiên Drive đã hết hạn.', 'error');
-        if (forceApply) showToast('Không tải được dữ liệu từ Google Drive!', 'warn');
+        console.warn('pullFromCloudSync error:', err);
+        const isPerm = err && (err.code === 'permission-denied' || String(err.message || '').includes('permission'));
+        updateDriveStatusUI(isPerm ? 'Chưa bật quyền đồng bộ Firestore Rules.' : 'Lỗi kết nối đồng bộ đám mây.', 'error');
+        if (forceApply) showToast('Không tải được dữ liệu đồng bộ!', 'warn');
         return false;
       }
     }
 
     function scheduleDriveAutoSync() {
-      if (_suppressDriveAutoSync || !currentAuthUser || !isDriveAutoSyncEnabled()) return;
-      if (!getStoredDriveToken()) return;
+      if (_suppressDriveAutoSync || !currentAuthUser || !fbDb || !isDriveAutoSyncEnabled()) return;
       if (_driveSyncTimer) clearTimeout(_driveSyncTimer);
       _driveSyncTimer = setTimeout(() => {
         pushToGoogleDrive(false, true);
-      }, 4000);
+      }, 2500);
     }
 
     let _adminUsersTab = 'active';
@@ -7393,7 +7299,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
         if (isDriveAutoSyncEnabled()) {
           pullFromGoogleDrive(false, false, switchedAccount, mustClearHome);
         } else {
-          updateDriveStatusUI('Đã tắt tự động đồng bộ — dữ liệu chỉ lưu trên máy này.', 'paused');
+          updateDriveStatusUI('Đang tắt — chỉ lưu trên máy', 'paused');
         }
       };
 
@@ -7420,7 +7326,6 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
         btnGoogle.addEventListener('click', async () => {
           if (btnGoogle.disabled) return;
           const provider = new firebase.auth.GoogleAuthProvider();
-          provider.addScope(GDRIVE_SCOPE);
           provider.setCustomParameters({ prompt: 'select_account' });
           window._absFreshLoginFlag = true;
           // Invoke signInWithPopup immediately on click so browser preserves user-gesture activation
@@ -7504,26 +7409,14 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
           const enabled = !!e.target.checked;
           if (!enabled) {
             setDriveAutoSyncEnabled(false, true);
-            showToast('⏸ Đã tắt tự động đồng bộ Drive (chỉ lưu trên máy này).', 'info');
+            showToast('⏸ Đã tắt tự động đồng bộ (chỉ lưu trên máy này).', 'info');
           } else {
-            showToast('☁️ Đã bật tự động đồng bộ Google Drive.', 'info');
+            showToast('☁️ Đã bật tự động đồng bộ đám mây.', 'info');
             await setDriveAutoSyncEnabled(true, true);
           }
         });
       };
       bindDriveAutoToggle(document.getElementById('chk-menu-drive-auto-sync'));
-      if (btnDriveSync) {
-        btnDriveSync.addEventListener('click', async () => {
-          if (!isDriveAutoSyncEnabled()) {
-            if (!confirm('Tự động đồng bộ Drive đang tắt. Bạn có muốn đồng bộ thủ công với Google Drive ngay bây giờ không?')) return;
-          }
-          const isLocalEmpty = (!state.questionSets || state.questionSets.length === 0) && (!state.rosters || Object.keys(state.rosters).length === 0);
-          const okPull = await pullFromGoogleDrive(true, isLocalEmpty, false, true);
-          if (okPull && !isLocalEmpty) {
-            await pushToGoogleDrive(false, false);
-          }
-        });
-      }
 
       const modalAdmin = document.getElementById('modal-admin-users');
       const btnCloseAdmin = document.getElementById('btn-close-admin-users');
