@@ -281,6 +281,11 @@
     body.dark-tv .hw-time-menu button:hover {
       background: #1e293b !important;
     }
+    body.dark-tv .q-select-btn {
+      background-color: #0f172a !important;
+      color: #f8fafc !important;
+      border-color: #475569 !important;
+    }
     body.dark-tv .hover\:bg-emerald-50:hover,
     body.dark-tv .hover\:bg-emerald-50\/40:hover,
     body.dark-tv .hover\:bg-emerald-100:hover {
@@ -841,7 +846,7 @@
 
     <!-- Bottom-Center Footer: Year + Version + Legal Links -->
     <div id="login-bottom-footer" class="absolute bottom-3 sm:bottom-4 inset-x-4 z-20 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs font-semibold select-none" style="color:#1e293b !important;">
-      <span>© <span id="login-footer-year">2026</span> Anbioscan <span id="login-footer-version">v9.8</span></span>
+      <span>© <span id="login-footer-year">2026</span> Anbioscan <span id="login-footer-version">v9.9</span></span>
       <span aria-hidden="true" style="color:#64748b !important;">•</span>
       <a href="https://anbioscan.com/privacy.html" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 hover:opacity-75 transition" style="color:#0f172a !important;">Chính sách bảo mật</a>
       <span aria-hidden="true" style="color:#64748b !important;">•</span>
@@ -978,7 +983,7 @@
           </div>
           <div class="px-3.5 py-2 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
             <div class="inline-flex items-center gap-1.5">
-              <span class="font-bold text-slate-600">Anbioscan <span id="account-menu-version">v9.8</span></span>
+              <span class="font-bold text-slate-600">Anbioscan <span id="account-menu-version">v9.9</span></span>
               <button id="btn-account-about" type="button" class="inline-flex items-center justify-center w-5 h-5 rounded-full text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 transition cursor-pointer" title="Về Anbioscan" aria-label="Về Anbioscan">
                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
               </button>
@@ -1219,8 +1224,15 @@
 
                 <div id="teacher-paced-config-box" class="pt-2 border-t border-slate-100 space-y-2.5">
                   <div class="flex items-center justify-between gap-2">
-                    <label for="select-question" class="text-xs font-bold text-slate-700">📌 Bắt đầu từ câu:</label>
-                    <select id="select-question" class="bg-slate-50 border border-slate-300 rounded-xl px-2.5 py-1 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500 max-w-[165px]"></select>
+                    <label for="btn-select-question" class="text-xs font-bold text-slate-700">📌 Bắt đầu từ câu:</label>
+                    <div class="relative">
+                      <input type="hidden" id="select-question" value="0" />
+                      <button id="btn-select-question" type="button" aria-label="Bắt đầu từ câu" class="q-select-btn bg-slate-50 border border-slate-300 rounded-xl px-3 py-1 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500 min-w-[116px] max-w-[165px] inline-flex items-center justify-between gap-2 transition cursor-pointer">
+                        <span id="lbl-select-question" class="truncate">Câu 1</span>
+                        <span class="text-[10px] opacity-70 shrink-0">▾</span>
+                      </button>
+                      <div id="menu-select-question" class="hw-time-menu hidden absolute right-0 top-full mt-1 min-w-[128px] max-w-[180px] max-h-40 overflow-y-auto rounded-xl border border-slate-200 bg-white shadow-xl z-50 py-1"></div>
+                    </div>
                   </div>
                   <div class="flex items-center justify-between gap-2">
                     <span class="text-xs font-bold text-slate-700">⏱ Thời gian mỗi câu:</span>
@@ -2109,7 +2121,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
         <div class="grid grid-cols-2 gap-2">
           <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
             <div class="text-[11px] text-slate-500">Phiên bản</div>
-            <div id="about-app-version" class="font-extrabold text-emerald-700 text-sm">v9.8</div>
+            <div id="about-app-version" class="font-extrabold text-emerald-700 text-sm">v9.9</div>
           </div>
           <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
             <div class="text-[11px] text-slate-500">Năm phát hành</div>
@@ -4176,16 +4188,47 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
       });
 
       const qSel = document.getElementById('select-question');
+      const qMenu = document.getElementById('menu-select-question');
       const list = getFilteredQuestions();
       const numInfo = getQuestionNumberingInfo(list);
-      qSel.innerHTML = '';
-      list.forEach((q, idx) => {
-        const opt = document.createElement('option');
-        opt.value = idx;
-        opt.textContent = numInfo[idx] ? numInfo[idx].shortLabel : `Câu ${idx + 1}`;
-        if (idx === state.currentQIndex) opt.selected = true;
-        qSel.appendChild(opt);
-      });
+      if (qMenu) {
+        qMenu.innerHTML = '';
+        list.forEach((q, idx) => {
+          const labelText = numInfo[idx] ? numInfo[idx].shortLabel : `Câu ${idx + 1}`;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.dataset.v = String(idx);
+          btn.className = 'w-full px-3 py-1.5 text-left text-xs font-semibold hover:bg-slate-100 transition cursor-pointer truncate';
+          btn.textContent = labelText;
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            syncStartQuestionUI(idx);
+            qMenu.classList.add('hidden');
+            if (qSel) qSel.dispatchEvent(new Event('change'));
+          });
+          qMenu.appendChild(btn);
+        });
+      }
+      syncStartQuestionUI(state.currentQIndex);
+    }
+
+    function syncStartQuestionUI(idx) {
+      const safeIdx = Math.max(0, parseInt(idx, 10) || 0);
+      const qSel = document.getElementById('select-question');
+      const qLbl = document.getElementById('lbl-select-question');
+      const qMenu = document.getElementById('menu-select-question');
+      if (qSel) qSel.value = String(safeIdx);
+      let activeText = `Câu ${safeIdx + 1}`;
+      if (qMenu) {
+        qMenu.querySelectorAll('button').forEach(b => {
+          const act = b.dataset.v === String(safeIdx);
+          if (act) activeText = b.textContent || activeText;
+          b.classList.toggle('bg-emerald-500', act);
+          b.classList.toggle('text-white', act);
+          b.classList.toggle('font-extrabold', act);
+        });
+      }
+      if (qLbl) qLbl.textContent = activeText;
     }
 
     function renderTV() {
@@ -4266,7 +4309,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
           startBtn0.textContent = state.currentQIndex > 0 ? `▶ BẮT ĐẦU TỪ ${lbl0.toUpperCase()}` : '▶ BẮT ĐẦU';
         }
         const qSel0 = document.getElementById('select-question');
-        if (qSel0 && qSel0.value !== String(state.currentQIndex)) qSel0.value = String(state.currentQIndex);
+        if (qSel0 && qSel0.value !== String(state.currentQIndex)) syncStartQuestionUI(state.currentQIndex);
         const joinedMap0 = state.joinedStudents || {};
         const joinedCnt0 = roster.filter(st => !!joinedMap0[st.stt]).length;
         document.getElementById('kpi-scanned').textContent = `${joinedCnt0} / ${roster.length}`;
@@ -4360,7 +4403,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
       document.getElementById('scanner-q-label').textContent = `Câu ${state.currentQIndex + 1}/${list.length} (${q.lesson.split(':')[0]})`;
 
       const qSel = document.getElementById('select-question');
-      if (qSel.value !== String(state.currentQIndex)) qSel.value = String(state.currentQIndex);
+      if (qSel && qSel.value !== String(state.currentQIndex)) syncStartQuestionUI(state.currentQIndex);
 
       // Media (Table reused without DOM rebuild across TF sub-statements to eliminate flicker; Images in right zoom frame or stacked)
       const tableBox = document.getElementById('q-table-box');
@@ -6534,7 +6577,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
 
     /* ==================== APP VERSION & COPYRIGHT METADATA ==================== */
     const APP_START_YEAR = 2026;
-    const APP_VERSION = 'v9.8';
+    const APP_VERSION = 'v9.9';
     (function syncAppVersionAndYearUI() {
       const y = String(new Date().getFullYear());
       ['login-footer-year', 'about-app-year', 'about-copyright-years'].forEach(id => {
@@ -12391,6 +12434,32 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
         renderTV();
         broadcastTVState(true);
       });
+      const btnSelectQ = document.getElementById('btn-select-question');
+      const menuSelectQ = document.getElementById('menu-select-question');
+      if (btnSelectQ && menuSelectQ) {
+        btnSelectQ.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const opening = menuSelectQ.classList.contains('hidden');
+          if (opening) {
+            menuSelectQ.classList.remove('hidden');
+            const curVal = document.getElementById('select-question')?.value || '0';
+            const act = menuSelectQ.querySelector(`button[data-v="${curVal}"]`);
+            if (act) act.scrollIntoView({ block: 'nearest' });
+          } else {
+            menuSelectQ.classList.add('hidden');
+          }
+        });
+        document.addEventListener('click', (e) => {
+          if (!menuSelectQ.classList.contains('hidden') && !menuSelectQ.contains(e.target) && !btnSelectQ.contains(e.target)) {
+            menuSelectQ.classList.add('hidden');
+          }
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && !menuSelectQ.classList.contains('hidden')) {
+            menuSelectQ.classList.add('hidden');
+          }
+        });
+      }
       document.getElementById('select-question').addEventListener('change', e => {
         const prevQ = getCurrentQuestion();
         if (prevQ && state.quizStarted) state.visitedQuestions[prevQ.id] = true;
