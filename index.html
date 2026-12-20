@@ -857,7 +857,7 @@
 
     <!-- Bottom-Center Footer: Year + Version + Legal Links -->
     <div id="login-bottom-footer" class="absolute bottom-3 sm:bottom-4 inset-x-4 z-20 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs font-semibold select-none" style="color:#1e293b !important;">
-      <span>© <span id="login-footer-year">2026</span> Anbioscan <span id="login-footer-version">v9.22</span></span>
+      <span>© <span id="login-footer-year">2026</span> Anbioscan <span id="login-footer-version">v9.24</span></span>
       <span aria-hidden="true" style="color:#64748b !important;">•</span>
       <a href="https://anbioscan.com/privacy.html" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 hover:opacity-75 transition" style="color:#0f172a !important;">Chính sách bảo mật</a>
       <span aria-hidden="true" style="color:#64748b !important;">•</span>
@@ -994,7 +994,7 @@
           </div>
           <div class="px-3.5 py-2 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
             <div class="inline-flex items-center gap-1.5">
-              <span class="font-bold text-slate-600">Anbioscan <span id="account-menu-version">v9.22</span></span>
+              <span class="font-bold text-slate-600">Anbioscan <span id="account-menu-version">v9.24</span></span>
               <button id="btn-account-about" type="button" class="inline-flex items-center justify-center w-5 h-5 rounded-full text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 transition cursor-pointer" title="Về Anbioscan" aria-label="Về Anbioscan">
                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
               </button>
@@ -1237,6 +1237,10 @@
                     <label class="flex items-center justify-between gap-2 cursor-pointer select-none">
                       <span class="font-semibold text-slate-700">✅ Hiện đáp án chi tiết ngay sau khi nộp bài</span>
                       <input id="chk-hw-review" type="checkbox" checked class="w-4 h-4 accent-emerald-600 rounded cursor-pointer" />
+                    </label>
+                    <label class="flex items-center justify-between gap-2 cursor-pointer select-none">
+                      <span class="font-semibold text-slate-700">⚠️ Ghi nhận hành vi bất thường</span>
+                      <input id="chk-hw-anti-cheat" type="checkbox" class="w-4 h-4 accent-emerald-600 rounded cursor-pointer" />
                     </label>
                   </div>
                   <button id="btn-create-hw" type="button" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white text-sm font-extrabold shadow-md transition flex items-center justify-center gap-2">
@@ -2166,7 +2170,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
         <div class="grid grid-cols-2 gap-2">
           <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
             <div class="text-[11px] text-slate-500">Phiên bản</div>
-            <div id="about-app-version" class="font-extrabold text-emerald-700 text-sm">v9.22</div>
+            <div id="about-app-version" class="font-extrabold text-emerald-700 text-sm">v9.24</div>
           </div>
           <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
             <div class="text-[11px] text-slate-500">Năm phát hành</div>
@@ -2501,6 +2505,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
               <th class="py-2 px-2.5 text-center">Đúng</th>
               <th class="py-2 px-2.5 text-center">Thời gian</th>
               <th class="py-2 px-2.5 text-center">Lượt</th>
+              <th id="hw-res-th-flag" class="hidden py-2 px-2.5 text-center">Bất thường</th>
               <th class="py-2 px-2.5 text-right">Nộp lúc</th>
             </tr>
           </thead>
@@ -6619,7 +6624,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
 
     /* ==================== APP VERSION & COPYRIGHT METADATA ==================== */
     const APP_START_YEAR = 2026;
-    const APP_VERSION = 'v9.22';
+    const APP_VERSION = 'v9.24';
     (function syncAppVersionAndYearUI() {
       const y = String(new Date().getFullYear());
       ['login-footer-year', 'about-app-year', 'about-copyright-years'].forEach(id => {
@@ -14190,6 +14195,7 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
         const shuffle = !!(document.getElementById('chk-hw-shuffle') && document.getElementById('chk-hw-shuffle').checked);
         const allowRetake = !!(document.getElementById('chk-hw-retake') && document.getElementById('chk-hw-retake').checked);
         const showAnswersAfterSubmit = !!(document.getElementById('chk-hw-review') && document.getElementById('chk-hw-review').checked);
+        const trackTabSwitch = !!(document.getElementById('chk-hw-anti-cheat') && document.getElementById('chk-hw-anti-cheat').checked);
 
         const compressHwImgWebp = (src) => new Promise((resolve) => {
           try {
@@ -14255,6 +14261,7 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
           shuffle,
           allowRetake,
           showAnswersAfterSubmit,
+          trackTabSwitch,
           dueAt: isFinite(dueAt) && dueAt > 0 ? dueAt : 0,
           closed: false,
           createdAt: Date.now(),
@@ -14389,9 +14396,13 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
         document.getElementById('hw-res-title').textContent = `📊 ${hw.setTitle || hw.hwId}`;
         const _resClsLbl = hw.className ? (hw.openMode || hw.className === 'Mở tự do' ? 'Mở tự do' : 'Lớp ' + hw.className) : '';
         document.getElementById('hw-res-meta').textContent = `${_resClsLbl ? _resClsLbl + ' • ' : ''}${(hw.questions || []).length} câu`;
+        const showFlagCol = !!hw.trackTabSwitch;
+        const flagTh = document.getElementById('hw-res-th-flag');
+        if (flagTh) flagTh.classList.toggle('hidden', !showFlagCol);
+        const colSpan = showFlagCol ? 8 : 7;
         const tbody = document.getElementById('hw-res-tbody');
         const kpi = document.getElementById('hw-res-kpi');
-        tbody.innerHTML = '<tr><td colspan="7" class="py-6 text-center text-slate-400">⏳ Đang tải kết quả...</td></tr>';
+        tbody.innerHTML = `<tr><td colspan="${colSpan}" class="py-6 text-center text-slate-400">⏳ Đang tải kết quả...</td></tr>`;
         kpi.innerHTML = '';
         modal.classList.remove('hidden');
         try {
@@ -14409,10 +14420,15 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
             <div class="bg-slate-50 rounded-xl p-2.5 border border-slate-200 text-center"><div class="text-[11px] text-slate-500 font-semibold">Cao nhất</div><div class="text-lg font-extrabold text-amber-600">${maxSc}</div></div>
           `;
           if (!subs.length) {
-            tbody.innerHTML = '<tr><td colspan="7" class="py-8 text-center text-slate-400 italic">Chưa có học sinh nào nộp bài.</td></tr>';
+            tbody.innerHTML = `<tr><td colspan="${colSpan}" class="py-8 text-center text-slate-400 italic">Chưa có học sinh nào nộp bài.</td></tr>`;
             return;
           }
-          tbody.innerHTML = subs.map((s, idx) => `
+          tbody.innerHTML = subs.map((s, idx) => {
+            const flagCnt = Number(s.tabSwitchCount || 0);
+            const flagCell = showFlagCol
+              ? `<td class="py-2 px-2.5 text-center">${flagCnt > 0 ? `<span class="px-1.5 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[10px] font-extrabold">⚠️ ${flagCnt} lần</span>` : '<span class="text-slate-400">—</span>'}</td>`
+              : '';
+            return `
             <tr class="hover:bg-slate-50">
               <td class="py-2 px-2.5 font-mono font-bold text-slate-500">${s.stt ? String(s.stt).padStart(2, '0') : (idx + 1)}</td>
               <td class="py-2 px-2.5">
@@ -14423,10 +14439,12 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
               <td class="py-2 px-2.5 text-center text-slate-700">${s.correct || 0}/${s.totalQ || (hw.questions || []).length}</td>
               <td class="py-2 px-2.5 text-center text-slate-600">${formatDurationVi(s.elapsedMs || 0)}</td>
               <td class="py-2 px-2.5 text-center font-bold text-indigo-600">${s.attempts || 1}</td>
+              ${flagCell}
               <td class="py-2 px-2.5 text-right text-slate-500">${s.submittedAt ? new Date(s.submittedAt).toLocaleString('vi-VN', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : ''}</td>
-            </tr>`).join('');
+            </tr>`;
+          }).join('');
         } catch (err) {
-          tbody.innerHTML = '<tr><td colspan="7" class="py-6 text-center text-rose-600">Lỗi tải kết quả BTVN.</td></tr>';
+          tbody.innerHTML = `<tr><td colspan="${colSpan}" class="py-6 text-center text-rose-600">Lỗi tải kết quả BTVN.</td></tr>`;
         }
       }
 
@@ -14820,10 +14838,12 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
         const cShuf = document.getElementById('chk-hw-shuffle');
         const cRetake = document.getElementById('chk-hw-retake');
         const cRev = document.getElementById('chk-hw-review');
+        const cAntiCheat = document.getElementById('chk-hw-anti-cheat');
         if (cOpen) cOpen.checked = false;
         if (cShuf) cShuf.checked = true;
         if (cRetake) cRetake.checked = false;
         if (cRev) cRev.checked = true;
+        if (cAntiCheat) cAntiCheat.checked = false;
       };
       if (chkHwHasDue) chkHwHasDue.addEventListener('change', syncHwDueToggle);
       syncHwDueToggle();
@@ -14875,6 +14895,7 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
             'Tổng số câu': s.totalQ || (hw.questions || []).length,
             'Thời gian làm bài': formatDurationVi(s.elapsedMs || 0),
             'Số lượt làm': s.attempts || 1,
+            ...(hw.trackTabSwitch ? { 'Hành vi bất thường (lần)': Number(s.tabSwitchCount || 0) } : {}),
             'Thời điểm nộp': s.submittedAt ? new Date(s.submittedAt).toLocaleString('vi-VN') : ''
           }));
           const ws = XLSX.utils.json_to_sheet(rows);
@@ -14964,7 +14985,42 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
         if (loadEl) loadEl.classList.add('hidden');
 
         // Real-time watcher: immediately kick student out if teacher deletes the assignment
+        let hwWakeLock = null;
+        let hwQuizActive = false;
+        const acquireHwWakeLock = async () => {
+          try {
+            if (!('wakeLock' in navigator) || !hwQuizActive || document.hidden || hwWakeLock) return;
+            hwWakeLock = await navigator.wakeLock.request('screen');
+            hwWakeLock.addEventListener('release', () => { hwWakeLock = null; });
+          } catch (e) {}
+        };
+        const releaseHwWakeLock = () => {
+          try {
+            if (hwWakeLock) { hwWakeLock.release(); hwWakeLock = null; }
+          } catch (e) {}
+        };
+        let _lastHwFlagAt = 0;
+        const recordHwTabSwitch = () => {
+          if (!hw.trackTabSwitch || !hwQuizActive || hwState.submitted) return;
+          const now = Date.now();
+          if (now - _lastHwFlagAt < 1200) return;
+          _lastHwFlagAt = now;
+          hwState.tabSwitchCount = (hwState.tabSwitchCount || 0) + 1;
+          saveHwDraft();
+        };
+        document.addEventListener('visibilitychange', () => {
+          if (document.hidden) recordHwTabSwitch();
+          else if (hwQuizActive) acquireHwWakeLock();
+        });
+        window.addEventListener('blur', recordHwTabSwitch);
+        document.addEventListener('pointerdown', () => {
+          if (hwQuizActive && !hwWakeLock) acquireHwWakeLock();
+        }, { passive: true });
+        window.addEventListener('pagehide', releaseHwWakeLock);
+
         const showHwTerminated = (msg) => {
+          hwQuizActive = false;
+          releaseHwWakeLock();
           try { localStorage.removeItem('anbioscan_hw_draft_' + hwId); } catch (e) {}
           ['stu-join-panel', 'stu-play-panel', 'stu-self-paced-box', 'stu-finish-box', 'stu-waiting-box', 'stu-question-box'].forEach(pid => {
             const el = document.getElementById(pid);
@@ -15107,7 +15163,7 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
         } catch (e) { stuDevId = 'dev_' + Date.now(); }
 
         const hwState = {
-          stt: 0, name: '', className: '', email: '', uid: '', order: [], myAnswers: {}, curIdx: 0, startedAt: 0, attempts: 0, submitted: false, imgCache: {}
+          stt: 0, name: '', className: '', email: '', uid: '', order: [], myAnswers: {}, curIdx: 0, startedAt: 0, attempts: 0, submitted: false, tabSwitchCount: 0, imgCache: {}
         };
         const getHwDraftKey = () => `anbioscan_hw_draft_${hwId}_${hwState.uid || stuDevId}`;
         const saveHwDraft = () => {
@@ -15116,6 +15172,7 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
               myAnswers: hwState.myAnswers,
               curIdx: hwState.curIdx,
               startedAt: hwState.startedAt,
+              tabSwitchCount: hwState.tabSwitchCount || 0,
               ts: Date.now()
             }));
           } catch (e) {}
@@ -15129,6 +15186,7 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
             if (d.myAnswers && typeof d.myAnswers === 'object') hwState.myAnswers = d.myAnswers;
             if (typeof d.curIdx === 'number' && d.curIdx >= 0) hwState.curIdx = d.curIdx;
             if (typeof d.startedAt === 'number' && d.startedAt > 0) hwState.startedAt = d.startedAt;
+            if (typeof d.tabSwitchCount === 'number' && d.tabSwitchCount > 0) hwState.tabSwitchCount = d.tabSwitchCount;
           } catch (e) {}
         };
         const clearHwDraft = () => {
@@ -15392,6 +15450,8 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
         };
 
         const showHwFinishScreen = (summary, answersObj) => {
+          hwQuizActive = false;
+          releaseHwWakeLock();
           const total = summary.totalQ || hwState.order.length || (hw.questions || []).length;
           document.getElementById('stu-waiting-box').classList.add('hidden');
           document.getElementById('stu-question-box').classList.add('hidden');
@@ -15448,10 +15508,13 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
               hwState.myAnswers = {};
               hwState.curIdx = 0;
               hwState.submitted = false;
+              hwState.tabSwitchCount = 0;
               hwState.startedAt = Date.now();
               clearHwDraft();
               buildHwOrder();
               renderHwQ();
+              hwQuizActive = true;
+              acquireHwWakeLock();
             });
             scoreEl.insertAdjacentElement('afterend', retakeBtn);
           }
@@ -15512,6 +15575,7 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
             attempts: nextAttempts,
             submittedAt: Date.now(),
             deviceId: stuDevId,
+            tabSwitchCount: hw.trackTabSwitch ? (hwState.tabSwitchCount || 0) : 0,
             answers: hwState.myAnswers
           };
           try {
@@ -15600,6 +15664,8 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
             loadHwDraft();
             buildHwOrder();
             renderHwQ();
+            hwQuizActive = true;
+            acquireHwWakeLock();
           };
         }
       }
