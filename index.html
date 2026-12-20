@@ -857,7 +857,7 @@
 
     <!-- Bottom-Center Footer: Year + Version + Legal Links -->
     <div id="login-bottom-footer" class="absolute bottom-3 sm:bottom-4 inset-x-4 z-20 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs font-semibold select-none" style="color:#1e293b !important;">
-      <span>© <span id="login-footer-year">2026</span> Anbioscan <span id="login-footer-version">v9.17</span></span>
+      <span>© <span id="login-footer-year">2026</span> Anbioscan <span id="login-footer-version">v9.18</span></span>
       <span aria-hidden="true" style="color:#64748b !important;">•</span>
       <a href="https://anbioscan.com/privacy.html" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 hover:opacity-75 transition" style="color:#0f172a !important;">Chính sách bảo mật</a>
       <span aria-hidden="true" style="color:#64748b !important;">•</span>
@@ -994,7 +994,7 @@
           </div>
           <div class="px-3.5 py-2 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
             <div class="inline-flex items-center gap-1.5">
-              <span class="font-bold text-slate-600">Anbioscan <span id="account-menu-version">v9.17</span></span>
+              <span class="font-bold text-slate-600">Anbioscan <span id="account-menu-version">v9.18</span></span>
               <button id="btn-account-about" type="button" class="inline-flex items-center justify-center w-5 h-5 rounded-full text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 transition cursor-pointer" title="Về Anbioscan" aria-label="Về Anbioscan">
                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
               </button>
@@ -1024,14 +1024,28 @@
       <!-- Streamlined Control Strip -->
       <div id="tv-control-strip" class="bg-white rounded-2xl border border-slate-200 px-3.5 py-2.5 flex items-start sm:items-center justify-between gap-2.5 shadow-sm">
         <div class="flex flex-wrap items-center gap-2 flex-1 min-w-0">
-          <label class="flex items-center gap-1.5 text-xs font-semibold text-slate-600">
+          <div class="flex items-center gap-1.5 text-xs font-semibold text-slate-600">
             <span>Danh sách:</span>
-            <select id="select-class" class="bg-slate-50 border border-slate-300 rounded-xl px-2.5 py-1.5 text-xs sm:text-sm font-semibold text-slate-800 text-center focus:outline-none focus:ring-2 focus:ring-emerald-500" style="text-align:center;text-align-last:center;"></select>
-          </label>
-          <label class="flex items-center gap-1.5 text-xs font-semibold text-slate-600">
+            <div class="relative">
+              <input type="hidden" id="select-class" value="" />
+              <button id="btn-select-class" type="button" aria-label="Chọn lớp" class="q-select-btn bg-slate-50 border border-slate-300 rounded-xl px-3 py-1.5 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500 w-[160px] sm:w-[175px] inline-flex items-center justify-between gap-1.5 transition cursor-pointer">
+                <span id="lbl-select-class" class="truncate flex-1 text-center">-- Chọn lớp --</span>
+                <span class="text-[10px] opacity-70 shrink-0">▾</span>
+              </button>
+              <div id="menu-select-class" class="hw-time-menu hidden absolute left-0 top-full mt-1 w-full max-h-56 overflow-y-auto rounded-xl border border-slate-200 bg-white shadow-xl z-50 py-1"></div>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 text-xs font-semibold text-slate-600">
             <span>Đề:</span>
-            <select id="select-set" class="bg-slate-50 border border-slate-300 rounded-xl px-2.5 py-1.5 text-xs sm:text-sm font-semibold text-slate-800 text-center focus:outline-none focus:ring-2 focus:ring-emerald-500 max-w-[240px]" style="text-align:center;text-align-last:center;"></select>
-          </label>
+            <div class="relative">
+              <input type="hidden" id="select-set" value="" />
+              <button id="btn-select-set" type="button" aria-label="Chọn đề" class="q-select-btn bg-slate-50 border border-slate-300 rounded-xl px-3 py-1.5 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500 w-[215px] sm:w-[240px] inline-flex items-center justify-between gap-1.5 transition cursor-pointer">
+                <span id="lbl-select-set" class="truncate flex-1 text-center">-- Chọn đề --</span>
+                <span class="text-[10px] opacity-70 shrink-0">▾</span>
+              </button>
+              <div id="menu-select-set" class="hw-time-menu hidden absolute left-0 top-full mt-1 w-full max-h-56 overflow-y-auto rounded-xl border border-slate-200 bg-white shadow-xl z-50 py-1"></div>
+            </div>
+          </div>
         </div>
         <button id="btn-reset-session" type="button" class="hidden inline-flex items-center justify-center p-2 rounded-xl bg-slate-100 hover:bg-rose-50 text-slate-600 hover:text-rose-700 border border-slate-200 hover:border-rose-200 transition shrink-0 cursor-pointer" title="Đặt lại trang chủ" aria-label="Đặt lại trang chủ">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
@@ -2139,7 +2153,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
         <div class="grid grid-cols-2 gap-2">
           <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
             <div class="text-[11px] text-slate-500">Phiên bản</div>
-            <div id="about-app-version" class="font-extrabold text-emerald-700 text-sm">v9.17</div>
+            <div id="about-app-version" class="font-extrabold text-emerald-700 text-sm">v9.18</div>
           </div>
           <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
             <div class="text-[11px] text-slate-500">Năm phát hành</div>
@@ -4173,45 +4187,98 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
       return `${arr.length} câu hỏi`;
     }
 
+    function buildRichTableHtml(tableRows, isDark = false) {
+      if (!Array.isArray(tableRows) || !tableRows.length) return '';
+      const wrapCls = isDark
+        ? 'overflow-x-auto rounded-xl border border-slate-700 bg-slate-900'
+        : 'overflow-x-auto rounded-xl border border-slate-200 bg-white';
+      const headRowCls = isDark ? 'bg-slate-800 font-bold text-white' : 'bg-slate-100 font-bold text-slate-800';
+      const bodyRowCls = isDark ? 'border-t border-slate-800 text-slate-200' : 'border-t border-slate-200 text-slate-700';
+      const rowsHtml = tableRows.map((row, rIdx) => {
+        const cells = Array.isArray(row) ? row : [row];
+        const tag = rIdx === 0 ? 'th' : 'td';
+        const cellsHtml = cells.map(c => `<${tag} class="px-2.5 py-1.5">${renderMathHtml(String(c ?? ''))}</${tag}>`).join('');
+        return `<tr class="${rIdx === 0 ? headRowCls : bodyRowCls}">${cellsHtml}</tr>`;
+      }).join('');
+      return `<div class="${wrapCls}"><table class="w-full text-xs sm:text-sm text-left border-collapse">${rowsHtml}</table></div>`;
+    }
+
     /* ==================== RENDERING: TV VIEW ==================== */
     function populateSelectors() {
       const setSel = document.getElementById('select-set');
-      if (setSel) {
-        setSel.innerHTML = '';
-        const phSet = document.createElement('option');
-        phSet.value = '';
-        phSet.textContent = '-- Chọn đề --';
-        if (!state.activeSetId) phSet.selected = true;
-        setSel.appendChild(phSet);
+      const setBtn = document.getElementById('btn-select-set');
+      const setLbl = document.getElementById('lbl-select-set');
+      const setMenu = document.getElementById('menu-select-set');
+      if (setSel) setSel.value = state.activeSetId || '';
+      if (setMenu) {
+        setMenu.innerHTML = '';
+        const items = [{ value: '', label: '-- Chọn đề --' }];
         const qSetSearch = (document.getElementById('input-search-sets')?.value || '').trim().toLowerCase();
         const filteredSets = qSetSearch ? state.questionSets.filter(s => s.name.toLowerCase().includes(qSetSearch)) : state.questionSets;
         filteredSets.forEach(s => {
-          const opt = document.createElement('option');
-          opt.value = s.id;
           const nInfoS = getQuestionNumberingInfo(s.questions || []);
           const logCntS = nInfoS.length ? nInfoS[0].totalLogical : 0;
-          opt.textContent = `${s.name} (${logCntS} câu)`;
-          if (s.id === state.activeSetId) opt.selected = true;
-          setSel.appendChild(opt);
+          items.push({ value: s.id, label: `${s.name} (${logCntS} câu)` });
         });
+        let curSetLabel = '-- Chọn đề --';
+        items.forEach(it => {
+          const isAct = (it.value || '') === (state.activeSetId || '');
+          if (isAct) curSetLabel = it.label;
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.title = it.label;
+          b.className = isAct
+            ? 'w-full px-3 py-1.5 text-center text-xs sm:text-sm font-bold truncate bg-emerald-600 text-white transition cursor-pointer'
+            : 'w-full px-3 py-1.5 text-center text-xs sm:text-sm font-semibold truncate hover:bg-slate-100 transition cursor-pointer';
+          b.textContent = it.label;
+          b.addEventListener('click', (e) => {
+            e.stopPropagation();
+            setMenu.classList.add('hidden');
+            if (setSel) {
+              setSel.value = it.value;
+              setSel.dispatchEvent(new Event('change'));
+            }
+          });
+          setMenu.appendChild(b);
+        });
+        if (setLbl) setLbl.textContent = curSetLabel;
+        if (setBtn) setBtn.title = curSetLabel;
       }
 
-
       const clsSel = document.getElementById('select-class');
-      clsSel.innerHTML = '';
-      const clsKeys = Object.keys(state.rosters).filter(c => c !== 'Lớp trực tuyến' || (state.selectedClass === 'Lớp trực tuyến' && (state.rosters[c] || []).length > 0));
-      const phCls = document.createElement('option');
-      phCls.value = '';
-      phCls.textContent = '-- Chọn lớp --';
-      if (!state.selectedClass) phCls.selected = true;
-      clsSel.appendChild(phCls);
-      clsKeys.forEach(cls => {
-        const opt = document.createElement('option');
-        opt.value = cls;
-        opt.textContent = `${cls} (${state.rosters[cls].length} HS)`;
-        if (cls === state.selectedClass) opt.selected = true;
-        clsSel.appendChild(opt);
-      });
+      const clsBtn = document.getElementById('btn-select-class');
+      const clsLbl = document.getElementById('lbl-select-class');
+      const clsMenu = document.getElementById('menu-select-class');
+      if (clsSel) clsSel.value = state.selectedClass || '';
+      if (clsMenu) {
+        clsMenu.innerHTML = '';
+        const clsKeys = Object.keys(state.rosters).filter(c => c !== 'Lớp trực tuyến' || (state.selectedClass === 'Lớp trực tuyến' && (state.rosters[c] || []).length > 0));
+        const items = [{ value: '', label: '-- Chọn lớp --' }];
+        clsKeys.forEach(cls => items.push({ value: cls, label: `${cls} (${state.rosters[cls].length} HS)` }));
+        let curClsLabel = '-- Chọn lớp --';
+        items.forEach(it => {
+          const isAct = (it.value || '') === (state.selectedClass || '');
+          if (isAct) curClsLabel = it.label;
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.title = it.label;
+          b.className = isAct
+            ? 'w-full px-3 py-1.5 text-center text-xs sm:text-sm font-bold truncate bg-emerald-600 text-white transition cursor-pointer'
+            : 'w-full px-3 py-1.5 text-center text-xs sm:text-sm font-semibold truncate hover:bg-slate-100 transition cursor-pointer';
+          b.textContent = it.label;
+          b.addEventListener('click', (e) => {
+            e.stopPropagation();
+            clsMenu.classList.add('hidden');
+            if (clsSel) {
+              clsSel.value = it.value;
+              clsSel.dispatchEvent(new Event('change'));
+            }
+          });
+          clsMenu.appendChild(b);
+        });
+        if (clsLbl) clsLbl.textContent = curClsLabel;
+        if (clsBtn) clsBtn.title = curClsLabel;
+      }
 
       const qSel = document.getElementById('select-question');
       const qMenu = document.getElementById('menu-select-question');
@@ -6607,7 +6674,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
 
     /* ==================== APP VERSION & COPYRIGHT METADATA ==================== */
     const APP_START_YEAR = 2026;
-    const APP_VERSION = 'v9.17';
+    const APP_VERSION = 'v9.18';
     (function syncAppVersionAndYearUI() {
       const y = String(new Date().getFullYear());
       ['login-footer-year', 'about-app-year', 'about-copyright-years'].forEach(id => {
@@ -12292,6 +12359,33 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
       document.getElementById('nav-classes').addEventListener('click', () => switchTab('classes'));
       document.getElementById('nav-stats').addEventListener('click', () => switchTab('stats'));
 
+      const btnSelSet = document.getElementById('btn-select-set');
+      const menuSelSet = document.getElementById('menu-select-set');
+      const btnSelCls = document.getElementById('btn-select-class');
+      const menuSelCls = document.getElementById('menu-select-class');
+      const closeTopSelMenus = () => {
+        if (menuSelSet) menuSelSet.classList.add('hidden');
+        if (menuSelCls) menuSelCls.classList.add('hidden');
+      };
+      if (btnSelSet && menuSelSet) {
+        btnSelSet.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const opening = menuSelSet.classList.contains('hidden');
+          closeTopSelMenus();
+          if (opening) menuSelSet.classList.remove('hidden');
+        });
+      }
+      if (btnSelCls && menuSelCls) {
+        btnSelCls.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const opening = menuSelCls.classList.contains('hidden');
+          closeTopSelMenus();
+          if (opening) menuSelCls.classList.remove('hidden');
+        });
+      }
+      document.addEventListener('click', closeTopSelMenus);
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeTopSelMenus(); });
+
       document.getElementById('select-set').addEventListener('change', e => {
         const prevSetId = state.activeSetId;
         const hadActiveSession = !!(state.quizStarted || state.phoneCount > 0);
@@ -14935,8 +15029,10 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
               try { const parsedTbl = JSON.parse(q.tableJson); if (Array.isArray(parsedTbl) && parsedTbl.length) hwTableData = parsedTbl; } catch (e) {}
             }
             if (hwTableData) {
-              mediaEl.innerHTML += buildRichTableHtml(hwTableData, true);
-              hasMedia = true;
+              try {
+                mediaEl.innerHTML += buildRichTableHtml(hwTableData, true);
+                hasMedia = true;
+              } catch (e) {}
             }
             const renderHwImgs = (imgs) => {
               if (!Array.isArray(imgs) || !imgs.length) return;
