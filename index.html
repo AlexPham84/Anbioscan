@@ -833,7 +833,7 @@
 
     <!-- Bottom-Center Footer: Year + Version + Legal Links -->
     <div id="login-bottom-footer" class="absolute bottom-3 sm:bottom-4 inset-x-4 z-20 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs font-semibold select-none" style="color:#1e293b !important;">
-      <span>© <span id="login-footer-year">2026</span> Anbioscan <span id="login-footer-version">v9.0</span></span>
+      <span>© <span id="login-footer-year">2026</span> Anbioscan <span id="login-footer-version">v9.3</span></span>
       <span aria-hidden="true" style="color:#64748b !important;">•</span>
       <a href="https://anbioscan.com/privacy.html" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 hover:opacity-75 transition" style="color:#0f172a !important;">Chính sách bảo mật</a>
       <span aria-hidden="true" style="color:#64748b !important;">•</span>
@@ -970,7 +970,7 @@
           </div>
           <div class="px-3.5 py-2 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
             <div class="inline-flex items-center gap-1.5">
-              <span class="font-bold text-slate-600">Anbioscan <span id="account-menu-version">v9.0</span></span>
+              <span class="font-bold text-slate-600">Anbioscan <span id="account-menu-version">v9.3</span></span>
               <button id="btn-account-about" type="button" class="inline-flex items-center justify-center w-5 h-5 rounded-full text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 transition cursor-pointer" title="Về Anbioscan" aria-label="Về Anbioscan">
                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
               </button>
@@ -1126,8 +1126,7 @@
                   </div>
                 </div>
                 <div class="space-y-2">
-                  <div class="text-xs font-extrabold uppercase tracking-[0.2em] text-slate-400">Anbioscan • Sẵn sàng cùng bạn</div>
-                  <h2 id="ready-set-title" class="text-2xl sm:text-4xl font-extrabold text-slate-900 leading-tight">Ôn cuối HKI Sinh 11</h2>
+                        <h2 id="ready-set-title" class="text-2xl sm:text-4xl font-extrabold text-slate-900 leading-tight">Ôn cuối HKI Sinh 11</h2>
                 </div>
               </div>
               <!-- Quiz Pace Mode Switcher -->
@@ -1160,12 +1159,17 @@
                         <div class="w-9 h-5 bg-slate-300 peer-checked:bg-amber-500 rounded-full transition-colors after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:w-4 after:h-4 after:bg-white after:rounded-full after:shadow-xs after:transition-transform peer-checked:after:translate-x-4"></div>
                       </label>
                     </div>
-                    <input id="inp-hw-due" type="datetime-local" disabled class="hw-due-input px-2.5 py-1.5 rounded-lg text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500 transition" />
+                    <div id="hw-due-picker-wrap" class="flex items-center gap-1.5">
+                      <input id="inp-hw-due-date" type="date" disabled class="hw-due-input px-2.5 py-1.5 rounded-lg text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500 transition" />
+                      <select id="sel-hw-due-hour" disabled aria-label="Giờ hạn nộp" class="hw-due-input px-2 py-1.5 rounded-lg text-xs font-semibold text-center focus:outline-none focus:ring-2 focus:ring-amber-500 transition" style="text-align:center;text-align-last:center;"></select>
+                      <span class="text-xs font-bold text-slate-400">:</span>
+                      <select id="sel-hw-due-min" disabled aria-label="Phút hạn nộp" class="hw-due-input px-2 py-1.5 rounded-lg text-xs font-semibold text-center focus:outline-none focus:ring-2 focus:ring-amber-500 transition" style="text-align:center;text-align-last:center;"></select>
+                    </div>
                   </div>
                   <div class="space-y-1.5 text-xs">
                     <label class="flex items-center justify-between gap-2 cursor-pointer select-none">
                       <span class="font-semibold text-slate-700">🌐 Mở tự do</span>
-                      <input id="chk-hw-open" type="checkbox" class="w-4 h-4 accent-amber-500 rounded cursor-pointer" />
+                      <input id="chk-hw-open" type="checkbox" class="w-4 h-4 accent-emerald-600 rounded cursor-pointer" />
                     </label>
                     <label class="flex items-center justify-between gap-2 cursor-pointer select-none">
                       <span class="font-semibold text-slate-700">🔀 Xáo trộn câu hỏi &amp; đáp án riêng từng HS</span>
@@ -2088,7 +2092,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
         <div class="grid grid-cols-2 gap-2">
           <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
             <div class="text-[11px] text-slate-500">Phiên bản</div>
-            <div id="about-app-version" class="font-extrabold text-emerald-700 text-sm">v9.0</div>
+            <div id="about-app-version" class="font-extrabold text-emerald-700 text-sm">v9.3</div>
           </div>
           <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
             <div class="text-[11px] text-slate-500">Năm phát hành</div>
@@ -6508,7 +6512,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
 
     /* ==================== APP VERSION & COPYRIGHT METADATA ==================== */
     const APP_START_YEAR = 2026;
-    const APP_VERSION = 'v9.0';
+    const APP_VERSION = 'v9.3';
     (function syncAppVersionAndYearUI() {
       const y = String(new Date().getFullYear());
       ['login-footer-year', 'about-app-year', 'about-copyright-years'].forEach(id => {
@@ -6532,18 +6536,12 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
       measurementId: "G-VC5H5MMFYB"
     };
     const ADMIN_EMAIL = 'phamduong84@gmail.com';
-    const GDRIVE_SCOPE = 'https://www.googleapis.com/auth/drive.file';
-    const GDRIVE_FOLDER_NAME = 'Anbioscan';
-    const GDRIVE_DATA_FILENAME = 'anbioscan-data.json';
-    const GDRIVE_TOKEN_KEY = 'anbioscan_gdrive_token_v1';
     const LAST_AUTH_UID_KEY = 'anbioscan_last_uid_v1';
 
     let fbAuth = null;
     let fbDb = null;
     let currentAuthUser = null;
     let _userBlockUnsub = null;
-    let _driveFolderId = null;
-    let _driveFileId = null;
     let _driveSyncTimer = null;
     let _driveSyncInFlight = false;
     let _suppressDriveAutoSync = false;
@@ -6570,35 +6568,6 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
 
     function isAdminUser(user) {
       return !!(user && user.email && user.email.toLowerCase() === ADMIN_EMAIL);
-    }
-
-    function getStoredDriveToken() {
-      try {
-        const raw = sessionStorage.getItem(GDRIVE_TOKEN_KEY);
-        if (!raw) return null;
-        const d = JSON.parse(raw);
-        if (d && d.token && d.expiresAt && Date.now() < d.expiresAt && (!currentAuthUser || !d.uid || d.uid === currentAuthUser.uid)) {
-          return d.token;
-        }
-      } catch (e) {}
-      return null;
-    }
-
-    function saveStoredDriveToken(token, uid) {
-      if (!token) return;
-      try {
-        sessionStorage.setItem(GDRIVE_TOKEN_KEY, JSON.stringify({
-          token,
-          uid: uid || (currentAuthUser ? currentAuthUser.uid : ''),
-          expiresAt: Date.now() + 50 * 60 * 1000
-        }));
-      } catch (e) {}
-    }
-
-    function clearStoredDriveToken() {
-      _driveFolderId = null;
-      _driveFileId = null;
-      try { sessionStorage.removeItem(GDRIVE_TOKEN_KEY); } catch (e) {}
     }
 
     function buildSyncPayload() {
@@ -7080,7 +7049,6 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
       const errBox = document.getElementById('gv-login-err');
       const btnGoogle = document.getElementById('btn-google-signin');
       const btnLogout = document.getElementById('btn-gv-logout');
-      const btnDriveSync = document.getElementById('btn-drive-sync');
       const btnAdminUsers = document.getElementById('btn-admin-users');
 
       const showGateState = (isLoading, msg = '', errMsg = '') => {
@@ -7181,8 +7149,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
           updateAccountMenuUI(null);
           const dd = document.getElementById('account-menu-dropdown');
           if (dd) dd.classList.add('hidden');
-          if (btnDriveSync) btnDriveSync.classList.add('hidden');
-          if (btnAdminUsers) btnAdminUsers.classList.add('hidden');
+            if (btnAdminUsers) btnAdminUsers.classList.add('hidden');
             const kickMsg = _pendingGateErrMsg;
           _pendingGateErrMsg = '';
           showGateState(false, '', kickMsg);
@@ -7207,8 +7174,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
             const data = snap.exists ? (snap.data() || {}) : null;
             initialForceLogoutNonce = (data && data.forceLogoutNonce) ? String(data.forceLogoutNonce) : '';
             if (data && data.blocked === true) {
-              clearStoredDriveToken();
-              await fbAuth.signOut();
+                  await fbAuth.signOut();
               showGateState(false, '', 'Tài khoản Gmail này đã bị quản trị viên tạm khóa quyền truy cập Anbioscan.');
               return;
             }
@@ -7227,8 +7193,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
           } catch (err) {
             console.warn('Firestore user check error:', err);
             if (String(err.code || '').includes('permission-denied')) {
-              clearStoredDriveToken();
-              await fbAuth.signOut();
+                  await fbAuth.signOut();
               showGateState(false, '', 'Không thể xác minh tài khoản (kiểm tra lại Firestore Rules).');
               return;
             }
@@ -7245,7 +7210,6 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
         updateAccountMenuUI(user);
         document.documentElement.classList.remove('abs-auth-pending');
         if (gate) gate.classList.add('hidden');
-        if (btnDriveSync) btnDriveSync.classList.add('hidden');
         if (btnAdminUsers) btnAdminUsers.classList.toggle('hidden', !isAdminUser(user));
 
         if (!isAdminUser(user)) {
@@ -7253,15 +7217,13 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
             if (!d) return;
             if (d.blocked === true) {
               _pendingGateErrMsg = 'Tài khoản của bạn vừa bị quản trị viên ngừng cấp quyền truy cập Anbioscan.';
-              clearStoredDriveToken();
-              fbAuth.signOut();
+                  fbAuth.signOut();
               return;
             }
             const curNonce = d.forceLogoutNonce ? String(d.forceLogoutNonce) : '';
             if (curNonce && curNonce !== initialForceLogoutNonce) {
               _pendingGateErrMsg = 'Quản trị viên đã yêu cầu đăng xuất phiên làm việc này. Bạn có thể đăng nhập lại bình thường.';
-              clearStoredDriveToken();
-              fbAuth.signOut();
+                  fbAuth.signOut();
             }
           };
           _userBlockUnsub = userRef.onSnapshot(docSnap => {
@@ -7314,8 +7276,6 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
       };
 
       fbAuth.getRedirectResult().then(res => {
-        const token = res && res.credential ? res.credential.accessToken : null;
-        if (token && res.user) saveStoredDriveToken(token, res.user.uid);
       }).catch(() => {});
 
       fbAuth.onAuthStateChanged(user => {
@@ -7346,8 +7306,6 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
           setLoginPillBusy(true, 'Đang đăng nhập...');
           try {
             const res = await popupPromise;
-            const token = res && res.credential ? res.credential.accessToken : null;
-            if (token && res.user) saveStoredDriveToken(token, res.user.uid);
           } catch (err) {
             window._absFreshLoginFlag = false;
             const code = err && err.code ? String(err.code) : '';
@@ -7403,7 +7361,6 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
           populateSelectors();
           renderTV();
           _suppressDriveAutoSync = false;
-          clearStoredDriveToken();
           try { await fbAuth.signOut(); } catch (e) {}
           showToast('Đã đăng xuất tài khoản giáo viên.', 'info');
         });
@@ -13780,7 +13737,8 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
         const modal = document.getElementById('modal-hw-share');
         if (!modal || !hw) return;
         const url = getHomeworkShareUrl(hw.hwId);
-        document.getElementById('hw-share-title').textContent = `${hw.setTitle || 'Bài tập về nhà'}${hw.className ? ' • Lớp ' + hw.className : ''}`;
+        const _hwClsLbl = hw.className ? (hw.openMode || hw.className === 'Mở tự do' ? 'Mở tự do' : 'Lớp ' + hw.className) : '';
+        document.getElementById('hw-share-title').textContent = `${hw.setTitle || 'Bài tập về nhà'}${_hwClsLbl ? ' • ' + _hwClsLbl : ''}`;
         const dueStr = hw.dueAt ? ('Hạn nộp: ' + new Date(hw.dueAt).toLocaleString('vi-VN')) : 'Không giới hạn hạn nộp';
         document.getElementById('hw-share-meta').textContent = `${(hw.questions || []).length} câu • ${dueStr}`;
         document.getElementById('hw-share-url').value = url;
@@ -13810,8 +13768,14 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
         }
         const activeSet = getActiveSet();
         const hasDue = !!(document.getElementById('chk-hw-has-due') && document.getElementById('chk-hw-has-due').checked);
-        const dueInp = document.getElementById('inp-hw-due');
-        const dueAt = (hasDue && dueInp && dueInp.value) ? new Date(dueInp.value).getTime() : 0;
+        const dueDateVal = (document.getElementById('inp-hw-due-date')?.value || '').trim();
+        const dueHourVal = (document.getElementById('sel-hw-due-hour')?.value || '23').padStart(2, '0');
+        const dueMinVal = (document.getElementById('sel-hw-due-min')?.value || '59').padStart(2, '0');
+        const dueAt = (hasDue && dueDateVal) ? new Date(`${dueDateVal}T${dueHourVal}:${dueMinVal}:00`).getTime() : 0;
+        if (hasDue && (!dueAt || !isFinite(dueAt) || dueAt <= Date.now())) {
+          showToast('Hạn nộp phải lớn hơn thời điểm hiện tại!', 'warn');
+          return;
+        }
         const openMode = !!(document.getElementById('chk-hw-open') && document.getElementById('chk-hw-open').checked);
         const curRoster = getCurrentRoster();
         if (openMode && state.selectedClass) {
@@ -13960,7 +13924,7 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
                 <div class="flex items-start justify-between gap-2">
                   <div class="min-w-0">
                     <div class="font-extrabold text-slate-800 truncate">${escapeHtml(hw.setTitle || hw.hwId)}</div>
-                    <div class="text-[11px] text-slate-500">${hw.className ? 'Lớp ' + escapeHtml(hw.className) + ' • ' : ''}${(hw.questions || []).length} câu • ${dueTxt}</div>
+                    <div class="text-[11px] text-slate-500">${hw.className ? ((hw.openMode || hw.className === 'Mở tự do' ? 'Mở tự do' : 'Lớp ' + escapeHtml(hw.className)) + ' • ') : ''}${(hw.questions || []).length} câu • ${dueTxt}</div>
                     ${hw.createdAt ? `<div class="text-[10px] text-slate-400">🕒 Tạo lúc ${new Date(hw.createdAt).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', year: 'numeric' })}</div>` : ''}
                   </div>
                   ${statusBadge}
@@ -13985,10 +13949,27 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
                 await db.collection(HW_COLLECTION).doc(id).update({ closed: !hw.closed });
                 loadTeacherHomeworkList();
               } else if (act === 'delete') {
-                if (!confirm(`Xóa bài tập về nhà "${hw.setTitle}" (${id})?`)) return;
-                await db.collection(HW_COLLECTION).doc(id).delete();
-                showToast('Đã xóa BTVN.', 'info');
-                loadTeacherHomeworkList();
+                if (!confirm(`Xóa bài tập về nhà "${hw.setTitle}"?`)) return;
+                btn.disabled = true;
+                btn.textContent = '⏳ Đang xóa...';
+                try {
+                  const hwRef = db.collection(HW_COLLECTION).doc(id);
+                  for (const sub of ['images', 'submissions']) {
+                    try {
+                      const subSnap = await hwRef.collection(sub).get();
+                      if (!subSnap.empty) {
+                        await Promise.all(subSnap.docs.map(d => d.ref.delete().catch(() => {})));
+                      }
+                    } catch (_) {}
+                  }
+                  await hwRef.delete();
+                  showToast('Đã xóa BTVN cùng toàn bộ dữ liệu liên quan.', 'info');
+                  loadTeacherHomeworkList();
+                } catch (delErr) {
+                  btn.disabled = false;
+                  btn.textContent = '🗑️ Xóa';
+                  showToast('Không thể xóa BTVN. Kiểm tra kết nối mạng nhé!', 'warn');
+                }
               }
             });
           });
@@ -14002,7 +13983,8 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
         if (!modal || !hw) return;
         const db = ensureFirestoreDb();
         document.getElementById('hw-res-title').textContent = `📊 ${hw.setTitle || hw.hwId}`;
-        document.getElementById('hw-res-meta').textContent = `${hw.className ? 'Lớp ' + hw.className + ' • ' : ''}Mã: ${hw.hwId} • ${(hw.questions || []).length} câu`;
+        const _resClsLbl = hw.className ? (hw.openMode || hw.className === 'Mở tự do' ? 'Mở tự do' : 'Lớp ' + hw.className) : '';
+        document.getElementById('hw-res-meta').textContent = `${_resClsLbl ? _resClsLbl + ' • ' : ''}${(hw.questions || []).length} câu`;
         const tbody = document.getElementById('hw-res-tbody');
         const kpi = document.getElementById('hw-res-kpi');
         tbody.innerHTML = '<tr><td colspan="7" class="py-6 text-center text-slate-400">⏳ Đang tải kết quả...</td></tr>';
@@ -14046,16 +14028,41 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
 
       // Wire Teacher Homework UI events
       const chkHwHasDue = document.getElementById('chk-hw-has-due');
-      const inpHwDue = document.getElementById('inp-hw-due');
+      const inpHwDueDate = document.getElementById('inp-hw-due-date');
+      const selHwDueHour = document.getElementById('sel-hw-due-hour');
+      const selHwDueMin = document.getElementById('sel-hw-due-min');
+      if (selHwDueHour && selHwDueHour.options.length === 0) {
+        for (let h = 1; h <= 23; h++) {
+          const opt = document.createElement('option');
+          const v = String(h).padStart(2, '0');
+          opt.value = v;
+          opt.textContent = v + 'h';
+          selHwDueHour.appendChild(opt);
+        }
+        selHwDueHour.value = '23';
+      }
+      if (selHwDueMin && selHwDueMin.options.length === 0) {
+        for (let m = 0; m <= 59; m++) {
+          const opt = document.createElement('option');
+          const v = String(m).padStart(2, '0');
+          opt.value = v;
+          opt.textContent = v;
+          selHwDueMin.appendChild(opt);
+        }
+        selHwDueMin.value = '59';
+      }
       const syncHwDueToggle = () => {
-        if (!chkHwHasDue || !inpHwDue) return;
+        if (!chkHwHasDue || !inpHwDueDate) return;
         const on = !!chkHwHasDue.checked;
-        inpHwDue.disabled = !on;
-        if (on && !inpHwDue.value) {
+        inpHwDueDate.disabled = !on;
+        if (selHwDueHour) selHwDueHour.disabled = !on;
+        if (selHwDueMin) selHwDueMin.disabled = !on;
+        if (on && !inpHwDueDate.value) {
           const d = new Date(Date.now() + 3 * 86400000);
-          d.setHours(23, 59, 0, 0);
           d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
-          inpHwDue.value = d.toISOString().slice(0, 16);
+          inpHwDueDate.value = d.toISOString().slice(0, 10);
+          if (selHwDueHour) selHwDueHour.value = '23';
+          if (selHwDueMin) selHwDueMin.value = '59';
         }
       };
       if (chkHwHasDue) chkHwHasDue.addEventListener('change', syncHwDueToggle);
@@ -14076,6 +14083,7 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
           syncHwDueToggle();
           if (typeof updatePaceModeUI === 'function') updatePaceModeUI();
           else renderTV();
+          if (currentAuthUser) loadTeacherHomeworkList();
         });
       }
       const btnCreateHw = document.getElementById('btn-create-hw');
