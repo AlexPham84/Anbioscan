@@ -833,7 +833,7 @@
 
     <!-- Bottom-Center Footer: Year + Version + Legal Links -->
     <div id="login-bottom-footer" class="absolute bottom-3 sm:bottom-4 inset-x-4 z-20 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs font-semibold select-none" style="color:#1e293b !important;">
-      <span>© <span id="login-footer-year">2026</span> Anbioscan <span id="login-footer-version">v8.13</span></span>
+      <span>© <span id="login-footer-year">2026</span> Anbioscan <span id="login-footer-version">v9.0</span></span>
       <span aria-hidden="true" style="color:#64748b !important;">•</span>
       <a href="https://anbioscan.com/privacy.html" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 hover:opacity-75 transition" style="color:#0f172a !important;">Chính sách bảo mật</a>
       <span aria-hidden="true" style="color:#64748b !important;">•</span>
@@ -970,7 +970,7 @@
           </div>
           <div class="px-3.5 py-2 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
             <div class="inline-flex items-center gap-1.5">
-              <span class="font-bold text-slate-600">Anbioscan <span id="account-menu-version">v8.13</span></span>
+              <span class="font-bold text-slate-600">Anbioscan <span id="account-menu-version">v9.0</span></span>
               <button id="btn-account-about" type="button" class="inline-flex items-center justify-center w-5 h-5 rounded-full text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 transition cursor-pointer" title="Về Anbioscan" aria-label="Về Anbioscan">
                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
               </button>
@@ -2088,7 +2088,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
         <div class="grid grid-cols-2 gap-2">
           <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
             <div class="text-[11px] text-slate-500">Phiên bản</div>
-            <div id="about-app-version" class="font-extrabold text-emerald-700 text-sm">v8.13</div>
+            <div id="about-app-version" class="font-extrabold text-emerald-700 text-sm">v9.0</div>
           </div>
           <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
             <div class="text-[11px] text-slate-500">Năm phát hành</div>
@@ -2348,7 +2348,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
   <div id="modal-hw-share" class="no-print hidden fixed inset-0 z-[85] bg-slate-900/65 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl border border-slate-200 space-y-4">
       <div class="flex items-center justify-between pb-2 border-b border-slate-100">
-        <h3 class="font-extrabold text-slate-900 text-base">🏠 Chia sẻ Bài tập về nhà</h3>
+        <h3 class="font-extrabold text-slate-900 text-base">🏠 Bài tập về nhà</h3>
         <button id="btn-close-hw-share" type="button" class="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-500 font-bold">✕</button>
       </div>
       <div class="text-center space-y-3">
@@ -2364,7 +2364,6 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
           </div>
           <div id="hw-share-created" class="text-[11px] font-medium text-slate-500"></div>
         </div>
-        <p class="text-[11px] text-slate-500">Gửi link hoặc ảnh mã QR này vào nhóm Zalo lớp. Học sinh tự mở làm bài bất kỳ lúc nào mà <strong>không cần bạn mở máy</strong>.</p>
       </div>
     </div>
   </div>
@@ -6509,7 +6508,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
 
     /* ==================== APP VERSION & COPYRIGHT METADATA ==================== */
     const APP_START_YEAR = 2026;
-    const APP_VERSION = 'v8.13';
+    const APP_VERSION = 'v9.0';
     (function syncAppVersionAndYearUI() {
       const y = String(new Date().getFullYear());
       ['login-footer-year', 'about-app-year', 'about-copyright-years'].forEach(id => {
@@ -13783,7 +13782,7 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
         const url = getHomeworkShareUrl(hw.hwId);
         document.getElementById('hw-share-title').textContent = `${hw.setTitle || 'Bài tập về nhà'}${hw.className ? ' • Lớp ' + hw.className : ''}`;
         const dueStr = hw.dueAt ? ('Hạn nộp: ' + new Date(hw.dueAt).toLocaleString('vi-VN')) : 'Không giới hạn hạn nộp';
-        document.getElementById('hw-share-meta').textContent = `Mã: ${hw.hwId} • ${(hw.questions || []).length} câu • ${dueStr}`;
+        document.getElementById('hw-share-meta').textContent = `${(hw.questions || []).length} câu • ${dueStr}`;
         document.getElementById('hw-share-url').value = url;
         const createdEl = document.getElementById('hw-share-created');
         if (createdEl) {
