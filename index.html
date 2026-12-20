@@ -857,7 +857,7 @@
 
     <!-- Bottom-Center Footer: Year + Version + Legal Links -->
     <div id="login-bottom-footer" class="absolute bottom-3 sm:bottom-4 inset-x-4 z-20 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs font-semibold select-none" style="color:#1e293b !important;">
-      <span>© <span id="login-footer-year">2026</span> Anbioscan <span id="login-footer-version">v9.20</span></span>
+      <span>© <span id="login-footer-year">2026</span> Anbioscan <span id="login-footer-version">v9.22</span></span>
       <span aria-hidden="true" style="color:#64748b !important;">•</span>
       <a href="https://anbioscan.com/privacy.html" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 hover:opacity-75 transition" style="color:#0f172a !important;">Chính sách bảo mật</a>
       <span aria-hidden="true" style="color:#64748b !important;">•</span>
@@ -994,7 +994,7 @@
           </div>
           <div class="px-3.5 py-2 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
             <div class="inline-flex items-center gap-1.5">
-              <span class="font-bold text-slate-600">Anbioscan <span id="account-menu-version">v9.20</span></span>
+              <span class="font-bold text-slate-600">Anbioscan <span id="account-menu-version">v9.22</span></span>
               <button id="btn-account-about" type="button" class="inline-flex items-center justify-center w-5 h-5 rounded-full text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 transition cursor-pointer" title="Về Anbioscan" aria-label="Về Anbioscan">
                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
               </button>
@@ -2166,7 +2166,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
         <div class="grid grid-cols-2 gap-2">
           <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
             <div class="text-[11px] text-slate-500">Phiên bản</div>
-            <div id="about-app-version" class="font-extrabold text-emerald-700 text-sm">v9.20</div>
+            <div id="about-app-version" class="font-extrabold text-emerald-700 text-sm">v9.22</div>
           </div>
           <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
             <div class="text-[11px] text-slate-500">Năm phát hành</div>
@@ -2335,24 +2335,6 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
       <button data-ans="" type="button" class="manual-ans-btn w-full py-2 rounded-xl text-xs font-semibold text-rose-600 bg-rose-50 hover:bg-rose-100 transition">
         Xóa đáp án học sinh này
       </button>
-    </div>
-  </div>
-
-  <!-- ==================== MODAL: RENAME CLASS/GROUP ==================== -->
-  <div id="modal-rename-class" class="no-print hidden fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl space-y-4 border border-slate-200">
-      <div class="flex items-center justify-between">
-        <h3 class="font-extrabold text-slate-900 text-base">✏️ Đổi tên lớp / nhóm</h3>
-        <button id="btn-close-rename" type="button" class="w-7 h-7 rounded-lg hover:bg-slate-100 text-slate-500 font-bold">✕</button>
-      </div>
-      <div class="space-y-1.5">
-        <label class="block text-xs font-semibold text-slate-600">Tên mới cho "<span id="rename-old-label"></span>":</label>
-        <input id="input-rename-class" type="text" placeholder="VD: 11A5, 12A1, Đội tuyển..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-      </div>
-      <div class="flex justify-end gap-2">
-        <button id="btn-cancel-rename" type="button" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">Hủy</button>
-        <button id="btn-confirm-rename" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">Lưu tên mới</button>
-      </div>
     </div>
   </div>
 
@@ -5947,34 +5929,6 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
       }
     }
 
-    function playVictoryFanfare() {
-      if (!state.soundEnabled) return;
-      try {
-        const ctx = getSharedAudioCtx();
-        if (!ctx) return;
-        const now = ctx.currentTime;
-        const notes = [
-          [523.25, 0.00, 0.16, 0.18], // C5
-          [659.25, 0.14, 0.16, 0.18], // E5
-          [783.99, 0.28, 0.18, 0.20], // G5
-          [1046.5, 0.46, 0.85, 0.24], // C6
-          [523.25, 0.46, 0.85, 0.14], // C5 chord
-          [783.99, 0.46, 0.85, 0.14]  // G5 chord
-        ];
-        notes.forEach(([f, off, dur, vol]) => {
-          const osc = ctx.createOscillator();
-          const g = ctx.createGain();
-          osc.type = 'triangle';
-          osc.frequency.setValueAtTime(f, now + off);
-          g.gain.setValueAtTime(0.001, now + off);
-          g.gain.linearRampToValueAtTime(vol, now + off + 0.02);
-          g.gain.exponentialRampToValueAtTime(0.001, now + off + dur);
-          osc.connect(g); g.connect(ctx.destination);
-          osc.start(now + off); osc.stop(now + off + dur + 0.03);
-        });
-      } catch (e) {}
-    }
-
     function fireCanvasFireworksFallback() {
       try {
         const cvs = document.createElement('canvas');
@@ -6026,22 +5980,6 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
         };
         requestAnimationFrame(step);
       } catch (e) {}
-    }
-
-    function fireAwardsConfetti() {
-      let firedLib = false;
-      if (typeof confetti === 'function') {
-        try {
-          confetti({ particleCount: 95, spread: 80, origin: { y: 0.62 }, zIndex: 99999 });
-          setTimeout(() => confetti({ particleCount: 65, angle: 60, spread: 65, origin: { x: 0.08, y: 0.68 }, zIndex: 99999 }), 240);
-          setTimeout(() => confetti({ particleCount: 65, angle: 120, spread: 65, origin: { x: 0.92, y: 0.68 }, zIndex: 99999 }), 420);
-          setTimeout(() => confetti({ particleCount: 75, spread: 100, origin: { y: 0.45 }, zIndex: 99999 }), 750);
-          firedLib = true;
-        } catch (e) {}
-      }
-      if (!firedLib) {
-        fireCanvasFireworksFallback();
-      }
     }
 
     function openAwardsCeremony() {
@@ -6266,61 +6204,6 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
           delayAcc += (pl === 3 ? 1200 : 1400);
         });
       }
-    }
-
-    function exportCSV() {
-      const tgt = getStatsTarget();
-      const cls = tgt.className || 'Lop';
-      const roster = tgt.roster;
-      const bk = tgt.bucketKey;
-      const clsResp = state.responses[bk] || {};
-      const clsTimes = state.responseTimes[bk] || {};
-      const clsCheats = (state.cheatHistory && state.cheatHistory[bk]) || {};
-      const answeredQs = tgt.questions.filter(q => clsResp[q.id] && Object.keys(clsResp[q.id]).length > 0);
-      const clsCheatLogs = (state.cheatLogs && state.cheatLogs[bk]) || {};
-      const header = ['Hạng', 'STT', 'Họ và tên', 'Số câu làm', 'Số câu đúng', 'Tổng điểm', 'Tỉ lệ đúng (%)', 'Tổng thời gian (s)', 'Hành vi bất thường (lần)', 'Chi tiết hành vi bất thường', ...answeredQs.map(q => `B${q.lesson_num}.C${q.q_num_in_lesson} (${q.answer})`)];
-      const items = roster.map(st => {
-        let done = 0, corr = 0, totalTimeMs = 0;
-        const qCols = answeredQs.map(q => {
-          const a = (clsResp[q.id] || {})[st.stt] || '';
-          if (a) {
-            done++;
-            if (isAnswerCorrect(a, q)) corr++;
-            const ms = Number((clsTimes[q.id] || {})[st.stt]);
-            if (isFinite(ms) && ms > 0) totalTimeMs += ms;
-          }
-          return a;
-        });
-        const totalQ = answeredQs.length;
-        const score = totalQ > 0 && done > 0 ? computeStudentScore(answeredQs, q => (clsResp[q.id] || {})[st.stt] || '').score : 0;
-        const rate = totalQ > 0 ? Math.round((corr / totalQ) * 100) : 0;
-        const totalSec = totalTimeMs > 0 ? (totalTimeMs / 1000).toFixed(1) : '';
-        const cheatCnt = Number(clsCheats[st.stt]) || 0;
-        const cLogs = Array.isArray(clsCheatLogs[st.stt]) ? clsCheatLogs[st.stt] : [];
-        const cheatDetail = cLogs.map(lg => `${lg.time ? lg.time + ': ' : ''}${lg.reason}`).join(' | ');
-        return { stt: st.stt, name: st.name, done, corr, score, rate, totalSec, cheatCnt, cheatDetail, qCols };
-      });
-      const byScore = [...items].sort((a, b) => (b.score - a.score) || (b.corr - a.corr) || (b.done - a.done) || (a.stt - b.stt));
-      let rk = 0, prevScore = null;
-      const rkMap = {};
-      byScore.forEach((it, idx) => {
-        if (it.done === 0) { rkMap[it.stt] = ''; return; }
-        if (prevScore === null || it.score < prevScore) { rk = idx + 1; prevScore = it.score; }
-        rkMap[it.stt] = rk;
-      });
-      const outItems = state.statsSortMode === 'rank' ? byScore : items;
-      const rows = [header, ...outItems.map(it => [rkMap[it.stt], it.stt, it.name, it.done, it.corr, it.score, it.rate, it.totalSec, it.cheatCnt, it.cheatDetail, ...it.qCols])];
-      const csv = '\uFEFF' + rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
-      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `Ket_qua_on_tap_HK1_${cls}.csv`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
-      showToast(`Đã xuất file .CSV cho lớp ${cls}`, 'success');
     }
 
     async function exportExcelXLSX() {
@@ -6736,7 +6619,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
 
     /* ==================== APP VERSION & COPYRIGHT METADATA ==================== */
     const APP_START_YEAR = 2026;
-    const APP_VERSION = 'v9.20';
+    const APP_VERSION = 'v9.22';
     (function syncAppVersionAndYearUI() {
       const y = String(new Date().getFullYear());
       ['login-footer-year', 'about-app-year', 'about-copyright-years'].forEach(id => {
@@ -7872,11 +7755,6 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
     }
 
     let activePairQrMode = 'hs'; // Student Phone Mode (?join=)
-
-    function getScanUrl() {
-      const base = window.location.href.split('?')[0].split('#')[0];
-      return `${base}?scan=${encodeURIComponent(state.roomCode)}`;
-    }
 
     function getStudentJoinUrl() {
       const base = window.location.href.split('?')[0].split('#')[0];
@@ -12797,6 +12675,7 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
         state.editingSetId = setId;
         document.getElementById('input-set-name').value = '';
         if (pasteAreaEl) pasteAreaEl.value = '';
+        state.pendingImportImages = {};
         const pvBox = document.getElementById('parse-preview-box');
         if (pvBox) pvBox.classList.add('hidden');
         if (saveSetLabelEl) saveSetLabelEl.textContent = 'Lưu đề';
@@ -14143,56 +14022,6 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
       const searchClassesInp = document.getElementById('input-search-classes');
       if (searchClassesInp) searchClassesInp.addEventListener('input', () => renderStats());
 
-      function openRenameClassModal() {
-        if (!state.selectedClass || !state.rosters[state.selectedClass]) {
-          showToast('Chưa có lớp/nhóm nào để đổi tên.', 'warn');
-          return;
-        }
-        document.getElementById('rename-old-label').textContent = state.selectedClass;
-        const inp = document.getElementById('input-rename-class');
-        inp.value = state.selectedClass;
-        document.getElementById('modal-rename-class').classList.remove('hidden');
-        setTimeout(() => { inp.focus(); inp.select(); }, 30);
-      }
-
-      function applyRenameClass() {
-        const oldName = state.selectedClass;
-        const newName = (document.getElementById('input-rename-class').value || '').trim();
-        if (!newName) { showToast('Tên lớp/nhóm không được để trống.', 'warn'); return; }
-        if (newName === oldName) {
-          document.getElementById('modal-rename-class').classList.add('hidden');
-          return;
-        }
-        if (state.rosters[newName]) {
-          showToast(`Tên "${newName}" đã tồn tại — hãy chọn tên khác.`, 'warn');
-          return;
-        }
-        // Preserve key order in state.rosters
-        const rebuilt = {};
-        Object.keys(state.rosters).forEach(k => {
-          rebuilt[k === oldName ? newName : k] = state.rosters[k];
-        });
-        state.rosters = rebuilt;
-        // Migrate any recorded responses referencing oldName
-        Object.keys(state.responses).forEach(rk => {
-          if (rk === oldName) {
-            state.responses[newName] = state.responses[rk];
-            delete state.responses[rk];
-          } else if (rk.endsWith('::' + oldName)) {
-            const newRk = rk.slice(0, rk.length - oldName.length) + newName;
-            state.responses[newRk] = state.responses[rk];
-            delete state.responses[rk];
-          }
-        });
-        state.selectedClass = newName;
-        document.getElementById('modal-rename-class').classList.add('hidden');
-        saveState();
-        populateSelectors();
-        renderTV();
-        renderStats();
-        showToast(`Đã đổi tên "${oldName}" → "${newName}"!`, 'success');
-      }
-
       window.renameClassDirect = function(oldName, newName) {
         if (!oldName || !state.rosters[oldName]) { renderStats(); return; }
         if (!newName) { populateSelectors(); renderStats(); showToast('Tên danh sách không được để trống.', 'warn'); return; }
@@ -14601,607 +14430,322 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
         }
       }
 
-      // Wire Teacher Homework UI events
-      const chkHwHasDue = document.getElementById('chk-hw-has-due');
-      const inpHwDueDate = document.getElementById('inp-hw-due-date');
-      const btnHwDueDate = document.getElementById('btn-hw-due-date');
-      const lblHwDueDate = document.getElementById('lbl-hw-due-date');
-      const menuHwDueDate = document.getElementById('menu-hw-due-date');
-      const btnHwDueHour = document.getElementById('btn-hw-due-hour');
-      const lblHwDueHour = document.getElementById('lbl-hw-due-hour');
-      const menuHwDueHour = document.getElementById('menu-hw-due-hour');
-      const btnHwDueMin = document.getElementById('btn-hw-due-min');
-      const lblHwDueMin = document.getElementById('lbl-hw-due-min');
-      const menuHwDueMin = document.getElementById('menu-hw-due-min');
-
-      const closeHwTimeMenus = () => {
-        if (menuHwDueDate) menuHwDueDate.classList.add('hidden');
-        if (menuHwDueHour) menuHwDueHour.classList.add('hidden');
-        if (menuHwDueMin) menuHwDueMin.classList.add('hidden');
-      };
-
-      const hwCalState = {
-        year: new Date().getFullYear(),
-        month: new Date().getMonth(),
-        view: 'days' // 'days' | 'months' | 'years'
-      };
-      const setHwDate = (isoStr) => {
-        const clean = (isoStr || '').trim();
-        if (inpHwDueDate) inpHwDueDate.value = clean;
-        if (lblHwDueDate) {
-          if (/^\d{4}-\d{2}-\d{2}$/.test(clean)) {
-            const [y, m, d] = clean.split('-');
-            lblHwDueDate.textContent = `${d}/${m}/${y}`;
-            lblHwDueDate.classList.remove('opacity-70');
-          } else {
-            lblHwDueDate.textContent = 'dd/mm/yyyy';
-            lblHwDueDate.classList.add('opacity-70');
-          }
-        }
-      };
-      const renderHwCalendar = () => {
-        if (!menuHwDueDate) return;
-        const selectedIso = (inpHwDueDate?.value || '').trim();
-        const y = hwCalState.year;
-        const m = hwCalState.month;
-        menuHwDueDate.innerHTML = '';
-
-        // Header (Google-style: Month/Year dropdown button on left, < > arrows on right)
-        const hdr = document.createElement('div');
-        hdr.className = 'flex items-center justify-between gap-1 mb-2';
-        const titleBtn = document.createElement('button');
-        titleBtn.type = 'button';
-        titleBtn.className = 'px-2 py-1 rounded-lg text-xs font-extrabold hover:bg-slate-100 inline-flex items-center gap-1 transition cursor-pointer';
-        if (hwCalState.view === 'days') {
-          titleBtn.innerHTML = `<span>Tháng ${m + 1}, ${y}</span><span class="text-[10px] opacity-70">▾</span>`;
-          titleBtn.addEventListener('click', (e) => { e.stopPropagation(); hwCalState.view = 'months'; renderHwCalendar(); });
-        } else if (hwCalState.view === 'months') {
-          titleBtn.innerHTML = `<span>Năm ${y}</span><span class="text-[10px] opacity-70">▾</span>`;
-          titleBtn.addEventListener('click', (e) => { e.stopPropagation(); hwCalState.view = 'years'; renderHwCalendar(); });
-        } else {
-          const baseY = Math.floor(y / 12) * 12;
-          titleBtn.innerHTML = `<span>${baseY} – ${baseY + 11}</span><span class="text-[10px] opacity-70">▴</span>`;
-          titleBtn.addEventListener('click', (e) => { e.stopPropagation(); hwCalState.view = 'days'; renderHwCalendar(); });
-        }
-        hdr.appendChild(titleBtn);
-
-        const navWrap = document.createElement('div');
-        navWrap.className = 'flex items-center gap-0.5';
-        const prevBtn = document.createElement('button');
-        prevBtn.type = 'button';
-        prevBtn.className = 'w-7 h-7 rounded-full hover:bg-slate-100 inline-flex items-center justify-center text-sm font-bold transition cursor-pointer';
-        prevBtn.textContent = '‹';
-        prevBtn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          if (hwCalState.view === 'days') {
-            if (hwCalState.month === 0) { hwCalState.month = 11; hwCalState.year--; } else hwCalState.month--;
-          } else if (hwCalState.view === 'months') {
-            hwCalState.year--;
-          } else {
-            hwCalState.year -= 12;
-          }
-          renderHwCalendar();
-        });
-        const nextBtn = document.createElement('button');
-        nextBtn.type = 'button';
-        nextBtn.className = 'w-7 h-7 rounded-full hover:bg-slate-100 inline-flex items-center justify-center text-sm font-bold transition cursor-pointer';
-        nextBtn.textContent = '›';
-        nextBtn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          if (hwCalState.view === 'days') {
-            if (hwCalState.month === 11) { hwCalState.month = 0; hwCalState.year++; } else hwCalState.month++;
-          } else if (hwCalState.view === 'months') {
-            hwCalState.year++;
-          } else {
-            hwCalState.year += 12;
-          }
-          renderHwCalendar();
-        });
-        navWrap.appendChild(prevBtn);
-        navWrap.appendChild(nextBtn);
-        hdr.appendChild(navWrap);
-        menuHwDueDate.appendChild(hdr);
-
-        // Body
-        if (hwCalState.view === 'days') {
-          const wkRow = document.createElement('div');
-          wkRow.className = 'grid grid-cols-7 text-center text-[10px] font-bold opacity-60 mb-1';
-          ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'].forEach(w => {
-            const sp = document.createElement('div');
-            sp.className = 'py-0.5';
-            sp.textContent = w;
-            wkRow.appendChild(sp);
-          });
-          menuHwDueDate.appendChild(wkRow);
-
-          const grid = document.createElement('div');
-          grid.className = 'grid grid-cols-7 gap-0.5 text-center';
-          const firstDay = new Date(y, m, 1).getDay(); // 0=Sun..6=Sat
-          const startOffset = (firstDay + 6) % 7; // Mon=0..Sun=6
-          const daysInMonth = new Date(y, m + 1, 0).getDate();
-          for (let i = 0; i < startOffset; i++) {
-            const empty = document.createElement('div');
-            empty.className = 'h-7';
-            grid.appendChild(empty);
-          }
-          const nowDt = new Date();
-          const todayIso = `${nowDt.getFullYear()}-${String(nowDt.getMonth() + 1).padStart(2, '0')}-${String(nowDt.getDate()).padStart(2, '0')}`;
-          for (let d = 1; d <= daysInMonth; d++) {
-            const iso = `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-            const isSel = selectedIso === iso;
-            const isToday = iso === todayIso;
-            const b = document.createElement('button');
-            b.type = 'button';
-            b.textContent = String(d);
-            if (isToday) b.title = 'Hôm nay';
-            b.className = isSel
-              ? 'hw-cal-day-sel h-7 w-7 mx-auto rounded-full bg-blue-600 text-white text-xs font-extrabold transition cursor-pointer'
-              : (isToday
-                ? 'hw-cal-today h-7 w-7 mx-auto rounded-full ring-1 ring-slate-500 font-extrabold hover:bg-slate-100 text-xs transition cursor-pointer'
-                : 'h-7 w-7 mx-auto rounded-full hover:bg-slate-100 text-xs font-semibold transition cursor-pointer');
-            b.addEventListener('click', (e) => {
-              e.stopPropagation();
-              setHwDate(iso);
-              closeHwTimeMenus();
-            });
-            grid.appendChild(b);
-          }
-          menuHwDueDate.appendChild(grid);
-        } else if (hwCalState.view === 'months') {
-          const grid = document.createElement('div');
-          grid.className = 'grid grid-cols-3 gap-1.5 py-1';
-          for (let mo = 0; mo < 12; mo++) {
-            const isCurM = mo === m;
-            const b = document.createElement('button');
-            b.type = 'button';
-            b.textContent = `Thg ${mo + 1}`;
-            b.className = isCurM
-              ? 'hw-cal-day-sel py-2 rounded-xl bg-blue-600 text-white text-xs font-extrabold transition cursor-pointer'
-              : 'py-2 rounded-xl hover:bg-slate-100 text-xs font-semibold transition cursor-pointer';
-            b.addEventListener('click', (e) => {
-              e.stopPropagation();
-              hwCalState.month = mo;
-              hwCalState.view = 'days';
-              renderHwCalendar();
-            });
-            grid.appendChild(b);
-          }
-          menuHwDueDate.appendChild(grid);
-        } else {
-          const baseY = Math.floor(y / 12) * 12;
-          const grid = document.createElement('div');
-          grid.className = 'grid grid-cols-3 gap-1.5 py-1';
-          for (let yr = baseY; yr < baseY + 12; yr++) {
-            const isCurY = yr === y;
-            const b = document.createElement('button');
-            b.type = 'button';
-            b.textContent = String(yr);
-            b.className = isCurY
-              ? 'hw-cal-day-sel py-2 rounded-xl bg-blue-600 text-white text-xs font-extrabold transition cursor-pointer'
-              : 'py-2 rounded-xl hover:bg-slate-100 text-xs font-semibold transition cursor-pointer';
-            b.addEventListener('click', (e) => {
-              e.stopPropagation();
-              hwCalState.year = yr;
-              hwCalState.view = 'months';
-              renderHwCalendar();
-            });
-            grid.appendChild(b);
-          }
-          menuHwDueDate.appendChild(grid);
-        }
-
-        // Footer: "Xóa" aligned right
-        const ftr = document.createElement('div');
-        ftr.className = 'hw-cal-sep flex items-center justify-end pt-2 mt-2 border-t border-slate-200';
-        const clrBtn = document.createElement('button');
-        clrBtn.type = 'button';
-        clrBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-bold text-blue-500 hover:bg-slate-100 transition cursor-pointer';
-        clrBtn.textContent = 'Xóa';
-        clrBtn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          setHwDate('');
-          closeHwTimeMenus();
-        });
-        ftr.appendChild(clrBtn);
-        menuHwDueDate.appendChild(ftr);
-      };
-      if (btnHwDueDate && menuHwDueDate) {
-        menuHwDueDate.addEventListener('click', (e) => e.stopPropagation());
-        btnHwDueDate.addEventListener('click', (e) => {
-          e.stopPropagation();
-          if (btnHwDueDate.disabled) return;
-          const opening = menuHwDueDate.classList.contains('hidden');
-          closeHwTimeMenus();
-          if (opening) {
-            const curIso = (inpHwDueDate?.value || '').trim();
-            if (/^\d{4}-\d{2}-\d{2}$/.test(curIso)) {
-              const [y, m] = curIso.split('-').map(Number);
-              hwCalState.year = y;
-              hwCalState.month = m - 1;
+      // Wire Teacher Homework UI events (shared Google-style Date + 24h Time Picker factory)
+      const createHwDateTimePicker = ({ inpDate, btnDate, lblDate, menuDate, btnHour, lblHour, menuHour, btnMin, lblMin, menuMin }) => {
+        const calState = { year: new Date().getFullYear(), month: new Date().getMonth(), view: 'days' };
+        const closeMenus = () => {
+          if (menuDate) menuDate.classList.add('hidden');
+          if (menuHour) menuHour.classList.add('hidden');
+          if (menuMin) menuMin.classList.add('hidden');
+        };
+        const setDate = (isoStr) => {
+          const clean = (isoStr || '').trim();
+          if (inpDate) inpDate.value = clean;
+          if (lblDate) {
+            if (/^\d{4}-\d{2}-\d{2}$/.test(clean)) {
+              const [y, m, d] = clean.split('-');
+              lblDate.textContent = `${d}/${m}/${y}`;
+              lblDate.classList.remove('opacity-70');
             } else {
-              const now = new Date();
-              hwCalState.year = now.getFullYear();
-              hwCalState.month = now.getMonth();
+              lblDate.textContent = 'dd/mm/yyyy';
+              lblDate.classList.add('opacity-70');
             }
-            hwCalState.view = 'days';
-            renderHwCalendar();
-            menuHwDueDate.classList.remove('hidden');
           }
-        });
-      }
-      const setHwHour = (val) => {
-        const clean = String(Math.min(23, Math.max(1, Number(val) || 23)));
-        if (btnHwDueHour) btnHwDueHour.dataset.val = clean;
-        if (lblHwDueHour) lblHwDueHour.textContent = clean;
-        if (menuHwDueHour) {
-          menuHwDueHour.querySelectorAll('button').forEach(b => {
-            const act = b.dataset.v === clean;
-            b.classList.toggle('bg-amber-500', act);
-            b.classList.toggle('text-white', act);
-            b.classList.toggle('font-extrabold', act);
-          });
-        }
-      };
-      const setHwMin = (val) => {
-        const n = Math.min(59, Math.max(0, Number(val) || 0));
-        const clean = String(n).padStart(2, '0');
-        if (btnHwDueMin) btnHwDueMin.dataset.val = clean;
-        if (lblHwDueMin) lblHwDueMin.textContent = clean;
-        if (menuHwDueMin) {
-          menuHwDueMin.querySelectorAll('button').forEach(b => {
-            const act = b.dataset.v === clean;
-            b.classList.toggle('bg-amber-500', act);
-            b.classList.toggle('text-white', act);
-            b.classList.toggle('font-extrabold', act);
-          });
-        }
-      };
-      if (menuHwDueHour && menuHwDueHour.children.length === 0) {
-        for (let h = 1; h <= 23; h++) {
-          const b = document.createElement('button');
-          b.type = 'button';
-          b.dataset.v = String(h);
-          b.className = 'w-full py-1 text-center text-xs font-semibold hover:bg-slate-100 transition cursor-pointer';
-          b.textContent = String(h);
-          b.addEventListener('click', (e) => { e.stopPropagation(); setHwHour(h); closeHwTimeMenus(); });
-          menuHwDueHour.appendChild(b);
-        }
-        setHwHour(23);
-      }
-      if (menuHwDueMin && menuHwDueMin.children.length === 0) {
-        for (let m = 0; m <= 59; m++) {
-          const v = String(m).padStart(2, '0');
-          const b = document.createElement('button');
-          b.type = 'button';
-          b.dataset.v = v;
-          b.className = 'w-full py-1 text-center text-xs font-semibold hover:bg-slate-100 transition cursor-pointer';
-          b.textContent = v;
-          b.addEventListener('click', (e) => { e.stopPropagation(); setHwMin(m); closeHwTimeMenus(); });
-          menuHwDueMin.appendChild(b);
-        }
-        setHwMin(59);
-      }
-      if (btnHwDueHour && menuHwDueHour) {
-        btnHwDueHour.addEventListener('click', (e) => {
-          e.stopPropagation();
-          if (btnHwDueHour.disabled) return;
-          const opening = menuHwDueHour.classList.contains('hidden');
-          closeHwTimeMenus();
-          if (opening) {
-            menuHwDueHour.classList.remove('hidden');
-            const act = menuHwDueHour.querySelector(`button[data-v="${btnHwDueHour.dataset.val}"]`);
-            if (act) act.scrollIntoView({ block: 'nearest' });
+        };
+        const setHour = (val) => {
+          const clean = String(Math.min(23, Math.max(1, Number(val) || 23)));
+          if (btnHour) btnHour.dataset.val = clean;
+          if (lblHour) lblHour.textContent = clean;
+          if (menuHour) {
+            menuHour.querySelectorAll('button').forEach(b => {
+              const act = b.dataset.v === clean;
+              b.classList.toggle('bg-amber-500', act);
+              b.classList.toggle('text-white', act);
+              b.classList.toggle('font-extrabold', act);
+            });
           }
-        });
-      }
-      if (btnHwDueMin && menuHwDueMin) {
-        btnHwDueMin.addEventListener('click', (e) => {
-          e.stopPropagation();
-          if (btnHwDueMin.disabled) return;
-          const opening = menuHwDueMin.classList.contains('hidden');
-          closeHwTimeMenus();
-          if (opening) {
-            menuHwDueMin.classList.remove('hidden');
-            const act = menuHwDueMin.querySelector(`button[data-v="${btnHwDueMin.dataset.val}"]`);
-            if (act) act.scrollIntoView({ block: 'nearest' });
+        };
+        const setMin = (val) => {
+          const n = Math.min(59, Math.max(0, Number(val) || 0));
+          const clean = String(n).padStart(2, '0');
+          if (btnMin) btnMin.dataset.val = clean;
+          if (lblMin) lblMin.textContent = clean;
+          if (menuMin) {
+            menuMin.querySelectorAll('button').forEach(b => {
+              const act = b.dataset.v === clean;
+              b.classList.toggle('bg-amber-500', act);
+              b.classList.toggle('text-white', act);
+              b.classList.toggle('font-extrabold', act);
+            });
           }
-        });
-      }
-      document.addEventListener('click', closeHwTimeMenus);
-      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeHwTimeMenus(); });
+        };
+        const renderCalendar = () => {
+          if (!menuDate) return;
+          const selectedIso = (inpDate?.value || '').trim();
+          const y = calState.year;
+          const m = calState.month;
+          menuDate.innerHTML = '';
 
-      // Modal: Edit Due Date for existing assigned BTVN
+          const hdr = document.createElement('div');
+          hdr.className = 'flex items-center justify-between gap-1 mb-2';
+          const titleBtn = document.createElement('button');
+          titleBtn.type = 'button';
+          titleBtn.className = 'px-2 py-1 rounded-lg text-xs font-extrabold hover:bg-slate-100 inline-flex items-center gap-1 transition cursor-pointer';
+          if (calState.view === 'days') {
+            titleBtn.innerHTML = `<span>Tháng ${m + 1}, ${y}</span><span class="text-[10px] opacity-70">▾</span>`;
+            titleBtn.addEventListener('click', (e) => { e.stopPropagation(); calState.view = 'months'; renderCalendar(); });
+          } else if (calState.view === 'months') {
+            titleBtn.innerHTML = `<span>Năm ${y}</span><span class="text-[10px] opacity-70">▾</span>`;
+            titleBtn.addEventListener('click', (e) => { e.stopPropagation(); calState.view = 'years'; renderCalendar(); });
+          } else {
+            const baseY = Math.floor(y / 12) * 12;
+            titleBtn.innerHTML = `<span>${baseY} – ${baseY + 11}</span><span class="text-[10px] opacity-70">▴</span>`;
+            titleBtn.addEventListener('click', (e) => { e.stopPropagation(); calState.view = 'days'; renderCalendar(); });
+          }
+          hdr.appendChild(titleBtn);
+
+          const navWrap = document.createElement('div');
+          navWrap.className = 'flex items-center gap-0.5';
+          const prevBtn = document.createElement('button');
+          prevBtn.type = 'button';
+          prevBtn.className = 'w-7 h-7 rounded-full hover:bg-slate-100 inline-flex items-center justify-center text-sm font-bold transition cursor-pointer';
+          prevBtn.textContent = '‹';
+          prevBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (calState.view === 'days') {
+              if (calState.month === 0) { calState.month = 11; calState.year--; } else calState.month--;
+            } else if (calState.view === 'months') calState.year--;
+            else calState.year -= 12;
+            renderCalendar();
+          });
+          const nextBtn = document.createElement('button');
+          nextBtn.type = 'button';
+          nextBtn.className = 'w-7 h-7 rounded-full hover:bg-slate-100 inline-flex items-center justify-center text-sm font-bold transition cursor-pointer';
+          nextBtn.textContent = '›';
+          nextBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (calState.view === 'days') {
+              if (calState.month === 11) { calState.month = 0; calState.year++; } else calState.month++;
+            } else if (calState.view === 'months') calState.year++;
+            else calState.year += 12;
+            renderCalendar();
+          });
+          navWrap.appendChild(prevBtn);
+          navWrap.appendChild(nextBtn);
+          hdr.appendChild(navWrap);
+          menuDate.appendChild(hdr);
+
+          if (calState.view === 'days') {
+            const wkRow = document.createElement('div');
+            wkRow.className = 'grid grid-cols-7 text-center text-[10px] font-bold opacity-60 mb-1';
+            ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'].forEach(w => {
+              const sp = document.createElement('div');
+              sp.className = 'py-0.5';
+              sp.textContent = w;
+              wkRow.appendChild(sp);
+            });
+            menuDate.appendChild(wkRow);
+
+            const grid = document.createElement('div');
+            grid.className = 'grid grid-cols-7 gap-0.5 text-center';
+            const firstDay = new Date(y, m, 1).getDay();
+            const startOffset = (firstDay + 6) % 7;
+            const daysInMonth = new Date(y, m + 1, 0).getDate();
+            for (let i = 0; i < startOffset; i++) {
+              const empty = document.createElement('div');
+              empty.className = 'h-7';
+              grid.appendChild(empty);
+            }
+            const nowDt = new Date();
+            const todayIso = `${nowDt.getFullYear()}-${String(nowDt.getMonth() + 1).padStart(2, '0')}-${String(nowDt.getDate()).padStart(2, '0')}`;
+            for (let d = 1; d <= daysInMonth; d++) {
+              const iso = `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+              const isSel = selectedIso === iso;
+              const isToday = iso === todayIso;
+              const b = document.createElement('button');
+              b.type = 'button';
+              b.textContent = String(d);
+              if (isToday) b.title = 'Hôm nay';
+              b.className = isSel
+                ? 'hw-cal-day-sel h-7 w-7 mx-auto rounded-full bg-blue-600 text-white text-xs font-extrabold transition cursor-pointer'
+                : (isToday
+                  ? 'hw-cal-today h-7 w-7 mx-auto rounded-full ring-1 ring-slate-500 font-extrabold hover:bg-slate-100 text-xs transition cursor-pointer'
+                  : 'h-7 w-7 mx-auto rounded-full hover:bg-slate-100 text-xs font-semibold transition cursor-pointer');
+              b.addEventListener('click', (e) => { e.stopPropagation(); setDate(iso); closeMenus(); });
+              grid.appendChild(b);
+            }
+            menuDate.appendChild(grid);
+          } else if (calState.view === 'months') {
+            const grid = document.createElement('div');
+            grid.className = 'grid grid-cols-3 gap-1.5 py-1';
+            for (let mo = 0; mo < 12; mo++) {
+              const b = document.createElement('button');
+              b.type = 'button';
+              b.textContent = `Thg ${mo + 1}`;
+              b.className = mo === m
+                ? 'hw-cal-day-sel py-2 rounded-xl bg-blue-600 text-white text-xs font-extrabold transition cursor-pointer'
+                : 'py-2 rounded-xl hover:bg-slate-100 text-xs font-semibold transition cursor-pointer';
+              b.addEventListener('click', (e) => { e.stopPropagation(); calState.month = mo; calState.view = 'days'; renderCalendar(); });
+              grid.appendChild(b);
+            }
+            menuDate.appendChild(grid);
+          } else {
+            const baseY = Math.floor(y / 12) * 12;
+            const grid = document.createElement('div');
+            grid.className = 'grid grid-cols-3 gap-1.5 py-1';
+            for (let yr = baseY; yr < baseY + 12; yr++) {
+              const b = document.createElement('button');
+              b.type = 'button';
+              b.textContent = String(yr);
+              b.className = yr === y
+                ? 'hw-cal-day-sel py-2 rounded-xl bg-blue-600 text-white text-xs font-extrabold transition cursor-pointer'
+                : 'py-2 rounded-xl hover:bg-slate-100 text-xs font-semibold transition cursor-pointer';
+              b.addEventListener('click', (e) => { e.stopPropagation(); calState.year = yr; calState.view = 'months'; renderCalendar(); });
+              grid.appendChild(b);
+            }
+            menuDate.appendChild(grid);
+          }
+
+          const ftr = document.createElement('div');
+          ftr.className = 'hw-cal-sep flex items-center justify-end pt-2 mt-2 border-t border-slate-200';
+          const clrBtn = document.createElement('button');
+          clrBtn.type = 'button';
+          clrBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-bold text-blue-500 hover:bg-slate-100 transition cursor-pointer';
+          clrBtn.textContent = 'Xóa';
+          clrBtn.addEventListener('click', (e) => { e.stopPropagation(); setDate(''); closeMenus(); });
+          ftr.appendChild(clrBtn);
+          menuDate.appendChild(ftr);
+        };
+
+        if (menuHour && menuHour.children.length === 0) {
+          for (let h = 1; h <= 23; h++) {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.dataset.v = String(h);
+            b.className = 'w-full py-1 text-center text-xs font-semibold hover:bg-slate-100 transition cursor-pointer';
+            b.textContent = String(h);
+            b.addEventListener('click', (e) => { e.stopPropagation(); setHour(h); closeMenus(); });
+            menuHour.appendChild(b);
+          }
+          setHour(23);
+        }
+        if (menuMin && menuMin.children.length === 0) {
+          for (let m = 0; m <= 59; m++) {
+            const v = String(m).padStart(2, '0');
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.dataset.v = v;
+            b.className = 'w-full py-1 text-center text-xs font-semibold hover:bg-slate-100 transition cursor-pointer';
+            b.textContent = v;
+            b.addEventListener('click', (e) => { e.stopPropagation(); setMin(m); closeMenus(); });
+            menuMin.appendChild(b);
+          }
+          setMin(59);
+        }
+        if (menuDate) menuDate.addEventListener('click', (e) => e.stopPropagation());
+        if (btnDate && menuDate) {
+          btnDate.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (btnDate.disabled) return;
+            const opening = menuDate.classList.contains('hidden');
+            closeMenus();
+            if (opening) {
+              const curIso = (inpDate?.value || '').trim();
+              if (/^\d{4}-\d{2}-\d{2}$/.test(curIso)) {
+                const [y, m] = curIso.split('-').map(Number);
+                calState.year = y; calState.month = m - 1;
+              } else {
+                const now = new Date();
+                calState.year = now.getFullYear(); calState.month = now.getMonth();
+              }
+              calState.view = 'days';
+              renderCalendar();
+              menuDate.classList.remove('hidden');
+            }
+          });
+        }
+        if (btnHour && menuHour) {
+          btnHour.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (btnHour.disabled) return;
+            const opening = menuHour.classList.contains('hidden');
+            closeMenus();
+            if (opening) {
+              menuHour.classList.remove('hidden');
+              const act = menuHour.querySelector(`button[data-v="${btnHour.dataset.val}"]`);
+              if (act) act.scrollIntoView({ block: 'nearest' });
+            }
+          });
+        }
+        if (btnMin && menuMin) {
+          btnMin.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (btnMin.disabled) return;
+            const opening = menuMin.classList.contains('hidden');
+            closeMenus();
+            if (opening) {
+              menuMin.classList.remove('hidden');
+              const act = menuMin.querySelector(`button[data-v="${btnMin.dataset.val}"]`);
+              if (act) act.scrollIntoView({ block: 'nearest' });
+            }
+          });
+        }
+        const setDisabled = (disabled) => {
+          if (btnDate) btnDate.disabled = disabled;
+          if (btnHour) btnHour.disabled = disabled;
+          if (btnMin) btnMin.disabled = disabled;
+          if (disabled) { closeMenus(); setDate(''); setHour(23); setMin(59); }
+        };
+        return { closeMenus, setDate, setHour, setMin, setDisabled };
+      };
+
+      const chkHwHasDue = document.getElementById('chk-hw-has-due');
+      const hwMainPicker = createHwDateTimePicker({
+        inpDate: document.getElementById('inp-hw-due-date'),
+        btnDate: document.getElementById('btn-hw-due-date'),
+        lblDate: document.getElementById('lbl-hw-due-date'),
+        menuDate: document.getElementById('menu-hw-due-date'),
+        btnHour: document.getElementById('btn-hw-due-hour'),
+        lblHour: document.getElementById('lbl-hw-due-hour'),
+        menuHour: document.getElementById('menu-hw-due-hour'),
+        btnMin: document.getElementById('btn-hw-due-min'),
+        lblMin: document.getElementById('lbl-hw-due-min'),
+        menuMin: document.getElementById('menu-hw-due-min')
+      });
+
       const modalEditDue = document.getElementById('modal-hw-edit-due');
       const titleEditDue = document.getElementById('hw-edit-due-title');
       const chkEditDue = document.getElementById('chk-edit-hw-due');
       const inpEditDate = document.getElementById('inp-edit-hw-date');
-      const btnEditDate = document.getElementById('btn-edit-hw-date');
-      const lblEditDate = document.getElementById('lbl-edit-hw-date');
-      const menuEditDate = document.getElementById('menu-edit-hw-date');
       const btnEditHour = document.getElementById('btn-edit-hw-hour');
-      const lblEditHour = document.getElementById('lbl-edit-hw-hour');
-      const menuEditHour = document.getElementById('menu-edit-hw-hour');
       const btnEditMin = document.getElementById('btn-edit-hw-min');
-      const lblEditMin = document.getElementById('lbl-edit-hw-min');
-      const menuEditMin = document.getElementById('menu-edit-hw-min');
       const btnSaveEditDue = document.getElementById('btn-save-hw-due');
       const btnCloseEditDue = document.getElementById('btn-close-hw-edit-due');
       const btnCancelEditDue = document.getElementById('btn-cancel-hw-edit-due');
       let editingDueHwId = null;
 
-      const closeEditDueMenus = () => {
-        if (menuEditDate) menuEditDate.classList.add('hidden');
-        if (menuEditHour) menuEditHour.classList.add('hidden');
-        if (menuEditMin) menuEditMin.classList.add('hidden');
-      };
-      const editCalState = { year: new Date().getFullYear(), month: new Date().getMonth(), view: 'days' };
-      const setEditDate = (isoStr) => {
-        const clean = (isoStr || '').trim();
-        if (inpEditDate) inpEditDate.value = clean;
-        if (lblEditDate) {
-          if (/^\d{4}-\d{2}-\d{2}$/.test(clean)) {
-            const [y, m, d] = clean.split('-');
-            lblEditDate.textContent = `${d}/${m}/${y}`;
-            lblEditDate.classList.remove('opacity-70');
-          } else {
-            lblEditDate.textContent = 'dd/mm/yyyy';
-            lblEditDate.classList.add('opacity-70');
-          }
-        }
-      };
-      const setEditHour = (val) => {
-        const clean = String(Math.min(23, Math.max(1, Number(val) || 23)));
-        if (btnEditHour) btnEditHour.dataset.val = clean;
-        if (lblEditHour) lblEditHour.textContent = clean;
-        if (menuEditHour) {
-          menuEditHour.querySelectorAll('button').forEach(b => {
-            const act = b.dataset.v === clean;
-            b.classList.toggle('bg-amber-500', act);
-            b.classList.toggle('text-white', act);
-            b.classList.toggle('font-extrabold', act);
-          });
-        }
-      };
-      const setEditMin = (val) => {
-        const n = Math.min(59, Math.max(0, Number(val) || 0));
-        const clean = String(n).padStart(2, '0');
-        if (btnEditMin) btnEditMin.dataset.val = clean;
-        if (lblEditMin) lblEditMin.textContent = clean;
-        if (menuEditMin) {
-          menuEditMin.querySelectorAll('button').forEach(b => {
-            const act = b.dataset.v === clean;
-            b.classList.toggle('bg-amber-500', act);
-            b.classList.toggle('text-white', act);
-            b.classList.toggle('font-extrabold', act);
-          });
-        }
-      };
-      const renderEditCalendar = () => {
-        if (!menuEditDate) return;
-        const selectedIso = (inpEditDate?.value || '').trim();
-        const y = editCalState.year;
-        const m = editCalState.month;
-        menuEditDate.innerHTML = '';
+      const hwEditPicker = createHwDateTimePicker({
+        inpDate: inpEditDate,
+        btnDate: document.getElementById('btn-edit-hw-date'),
+        lblDate: document.getElementById('lbl-edit-hw-date'),
+        menuDate: document.getElementById('menu-edit-hw-date'),
+        btnHour: btnEditHour,
+        lblHour: document.getElementById('lbl-edit-hw-hour'),
+        menuHour: document.getElementById('menu-edit-hw-hour'),
+        btnMin: btnEditMin,
+        lblMin: document.getElementById('lbl-edit-hw-min'),
+        menuMin: document.getElementById('menu-edit-hw-min')
+      });
 
-        const hdr = document.createElement('div');
-        hdr.className = 'flex items-center justify-between gap-1 mb-2';
-        const titleBtn = document.createElement('button');
-        titleBtn.type = 'button';
-        titleBtn.className = 'px-2 py-1 rounded-lg text-xs font-extrabold hover:bg-slate-100 inline-flex items-center gap-1 transition cursor-pointer';
-        if (editCalState.view === 'days') {
-          titleBtn.innerHTML = `<span>Tháng ${m + 1}, ${y}</span><span class="text-[10px] opacity-70">▾</span>`;
-          titleBtn.addEventListener('click', (e) => { e.stopPropagation(); editCalState.view = 'months'; renderEditCalendar(); });
-        } else if (editCalState.view === 'months') {
-          titleBtn.innerHTML = `<span>Năm ${y}</span><span class="text-[10px] opacity-70">▾</span>`;
-          titleBtn.addEventListener('click', (e) => { e.stopPropagation(); editCalState.view = 'years'; renderEditCalendar(); });
-        } else {
-          const baseY = Math.floor(y / 12) * 12;
-          titleBtn.innerHTML = `<span>${baseY} – ${baseY + 11}</span><span class="text-[10px] opacity-70">▴</span>`;
-          titleBtn.addEventListener('click', (e) => { e.stopPropagation(); editCalState.view = 'days'; renderEditCalendar(); });
-        }
-        hdr.appendChild(titleBtn);
+      const closeAllHwPickers = () => { hwMainPicker.closeMenus(); hwEditPicker.closeMenus(); };
+      document.addEventListener('click', closeAllHwPickers);
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAllHwPickers(); });
 
-        const navWrap = document.createElement('div');
-        navWrap.className = 'flex items-center gap-0.5';
-        const prevBtn = document.createElement('button');
-        prevBtn.type = 'button';
-        prevBtn.className = 'w-7 h-7 rounded-full hover:bg-slate-100 inline-flex items-center justify-center text-sm font-bold transition cursor-pointer';
-        prevBtn.textContent = '‹';
-        prevBtn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          if (editCalState.view === 'days') {
-            if (editCalState.month === 0) { editCalState.month = 11; editCalState.year--; } else editCalState.month--;
-          } else if (editCalState.view === 'months') editCalState.year--;
-          else editCalState.year -= 12;
-          renderEditCalendar();
-        });
-        const nextBtn = document.createElement('button');
-        nextBtn.type = 'button';
-        nextBtn.className = 'w-7 h-7 rounded-full hover:bg-slate-100 inline-flex items-center justify-center text-sm font-bold transition cursor-pointer';
-        nextBtn.textContent = '›';
-        nextBtn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          if (editCalState.view === 'days') {
-            if (editCalState.month === 11) { editCalState.month = 0; editCalState.year++; } else editCalState.month++;
-          } else if (editCalState.view === 'months') editCalState.year++;
-          else editCalState.year += 12;
-          renderEditCalendar();
-        });
-        navWrap.appendChild(prevBtn);
-        navWrap.appendChild(nextBtn);
-        hdr.appendChild(navWrap);
-        menuEditDate.appendChild(hdr);
-
-        if (editCalState.view === 'days') {
-          const wkRow = document.createElement('div');
-          wkRow.className = 'grid grid-cols-7 text-center text-[10px] font-bold opacity-60 mb-1';
-          ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'].forEach(w => {
-            const sp = document.createElement('div');
-            sp.className = 'py-0.5';
-            sp.textContent = w;
-            wkRow.appendChild(sp);
-          });
-          menuEditDate.appendChild(wkRow);
-
-          const grid = document.createElement('div');
-          grid.className = 'grid grid-cols-7 gap-0.5 text-center';
-          const firstDay = new Date(y, m, 1).getDay();
-          const startOffset = (firstDay + 6) % 7;
-          const daysInMonth = new Date(y, m + 1, 0).getDate();
-          for (let i = 0; i < startOffset; i++) {
-            const empty = document.createElement('div');
-            empty.className = 'h-7';
-            grid.appendChild(empty);
-          }
-          const nowDt = new Date();
-          const todayIso = `${nowDt.getFullYear()}-${String(nowDt.getMonth() + 1).padStart(2, '0')}-${String(nowDt.getDate()).padStart(2, '0')}`;
-          for (let d = 1; d <= daysInMonth; d++) {
-            const iso = `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-            const isSel = selectedIso === iso;
-            const isToday = iso === todayIso;
-            const b = document.createElement('button');
-            b.type = 'button';
-            b.textContent = String(d);
-            if (isToday) b.title = 'Hôm nay';
-            b.className = isSel
-              ? 'hw-cal-day-sel h-7 w-7 mx-auto rounded-full bg-blue-600 text-white text-xs font-extrabold transition cursor-pointer'
-              : (isToday
-                ? 'hw-cal-today h-7 w-7 mx-auto rounded-full ring-1 ring-slate-500 font-extrabold hover:bg-slate-100 text-xs transition cursor-pointer'
-                : 'h-7 w-7 mx-auto rounded-full hover:bg-slate-100 text-xs font-semibold transition cursor-pointer');
-            b.addEventListener('click', (e) => { e.stopPropagation(); setEditDate(iso); closeEditDueMenus(); });
-            grid.appendChild(b);
-          }
-          menuEditDate.appendChild(grid);
-        } else if (editCalState.view === 'months') {
-          const grid = document.createElement('div');
-          grid.className = 'grid grid-cols-3 gap-1.5 py-1';
-          for (let mo = 0; mo < 12; mo++) {
-            const b = document.createElement('button');
-            b.type = 'button';
-            b.textContent = `Thg ${mo + 1}`;
-            b.className = mo === m
-              ? 'hw-cal-day-sel py-2 rounded-xl bg-blue-600 text-white text-xs font-extrabold transition cursor-pointer'
-              : 'py-2 rounded-xl hover:bg-slate-100 text-xs font-semibold transition cursor-pointer';
-            b.addEventListener('click', (e) => { e.stopPropagation(); editCalState.month = mo; editCalState.view = 'days'; renderEditCalendar(); });
-            grid.appendChild(b);
-          }
-          menuEditDate.appendChild(grid);
-        } else {
-          const baseY = Math.floor(y / 12) * 12;
-          const grid = document.createElement('div');
-          grid.className = 'grid grid-cols-3 gap-1.5 py-1';
-          for (let yr = baseY; yr < baseY + 12; yr++) {
-            const b = document.createElement('button');
-            b.type = 'button';
-            b.textContent = String(yr);
-            b.className = yr === y
-              ? 'hw-cal-day-sel py-2 rounded-xl bg-blue-600 text-white text-xs font-extrabold transition cursor-pointer'
-              : 'py-2 rounded-xl hover:bg-slate-100 text-xs font-semibold transition cursor-pointer';
-            b.addEventListener('click', (e) => { e.stopPropagation(); editCalState.year = yr; editCalState.view = 'months'; renderEditCalendar(); });
-            grid.appendChild(b);
-          }
-          menuEditDate.appendChild(grid);
-        }
-
-        const ftr = document.createElement('div');
-        ftr.className = 'hw-cal-sep flex items-center justify-end pt-2 mt-2 border-t border-slate-200';
-        const clrBtn = document.createElement('button');
-        clrBtn.type = 'button';
-        clrBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-bold text-blue-500 hover:bg-slate-100 transition cursor-pointer';
-        clrBtn.textContent = 'Xóa';
-        clrBtn.addEventListener('click', (e) => { e.stopPropagation(); setEditDate(''); closeEditDueMenus(); });
-        ftr.appendChild(clrBtn);
-        menuEditDate.appendChild(ftr);
-      };
-
-      if (menuEditHour && menuEditHour.children.length === 0) {
-        for (let h = 1; h <= 23; h++) {
-          const b = document.createElement('button');
-          b.type = 'button';
-          b.dataset.v = String(h);
-          b.className = 'w-full py-1 text-center text-xs font-semibold hover:bg-slate-100 transition cursor-pointer';
-          b.textContent = String(h);
-          b.addEventListener('click', (e) => { e.stopPropagation(); setEditHour(h); closeEditDueMenus(); });
-          menuEditHour.appendChild(b);
-        }
-        setEditHour(23);
-      }
-      if (menuEditMin && menuEditMin.children.length === 0) {
-        for (let m = 0; m <= 59; m++) {
-          const v = String(m).padStart(2, '0');
-          const b = document.createElement('button');
-          b.type = 'button';
-          b.dataset.v = v;
-          b.className = 'w-full py-1 text-center text-xs font-semibold hover:bg-slate-100 transition cursor-pointer';
-          b.textContent = v;
-          b.addEventListener('click', (e) => { e.stopPropagation(); setEditMin(m); closeEditDueMenus(); });
-          menuEditMin.appendChild(b);
-        }
-        setEditMin(59);
-      }
-      const syncEditDueToggle = () => {
-        const on = !!(chkEditDue && chkEditDue.checked);
-        if (btnEditDate) btnEditDate.disabled = !on;
-        if (btnEditHour) btnEditHour.disabled = !on;
-        if (btnEditMin) btnEditMin.disabled = !on;
-        if (!on) {
-          closeEditDueMenus();
-          setEditDate('');
-          setEditHour(23);
-          setEditMin(59);
-        }
-      };
+      const syncEditDueToggle = () => hwEditPicker.setDisabled(!(chkEditDue && chkEditDue.checked));
       if (chkEditDue) chkEditDue.addEventListener('change', syncEditDueToggle);
-      if (menuEditDate) menuEditDate.addEventListener('click', (e) => e.stopPropagation());
-      if (btnEditDate && menuEditDate) {
-        btnEditDate.addEventListener('click', (e) => {
-          e.stopPropagation();
-          if (btnEditDate.disabled) return;
-          const opening = menuEditDate.classList.contains('hidden');
-          closeEditDueMenus();
-          if (opening) {
-            const curIso = (inpEditDate?.value || '').trim();
-            if (/^\d{4}-\d{2}-\d{2}$/.test(curIso)) {
-              const [y, m] = curIso.split('-').map(Number);
-              editCalState.year = y; editCalState.month = m - 1;
-            } else {
-              const now = new Date();
-              editCalState.year = now.getFullYear(); editCalState.month = now.getMonth();
-            }
-            editCalState.view = 'days';
-            renderEditCalendar();
-            menuEditDate.classList.remove('hidden');
-          }
-        });
-      }
-      if (btnEditHour && menuEditHour) {
-        btnEditHour.addEventListener('click', (e) => {
-          e.stopPropagation();
-          if (btnEditHour.disabled) return;
-          const opening = menuEditHour.classList.contains('hidden');
-          closeEditDueMenus();
-          if (opening) {
-            menuEditHour.classList.remove('hidden');
-            const act = menuEditHour.querySelector(`button[data-v="${btnEditHour.dataset.val}"]`);
-            if (act) act.scrollIntoView({ block: 'nearest' });
-          }
-        });
-      }
-      if (btnEditMin && menuEditMin) {
-        btnEditMin.addEventListener('click', (e) => {
-          e.stopPropagation();
-          if (btnEditMin.disabled) return;
-          const opening = menuEditMin.classList.contains('hidden');
-          closeEditDueMenus();
-          if (opening) {
-            menuEditMin.classList.remove('hidden');
-            const act = menuEditMin.querySelector(`button[data-v="${btnEditMin.dataset.val}"]`);
-            if (act) act.scrollIntoView({ block: 'nearest' });
-          }
-        });
-      }
+
       const closeHwEditDueModal = () => {
-        closeEditDueMenus();
+        hwEditPicker.closeMenus();
         editingDueHwId = null;
         if (modalEditDue) modalEditDue.classList.add('hidden');
       };
@@ -15209,7 +14753,7 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
       if (btnCancelEditDue) btnCancelEditDue.addEventListener('click', closeHwEditDueModal);
       if (modalEditDue) {
         modalEditDue.addEventListener('click', (e) => {
-          closeEditDueMenus();
+          hwEditPicker.closeMenus();
           if (e.target === modalEditDue) closeHwEditDueModal();
         });
       }
@@ -15222,9 +14766,9 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
           const iso = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
           if (chkEditDue) chkEditDue.checked = true;
           syncEditDueToggle();
-          setEditDate(iso);
-          setEditHour(Math.max(1, dt.getHours()));
-          setEditMin(dt.getMinutes());
+          hwEditPicker.setDate(iso);
+          hwEditPicker.setHour(Math.max(1, dt.getHours()));
+          hwEditPicker.setMin(dt.getMinutes());
         } else {
           if (chkEditDue) chkEditDue.checked = false;
           syncEditDueToggle();
@@ -15268,24 +14812,9 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
         });
       }
 
-      const syncHwDueToggle = () => {
-        if (!chkHwHasDue || !inpHwDueDate) return;
-        const on = !!chkHwHasDue.checked;
-        if (btnHwDueDate) btnHwDueDate.disabled = !on;
-        if (btnHwDueHour) btnHwDueHour.disabled = !on;
-        if (btnHwDueMin) btnHwDueMin.disabled = !on;
-        if (!on) {
-          closeHwTimeMenus();
-          setHwDate('');
-          setHwHour(23);
-          setHwMin(59);
-        }
-      };
+      const syncHwDueToggle = () => hwMainPicker.setDisabled(!(chkHwHasDue && chkHwHasDue.checked));
       window.resetHwConfigToDefault = () => {
         if (chkHwHasDue) chkHwHasDue.checked = false;
-        setHwDate('');
-        setHwHour(23);
-        setHwMin(59);
         syncHwDueToggle();
         const cOpen = document.getElementById('chk-hw-open');
         const cShuf = document.getElementById('chk-hw-shuffle');
@@ -15687,7 +15216,7 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
           }
 
           const qLblEl = document.getElementById('stu-sp-q-label');
-          if (qLblEl) qLblEl.textContent = hwCurInfo ? hwCurInfo.badgeLabel : `Câu ${hwState.curIdx + 1} / ${total}`;
+          if (qLblEl) qLblEl.textContent = hwCurInfo ? `Câu ${hwCurInfo.logicalNum} / ${hwCurInfo.totalLogical}` : `Câu ${hwState.curIdx + 1} / ${total}`;
           const ctxEl = document.getElementById('stu-sp-q-context');
           if (ctxEl) {
             if (q.context) { ctxEl.innerHTML = renderMathHtml(q.context); ctxEl.classList.remove('hidden'); }
@@ -15762,7 +15291,6 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
               optWrap.innerHTML = `
                 <div class="bg-slate-900 border border-slate-700 rounded-2xl p-4 space-y-2.5">
                   <input id="inp-hw-short-ans" type="text" inputmode="text" autocomplete="off" enterkeyhint="${isLastHwQ ? 'done' : 'next'}" maxlength="120" value="${escapeHtml(curAns)}" placeholder="Nhập câu trả lời..." class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-600 text-white text-lg font-bold text-center focus:outline-none focus:ring-2 focus:ring-emerald-400" />
-                  ${curAns ? `<div class="text-xs font-bold text-emerald-400 text-center">✓ Đã lưu: ${escapeHtml(curAns)}</div>` : ''}
                 </div>`;
               const inp = document.getElementById('inp-hw-short-ans');
               const commitHwShort = (advance) => {
@@ -15771,12 +15299,23 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
                 hwState.myAnswers[q.id] = val;
                 saveHwDraft();
                 const cntNow = hwState.order.filter(x => hwState.myAnswers[x.id] !== undefined && String(hwState.myAnswers[x.id]).trim() !== '').length;
-                if (progEl) progEl.textContent = `Đã làm ${cntNow}/${total}`;
+                if (progEl) progEl.textContent = `Đã làm ${cntNow}/${total}${hwHasSub ? ' ý' : ''}`;
                 syncHwLastQSubmitButtons();
                 if (advance && val) {
                   const snapIdx = hwState.curIdx;
-                  renderHwQ();
-                  scheduleHwAutoAdvance(snapIdx, 220);
+                  if (isLastHwQ) {
+                    inp.blur();
+                    renderHwQ();
+                    const subBtn = document.getElementById('btn-stu-sp-next');
+                    if (subBtn) {
+                      subBtn.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                      subBtn.classList.add('ring-4', 'ring-emerald-300/80', 'animate-pulse');
+                      setTimeout(() => subBtn.classList.remove('ring-4', 'ring-emerald-300/80', 'animate-pulse'), 1800);
+                    }
+                  } else {
+                    renderHwQ();
+                    scheduleHwAutoAdvance(snapIdx, 220);
+                  }
                 }
               };
               if (inp) {
@@ -15863,7 +15402,9 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
           const scoreEl = document.getElementById('stu-final-score');
           const scStr = Number(summary.score || 0).toFixed(2).replace(/\.00$/, '');
           const maxStr = Number(summary.maxScore || 10).toFixed(2).replace(/\.00$/, '');
-          if (scoreEl) scoreEl.textContent = `Điểm của bạn: ${scStr}/${maxStr} (${summary.correct || 0}/${total} câu đúng)`;
+          const finNumInfo = getQuestionNumberingInfo(hwState.order.length ? hwState.order : (hw.questions || []));
+          const finHasSub = finNumInfo.length > 0 && finNumInfo[0].totalLogical !== total;
+          if (scoreEl) scoreEl.textContent = `Điểm của bạn: ${scStr}/${maxStr} (${summary.correct || 0}/${total} ${finHasSub ? 'ý đúng' : 'câu đúng'})`;
           const timeEl = document.getElementById('stu-final-time');
           if (timeEl) {
             timeEl.textContent = `⏱ Thời gian làm bài: ${formatDurationVi(summary.elapsedMs || 0)} • Lượt làm thứ ${summary.attempts || hwState.attempts || 1}`;
@@ -16757,7 +16298,7 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
           }
 
           const lblEl = document.getElementById('stu-sp-q-label');
-          const spBaseLbl = spCurInfo ? spCurInfo.badgeLabel : `Câu ${stuState.spCurrentIdx + 1} / ${total}`;
+          const spBaseLbl = spCurInfo ? `Câu ${spCurInfo.logicalNum} / ${spCurInfo.totalLogical}` : `Câu ${stuState.spCurrentIdx + 1} / ${total}`;
           if (lblEl) lblEl.textContent = spBaseLbl;
 
           const ctxEl = document.getElementById('stu-sp-q-context');
@@ -16863,7 +16404,6 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
               wrap.className = 'bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-2.5';
               wrap.innerHTML = `
                 <input id="inp-stu-sp-short" type="text" inputmode="text" autocomplete="off" enterkeyhint="${isLastSpQ ? 'done' : 'next'}" maxlength="120" value="${escapeHtml(curAns)}" placeholder="Nhập câu trả lời..." class="w-full px-4 py-3 rounded-xl bg-slate-800 border border-slate-700 text-white text-lg font-bold text-center focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-                ${curAns ? `<div class="text-xs font-bold text-emerald-400 text-center">✓ Đã lưu: ${escapeHtml(curAns)}</div>` : ''}
               `;
               optBox.appendChild(wrap);
               const inp = wrap.querySelector('#inp-stu-sp-short');
@@ -16873,7 +16413,16 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
                 if (!v) return;
                 if (submitAndNext) {
                   if (shortAutoTimer) { clearTimeout(shortAutoTimer); shortAutoTimer = null; }
-                  sendSpAns(v, true);
+                  if (isLastSpQ && inp) inp.blur();
+                  sendSpAns(v, !isLastSpQ);
+                  if (isLastSpQ) {
+                    const subBtn = document.getElementById('btn-stu-sp-next');
+                    if (subBtn) {
+                      subBtn.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                      subBtn.classList.add('ring-4', 'ring-emerald-300/80', 'animate-pulse');
+                      setTimeout(() => subBtn.classList.remove('ring-4', 'ring-emerald-300/80', 'animate-pulse'), 1800);
+                    }
+                  }
                 } else {
                   if (v === String(stuState.myAnswers[q.id] || '')) return;
                   stuState.myAnswers[q.id] = v;
