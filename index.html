@@ -846,7 +846,7 @@
 
     <!-- Bottom-Center Footer: Year + Version + Legal Links -->
     <div id="login-bottom-footer" class="absolute bottom-3 sm:bottom-4 inset-x-4 z-20 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs font-semibold select-none" style="color:#1e293b !important;">
-      <span>© <span id="login-footer-year">2026</span> Anbioscan <span id="login-footer-version">v9.9</span></span>
+      <span>© <span id="login-footer-year">2026</span> Anbioscan <span id="login-footer-version">v9.10</span></span>
       <span aria-hidden="true" style="color:#64748b !important;">•</span>
       <a href="https://anbioscan.com/privacy.html" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 hover:opacity-75 transition" style="color:#0f172a !important;">Chính sách bảo mật</a>
       <span aria-hidden="true" style="color:#64748b !important;">•</span>
@@ -983,7 +983,7 @@
           </div>
           <div class="px-3.5 py-2 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
             <div class="inline-flex items-center gap-1.5">
-              <span class="font-bold text-slate-600">Anbioscan <span id="account-menu-version">v9.9</span></span>
+              <span class="font-bold text-slate-600">Anbioscan <span id="account-menu-version">v9.10</span></span>
               <button id="btn-account-about" type="button" class="inline-flex items-center justify-center w-5 h-5 rounded-full text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 transition cursor-pointer" title="Về Anbioscan" aria-label="Về Anbioscan">
                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
               </button>
@@ -2121,7 +2121,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
         <div class="grid grid-cols-2 gap-2">
           <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
             <div class="text-[11px] text-slate-500">Phiên bản</div>
-            <div id="about-app-version" class="font-extrabold text-emerald-700 text-sm">v9.9</div>
+            <div id="about-app-version" class="font-extrabold text-emerald-700 text-sm">v9.10</div>
           </div>
           <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
             <div class="text-[11px] text-slate-500">Năm phát hành</div>
@@ -4119,6 +4119,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
       const info = [];
       let logicalNum = 0;
       let lastGroupKey = null;
+      let subIdxInGroup = 0;
       (list || []).forEach((q, idx) => {
         const isTF = q && q.type === 'tf';
         const grpKey = isTF
@@ -4127,10 +4128,14 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
         if (!isTF || grpKey !== lastGroupKey) {
           logicalNum++;
           lastGroupKey = grpKey;
+          subIdxInGroup = 0;
+        } else {
+          subIdxInGroup++;
         }
-        const subLabel = isTF ? (q.tfLabel || String.fromCharCode(97 + (idx % 4))) : '';
+        const subLabel = isTF ? String.fromCharCode(97 + subIdxInGroup) : '';
         const shortLabel = isTF ? `Câu ${logicalNum} · ý ${subLabel}` : `Câu ${logicalNum}`;
-        info.push({ logicalNum, subLabel, shortLabel });
+        const compactLabel = isTF ? `${logicalNum}${subLabel}` : String(logicalNum);
+        info.push({ logicalNum, subLabel, shortLabel, compactLabel });
       });
       const totalLogical = logicalNum;
       info.forEach(item => {
@@ -4138,6 +4143,16 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
         item.badgeLabel = `${item.shortLabel} / ${totalLogical}`;
       });
       return info;
+    }
+
+    function formatQuestionCountLabel(list) {
+      const arr = Array.isArray(list) ? list : [];
+      const nInfo = getQuestionNumberingInfo(arr);
+      const totalLogical = nInfo.length ? nInfo[0].totalLogical : 0;
+      if (totalLogical > 0 && totalLogical !== arr.length) {
+        return `${totalLogical} câu (${arr.length} ý)`;
+      }
+      return `${arr.length} câu hỏi`;
     }
 
     /* ==================== RENDERING: TV VIEW ==================== */
@@ -4301,7 +4316,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
         document.getElementById('ready-set-title').textContent = activeSet ? activeSet.name : 'Đề ôn tập';
         document.getElementById('ready-class-badge').textContent = state.selectedClass ? `Lớp ${state.selectedClass} (${roster.length} HS)` : 'Chưa có danh sách (0 HS)';
         if (typeof updateLobbyAttendanceUI === 'function') updateLobbyAttendanceUI();
-        document.getElementById('ready-count-badge').textContent = `${list.length} câu hỏi`;
+        document.getElementById('ready-count-badge').textContent = formatQuestionCountLabel(list);
         const startBtn0 = document.getElementById('btn-start-quiz');
         if (startBtn0) {
           const nInfo0 = getQuestionNumberingInfo(list);
@@ -4400,7 +4415,8 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
         }
       }
 
-      document.getElementById('scanner-q-label').textContent = `Câu ${state.currentQIndex + 1}/${list.length} (${q.lesson.split(':')[0]})`;
+      const scanQBadge = curNum ? curNum.badgeLabel : `Câu ${state.currentQIndex + 1}/${list.length}`;
+      document.getElementById('scanner-q-label').textContent = `${scanQBadge} (${q.lesson.split(':')[0]})`;
 
       const qSel = document.getElementById('select-question');
       if (qSel && qSel.value !== String(state.currentQIndex)) syncStartQuestionUI(state.currentQIndex);
@@ -5321,6 +5337,9 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
       // Aggregate per student & per question (including response times!)
       const stuStats = {};
       roster.forEach(st => { stuStats[st.stt] = { ...st, answered: 0, correct: 0, totalTimeMs: 0, timedCount: 0, correctTimeMs: 0, correctTimedCount: 0 }; });
+      const statsNumInfo = getQuestionNumberingInfo(tgt.questions || []);
+      const statsTotalLogical = statsNumInfo.length ? statsNumInfo[0].totalLogical : 0;
+      const statsHasSubItems = statsTotalLogical > 0 && statsTotalLogical !== (tgt.questions || []).length;
       const qStats = [];
       let totalAns = 0, totalCorrect = 0, qsWithData = 0;
 
@@ -5512,7 +5531,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
             <div>${escapeHtml(s.name)}</div>
             ${s.avgTimeSec !== null ? `<div class="text-[10px] font-mono text-indigo-600">⏱ Tổng ${formatDurationVi(s.totalTimeMs)} (TB ${s.avgTimeSec.toFixed(1)} giây/câu)</div>` : ''}
           </td>
-          <td class="py-2 px-2.5 text-center text-slate-600"><strong class="text-emerald-700">${s.correct}</strong>/${qsWithData || s.answered}</td>
+          <td class="py-2 px-2.5 text-center text-slate-600"><strong class="text-emerald-700">${s.correct}</strong>/${qsWithData || s.answered}${statsHasSubItems ? '<span class="text-[10px] text-slate-400 ml-0.5">ý</span>' : ''}</td>
           <td class="py-2 px-2.5 text-center">${cheatBadge}</td>
           <td class="py-2 px-2.5 text-right">
             <div class="inline-flex items-center justify-end gap-2">
@@ -6577,7 +6596,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
 
     /* ==================== APP VERSION & COPYRIGHT METADATA ==================== */
     const APP_START_YEAR = 2026;
-    const APP_VERSION = 'v9.9';
+    const APP_VERSION = 'v9.10';
     (function syncAppVersionAndYearUI() {
       const y = String(new Date().getFullYear());
       ['login-footer-year', 'about-app-year', 'about-copyright-years'].forEach(id => {
@@ -10996,7 +11015,7 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
           <div class="flex items-start justify-between gap-2">
             <div class="min-w-0">
               <div class="font-bold text-sm text-slate-900 truncate">${escapeHtml(s.name)}</div>
-              <div class="text-[11px] text-slate-500 mt-0.5">${s.questions.length} câu hỏi</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">${formatQuestionCountLabel(s.questions)}</div>
             </div>
             <div class="flex items-center gap-1 shrink-0">
               ${isEditing ? '<span class="px-2 py-0.5 rounded-md bg-indigo-600 text-white text-[10px] font-bold">Đang sửa</span>' : ''}
@@ -11096,7 +11115,7 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
       }
       if (nameInput) nameInput.value = activeSet.name || '';
       const qs = activeSet.questions || [];
-      document.getElementById('list-mode-count').textContent = `${qs.length} câu hỏi trong "${activeSet.name}"`;
+      document.getElementById('list-mode-count').textContent = `${formatQuestionCountLabel(qs)} trong "${activeSet.name}"`;
       const setSc = getScoringConfig(activeSet);
       const iMcq = document.getElementById('input-score-mcq');
       const iShort = document.getElementById('input-score-short');
@@ -12480,12 +12499,14 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
           }
         } else {
           // Stay on ready screen until teacher presses BẮT ĐẦU!
+          const nInfoPick = getQuestionNumberingInfo(getFilteredQuestions());
+          const pickLbl = nInfoPick[state.currentQIndex] ? nInfoPick[state.currentQIndex].shortLabel : `Câu ${state.currentQIndex + 1}`;
           const startBtn = document.getElementById('btn-start-quiz');
           if (startBtn) {
-            startBtn.textContent = state.currentQIndex > 0 ? `▶ BẮT ĐẦU TỪ CÂU ${state.currentQIndex + 1}` : '▶ BẮT ĐẦU';
+            startBtn.textContent = state.currentQIndex > 0 ? `▶ BẮT ĐẦU TỪ ${pickLbl.toUpperCase()}` : '▶ BẮT ĐẦU';
           }
           renderTV();
-          showToast(`Đã chọn bắt đầu từ Câu ${state.currentQIndex + 1}. Bấm ▶ BẮT ĐẦU để mở câu hỏi.`, 'info');
+          showToast(`Đã chọn bắt đầu từ ${pickLbl}. Bấm ▶ BẮT ĐẦU để mở câu hỏi.`, 'info');
         }
       });
       document.getElementById('btn-start-quiz').addEventListener('click', () => {
@@ -14632,12 +14653,15 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
           const q = hwState.order[hwState.curIdx];
           const ansCnt = hwState.order.filter(x => hwState.myAnswers[x.id] !== undefined && String(hwState.myAnswers[x.id]).trim() !== '').length;
 
+          const hwNumInfo = getQuestionNumberingInfo(hwState.order);
+          const hwCurInfo = hwNumInfo[hwState.curIdx];
+          const hwHasSub = hwNumInfo.length > 0 && hwNumInfo[0].totalLogical !== total;
           const badge = document.getElementById('stu-q-badge');
-          if (badge) badge.textContent = `Câu ${hwState.curIdx + 1}/${total}`;
+          if (badge) badge.textContent = hwCurInfo ? hwCurInfo.badgeLabel : `Câu ${hwState.curIdx + 1}/${total}`;
           const timerEl = document.getElementById('stu-sp-timer');
           if (timerEl) timerEl.textContent = hw.dueAt ? ('Hạn ' + new Date(hw.dueAt).toLocaleDateString('vi-VN')) : '🏠 Tự luyện';
           const progEl = document.getElementById('stu-sp-progress');
-          if (progEl) progEl.textContent = `Đã làm ${ansCnt}/${total}`;
+          if (progEl) progEl.textContent = `Đã làm ${ansCnt}/${total}${hwHasSub ? ' ý' : ''}`;
 
           const palGrid = document.getElementById('stu-sp-palette-grid');
           if (palGrid) {
@@ -14645,13 +14669,14 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
               const done = hwState.myAnswers[item.id] !== undefined && String(hwState.myAnswers[item.id]).trim() !== '';
               const cur = i === hwState.curIdx;
               const cls = cur ? 'bg-indigo-600 text-white ring-2 ring-indigo-300' : (done ? 'bg-emerald-600 text-white' : 'bg-slate-800 text-slate-300');
-              return `<button type="button" data-hw-idx="${i}" class="btn-hw-pal h-8 rounded-lg text-xs font-extrabold ${cls}">${i + 1}</button>`;
+              const pLbl = hwNumInfo[i] ? hwNumInfo[i].compactLabel : String(i + 1);
+              return `<button type="button" data-hw-idx="${i}" class="btn-hw-pal h-8 rounded-lg text-[11px] font-extrabold ${cls}">${pLbl}</button>`;
             }).join('');
             palGrid.querySelectorAll('.btn-hw-pal').forEach(b => b.addEventListener('click', () => { hwState.curIdx = Number(b.dataset.hwIdx); renderHwQ(); }));
           }
 
           const qLblEl = document.getElementById('stu-sp-q-label');
-          if (qLblEl) qLblEl.textContent = `Câu ${hwState.curIdx + 1} / ${total}`;
+          if (qLblEl) qLblEl.textContent = hwCurInfo ? hwCurInfo.badgeLabel : `Câu ${hwState.curIdx + 1} / ${total}`;
           const ctxEl = document.getElementById('stu-sp-q-context');
           if (ctxEl) {
             if (q.context) { ctxEl.innerHTML = renderMathHtml(q.context); ctxEl.classList.remove('hidden'); }
@@ -15691,10 +15716,13 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
           }
           const answeredCnt = stuState.spOrder.filter(x => stuState.myAnswers[x.id] !== undefined && String(stuState.myAnswers[x.id]).trim() !== '').length;
 
+          const spNumInfo = getQuestionNumberingInfo(stuState.spOrder);
+          const spCurInfo = spNumInfo[stuState.spCurrentIdx];
+          const spHasSub = spNumInfo.length > 0 && spNumInfo[0].totalLogical !== total;
           const badge = document.getElementById('stu-q-badge');
-          if (badge) badge.textContent = `Câu ${stuState.spCurrentIdx + 1} / ${total}`;
+          if (badge) badge.textContent = spCurInfo ? spCurInfo.badgeLabel : `Câu ${stuState.spCurrentIdx + 1} / ${total}`;
           const prog = document.getElementById('stu-sp-progress');
-          if (prog) prog.textContent = `Đã làm ${answeredCnt}/${total}`;
+          if (prog) prog.textContent = `Đã làm ${answeredCnt}/${total}${spHasSub ? ' ý' : ''}`;
 
           const palGrid = document.getElementById('stu-sp-palette-grid');
           if (palGrid) {
@@ -15704,8 +15732,8 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
               const isCur = idx === stuState.spCurrentIdx;
               const b = document.createElement('button');
               b.type = 'button';
-              b.className = `h-8 rounded-lg text-xs font-extrabold transition ${isDone ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-slate-300'} ${isCur ? 'ring-2 ring-white scale-105' : ''}`;
-              b.textContent = String(idx + 1);
+              b.className = `h-8 rounded-lg text-[11px] font-extrabold transition ${isDone ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-slate-300'} ${isCur ? 'ring-2 ring-white scale-105' : ''}`;
+              b.textContent = spNumInfo[idx] ? spNumInfo[idx].compactLabel : String(idx + 1);
               b.addEventListener('click', () => {
                 stuState.spCurrentIdx = idx;
                 saveStuSession();
@@ -15716,7 +15744,8 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
           }
 
           const lblEl = document.getElementById('stu-sp-q-label');
-          if (lblEl) lblEl.textContent = `Câu ${stuState.spCurrentIdx + 1} / ${total}${q.type === 'tf' ? ' • Đúng / Sai' : (q.type === 'short' ? ' • Trả lời ngắn' : '')}`;
+          const spBaseLbl = spCurInfo ? spCurInfo.badgeLabel : `Câu ${stuState.spCurrentIdx + 1} / ${total}`;
+          if (lblEl) lblEl.textContent = `${spBaseLbl}${q.type === 'tf' ? ' • Đúng / Sai' : (q.type === 'short' ? ' • Trả lời ngắn' : '')}`;
 
           const ctxEl = document.getElementById('stu-sp-q-context');
           if (ctxEl) {
