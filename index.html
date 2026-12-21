@@ -102,6 +102,24 @@
       font-size: 0.78em;
       line-height: 0;
     }
+    #paste-rich-editor u,
+    #paste-rich-editor [style*="underline"],
+    u.underline {
+      text-decoration-skip-ink: none !important;
+      text-underline-offset: 3px !important;
+      text-decoration-thickness: 1.5px !important;
+    }
+    body.dark-tv #paste-rich-editor span[style*="background-color"]:not([style*="transparent"]):not([style*="rgba(0, 0, 0, 0)"]),
+    body.dark-tv #paste-rich-editor mark {
+      color: #0f172a !important;
+      border-radius: 3px;
+      padding: 0 2px;
+    }
+    .ptool-tab-btn.active {
+      background: #059669 !important;
+      color: #ffffff !important;
+      border-color: #059669 !important;
+    }
     body.dark-tv .ptool-popover {
       background: #0f172a !important;
       border-color: #334155 !important;
@@ -112,8 +130,7 @@
       border-color: #475569 !important;
       color: #f8fafc !important;
     }
-    body.dark-tv .ptool-popover #ptool-frac-preview,
-    body.dark-tv .ptool-popover #ptool-sqrt-preview {
+    body.dark-tv .ptool-popover #ptool-fx-preview {
       background: #1e293b !important;
       border-color: #334155 !important;
       color: #f8fafc !important;
@@ -889,7 +906,7 @@
 
     <!-- Bottom-Center Footer: Year + Version + Legal Links -->
     <div id="login-bottom-footer" class="absolute bottom-3 sm:bottom-4 inset-x-4 z-20 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs font-semibold select-none" style="color:#1e293b !important;">
-      <span>© <span id="login-footer-year">2026</span> Anbioscan <span id="login-footer-version">v9.43</span></span>
+      <span>© <span id="login-footer-year">2026</span> Anbioscan <span id="login-footer-version">v9.44</span></span>
       <span aria-hidden="true" style="color:#64748b !important;">•</span>
       <a href="https://anbioscan.com/privacy.html" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 hover:opacity-75 transition" style="color:#0f172a !important;">Chính sách bảo mật</a>
       <span aria-hidden="true" style="color:#64748b !important;">•</span>
@@ -1026,7 +1043,7 @@
           </div>
           <div class="px-3.5 py-2 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
             <div class="inline-flex items-center gap-1.5">
-              <span class="font-bold text-slate-600">Anbioscan <span id="account-menu-version">v9.43</span></span>
+              <span class="font-bold text-slate-600">Anbioscan <span id="account-menu-version">v9.44</span></span>
               <button id="btn-account-about" type="button" class="inline-flex items-center justify-center w-5 h-5 rounded-full text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 transition cursor-pointer" title="Về Anbioscan" aria-label="Về Anbioscan">
                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
               </button>
@@ -1918,7 +1935,26 @@
                   <span class="text-[11px] text-slate-500">Tô <strong class="text-rose-600">chữ đỏ</strong>, <u>gạch chân</u> hoặc gõ <code class="px-1 py-0.5 rounded bg-slate-100 font-mono">*</code> trước phương án đúng</span>
                 </div>
                 <div id="paste-editor-toolbar" class="relative flex flex-wrap items-center gap-1 p-1.5 mb-1.5 rounded-xl bg-slate-100 border border-slate-200 text-xs select-none">
+                  <div class="relative inline-block">
+                    <button type="button" data-ptool="font-menu" title="Chọn phông chữ" class="px-2 py-1 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-semibold transition cursor-pointer">Font ▾</button>
+                    <div id="ptool-pop-font" class="ptool-popover hidden absolute left-0 top-full mt-1 z-50 p-1.5 rounded-xl bg-white border border-slate-200 shadow-xl w-44 space-y-1">
+                      <button type="button" data-pfont="default" class="w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-emerald-50 text-xs font-semibold cursor-pointer">Mặc định (Inter)</button>
+                      <button type="button" data-pfont="serif" style="font-family:Georgia,'Times New Roman',serif" class="w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-emerald-50 text-xs cursor-pointer">Times New Roman</button>
+                      <button type="button" data-pfont="sans" style="font-family:Arial,Helvetica,sans-serif" class="w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-emerald-50 text-xs cursor-pointer">Arial</button>
+                      <button type="button" data-pfont="mono" style="font-family:'Courier New',monospace" class="w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-emerald-50 text-xs cursor-pointer">Courier New</button>
+                    </div>
+                  </div>
+                  <div class="relative inline-block">
+                    <button type="button" data-ptool="size-menu" title="Chọn cỡ chữ (tỉ lệ an toàn cho TV & điện thoại)" class="px-2 py-1 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-semibold transition cursor-pointer">Cỡ ▾</button>
+                    <div id="ptool-pop-size" class="ptool-popover hidden absolute left-0 top-full mt-1 z-50 p-1.5 rounded-xl bg-white border border-slate-200 shadow-xl w-32 space-y-1">
+                      <button type="button" data-psize="sm" class="w-full text-left px-2.5 py-1 rounded-lg hover:bg-emerald-50 text-[11px] cursor-pointer">Nhỏ (0.9x)</button>
+                      <button type="button" data-psize="md" class="w-full text-left px-2.5 py-1 rounded-lg hover:bg-emerald-50 text-xs font-bold cursor-pointer">Vừa (1x)</button>
+                      <button type="button" data-psize="lg" class="w-full text-left px-2.5 py-1 rounded-lg hover:bg-emerald-50 text-sm font-bold cursor-pointer">Lớn (1.2x)</button>
+                    </div>
+                  </div>
+                  <span class="w-px h-4 bg-slate-300 mx-0.5"></span>
                   <button type="button" data-ptool="bold" title="In đậm (Ctrl+B)" class="px-2.5 py-1 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-slate-800 font-black transition cursor-pointer">B</button>
+                  <button type="button" data-ptool="italic" title="In nghiêng (Ctrl+I)" class="px-2.5 py-1 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-slate-800 font-bold italic font-serif transition cursor-pointer">I</button>
                   <button type="button" data-ptool="underline" title="Gạch chân (Ctrl+U) — gạch chân phương án sẽ tự nhận đáp án đúng" class="px-2.5 py-1 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-slate-800 font-bold underline transition cursor-pointer">U</button>
                   <div class="relative inline-flex items-center rounded-lg bg-white border border-slate-200 overflow-visible">
                     <button type="button" id="btn-ptool-color-apply" data-ptool="color-apply" title="Tô màu chữ đang chọn (màu đỏ ở phương án sẽ tự nhận đáp án đúng)" class="px-2 py-1 hover:bg-slate-50 font-black transition cursor-pointer flex flex-col items-center leading-none">
@@ -1935,9 +1971,32 @@
                       <button type="button" data-pcolor="reset" title="Màu mặc định (bỏ màu)" class="px-1.5 h-6 rounded-lg border border-slate-300 bg-slate-50 hover:bg-slate-100 text-[10px] font-bold text-slate-700 cursor-pointer">Mặc định</button>
                     </div>
                   </div>
+                  <div class="relative inline-flex items-center rounded-lg bg-white border border-slate-200 overflow-visible">
+                    <button type="button" id="btn-ptool-hl-apply" data-ptool="hl-apply" title="Tô màu nền chữ (tô nền phương án sẽ tự nhận đáp án đúng)" class="px-2 py-1 hover:bg-slate-50 font-black transition cursor-pointer flex flex-col items-center leading-none">
+                      <span class="text-[11px]">ab</span>
+                      <span id="ptool-hl-bar" class="w-3.5 h-1 rounded-full mt-0.5" style="background:#fef08a;"></span>
+                    </button>
+                    <button type="button" data-ptool="hl-menu" title="Chọn màu nền chữ" class="px-1 py-1 hover:bg-slate-50 border-l border-slate-200 text-slate-500 text-[10px] transition cursor-pointer">▾</button>
+                    <div id="ptool-pop-hl" class="ptool-popover hidden absolute left-0 top-full mt-1 z-50 p-2 rounded-xl bg-white border border-slate-200 shadow-xl flex items-center gap-1.5">
+                      <button type="button" data-phl="#fef08a" title="Vàng" class="w-6 h-6 rounded-full border-2 border-white ring-1 ring-slate-300 hover:scale-110 transition cursor-pointer" style="background:#fef08a;"></button>
+                      <button type="button" data-phl="#bbf7d0" title="Xanh lá nhạt" class="w-6 h-6 rounded-full border-2 border-white ring-1 ring-slate-300 hover:scale-110 transition cursor-pointer" style="background:#bbf7d0;"></button>
+                      <button type="button" data-phl="#bfdbfe" title="Xanh dương nhạt" class="w-6 h-6 rounded-full border-2 border-white ring-1 ring-slate-300 hover:scale-110 transition cursor-pointer" style="background:#bfdbfe;"></button>
+                      <button type="button" data-phl="#fecdd3" title="Hồng nhạt" class="w-6 h-6 rounded-full border-2 border-white ring-1 ring-slate-300 hover:scale-110 transition cursor-pointer" style="background:#fecdd3;"></button>
+                      <button type="button" data-phl="reset" title="Bỏ màu nền" class="px-1.5 h-6 rounded-lg border border-slate-300 bg-slate-50 hover:bg-slate-100 text-[10px] font-bold text-slate-700 cursor-pointer">Bỏ nền</button>
+                    </div>
+                  </div>
+                  <div class="relative inline-block">
+                    <button type="button" data-ptool="align-menu" title="Căn lề đoạn văn" class="px-2 py-1 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-bold transition cursor-pointer">≡ ▾</button>
+                    <div id="ptool-pop-align" class="ptool-popover hidden absolute left-0 top-full mt-1 z-50 p-1.5 rounded-xl bg-white border border-slate-200 shadow-xl w-36 space-y-1">
+                      <button type="button" data-palign="justifyLeft" class="w-full text-left px-2.5 py-1 rounded-lg hover:bg-emerald-50 text-xs font-semibold cursor-pointer">⫷ Căn trái</button>
+                      <button type="button" data-palign="justifyCenter" class="w-full text-left px-2.5 py-1 rounded-lg hover:bg-emerald-50 text-xs font-semibold cursor-pointer">☰ Căn giữa</button>
+                      <button type="button" data-palign="justifyRight" class="w-full text-left px-2.5 py-1 rounded-lg hover:bg-emerald-50 text-xs font-semibold cursor-pointer">⫸ Căn phải</button>
+                      <button type="button" data-palign="justifyFull" class="w-full text-left px-2.5 py-1 rounded-lg hover:bg-emerald-50 text-xs font-semibold cursor-pointer">▤ Căn đều</button>
+                    </div>
+                  </div>
                   <span class="w-px h-4 bg-slate-300 mx-0.5"></span>
                   <div class="relative inline-block">
-                    <button type="button" data-ptool="sup" title="Chỉ số trên (bôi đen số rồi bấm, hoặc bấm để chọn nhanh)" class="px-2 py-1 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-bold transition cursor-pointer">x²</button>
+                    <button type="button" data-ptool="sup" title="Chỉ số trên (bôi đen chữ/số rồi bấm, hoặc bấm để chọn nhanh)" class="px-2 py-1 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-bold transition cursor-pointer">x²</button>
                     <div id="ptool-pop-sup" class="ptool-popover hidden absolute left-0 top-full mt-1 z-50 p-1.5 rounded-xl bg-white border border-slate-200 shadow-xl flex flex-wrap gap-1 w-56">
                       <button type="button" data-pins="⁰" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold text-sm cursor-pointer">⁰</button>
                       <button type="button" data-pins="¹" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold text-sm cursor-pointer">¹</button>
@@ -1955,7 +2014,7 @@
                     </div>
                   </div>
                   <div class="relative inline-block">
-                    <button type="button" data-ptool="sub" title="Chỉ số dưới (bôi đen số rồi bấm, hoặc bấm để chọn nhanh)" class="px-2 py-1 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-bold transition cursor-pointer">H₂</button>
+                    <button type="button" data-ptool="sub" title="Chỉ số dưới (bôi đen chữ/số rồi bấm, hoặc bấm để chọn nhanh)" class="px-2 py-1 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-bold transition cursor-pointer">H₂</button>
                     <div id="ptool-pop-sub" class="ptool-popover hidden absolute left-0 top-full mt-1 z-50 p-1.5 rounded-xl bg-white border border-slate-200 shadow-xl flex flex-wrap gap-1 w-56">
                       <button type="button" data-pins="₀" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold text-sm cursor-pointer">₀</button>
                       <button type="button" data-pins="₁" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold text-sm cursor-pointer">₁</button>
@@ -1973,21 +2032,35 @@
                   </div>
                   <button type="button" data-ptool="arrow" title="Chèn mũi tên →" class="px-2 py-1 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-bold transition cursor-pointer">→</button>
                   <div class="relative inline-block">
-                    <button type="button" data-ptool="sym-menu" title="Chèn ký hiệu Toán, Lý, Hóa, KHTN" class="px-2 py-1 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-bold transition cursor-pointer">Ω Ký hiệu ▾</button>
-                    <div id="ptool-pop-sym" class="ptool-popover hidden absolute left-0 top-full mt-1 z-50 p-2 rounded-xl bg-white border border-slate-200 shadow-xl w-64 space-y-1.5">
-                      <div class="text-[10px] font-bold text-slate-400 uppercase">Mũi tên</div>
-                      <div class="flex flex-wrap gap-1">
-                        <button type="button" data-pins=" → " class="px-2 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">→</button>
-                        <button type="button" data-pins=" ← " class="px-2 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">←</button>
-                        <button type="button" data-pins=" ↔ " class="px-2 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">↔</button>
-                        <button type="button" data-pins=" ⇌ " class="px-2 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">⇌</button>
-                        <button type="button" data-pins="↑" class="px-2 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">↑</button>
-                        <button type="button" data-pins="↓" class="px-2 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">↓</button>
-                        <button type="button" data-pins=" ⇒ " class="px-2 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">⇒</button>
-                        <button type="button" data-pins=" ⇔ " class="px-2 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">⇔</button>
+                    <button type="button" data-ptool="sym-menu" title="Chèn ký hiệu đặc biệt" class="px-2 py-1 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-bold transition cursor-pointer">Ω Ký hiệu ▾</button>
+                    <div id="ptool-pop-sym" class="ptool-popover hidden absolute left-0 top-full mt-1 z-50 p-2 rounded-xl bg-white border border-slate-200 shadow-xl w-72 space-y-2">
+                      <div class="grid grid-cols-4 gap-1">
+                        <button type="button" data-symtab="common" class="ptool-tab-btn active px-1.5 py-1 rounded-lg border border-slate-200 text-[11px] font-bold cursor-pointer">Cơ bản</button>
+                        <button type="button" data-symtab="calc" class="ptool-tab-btn px-1.5 py-1 rounded-lg border border-slate-200 text-[11px] font-bold cursor-pointer">Phép toán</button>
+                        <button type="button" data-symtab="unit" class="ptool-tab-btn px-1.5 py-1 rounded-lg border border-slate-200 text-[11px] font-bold cursor-pointer">Đơn vị</button>
+                        <button type="button" data-symtab="greek" class="ptool-tab-btn px-1.5 py-1 rounded-lg border border-slate-200 text-[11px] font-bold cursor-pointer">Hy Lạp</button>
                       </div>
-                      <div class="text-[10px] font-bold text-slate-400 uppercase pt-0.5">Toán & Khoa học</div>
-                      <div class="flex flex-wrap gap-1">
+                      <div data-sympane="common" class="flex flex-wrap gap-1">
+                        <button type="button" data-pins=" → " title="Mũi tên phải" class="px-2 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">→</button>
+                        <button type="button" data-pins=" ← " title="Mũi tên trái" class="px-2 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">←</button>
+                        <button type="button" data-pins=" ↔ " title="Hai chiều" class="px-2 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">↔</button>
+                        <button type="button" data-pins=" ⇌ " title="Thuận nghịch" class="px-2 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">⇌</button>
+                        <button type="button" data-pins="↑" title="Lên" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">↑</button>
+                        <button type="button" data-pins="↓" title="Xuống" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">↓</button>
+                        <button type="button" data-pins=" ⇒ " title="Suy ra" class="px-2 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">⇒</button>
+                        <button type="button" data-pins=" ⇔ " title="Tương đương" class="px-2 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">⇔</button>
+                        <button type="button" data-pins="•" title="Chấm tròn đen" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold text-base cursor-pointer">•</button>
+                        <button type="button" data-pins="◦" title="Chấm tròn rỗng" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold text-base cursor-pointer">◦</button>
+                        <button type="button" data-pins="♂" title="Đực" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">♂</button>
+                        <button type="button" data-pins="♀" title="Cái" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">♀</button>
+                        <button type="button" data-pins="✓" title="Dấu tích" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">✓</button>
+                        <button type="button" data-pins="✔" title="Dấu tích đậm" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">✔</button>
+                        <button type="button" data-pins="✗" title="Dấu chéo" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">✗</button>
+                        <button type="button" data-pins="☑" title="Ô có dấu tích" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">☑</button>
+                        <button type="button" data-pins="☐" title="Ô vuông trống" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">☐</button>
+                        <button type="button" data-pins="★" title="Ngôi sao" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">★</button>
+                      </div>
+                      <div data-sympane="calc" class="hidden flex flex-wrap gap-1">
                         <button type="button" data-pins="×" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">×</button>
                         <button type="button" data-pins="÷" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">÷</button>
                         <button type="button" data-pins="±" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">±</button>
@@ -1996,35 +2069,68 @@
                         <button type="button" data-pins="≠" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">≠</button>
                         <button type="button" data-pins="≈" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">≈</button>
                         <button type="button" data-pins="∞" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">∞</button>
-                        <button type="button" data-pins="°" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">°</button>
-                        <button type="button" data-pins="°C" class="px-1.5 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">°C</button>
-                        <button type="button" data-pins="π" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">π</button>
-                        <button type="button" data-pins="Δ" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">Δ</button>
+                        <button type="button" data-pins="log" class="px-1.5 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">log</button>
+                        <button type="button" data-pins="ln" class="px-1.5 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">ln</button>
+                        <button type="button" data-pins="∫" title="Tích phân" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">∫</button>
+                        <button type="button" data-pins="∂" title="Đạo hàm riêng" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">∂</button>
+                        <button type="button" data-pins="Δ" title="Tam giác / Delta" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">Δ</button>
+                        <button type="button" data-pins="∇" title="Tam giác ngược / Nabla" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">∇</button>
+                        <button type="button" data-pins="∑" title="Tổng Sigma" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">∑</button>
+                        <button type="button" data-pins="⊥" title="Vuông góc" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">⊥</button>
+                        <button type="button" data-pins="∥" title="Song song" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">∥</button>
+                        <button type="button" data-pins="∠" title="Góc" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">∠</button>
+                        <button type="button" data-pins="∈" title="Thuộc" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">∈</button>
+                        <button type="button" data-pins="∅" title="Tập rỗng" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">∅</button>
+                      </div>
+                      <div data-sympane="unit" class="hidden flex flex-wrap gap-1">
+                        <button type="button" data-pins="µm" title="Micrômét" class="px-2 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">µm</button>
+                        <button type="button" data-pins="nm" title="Nanômét" class="px-2 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">nm</button>
+                        <button type="button" data-pins="Å" title="Angstrom" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">Å</button>
+                        <button type="button" data-pins="°" title="Độ" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">°</button>
+                        <button type="button" data-pins="°C" title="Độ C" class="px-2 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">°C</button>
+                        <button type="button" data-pins="‰" title="Phần nghìn" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">‰</button>
+                        <button type="button" data-pins="Ω" title="Ôm" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">Ω</button>
+                        <button type="button" data-pins="₫" title="Đồng" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">₫</button>
+                        <button type="button" data-pins="€" title="Euro" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">€</button>
+                        <button type="button" data-pins="©" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">©</button>
+                        <button type="button" data-pins="®" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">®</button>
+                      </div>
+                      <div data-sympane="greek" class="hidden flex flex-wrap gap-1">
                         <button type="button" data-pins="α" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">α</button>
                         <button type="button" data-pins="β" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">β</button>
                         <button type="button" data-pins="γ" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">γ</button>
-                        <button type="button" data-pins="Ω" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">Ω</button>
+                        <button type="button" data-pins="δ" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">δ</button>
+                        <button type="button" data-pins="ε" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">ε</button>
+                        <button type="button" data-pins="θ" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">θ</button>
+                        <button type="button" data-pins="λ" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">λ</button>
                         <button type="button" data-pins="μ" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">μ</button>
+                        <button type="button" data-pins="π" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">π</button>
+                        <button type="button" data-pins="ρ" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">ρ</button>
+                        <button type="button" data-pins="σ" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">σ</button>
+                        <button type="button" data-pins="φ" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">φ</button>
+                        <button type="button" data-pins="ω" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">ω</button>
+                        <button type="button" data-pins="Δ" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">Δ</button>
+                        <button type="button" data-pins="Ω" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">Ω</button>
                       </div>
                     </div>
                   </div>
                   <div class="relative inline-block">
-                    <button type="button" data-ptool="frac" title="Chèn phân số (nhập Tử số / Mẫu số trực quan)" class="px-2 py-1 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-bold transition cursor-pointer">a/b</button>
-                    <div id="ptool-pop-frac" class="ptool-popover hidden absolute left-0 top-full mt-1 z-50 p-2.5 rounded-xl bg-white border border-slate-200 shadow-xl w-56 space-y-2">
-                      <div class="text-[11px] font-extrabold text-slate-700">Chèn phân số</div>
-                      <input id="inp-ptool-num" type="text" placeholder="Tử số (VD: 1 hoặc x+1)" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs focus:outline-none focus:ring-1 focus:ring-emerald-500" />
-                      <input id="inp-ptool-den" type="text" placeholder="Mẫu số (VD: 2 hoặc n)" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs focus:outline-none focus:ring-1 focus:ring-emerald-500" />
-                      <div id="ptool-frac-preview" class="min-h-[28px] px-2 py-1 rounded-lg bg-slate-50 border border-slate-200 text-center text-sm flex items-center justify-center"></div>
-                      <button type="button" id="btn-ptool-frac-insert" class="w-full py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs cursor-pointer">Chèn vào đề</button>
-                    </div>
-                  </div>
-                  <div class="relative inline-block">
-                    <button type="button" data-ptool="sqrt" title="Chèn căn bậc hai trực quan" class="px-2 py-1 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-bold transition cursor-pointer">√</button>
-                    <div id="ptool-pop-sqrt" class="ptool-popover hidden absolute left-0 top-full mt-1 z-50 p-2.5 rounded-xl bg-white border border-slate-200 shadow-xl w-56 space-y-2">
-                      <div class="text-[11px] font-extrabold text-slate-700">Chèn căn bậc hai</div>
-                      <input id="inp-ptool-sqrt" type="text" placeholder="Biểu thức dưới căn (VD: 2 hoặc x+1)" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs focus:outline-none focus:ring-1 focus:ring-emerald-500" />
-                      <div id="ptool-sqrt-preview" class="min-h-[28px] px-2 py-1 rounded-lg bg-slate-50 border border-slate-200 text-center text-sm flex items-center justify-center"></div>
-                      <button type="button" id="btn-ptool-sqrt-insert" class="w-full py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs cursor-pointer">Chèn vào đề</button>
+                    <button type="button" data-ptool="fx-menu" title="Chèn công thức trực quan (phân số, căn, tích phân, logarit, đạo hàm)" class="px-2 py-1 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-bold transition cursor-pointer"><span class="italic font-serif">fx</span> Công thức ▾</button>
+                    <div id="ptool-pop-fx" class="ptool-popover hidden absolute right-0 sm:left-0 top-full mt-1 z-50 p-2.5 rounded-xl bg-white border border-slate-200 shadow-xl w-72 space-y-2">
+                      <div class="grid grid-cols-5 gap-1">
+                        <button type="button" data-fxtab="frac" class="ptool-tab-btn active px-1 py-1 rounded-lg border border-slate-200 text-[11px] font-bold cursor-pointer">a/b</button>
+                        <button type="button" data-fxtab="sqrt" class="ptool-tab-btn px-1 py-1 rounded-lg border border-slate-200 text-[11px] font-bold cursor-pointer">√</button>
+                        <button type="button" data-fxtab="int" class="ptool-tab-btn px-1 py-1 rounded-lg border border-slate-200 text-[11px] font-bold cursor-pointer">∫</button>
+                        <button type="button" data-fxtab="log" class="ptool-tab-btn px-1 py-1 rounded-lg border border-slate-200 text-[11px] font-bold cursor-pointer">log</button>
+                        <button type="button" data-fxtab="deriv" class="ptool-tab-btn px-1 py-1 rounded-lg border border-slate-200 text-[11px] font-bold cursor-pointer">d/dx</button>
+                      </div>
+                      <div id="ptool-fx-fields" class="space-y-1.5">
+                        <input id="inp-fx-a" type="text" placeholder="Tử số (VD: 1 hoặc x+1)" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs focus:outline-none focus:ring-1 focus:ring-emerald-500" />
+                        <input id="inp-fx-b" type="text" placeholder="Mẫu số (VD: 2 hoặc n)" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs focus:outline-none focus:ring-1 focus:ring-emerald-500" />
+                        <input id="inp-fx-c" type="text" placeholder="" class="hidden w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs focus:outline-none focus:ring-1 focus:ring-emerald-500" />
+                      </div>
+                      <div id="ptool-fx-preview" class="min-h-[34px] px-2 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-center text-sm flex items-center justify-center"></div>
+                      <button type="button" id="btn-ptool-fx-insert" class="w-full py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs cursor-pointer">Chèn công thức</button>
                     </div>
                   </div>
                   <span class="w-px h-4 bg-slate-300 mx-0.5"></span>
@@ -2130,7 +2236,7 @@
         <div class="grid grid-cols-2 gap-2">
           <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
             <div class="text-[11px] text-slate-500">Phiên bản</div>
-            <div id="about-app-version" class="font-extrabold text-emerald-700 text-sm">v9.43</div>
+            <div id="about-app-version" class="font-extrabold text-emerald-700 text-sm">v9.44</div>
           </div>
           <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
             <div class="text-[11px] text-slate-500">Năm phát hành</div>
@@ -4807,13 +4913,21 @@
     function formatInlineRichTokens(escapedStr) {
       if (!escapedStr || !escapedStr.includes('[')) return escapedStr;
       let s = escapedStr;
-      for (let pass = 0; pass < 3; pass++) {
+      for (let pass = 0; pass < 4; pass++) {
         const next = s
+          .replace(/\[align:(center|right|justify)\]([\s\S]*?)\[\/align\]/g, '<span style="display:block;text-align:$1">$2</span>')
           .replace(/\[b\]([\s\S]*?)\[\/b\]/g, '<strong>$1</strong>')
-          .replace(/\[u\]([\s\S]*?)\[\/u\]/g, '<u class="underline decoration-2 underline-offset-2">$1</u>')
+          .replace(/\[i\]([\s\S]*?)\[\/i\]/g, '<em>$1</em>')
+          .replace(/\[u\]([\s\S]*?)\[\/u\]/g, '<u class="underline" style="text-decoration-skip-ink:none;text-underline-offset:3px;text-decoration-thickness:1.5px;">$1</u>')
           .replace(/\[sup\]([\s\S]*?)\[\/sup\]/g, '<sup>$1</sup>')
           .replace(/\[sub\]([\s\S]*?)\[\/sub\]/g, '<sub>$1</sub>')
-          .replace(/\[c:(#[0-9a-fA-F]{6})\]([\s\S]*?)\[\/c\]/g, '<span style="color:$1">$2</span>');
+          .replace(/\[c:(#[0-9a-fA-F]{6})\]([\s\S]*?)\[\/c\]/g, '<span style="color:$1">$2</span>')
+          .replace(/\[bg:(#[0-9a-fA-F]{6})\]([\s\S]*?)\[\/bg\]/g, '<mark style="background-color:$1;color:#0f172a;padding:0 3px;border-radius:3px;">$2</mark>')
+          .replace(/\[sz:sm\]([\s\S]*?)\[\/sz\]/g, '<span style="font-size:0.88em">$1</span>')
+          .replace(/\[sz:lg\]([\s\S]*?)\[\/sz\]/g, '<span style="font-size:1.18em">$1</span>')
+          .replace(/\[f:serif\]([\s\S]*?)\[\/f\]/g, '<span style="font-family:Georgia,\x27Times New Roman\x27,serif">$1</span>')
+          .replace(/\[f:sans\]([\s\S]*?)\[\/f\]/g, '<span style="font-family:Arial,Helvetica,sans-serif">$1</span>')
+          .replace(/\[f:mono\]([\s\S]*?)\[\/f\]/g, '<span style="font-family:\x27Courier New\x27,monospace">$1</span>');
         if (next === s) break;
         s = next;
       }
@@ -6123,7 +6237,7 @@
 
     /* ==================== APP VERSION & COPYRIGHT METADATA ==================== */
     const APP_START_YEAR = 2026;
-    const APP_VERSION = 'v9.43';
+    const APP_VERSION = 'v9.44';
     (function syncAppVersionAndYearUI() {
       const y = String(new Date().getFullYear());
       ['login-footer-year', 'about-app-year', 'about-copyright-years'].forEach(id => {
@@ -11567,6 +11681,8 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
       let _pasteParseTimer = null;
       let _savedRichRange = null;
       let _activeTextColor = '#dc2626';
+      let _activeHighlightColor = '#fef08a';
+      let _activeFxTab = 'frac';
 
       const SUP_MAP = { '0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','+':'⁺','-':'⁻','=':'⁼','(':'⁽',')':'⁾','n':'ⁿ','i':'ⁱ' };
       const SUB_MAP = { '0':'₀','1':'₁','2':'₂','3':'₃','4':'₄','5':'₅','6':'₆','7':'₇','8':'₈','9':'₉','+':'₊','-':'₋','=':'₌','(':'₍',')':'₎' };
@@ -11708,7 +11824,7 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
         return true;
       };
 
-      const stripRichTokens = (s) => String(s || '').replace(/\[(?:b|u|\/b|\/u|\/c|c:#[0-9a-fA-F]{6})\]/g, '');
+      const stripRichTokens = (s) => String(s || '').replace(/\[(?:b|i|u|sup|sub|\/b|\/i|\/u|\/sup|\/sub|\/c|\/bg|\/sz|\/f|\/align|c:#[0-9a-fA-F]{6}|bg:#[0-9a-fA-F]{6}|sz:(?:sm|lg)|f:(?:serif|sans|mono)|align:(?:center|right|justify))\]/g, '');
 
       // Convert a rich DOM container (either live #paste-rich-editor or pasted Word/Google Docs HTML) into structured quiz text
       const serializeRichDomToQuizText = (rootNode, captureDataUrlImages = false) => {
@@ -11718,11 +11834,12 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
         const lines = [];
 
         const getElFlags = (el, inh) => {
-          const f = { bold: inh.bold, underline: inh.underline, color: inh.color, red: inh.red, highlight: inh.highlight };
+          const f = { bold: inh.bold, italic: inh.italic, underline: inh.underline, color: inh.color, red: inh.red, highlight: inh.highlight, bg: inh.bg, sz: inh.sz, font: inh.font, align: inh.align };
           if (!el || el.nodeType !== 1) return f;
           const tag = el.tagName.toLowerCase();
           const st = el.getAttribute('style') || '';
           if (tag === 'b' || tag === 'strong' || /font-weight\s*:\s*(?:bold|[6-9]00)/i.test(st)) f.bold = true;
+          if (tag === 'i' || tag === 'em' || /font-style\s*:\s*italic/i.test(st)) f.italic = true;
           if (tag === 'u' || tag === 'ins' || /text-decoration[^;]*underline/i.test(st)) f.underline = true;
           const colM = /(?:^|;)\s*color\s*:\s*([^;]+)/i.exec(st);
           const colRaw = (colM && colM[1]) || el.getAttribute('color') || '';
@@ -11732,7 +11849,29 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
             else if (isMeaningfulCustomColor(hex)) { f.color = hex; f.red = false; }
             else { f.color = ''; f.red = false; }
           }
-          if (isHighlightBg(el)) f.highlight = true;
+          if (isHighlightBg(el)) {
+            f.highlight = true;
+            const bgM = /background(?:-color)?\s*:\s*([^;]+)/i.exec(st);
+            const bgHex = bgM ? parseCssColorToHex(bgM[1].trim()) : '';
+            f.bg = bgHex || '#fef08a';
+          }
+          const dSz = el.getAttribute('data-psz') || '';
+          if (dSz === 'sm' || dSz === 'lg') f.sz = dSz;
+          else if (/font-size\s*:\s*0\.8\d*em/i.test(st)) f.sz = 'sm';
+          else if (/font-size\s*:\s*1\.[12]\d*em/i.test(st)) f.sz = 'lg';
+          const dFont = el.getAttribute('data-pfont') || '';
+          if (dFont) f.font = dFont === 'default' ? '' : dFont;
+          else {
+            const fm = /font-family\s*:\s*([^;]+)/i.exec(st);
+            const face = (fm && fm[1]) || el.getAttribute('face') || '';
+            if (/times|georgia|serif/i.test(face) && !/sans-serif/i.test(face)) f.font = 'serif';
+            else if (/arial|helvetica/i.test(face)) f.font = 'sans';
+            else if (/courier|monospace/i.test(face)) f.font = 'mono';
+          }
+          const alM = /text-align\s*:\s*(center|right|justify|left)/i.exec(st);
+          const alRaw = ((alM && alM[1]) || el.getAttribute('align') || '').toLowerCase();
+          if (alRaw === 'center' || alRaw === 'right' || alRaw === 'justify') f.align = alRaw;
+          else if (alRaw === 'left') f.align = '';
           return f;
         };
 
@@ -11788,9 +11927,11 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
 
           // Build per-character flags so even multi-option single lines ("A. ... B. ... C. ... D. ...") detect the exact marked option
           const chars = [];
+          let lineAlign = '';
           lineRuns.forEach(r => {
+            if (!lineAlign && r.align) lineAlign = r.align;
             for (const ch of r.text) {
-              chars.push({ ch, bold: r.bold, underline: r.underline, color: r.color, red: r.red, highlight: r.highlight });
+              chars.push({ ch, bold: r.bold, italic: r.italic, underline: r.underline, color: r.color, red: r.red, highlight: r.highlight, bg: r.bg, sz: r.sz, font: r.font });
             }
           });
           // Trim leading/trailing spaces
@@ -11830,8 +11971,19 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
             const hasAnswerMark = seg.some(c => !/\s/.test(c.ch) && (c.red || c.underline || c.highlight));
 
             if (isOpt) {
-              // Option line: red / underline / highlight marks correct answer (*) and strips giveaway formatting from option text
-              let cleanOpt = segPlain;
+              // Option line: red / underline / highlight marks correct answer (*) and strips giveaway formatting, while keeping italic (e.g. scientific names)
+              let optOut = '';
+              let i = 0;
+              while (i < seg.length) {
+                const cur = seg[i];
+                let j = i + 1;
+                while (j < seg.length && seg[j].italic === cur.italic) j++;
+                let chunk = seg.slice(i, j).map(c => c.ch).join('');
+                if (cur.italic && chunk.trim()) chunk = `[i]${chunk}[/i]`;
+                optOut += chunk;
+                i = j;
+              }
+              let cleanOpt = optOut.replace(/[ \t]+/g, ' ').trim();
               if (hasAnswerMark && !cleanOpt.startsWith('*')) {
                 cleanOpt = '*' + cleanOpt;
                 markedCount++;
@@ -11839,23 +11991,29 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
               return cleanOpt;
             }
 
-            // Question stem / context line: preserve Bold [b], Underline [u], and Color [c:#hex] for TV & student display
+            // Question stem / context line: preserve Bold, Italic, Underline, Color, Highlight, Size, Font & Align
             let out = '';
             let i = 0;
             while (i < seg.length) {
               const cur = seg[i];
               let j = i + 1;
-              while (j < seg.length && seg[j].bold === cur.bold && seg[j].underline === cur.underline && seg[j].color === cur.color) j++;
+              while (j < seg.length && seg[j].bold === cur.bold && seg[j].italic === cur.italic && seg[j].underline === cur.underline && seg[j].color === cur.color && seg[j].bg === cur.bg && seg[j].sz === cur.sz && seg[j].font === cur.font) j++;
               let chunk = seg.slice(i, j).map(c => c.ch).join('');
               if (chunk.trim()) {
                 if (cur.bold) chunk = `[b]${chunk}[/b]`;
+                if (cur.italic) chunk = `[i]${chunk}[/i]`;
                 if (cur.underline) chunk = `[u]${chunk}[/u]`;
                 if (cur.color) chunk = `[c:${cur.color}]${chunk}[/c]`;
+                if (cur.bg) chunk = `[bg:${cur.bg}]${chunk}[/bg]`;
+                if (cur.sz) chunk = `[sz:${cur.sz}]${chunk}[/sz]`;
+                if (cur.font) chunk = `[f:${cur.font}]${chunk}[/f]`;
               }
               out += chunk;
               i = j;
             }
-            return out.replace(/[ \t]+/g, ' ').trim();
+            let stemOut = out.replace(/[ \t]+/g, ' ').trim();
+            if (lineAlign && stemOut) stemOut = `[align:${lineAlign}]${stemOut}[/align]`;
+            return stemOut;
           }).filter(Boolean);
 
           if (renderedSegs.length) {
@@ -11883,7 +12041,7 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
         };
 
         const blockTags = new Set(['p', 'div', 'li', 'tr', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6']);
-        const baseInh = { bold:false, underline:false, color:'', red:false, highlight:false };
+        const baseInh = { bold:false, italic:false, underline:false, color:'', red:false, highlight:false, bg:'', sz:'', font:'', align:'' };
         const walkBlocks = (parent, inh) => {
           let inlineBuf = [];
           const flushBuf = () => {
@@ -11934,6 +12092,7 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
       const pasteToolbar = document.getElementById('paste-editor-toolbar');
       const inpPasteImg = document.getElementById('inp-paste-insert-img');
       const colorBarEl = document.getElementById('ptool-color-bar');
+      const hlBarEl = document.getElementById('ptool-hl-bar');
 
       if (pasteToolbar && richEditorEl) {
         // Preserve rich editor selection when clicking toolbar buttons (except inside formula text inputs)
@@ -11958,9 +12117,93 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
           syncRichEditorToTextarea();
         };
 
+        const applyHighlightToSelection = (hexOrReset) => {
+          restoreRichSelection();
+          document.execCommand('styleWithCSS', false, true);
+          if (hexOrReset === 'reset') {
+            document.execCommand('hiliteColor', false, 'transparent');
+          } else {
+            _activeHighlightColor = hexOrReset;
+            if (hlBarEl) hlBarEl.style.background = hexOrReset;
+            document.execCommand('hiliteColor', false, hexOrReset);
+          }
+          saveRichSelection();
+          syncRichEditorToTextarea();
+        };
+
+        const applyFontToSelection = (fontKey) => {
+          restoreRichSelection();
+          const map = { default: 'Inter, system-ui, sans-serif', serif: 'Georgia, "Times New Roman", serif', sans: 'Arial, Helvetica, sans-serif', mono: '"Courier New", monospace' };
+          const sel = window.getSelection();
+          if (sel && sel.toString()) {
+            document.execCommand('styleWithCSS', false, true);
+            document.execCommand('fontName', false, map[fontKey] || map.default);
+          } else {
+            richEditorEl.style.fontFamily = fontKey === 'default' ? '' : (map[fontKey] || '');
+          }
+          saveRichSelection();
+          syncRichEditorToTextarea();
+        };
+
+        const applySizeToSelection = (szKey) => {
+          restoreRichSelection();
+          const sel = window.getSelection();
+          if (sel && sel.rangeCount > 0 && sel.toString()) {
+            const range = sel.getRangeAt(0);
+            const frag = range.extractContents();
+            if (szKey === 'md') {
+              range.insertNode(frag);
+            } else {
+              const span = document.createElement('span');
+              span.setAttribute('data-psz', szKey);
+              span.style.fontSize = szKey === 'sm' ? '0.88em' : '1.18em';
+              span.appendChild(frag);
+              range.insertNode(span);
+              range.selectNodeContents(span);
+              sel.removeAllRanges();
+              sel.addRange(range);
+            }
+            _savedRichRange = range.cloneRange();
+          } else {
+            richEditorEl.style.fontSize = szKey === 'sm' ? '0.82rem' : (szKey === 'lg' ? '1.05rem' : '');
+          }
+          syncRichEditorToTextarea();
+        };
+
         pasteToolbar.querySelectorAll('[data-pcolor]').forEach(btn => {
           btn.addEventListener('click', () => {
             applyColorToSelection(btn.dataset.pcolor);
+            closeAllPtoolPopovers();
+          });
+        });
+
+        pasteToolbar.querySelectorAll('[data-phl]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            applyHighlightToSelection(btn.dataset.phl);
+            closeAllPtoolPopovers();
+          });
+        });
+
+        pasteToolbar.querySelectorAll('[data-pfont]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            applyFontToSelection(btn.dataset.pfont);
+            closeAllPtoolPopovers();
+          });
+        });
+
+        pasteToolbar.querySelectorAll('[data-psize]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            applySizeToSelection(btn.dataset.psize);
+            closeAllPtoolPopovers();
+          });
+        });
+
+        pasteToolbar.querySelectorAll('[data-palign]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            restoreRichSelection();
+            document.execCommand(btn.dataset.palign, false, null);
+            saveRichSelection();
+            syncRichEditorToTextarea();
             closeAllPtoolPopovers();
           });
         });
@@ -11969,6 +12212,15 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
           btn.addEventListener('click', () => {
             insertTextIntoRichEditor(btn.dataset.pins);
             closeAllPtoolPopovers();
+          });
+        });
+
+        // Symbol popover 4 neutral tabs
+        pasteToolbar.querySelectorAll('[data-symtab]').forEach(tabBtn => {
+          tabBtn.addEventListener('click', () => {
+            const target = tabBtn.dataset.symtab;
+            pasteToolbar.querySelectorAll('[data-symtab]').forEach(b => b.classList.toggle('active', b === tabBtn));
+            pasteToolbar.querySelectorAll('[data-sympane]').forEach(p => p.classList.toggle('hidden', p.dataset.sympane !== target));
           });
         });
 
@@ -11989,53 +12241,65 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
           }
         };
 
-        // Visual Fraction & Sqrt popover live previews
-        const inpNum = document.getElementById('inp-ptool-num');
-        const inpDen = document.getElementById('inp-ptool-den');
-        const pvFrac = document.getElementById('ptool-frac-preview');
-        const btnFracIns = document.getElementById('btn-ptool-frac-insert');
-        const updateFracPreview = () => {
-          if (!pvFrac) return;
-          const n = (inpNum?.value || '').trim() || 'a';
-          const d = (inpDen?.value || '').trim() || 'b';
-          pvFrac.innerHTML = renderMathHtml(`$\\frac{${n}}{${d}}$`);
+        // Unified Visual Formula Builder (fx Công thức ▾: frac, sqrt, int, log, deriv)
+        const inpFxA = document.getElementById('inp-fx-a');
+        const inpFxB = document.getElementById('inp-fx-b');
+        const inpFxC = document.getElementById('inp-fx-c');
+        const pvFx = document.getElementById('ptool-fx-preview');
+        const btnFxIns = document.getElementById('btn-ptool-fx-insert');
+        const FX_CFG = {
+          frac:  { a: 'Tử số (VD: 1 hoặc x+1)', b: 'Mẫu số (VD: 2 hoặc n)', c: null, build: (a, b) => `\\frac{${a || 'a'}}{${b || 'b'}}` },
+          sqrt:  { a: 'Biểu thức dưới căn (VD: 2 hoặc x+1)', b: null, c: null, build: (a) => `\\sqrt{${a || 'x'}}` },
+          int:   { a: 'Cận dưới (VD: 0)', b: 'Cận trên (VD: 1)', c: 'Biểu thức (VD: x^2 dx)', build: (a, b, c) => `\\int_{${a || 'a'}}^{${b || 'b'}} ${c || 'f(x)\,dx'}` },
+          log:   { a: 'Cơ số (VD: 2 hoặc 10)', b: 'Biểu thức (VD: x)', c: null, build: (a, b) => `\\log_{${a || 'a'}}(${b || 'x'})` },
+          deriv: { a: 'Biến lấy đạo hàm (VD: y hoặc f)', b: 'Theo biến (VD: x)', c: null, build: (a, b) => `\\frac{d${a || 'y'}}{d${b || 'x'}}` }
         };
-        if (inpNum) inpNum.addEventListener('input', updateFracPreview);
-        if (inpDen) inpDen.addEventListener('input', updateFracPreview);
-        const commitFracInsert = () => {
-          const n = (inpNum?.value || '').trim() || 'a';
-          const d = (inpDen?.value || '').trim() || 'b';
-          insertMathChipIntoRichEditor(`\\frac{${n}}{${d}}`);
-          if (inpNum) inpNum.value = '';
-          if (inpDen) inpDen.value = '';
+        const updateFxPreview = () => {
+          if (!pvFx) return;
+          const cfg = FX_CFG[_activeFxTab] || FX_CFG.frac;
+          const tex = cfg.build((inpFxA?.value || '').trim(), (inpFxB?.value || '').trim(), (inpFxC?.value || '').trim());
+          pvFx.innerHTML = renderMathHtml(`$${tex}$`);
+        };
+        const setFxTab = (tabKey) => {
+          _activeFxTab = FX_CFG[tabKey] ? tabKey : 'frac';
+          const cfg = FX_CFG[_activeFxTab];
+          pasteToolbar.querySelectorAll('[data-fxtab]').forEach(b => b.classList.toggle('active', b.dataset.fxtab === _activeFxTab));
+          if (inpFxA) { inpFxA.placeholder = cfg.a || ''; inpFxA.value = ''; }
+          if (inpFxB) { inpFxB.classList.toggle('hidden', !cfg.b); inpFxB.placeholder = cfg.b || ''; inpFxB.value = ''; }
+          if (inpFxC) { inpFxC.classList.toggle('hidden', !cfg.c); inpFxC.placeholder = cfg.c || ''; inpFxC.value = ''; }
+          updateFxPreview();
+          setTimeout(() => inpFxA && inpFxA.focus(), 20);
+        };
+        pasteToolbar.querySelectorAll('[data-fxtab]').forEach(b => {
+          b.addEventListener('click', () => setFxTab(b.dataset.fxtab));
+        });
+        const commitFxInsert = () => {
+          const cfg = FX_CFG[_activeFxTab] || FX_CFG.frac;
+          const tex = cfg.build((inpFxA?.value || '').trim(), (inpFxB?.value || '').trim(), (inpFxC?.value || '').trim());
+          insertMathChipIntoRichEditor(tex);
+          if (inpFxA) inpFxA.value = '';
+          if (inpFxB) inpFxB.value = '';
+          if (inpFxC) inpFxC.value = '';
           closeAllPtoolPopovers();
         };
-        if (btnFracIns) btnFracIns.addEventListener('click', commitFracInsert);
-        [inpNum, inpDen].forEach(el => {
-          if (el) el.addEventListener('keydown', (ev) => {
-            if (ev.key === 'Enter') { ev.preventDefault(); commitFracInsert(); }
+        [inpFxA, inpFxB, inpFxC].forEach(el => {
+          if (!el) return;
+          el.addEventListener('input', updateFxPreview);
+          el.addEventListener('keydown', (ev) => {
+            if (ev.key === 'Enter') { ev.preventDefault(); commitFxInsert(); }
           });
         });
+        if (btnFxIns) btnFxIns.addEventListener('click', commitFxInsert);
 
-        const inpSqrt = document.getElementById('inp-ptool-sqrt');
-        const pvSqrt = document.getElementById('ptool-sqrt-preview');
-        const btnSqrtIns = document.getElementById('btn-ptool-sqrt-insert');
-        const updateSqrtPreview = () => {
-          if (!pvSqrt) return;
-          const v = (inpSqrt?.value || '').trim() || 'x';
-          pvSqrt.innerHTML = renderMathHtml(`$\\sqrt{${v}}$`);
-        };
-        if (inpSqrt) inpSqrt.addEventListener('input', updateSqrtPreview);
-        const commitSqrtInsert = () => {
-          const v = (inpSqrt?.value || '').trim() || 'x';
-          insertMathChipIntoRichEditor(`\\sqrt{${v}}`);
-          if (inpSqrt) inpSqrt.value = '';
+        const togglePopover = (popId, onOpen) => {
+          const pop = document.getElementById(popId);
+          const wasHidden = pop ? pop.classList.contains('hidden') : true;
           closeAllPtoolPopovers();
+          if (pop && wasHidden) {
+            pop.classList.remove('hidden');
+            if (onOpen) onOpen();
+          }
         };
-        if (btnSqrtIns) btnSqrtIns.addEventListener('click', commitSqrtInsert);
-        if (inpSqrt) inpSqrt.addEventListener('keydown', (ev) => {
-          if (ev.key === 'Enter') { ev.preventDefault(); commitSqrtInsert(); }
-        });
 
         pasteToolbar.querySelectorAll('button[data-ptool]').forEach(btn => {
           btn.addEventListener('click', () => {
@@ -12043,6 +12307,11 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
             if (tool === 'bold') {
               restoreRichSelection();
               document.execCommand('bold', false, null);
+              saveRichSelection();
+              syncRichEditorToTextarea();
+            } else if (tool === 'italic') {
+              restoreRichSelection();
+              document.execCommand('italic', false, null);
               saveRichSelection();
               syncRichEditorToTextarea();
             } else if (tool === 'underline') {
@@ -12053,10 +12322,17 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
             } else if (tool === 'color-apply') {
               applyColorToSelection(_activeTextColor);
             } else if (tool === 'color-menu') {
-              const pop = document.getElementById('ptool-pop-color');
-              const wasHidden = pop ? pop.classList.contains('hidden') : true;
-              closeAllPtoolPopovers();
-              if (pop && wasHidden) pop.classList.remove('hidden');
+              togglePopover('ptool-pop-color');
+            } else if (tool === 'hl-apply') {
+              applyHighlightToSelection(_activeHighlightColor);
+            } else if (tool === 'hl-menu') {
+              togglePopover('ptool-pop-hl');
+            } else if (tool === 'font-menu') {
+              togglePopover('ptool-pop-font');
+            } else if (tool === 'size-menu') {
+              togglePopover('ptool-pop-size');
+            } else if (tool === 'align-menu') {
+              togglePopover('ptool-pop-align');
             } else if (tool === 'sup') {
               applySmartScript('sup', 'ptool-pop-sup');
             } else if (tool === 'sub') {
@@ -12064,28 +12340,12 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
             } else if (tool === 'arrow') {
               insertTextIntoRichEditor(' → ');
             } else if (tool === 'sym-menu') {
-              const pop = document.getElementById('ptool-pop-sym');
-              const wasHidden = pop ? pop.classList.contains('hidden') : true;
-              closeAllPtoolPopovers();
-              if (pop && wasHidden) pop.classList.remove('hidden');
-            } else if (tool === 'frac') {
-              const pop = document.getElementById('ptool-pop-frac');
-              const wasHidden = pop ? pop.classList.contains('hidden') : true;
-              closeAllPtoolPopovers();
-              if (pop && wasHidden) {
-                pop.classList.remove('hidden');
-                updateFracPreview();
-                setTimeout(() => inpNum && inpNum.focus(), 20);
-              }
-            } else if (tool === 'sqrt') {
-              const pop = document.getElementById('ptool-pop-sqrt');
-              const wasHidden = pop ? pop.classList.contains('hidden') : true;
-              closeAllPtoolPopovers();
-              if (pop && wasHidden) {
-                pop.classList.remove('hidden');
-                updateSqrtPreview();
-                setTimeout(() => inpSqrt && inpSqrt.focus(), 20);
-              }
+              togglePopover('ptool-pop-sym');
+            } else if (tool === 'fx-menu') {
+              togglePopover('ptool-pop-fx', () => {
+                updateFxPreview();
+                setTimeout(() => inpFxA && inpFxA.focus(), 20);
+              });
             } else if (tool === 'newq') {
               const curText = (pasteAreaEl?.value || '');
               const matches = curText.match(/^\s*Câu\s+(\d+)/gim) || [];
@@ -12102,7 +12362,7 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
         });
       }
 
-      if (inpPasteImg && richEditorEl) {
+            if (inpPasteImg && richEditorEl) {
         inpPasteImg.addEventListener('change', async () => {
           const file = inpPasteImg.files && inpPasteImg.files[0];
           inpPasteImg.value = '';
