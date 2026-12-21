@@ -73,6 +73,26 @@
       .no-print { display: none !important; }
       @page { size: A4 portrait; margin: 6mm; }
     }
+    #paste-rich-editor:empty::before {
+      content: attr(data-placeholder);
+      color: #94a3b8;
+      white-space: pre-line;
+      pointer-events: none;
+    }
+    body.dark-tv #paste-rich-editor {
+      background: #0f172a !important;
+      color: #f1f5f9 !important;
+      border-color: #334155 !important;
+    }
+    body.dark-tv #paste-editor-toolbar {
+      background: #1e293b !important;
+      border-color: #334155 !important;
+    }
+    body.dark-tv .ptool-popover {
+      background: #0f172a !important;
+      border-color: #334155 !important;
+      color: #f1f5f9 !important;
+    }
     .student-tile { transition: transform 0.12s ease, background-color 0.18s ease, border-color 0.18s ease; }
     .student-tile:hover { transform: translateY(-1px); }
     .abs-accent-bar {
@@ -844,7 +864,7 @@
 
     <!-- Bottom-Center Footer: Year + Version + Legal Links -->
     <div id="login-bottom-footer" class="absolute bottom-3 sm:bottom-4 inset-x-4 z-20 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs font-semibold select-none" style="color:#1e293b !important;">
-      <span>© <span id="login-footer-year">2026</span> Anbioscan <span id="login-footer-version">v9.38</span></span>
+      <span>© <span id="login-footer-year">2026</span> Anbioscan <span id="login-footer-version">v9.39</span></span>
       <span aria-hidden="true" style="color:#64748b !important;">•</span>
       <a href="https://anbioscan.com/privacy.html" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 hover:opacity-75 transition" style="color:#0f172a !important;">Chính sách bảo mật</a>
       <span aria-hidden="true" style="color:#64748b !important;">•</span>
@@ -981,7 +1001,7 @@
           </div>
           <div class="px-3.5 py-2 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
             <div class="inline-flex items-center gap-1.5">
-              <span class="font-bold text-slate-600">Anbioscan <span id="account-menu-version">v9.38</span></span>
+              <span class="font-bold text-slate-600">Anbioscan <span id="account-menu-version">v9.39</span></span>
               <button id="btn-account-about" type="button" class="inline-flex items-center justify-center w-5 h-5 rounded-full text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 transition cursor-pointer" title="Về Anbioscan" aria-label="Về Anbioscan">
                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
               </button>
@@ -1869,33 +1889,133 @@
 
               <div>
                 <div class="flex flex-wrap items-center justify-between gap-1.5 mb-1.5">
-                  <label for="textarea-word-paste" class="text-xs font-bold text-slate-700">2. Dán từ Word hoặc soạn câu hỏi</label>
-                  <span class="text-[11px] text-slate-500">Tự nhận chữ <strong class="text-rose-600">bôi đỏ</strong> / <u>gạch chân</u> khi dán từ Word, hoặc dùng dấu <code class="px-1 py-0.5 rounded bg-slate-100 font-mono">*</code></span>
+                  <label for="paste-rich-editor" class="text-xs font-bold text-slate-700">2. Dán từ Word hoặc soạn câu hỏi</label>
+                  <span class="text-[11px] text-slate-500">Tô <strong class="text-rose-600">chữ đỏ</strong> / <u>gạch chân</u> ở phương án để tự nhận đáp án đúng (hoặc dùng <code class="px-1 py-0.5 rounded bg-slate-100 font-mono">*</code>)</span>
                 </div>
-                <div id="paste-editor-toolbar" class="flex flex-wrap items-center gap-1 p-1.5 mb-1.5 rounded-xl bg-slate-100 border border-slate-200 text-xs">
-                  <button type="button" data-ptool="star" title="Đánh dấu dòng hiện tại là đáp án đúng (*)" class="px-2 py-1 rounded-lg bg-white hover:bg-emerald-50 border border-slate-200 text-emerald-700 font-bold transition cursor-pointer">★ Đáp án đúng</button>
+                <div id="paste-editor-toolbar" class="relative flex flex-wrap items-center gap-1 p-1.5 mb-1.5 rounded-xl bg-slate-100 border border-slate-200 text-xs select-none">
+                  <button type="button" data-ptool="bold" title="In đậm (Ctrl+B)" class="px-2.5 py-1 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-slate-800 font-black transition cursor-pointer">B</button>
+                  <button type="button" data-ptool="underline" title="Gạch chân (Ctrl+U) — gạch chân phương án sẽ tự nhận đáp án đúng" class="px-2.5 py-1 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-slate-800 font-bold underline transition cursor-pointer">U</button>
+                  <div class="relative inline-flex items-center rounded-lg bg-white border border-slate-200 overflow-visible">
+                    <button type="button" id="btn-ptool-color-apply" data-ptool="color-apply" title="Tô màu chữ đang chọn (màu đỏ ở phương án sẽ tự nhận đáp án đúng)" class="px-2 py-1 hover:bg-slate-50 font-black transition cursor-pointer flex flex-col items-center leading-none">
+                      <span>A</span>
+                      <span id="ptool-color-bar" class="w-3.5 h-1 rounded-full mt-0.5" style="background:#dc2626;"></span>
+                    </button>
+                    <button type="button" id="btn-ptool-color-menu" data-ptool="color-menu" title="Chọn màu chữ khác" class="px-1 py-1 hover:bg-slate-50 border-l border-slate-200 text-slate-500 text-[10px] transition cursor-pointer">▾</button>
+                    <div id="ptool-pop-color" class="ptool-popover hidden absolute left-0 top-full mt-1 z-50 p-2 rounded-xl bg-white border border-slate-200 shadow-xl flex items-center gap-1.5">
+                      <button type="button" data-pcolor="#dc2626" title="Đỏ (nhận đáp án đúng)" class="w-6 h-6 rounded-full border-2 border-white ring-1 ring-slate-300 hover:scale-110 transition cursor-pointer" style="background:#dc2626;"></button>
+                      <button type="button" data-pcolor="#2563eb" title="Xanh dương" class="w-6 h-6 rounded-full border-2 border-white ring-1 ring-slate-300 hover:scale-110 transition cursor-pointer" style="background:#2563eb;"></button>
+                      <button type="button" data-pcolor="#059669" title="Xanh lá" class="w-6 h-6 rounded-full border-2 border-white ring-1 ring-slate-300 hover:scale-110 transition cursor-pointer" style="background:#059669;"></button>
+                      <button type="button" data-pcolor="#d97706" title="Cam" class="w-6 h-6 rounded-full border-2 border-white ring-1 ring-slate-300 hover:scale-110 transition cursor-pointer" style="background:#d97706;"></button>
+                      <button type="button" data-pcolor="#7c3aed" title="Tím" class="w-6 h-6 rounded-full border-2 border-white ring-1 ring-slate-300 hover:scale-110 transition cursor-pointer" style="background:#7c3aed;"></button>
+                      <button type="button" data-pcolor="reset" title="Màu mặc định (bỏ màu)" class="px-1.5 h-6 rounded-lg border border-slate-300 bg-slate-50 hover:bg-slate-100 text-[10px] font-bold text-slate-700 cursor-pointer">Mặc định</button>
+                    </div>
+                  </div>
+                  <button type="button" data-ptool="star" title="Đánh dấu nhanh dòng hiện tại là đáp án đúng (*)" class="px-2 py-1 rounded-lg bg-white hover:bg-emerald-50 border border-slate-200 text-emerald-700 font-bold transition cursor-pointer">★ Đáp án</button>
                   <span class="w-px h-4 bg-slate-300 mx-0.5"></span>
-                  <button type="button" data-ptool="frac" title="Chèn phân số LaTeX" class="px-2 py-1 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-bold transition cursor-pointer">a/b</button>
-                  <button type="button" data-ptool="sup" title="Chỉ số trên (số mũ)" class="px-2 py-1 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-bold transition cursor-pointer">x²</button>
-                  <button type="button" data-ptool="sub" title="Chỉ số dưới" class="px-2 py-1 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-bold transition cursor-pointer">H₂</button>
-                  <button type="button" data-ptool="sqrt" title="Chèn căn bậc hai" class="px-2 py-1 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-bold transition cursor-pointer">√</button>
-                  <button type="button" data-ptool="arrow" title="Chèn mũi tên phản ứng / di truyền" class="px-2 py-1 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-bold transition cursor-pointer">→</button>
-                  <button type="button" data-ptool="latex" title="Chèn công thức toán $...$" class="px-2 py-1 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-mono font-bold transition cursor-pointer">$...$</button>
+                  <div class="relative inline-block">
+                    <button type="button" data-ptool="sup" title="Chỉ số trên (bôi đen số rồi bấm, hoặc bấm để chọn nhanh)" class="px-2 py-1 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-bold transition cursor-pointer">x²</button>
+                    <div id="ptool-pop-sup" class="ptool-popover hidden absolute left-0 top-full mt-1 z-50 p-1.5 rounded-xl bg-white border border-slate-200 shadow-xl flex flex-wrap gap-1 w-56">
+                      <button type="button" data-pins="⁰" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold text-sm cursor-pointer">⁰</button>
+                      <button type="button" data-pins="¹" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold text-sm cursor-pointer">¹</button>
+                      <button type="button" data-pins="²" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold text-sm cursor-pointer">²</button>
+                      <button type="button" data-pins="³" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold text-sm cursor-pointer">³</button>
+                      <button type="button" data-pins="⁴" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold text-sm cursor-pointer">⁴</button>
+                      <button type="button" data-pins="⁵" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold text-sm cursor-pointer">⁵</button>
+                      <button type="button" data-pins="⁶" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold text-sm cursor-pointer">⁶</button>
+                      <button type="button" data-pins="⁷" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold text-sm cursor-pointer">⁷</button>
+                      <button type="button" data-pins="⁸" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold text-sm cursor-pointer">⁸</button>
+                      <button type="button" data-pins="⁹" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold text-sm cursor-pointer">⁹</button>
+                      <button type="button" data-pins="⁺" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold text-sm cursor-pointer">⁺</button>
+                      <button type="button" data-pins="⁻" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold text-sm cursor-pointer">⁻</button>
+                      <button type="button" data-pins="ⁿ" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold text-sm cursor-pointer">ⁿ</button>
+                    </div>
+                  </div>
+                  <div class="relative inline-block">
+                    <button type="button" data-ptool="sub" title="Chỉ số dưới (bôi đen số rồi bấm, hoặc bấm để chọn nhanh)" class="px-2 py-1 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-bold transition cursor-pointer">H₂</button>
+                    <div id="ptool-pop-sub" class="ptool-popover hidden absolute left-0 top-full mt-1 z-50 p-1.5 rounded-xl bg-white border border-slate-200 shadow-xl flex flex-wrap gap-1 w-56">
+                      <button type="button" data-pins="₀" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold text-sm cursor-pointer">₀</button>
+                      <button type="button" data-pins="₁" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold text-sm cursor-pointer">₁</button>
+                      <button type="button" data-pins="₂" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold text-sm cursor-pointer">₂</button>
+                      <button type="button" data-pins="₃" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold text-sm cursor-pointer">₃</button>
+                      <button type="button" data-pins="₄" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold text-sm cursor-pointer">₄</button>
+                      <button type="button" data-pins="₅" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold text-sm cursor-pointer">₅</button>
+                      <button type="button" data-pins="₆" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold text-sm cursor-pointer">₆</button>
+                      <button type="button" data-pins="₇" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold text-sm cursor-pointer">₇</button>
+                      <button type="button" data-pins="₈" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold text-sm cursor-pointer">₈</button>
+                      <button type="button" data-pins="₉" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold text-sm cursor-pointer">₉</button>
+                      <button type="button" data-pins="₊" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold text-sm cursor-pointer">₊</button>
+                      <button type="button" data-pins="₋" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold text-sm cursor-pointer">₋</button>
+                    </div>
+                  </div>
+                  <button type="button" data-ptool="arrow" title="Chèn mũi tên →" class="px-2 py-1 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-bold transition cursor-pointer">→</button>
+                  <div class="relative inline-block">
+                    <button type="button" data-ptool="sym-menu" title="Chèn ký hiệu Toán, Lý, Hóa, KHTN" class="px-2 py-1 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-bold transition cursor-pointer">Ω Ký hiệu ▾</button>
+                    <div id="ptool-pop-sym" class="ptool-popover hidden absolute left-0 top-full mt-1 z-50 p-2 rounded-xl bg-white border border-slate-200 shadow-xl w-64 space-y-1.5">
+                      <div class="text-[10px] font-bold text-slate-400 uppercase">Mũi tên</div>
+                      <div class="flex flex-wrap gap-1">
+                        <button type="button" data-pins=" → " class="px-2 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">→</button>
+                        <button type="button" data-pins=" ← " class="px-2 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">←</button>
+                        <button type="button" data-pins=" ↔ " class="px-2 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">↔</button>
+                        <button type="button" data-pins=" ⇌ " class="px-2 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">⇌</button>
+                        <button type="button" data-pins="↑" class="px-2 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">↑</button>
+                        <button type="button" data-pins="↓" class="px-2 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">↓</button>
+                        <button type="button" data-pins=" ⇒ " class="px-2 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">⇒</button>
+                        <button type="button" data-pins=" ⇔ " class="px-2 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">⇔</button>
+                      </div>
+                      <div class="text-[10px] font-bold text-slate-400 uppercase pt-0.5">Toán & Khoa học</div>
+                      <div class="flex flex-wrap gap-1">
+                        <button type="button" data-pins="×" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">×</button>
+                        <button type="button" data-pins="÷" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">÷</button>
+                        <button type="button" data-pins="±" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">±</button>
+                        <button type="button" data-pins="≤" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">≤</button>
+                        <button type="button" data-pins="≥" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">≥</button>
+                        <button type="button" data-pins="≠" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">≠</button>
+                        <button type="button" data-pins="≈" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">≈</button>
+                        <button type="button" data-pins="∞" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">∞</button>
+                        <button type="button" data-pins="°" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">°</button>
+                        <button type="button" data-pins="°C" class="px-1.5 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">°C</button>
+                        <button type="button" data-pins="π" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">π</button>
+                        <button type="button" data-pins="Δ" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">Δ</button>
+                        <button type="button" data-pins="α" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">α</button>
+                        <button type="button" data-pins="β" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">β</button>
+                        <button type="button" data-pins="γ" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">γ</button>
+                        <button type="button" data-pins="Ω" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">Ω</button>
+                        <button type="button" data-pins="μ" class="w-7 h-7 rounded-lg hover:bg-emerald-50 border border-slate-200 font-bold cursor-pointer">μ</button>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="relative inline-block">
+                    <button type="button" data-ptool="frac" title="Chèn phân số (nhập Tử số / Mẫu số trực quan)" class="px-2 py-1 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-bold transition cursor-pointer">a/b</button>
+                    <div id="ptool-pop-frac" class="ptool-popover hidden absolute left-0 top-full mt-1 z-50 p-2.5 rounded-xl bg-white border border-slate-200 shadow-xl w-56 space-y-2">
+                      <div class="text-[11px] font-extrabold text-slate-700">Chèn phân số</div>
+                      <input id="inp-ptool-num" type="text" placeholder="Tử số (VD: 1 hoặc x+1)" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs focus:outline-none focus:ring-1 focus:ring-emerald-500" />
+                      <input id="inp-ptool-den" type="text" placeholder="Mẫu số (VD: 2 hoặc n)" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs focus:outline-none focus:ring-1 focus:ring-emerald-500" />
+                      <div id="ptool-frac-preview" class="min-h-[28px] px-2 py-1 rounded-lg bg-slate-50 border border-slate-200 text-center text-sm flex items-center justify-center"></div>
+                      <button type="button" id="btn-ptool-frac-insert" class="w-full py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs cursor-pointer">Chèn vào đề</button>
+                    </div>
+                  </div>
+                  <div class="relative inline-block">
+                    <button type="button" data-ptool="sqrt" title="Chèn căn bậc hai trực quan" class="px-2 py-1 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-bold transition cursor-pointer">√</button>
+                    <div id="ptool-pop-sqrt" class="ptool-popover hidden absolute left-0 top-full mt-1 z-50 p-2.5 rounded-xl bg-white border border-slate-200 shadow-xl w-56 space-y-2">
+                      <div class="text-[11px] font-extrabold text-slate-700">Chèn căn bậc hai</div>
+                      <input id="inp-ptool-sqrt" type="text" placeholder="Biểu thức dưới căn (VD: 2 hoặc x+1)" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs focus:outline-none focus:ring-1 focus:ring-emerald-500" />
+                      <div id="ptool-sqrt-preview" class="min-h-[28px] px-2 py-1 rounded-lg bg-slate-50 border border-slate-200 text-center text-sm flex items-center justify-center"></div>
+                      <button type="button" id="btn-ptool-sqrt-insert" class="w-full py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs cursor-pointer">Chèn vào đề</button>
+                    </div>
+                  </div>
                   <span class="w-px h-4 bg-slate-300 mx-0.5"></span>
+                  <button type="button" data-ptool="newq" title="Chèn nhanh khung câu hỏi mới" class="px-2 py-1 rounded-lg bg-white hover:bg-emerald-50 border border-slate-200 text-emerald-700 font-bold transition cursor-pointer">+ Câu mới</button>
                   <button type="button" data-ptool="img" title="Chèn hình ảnh từ máy vào vị trí con trỏ (hoặc Ctrl+V ảnh trực tiếp)" class="px-2 py-1 rounded-lg bg-white hover:bg-indigo-50 border border-slate-200 text-indigo-700 font-bold transition cursor-pointer">🖼️ Chèn hình</button>
                   <input id="inp-paste-insert-img" type="file" accept="image/*" class="hidden" />
                 </div>
-                <textarea id="textarea-word-paste" rows="10" class="w-full font-mono text-xs sm:text-sm p-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500" placeholder="Dán trực tiếp từ Word/Google Docs (giữ nguyên bôi đỏ, gạch chân, hình ảnh) hoặc gõ câu hỏi...
+                <div id="paste-rich-editor" contenteditable="true" spellcheck="false" class="w-full min-h-[220px] max-h-[380px] overflow-y-auto bg-white text-slate-900 text-xs sm:text-sm leading-relaxed p-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 whitespace-pre-wrap break-words" data-placeholder="Dán trực tiếp từ Word/Google Docs (tự nhận chữ đỏ, gạch chân, tô màu nền, hình ảnh) hoặc gõ câu hỏi trực tiếp...
 Ví dụ:
-Câu 1: Cơ quan trao đổi khí của côn trùng là
-A. Phổi.
-*B. Hệ thống ống khí.
-C. Mang.
-D. Bề mặt cơ thể.
-
-Câu 2: Tim người có bao nhiêu ngăn?
-A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
-Đáp án: C"></textarea>
+Câu 1: Thủ đô của Việt Nam là thành phố nào?
+A. Đà Nẵng.
+B. Hà Nội.   (tô đỏ hoặc gạch chân để chọn đáp án đúng)
+C. Huế.
+D. Cần Thơ."></div>
+                <textarea id="textarea-word-paste" class="hidden"></textarea>
               </div>
 
               <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
@@ -1992,7 +2112,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
         <div class="grid grid-cols-2 gap-2">
           <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
             <div class="text-[11px] text-slate-500">Phiên bản</div>
-            <div id="about-app-version" class="font-extrabold text-emerald-700 text-sm">v9.38</div>
+            <div id="about-app-version" class="font-extrabold text-emerald-700 text-sm">v9.39</div>
           </div>
           <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
             <div class="text-[11px] text-slate-500">Năm phát hành</div>
@@ -4666,12 +4786,26 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
         .replace(/"/g, '&quot;');
     }
 
+    function formatInlineRichTokens(escapedStr) {
+      if (!escapedStr || !escapedStr.includes('[')) return escapedStr;
+      let s = escapedStr;
+      for (let pass = 0; pass < 3; pass++) {
+        const next = s
+          .replace(/\[b\]([\s\S]*?)\[\/b\]/g, '<strong>$1</strong>')
+          .replace(/\[u\]([\s\S]*?)\[\/u\]/g, '<u class="underline decoration-2 underline-offset-2">$1</u>')
+          .replace(/\[c:(#[0-9a-fA-F]{6})\]([\s\S]*?)\[\/c\]/g, '<span style="color:$1">$2</span>');
+        if (next === s) break;
+        s = next;
+      }
+      return s;
+    }
+
     function renderMathHtml(rawText) {
       const str = String(rawText == null ? '' : rawText);
       if (!str) return '';
       const hasMath = /\$|\\\(|\\\[/.test(str);
       if (!hasMath || typeof katex === 'undefined') {
-        return escapeHtml(str);
+        return formatInlineRichTokens(escapeHtml(str));
       }
       // Tokenize display ($$...$$, \[...\]) and inline ($...$, \(...\)) math safely while HTML-escaping plain text
       const pattern = /\$\$([\s\S]+?)\$\$|\\\[([\s\S]+?)\\\]|\\\(([\s\S]+?)\\\)|(?<!\\)\$([^$\n]+?)(?<!\\)\$/g;
@@ -4680,7 +4814,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
       let match;
       while ((match = pattern.exec(str)) !== null) {
         if (match.index > lastIdx) {
-          out += escapeHtml(str.slice(lastIdx, match.index));
+          out += formatInlineRichTokens(escapeHtml(str.slice(lastIdx, match.index)));
         }
         const displayExpr = match[1] !== undefined ? match[1] : match[2];
         const inlineExpr = match[3] !== undefined ? match[3] : match[4];
@@ -4703,7 +4837,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
         lastIdx = pattern.lastIndex;
       }
       if (lastIdx < str.length) {
-        out += escapeHtml(str.slice(lastIdx));
+        out += formatInlineRichTokens(escapeHtml(str.slice(lastIdx)));
       }
       return out;
     }
@@ -5969,7 +6103,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
 
     /* ==================== APP VERSION & COPYRIGHT METADATA ==================== */
     const APP_START_YEAR = 2026;
-    const APP_VERSION = 'v9.38';
+    const APP_VERSION = 'v9.39';
     (function syncAppVersionAndYearUI() {
       const y = String(new Date().getFullYear());
       ['login-footer-year', 'about-app-year', 'about-copyright-years'].forEach(id => {
@@ -9203,6 +9337,8 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
     function finishFileImport(baseName, fileName, extractedText) {
       document.getElementById('input-set-name').value = baseName;
       document.getElementById('textarea-word-paste').value = extractedText;
+      const _reSet = document.getElementById('paste-rich-editor');
+      if (_reSet) _reSet.innerText = extractedText || '';
       const qs = previewParsedQuestions();
       if (qs.length > 0) {
         const cleanName = (baseName || '').trim() || `Đề mới (${qs.length} câu)`;
@@ -9212,6 +9348,8 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
         state.editingSetId = setId;
         document.getElementById('input-set-name').value = '';
         document.getElementById('textarea-word-paste').value = '';
+        const _reClr = document.getElementById('paste-rich-editor');
+        if (_reClr) _reClr.innerHTML = '';
         const pvBox = document.getElementById('parse-preview-box');
         if (pvBox) pvBox.classList.add('hidden');
         saveState();
@@ -11384,6 +11522,8 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
         state.editingSetId = null;
         document.getElementById('input-set-name').value = '';
         document.getElementById('textarea-word-paste').value = '';
+        const _reBack = document.getElementById('paste-rich-editor');
+        if (_reBack) _reBack.innerHTML = '';
         document.getElementById('parse-preview-box').classList.add('hidden');
         const pst = document.getElementById('parse-status');
         if (pst) { pst.textContent = 'Dán câu hỏi vào ô trên để hệ thống tự nhận diện.'; pst.className = 'text-xs font-bold text-emerald-700'; }
@@ -11401,22 +11541,66 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
         e.target.value = '';
       });
       const pasteAreaEl = document.getElementById('textarea-word-paste');
+      const richEditorEl = document.getElementById('paste-rich-editor');
       const saveSetLabelEl = document.getElementById('btn-save-set-label');
       const saveSetBtnEl = document.getElementById('btn-save-set');
       let _pasteParseTimer = null;
-      const insertAtPasteCursor = (textBefore, textAfter = '', defaultInner = '') => {
-        if (!pasteAreaEl) return;
-        const start = pasteAreaEl.selectionStart || 0;
-        const end = pasteAreaEl.selectionEnd || 0;
-        const val = pasteAreaEl.value;
-        const sel = val.slice(start, end) || defaultInner;
-        const inserted = textBefore + sel + textAfter;
-        pasteAreaEl.value = val.slice(0, start) + inserted + val.slice(end);
-        const caret = start + textBefore.length + sel.length;
-        pasteAreaEl.focus();
-        pasteAreaEl.setSelectionRange(caret, caret);
-        pasteAreaEl.dispatchEvent(new Event('input'));
+      let _savedRichRange = null;
+      let _activeTextColor = '#dc2626';
+
+      const SUP_MAP = { '0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','+':'⁺','-':'⁻','=':'⁼','(':'⁽',')':'⁾','n':'ⁿ','i':'ⁱ' };
+      const SUB_MAP = { '0':'₀','1':'₁','2':'₂','3':'₃','4':'₄','5':'₅','6':'₆','7':'₇','8':'₈','9':'₉','+':'₊','-':'₋','=':'₌','(':'₍',')':'₎' };
+      const toUnicodeScript = (str, map) => {
+        const chars = Array.from(str);
+        if (!chars.length) return null;
+        let out = '';
+        for (const ch of chars) {
+          if (!map[ch]) return null;
+          out += map[ch];
+        }
+        return out;
       };
+
+      const saveRichSelection = () => {
+        if (!richEditorEl) return;
+        const sel = window.getSelection();
+        if (sel && sel.rangeCount > 0 && richEditorEl.contains(sel.anchorNode)) {
+          _savedRichRange = sel.getRangeAt(0).cloneRange();
+        }
+      };
+      const restoreRichSelection = () => {
+        if (!richEditorEl) return;
+        richEditorEl.focus();
+        if (_savedRichRange && richEditorEl.contains(_savedRichRange.commonAncestorContainer)) {
+          const sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(_savedRichRange);
+        } else {
+          const range = document.createRange();
+          range.selectNodeContents(richEditorEl);
+          range.collapse(false);
+          const sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(range);
+        }
+      };
+      const insertTextIntoRichEditor = (txt) => {
+        restoreRichSelection();
+        const sel = window.getSelection();
+        if (sel && sel.rangeCount > 0) {
+          const range = sel.getRangeAt(0);
+          range.deleteContents();
+          const tn = document.createTextNode(txt);
+          range.insertNode(tn);
+          range.setStartAfter(tn);
+          range.collapse(true);
+          sel.removeAllRanges();
+          sel.addRange(range);
+          _savedRichRange = range.cloneRange();
+        }
+        syncRichEditorToTextarea();
+      };
+
       const nextPendingImgKey = () => {
         if (!state.pendingImportImages || typeof state.pendingImportImages !== 'object') state.pendingImportImages = {};
         let maxN = 0;
@@ -11426,173 +11610,462 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
         });
         return 'IMG_' + (maxN + 1);
       };
-      const isRedCssColor = (cStr) => {
-        if (!cStr) return false;
+
+      const parseCssColorToHex = (cStr) => {
+        if (!cStr) return '';
         const s = String(cStr).trim().toLowerCase();
-        if (s === 'red' || s === 'crimson' || s === 'firebrick' || s === 'darkred') return true;
+        const named = { red:'#dc2626', crimson:'#dc2626', firebrick:'#b91c1c', darkred:'#991b1b', blue:'#2563eb', green:'#059669', orange:'#d97706', purple:'#7c3aed' };
+        if (named[s]) return named[s];
         const mHex = /^#([0-9a-f]{3}|[0-9a-f]{6})$/.exec(s);
         if (mHex) {
           let h = mHex[1];
           if (h.length === 3) h = h[0]+h[0]+h[1]+h[1]+h[2]+h[2];
-          const r = parseInt(h.slice(0,2), 16), g = parseInt(h.slice(2,4), 16), b = parseInt(h.slice(4,6), 16);
-          return r >= 150 && g <= 95 && b <= 95;
+          return '#' + h;
         }
         const mRgb = /^rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/.exec(s);
         if (mRgb) {
-          const r = +mRgb[1], g = +mRgb[2], b = +mRgb[3];
-          return r >= 150 && g <= 95 && b <= 95;
+          const toH = n => Math.max(0, Math.min(255, +n)).toString(16).padStart(2, '0');
+          return '#' + toH(mRgb[1]) + toH(mRgb[2]) + toH(mRgb[3]);
+        }
+        return '';
+      };
+
+      const isRedCssColor = (cStr) => {
+        const hex = parseCssColorToHex(cStr);
+        if (!hex) return false;
+        const r = parseInt(hex.slice(1,3), 16), g = parseInt(hex.slice(3,5), 16), b = parseInt(hex.slice(5,7), 16);
+        return r >= 150 && g <= 95 && b <= 95;
+      };
+
+      const isHighlightBg = (el) => {
+        if (!el || el.nodeType !== 1) return false;
+        const tag = el.tagName.toLowerCase();
+        if (tag === 'mark') return true;
+        const st = (el.getAttribute('style') || '').toLowerCase();
+        if (/mso-highlight\s*:\s*(?!none|transparent|white|#fff)/i.test(st)) return true;
+        const bgM = /background(?:-color)?\s*:\s*([^;]+)/i.exec(st);
+        if (bgM) {
+          const v = bgM[1].trim();
+          if (v && !/^(transparent|none|inherit|initial|white|#fff|#ffffff|rgb\(255,\s*255,\s*255\)|rgba\(0,\s*0,\s*0,\s*0\))$/i.test(v)) {
+            const hex = parseCssColorToHex(v);
+            if (hex && hex !== '#ffffff' && hex !== '#f8fafc' && hex !== '#f1f5f9' && hex !== '#0f172a') return true;
+            if (/yellow|lime|cyan|aqua|gold|pink|lightgreen|khaki/i.test(v)) return true;
+          }
         }
         return false;
       };
-      const convertRichHtmlToQuizText = async (htmlStr) => {
-        const doc = new DOMParser().parseFromString(htmlStr, 'text/html');
+
+      const isMeaningfulCustomColor = (hex) => {
+        if (!hex) return false;
+        const low = hex.toLowerCase();
+        if (['#000000','#0f172a','#1e293b','#334155','#111827','#222222','#333333','#ffffff','#f1f5f9','#f8fafc'].includes(low)) return false;
+        return true;
+      };
+
+      const stripRichTokens = (s) => String(s || '').replace(/\[(?:b|u|\/b|\/u|\/c|c:#[0-9a-fA-F]{6})\]/g, '');
+
+      // Convert a rich DOM container (either live #paste-rich-editor or pasted Word/Google Docs HTML) into structured quiz text
+      const serializeRichDomToQuizText = (rootNode, captureDataUrlImages = false) => {
         let markedCount = 0;
         let imgCount = 0;
         let hasSpecialFormat = false;
         const lines = [];
-        const isNodeMarked = (el) => {
-          if (!el || el.nodeType !== 1) return false;
+
+        const getElFlags = (el, inh) => {
+          const f = { bold: inh.bold, underline: inh.underline, color: inh.color, red: inh.red, highlight: inh.highlight };
+          if (!el || el.nodeType !== 1) return f;
           const tag = el.tagName.toLowerCase();
-          if (tag === 'u' || tag === 'ins') return true;
           const st = el.getAttribute('style') || '';
-          if (/text-decoration[^;]*underline/i.test(st)) return true;
+          if (tag === 'b' || tag === 'strong' || /font-weight\s*:\s*(?:bold|[6-9]00)/i.test(st)) f.bold = true;
+          if (tag === 'u' || tag === 'ins' || /text-decoration[^;]*underline/i.test(st)) f.underline = true;
           const colM = /(?:^|;)\s*color\s*:\s*([^;]+)/i.exec(st);
-          if (colM && isRedCssColor(colM[1])) return true;
-          if (el.getAttribute('color') && isRedCssColor(el.getAttribute('color'))) return true;
-          return false;
+          const colRaw = (colM && colM[1]) || el.getAttribute('color') || '';
+          if (colRaw) {
+            const hex = parseCssColorToHex(colRaw);
+            if (isRedCssColor(colRaw)) { f.red = true; f.color = hex || '#dc2626'; }
+            else if (isMeaningfulCustomColor(hex)) { f.color = hex; f.red = false; }
+            else { f.color = ''; f.red = false; }
+          }
+          if (isHighlightBg(el)) f.highlight = true;
+          return f;
         };
-        const serializeInline = async (node, inheritedMarked = false) => {
-          if (!node) return { text: '', marked: false, leadMarked: false };
+
+        const collectRuns = (node, inh) => {
+          const runs = [];
+          if (!node) return runs;
           if (node.nodeType === 3) {
             const t = node.nodeValue.replace(/\u00A0/g, ' ');
-            return { text: t, marked: inheritedMarked && t.trim().length > 0, leadMarked: inheritedMarked && t.trim().length > 0 };
+            if (t) runs.push({ text: t, ...inh });
+            return runs;
           }
-          if (node.nodeType !== 1) return { text: '', marked: false, leadMarked: false };
+          if (node.nodeType !== 1) return runs;
           const tag = node.tagName.toLowerCase();
-          if (tag === 'style' || tag === 'script' || tag === 'meta' || tag === 'link') return { text: '', marked: false, leadMarked: false };
-          if (tag === 'br') return { text: '\n', marked: false, leadMarked: false };
+          if (tag === 'style' || tag === 'script' || tag === 'meta' || tag === 'link') return runs;
+          if (tag === 'br') { runs.push({ text: '\n', bold:false, underline:false, color:'', red:false, highlight:false }); return runs; }
           if (tag === 'img') {
             const src = node.getAttribute('src') || '';
-            if (src.startsWith('data:image/')) {
+            if (captureDataUrlImages && src.startsWith('data:image/')) {
               const key = nextPendingImgKey();
               state.pendingImportImages[key] = src;
               imgCount++;
               hasSpecialFormat = true;
-              return { text: ` [${key}] `, marked: false, leadMarked: false };
+              runs.push({ text: ` [${key}] `, bold:false, underline:false, color:'', red:false, highlight:false });
             }
-            return { text: '', marked: false, leadMarked: false };
+            return runs;
           }
-          const selfMarked = inheritedMarked || isNodeMarked(node);
-          if (selfMarked) hasSpecialFormat = true;
-          let acc = '';
-          let anyMarked = false;
-          let leadMarked = null;
+          const cur = getElFlags(node, inh);
+          if (cur.red || cur.underline || cur.highlight || cur.bold || cur.color) hasSpecialFormat = true;
+          if (tag === 'sup' || tag === 'sub') {
+            const innerTxt = (node.textContent || '').trim();
+            if (innerTxt) {
+              hasSpecialFormat = true;
+              const uni = toUnicodeScript(innerTxt, tag === 'sup' ? SUP_MAP : SUB_MAP);
+              runs.push({ text: uni || (tag === 'sup' ? `$^{${innerTxt}}$` : `$_{${innerTxt}}$`), ...cur });
+            }
+            return runs;
+          }
           for (const ch of Array.from(node.childNodes)) {
-            const r = await serializeInline(ch, selfMarked);
-            if (r.text) {
-              if (leadMarked === null && r.text.trim().length > 0) leadMarked = r.leadMarked;
-              if (r.marked) anyMarked = true;
-              acc += r.text;
-            }
+            runs.push(...collectRuns(ch, cur));
           }
-          if (tag === 'sup' && acc.trim()) {
-            hasSpecialFormat = true;
-            acc = `$^{${acc.trim()}}$`;
-          } else if (tag === 'sub' && acc.trim()) {
-            hasSpecialFormat = true;
-            acc = `$_{${acc.trim()}}$`;
-          }
-          return { text: acc, marked: anyMarked, leadMarked: !!leadMarked };
+          return runs;
         };
-        const blockTags = new Set(['p', 'div', 'li', 'tr', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6']);
-        const walkBlocks = async (parent) => {
-          let inlineBuf = [];
-          const flushInline = async () => {
-            if (!inlineBuf.length) return;
-            let raw = '';
-            let leadM = null;
-            let anyM = false;
-            for (const n of inlineBuf) {
-              const r = await serializeInline(n, false);
-              if (r.text) {
-                if (leadM === null && r.text.trim().length > 0) leadM = r.leadMarked;
-                if (r.marked) anyM = true;
-                raw += r.text;
-              }
+
+        const emitLogicalLine = (lineRuns) => {
+          const plainFull = lineRuns.map(r => r.text).join('').replace(/[ \t]+/g, ' ').trim();
+          if (!plainFull) return;
+
+          // Build per-character flags so even multi-option single lines ("A. ... B. ... C. ... D. ...") detect the exact marked option
+          const chars = [];
+          lineRuns.forEach(r => {
+            for (const ch of r.text) {
+              chars.push({ ch, bold: r.bold, underline: r.underline, color: r.color, red: r.red, highlight: r.highlight });
             }
-            inlineBuf = [];
-            raw.split('\n').forEach((sub, sIdx) => {
-              const clean = sub.replace(/[ \t]+/g, ' ').trim();
-              if (!clean) return;
-              const isOpt = /^(?:[A-D]\s*[\.)]|[a-d]\s*[\.)])\s*/.test(clean);
-              if (isOpt && (leadM || anyM) && sIdx === 0 && !clean.startsWith('*')) {
-                lines.push('*' + clean);
+          });
+          // Trim leading/trailing spaces
+          while (chars.length && /\s/.test(chars[0].ch)) chars.shift();
+          while (chars.length && /\s/.test(chars[chars.length - 1].ch)) chars.pop();
+          if (!chars.length) return;
+
+          const rawStr = chars.map(c => c.ch).join('');
+          // Check if multiple options sit on the same line (e.g. "A. 2 ngăn.   B. 3 ngăn.")
+          const optRe = /(?:^|\s{2,}|\t)(?=\*?(?:[A-D]\s*[\.)]|[a-d]\s*\)))/g;
+          const splitIdxs = [];
+          let mOpt;
+          while ((mOpt = optRe.exec(rawStr)) !== null) {
+            let startIdx = mOpt.index;
+            while (startIdx < rawStr.length && /\s/.test(rawStr[startIdx])) startIdx++;
+            if (splitIdxs.length === 0 || startIdx > splitIdxs[splitIdxs.length - 1]) splitIdxs.push(startIdx);
+          }
+
+          const segments = [];
+          if (splitIdxs.length > 1 && splitIdxs[0] === 0) {
+            for (let i = 0; i < splitIdxs.length; i++) {
+              const a = splitIdxs[i];
+              const b = i + 1 < splitIdxs.length ? splitIdxs[i + 1] : chars.length;
+              segments.push(chars.slice(a, b));
+            }
+          } else {
+            segments.push(chars);
+          }
+
+          const renderedSegs = segments.map(seg => {
+            while (seg.length && /\s/.test(seg[0].ch)) seg.shift();
+            while (seg.length && /\s/.test(seg[seg.length - 1].ch)) seg.pop();
+            if (!seg.length) return '';
+            const segPlain = seg.map(c => c.ch).join('').replace(/[ \t]+/g, ' ').trim();
+            const isOpt = /^\*?(?:[A-D]\s*[\.)]|[a-d]\s*[\.)])\s*/.test(segPlain);
+            const hasAnswerMark = seg.some(c => !/\s/.test(c.ch) && (c.red || c.underline || c.highlight));
+
+            if (isOpt) {
+              // Option line: red / underline / highlight marks correct answer (*) and strips giveaway formatting from option text
+              let cleanOpt = segPlain;
+              if (hasAnswerMark && !cleanOpt.startsWith('*')) {
+                cleanOpt = '*' + cleanOpt;
                 markedCount++;
-              } else {
-                lines.push(clean);
               }
-            });
+              return cleanOpt;
+            }
+
+            // Question stem / context line: preserve Bold [b], Underline [u], and Color [c:#hex] for TV & student display
+            let out = '';
+            let i = 0;
+            while (i < seg.length) {
+              const cur = seg[i];
+              let j = i + 1;
+              while (j < seg.length && seg[j].bold === cur.bold && seg[j].underline === cur.underline && seg[j].color === cur.color) j++;
+              let chunk = seg.slice(i, j).map(c => c.ch).join('');
+              if (chunk.trim()) {
+                if (cur.bold) chunk = `[b]${chunk}[/b]`;
+                if (cur.underline) chunk = `[u]${chunk}[/u]`;
+                if (cur.color) chunk = `[c:${cur.color}]${chunk}[/c]`;
+              }
+              out += chunk;
+              i = j;
+            }
+            return out.replace(/[ \t]+/g, ' ').trim();
+          }).filter(Boolean);
+
+          if (renderedSegs.length) {
+            lines.push(renderedSegs.join('   '));
+          }
+        };
+
+        const flushRunsAsLines = (runs) => {
+          let curLine = [];
+          runs.forEach(r => {
+            if (r.text.includes('\n')) {
+              const parts = r.text.split('\n');
+              parts.forEach((p, idx) => {
+                if (p) curLine.push({ ...r, text: p });
+                if (idx < parts.length - 1) {
+                  emitLogicalLine(curLine);
+                  curLine = [];
+                }
+              });
+            } else {
+              curLine.push(r);
+            }
+          });
+          if (curLine.length) emitLogicalLine(curLine);
+        };
+
+        const blockTags = new Set(['p', 'div', 'li', 'tr', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6']);
+        const baseInh = { bold:false, underline:false, color:'', red:false, highlight:false };
+        const walkBlocks = (parent, inh) => {
+          let inlineBuf = [];
+          const flushBuf = () => {
+            if (!inlineBuf.length) return;
+            const runs = [];
+            inlineBuf.forEach(n => runs.push(...collectRuns(n, inh)));
+            inlineBuf = [];
+            flushRunsAsLines(runs);
           };
           for (const ch of Array.from(parent.childNodes)) {
             if (ch.nodeType === 1 && blockTags.has(ch.tagName.toLowerCase())) {
-              await flushInline();
+              flushBuf();
+              const nextInh = getElFlags(ch, inh);
               const hasChildBlock = Array.from(ch.children).some(c => blockTags.has(c.tagName.toLowerCase()));
               if (hasChildBlock) {
-                await walkBlocks(ch);
+                walkBlocks(ch, nextInh);
               } else {
-                const r = await serializeInline(ch, isNodeMarked(ch));
-                r.text.split('\n').forEach((sub, sIdx) => {
-                  const clean = sub.replace(/[ \t]+/g, ' ').trim();
-                  if (!clean) return;
-                  const isOpt = /^(?:[A-D]\s*[\.)]|[a-d]\s*[\.)])\s*/.test(clean);
-                  if (isOpt && (r.leadMarked || r.marked) && sIdx === 0 && !clean.startsWith('*')) {
-                    lines.push('*' + clean);
-                    markedCount++;
-                  } else {
-                    lines.push(clean);
-                  }
-                });
+                const runs = [];
+                for (const sub of Array.from(ch.childNodes)) runs.push(...collectRuns(sub, nextInh));
+                flushRunsAsLines(runs);
               }
             } else {
               inlineBuf.push(ch);
             }
           }
-          await flushInline();
+          flushBuf();
         };
-        await walkBlocks(doc.body);
+
+        walkBlocks(rootNode, baseInh);
         return { text: lines.join('\n'), markedCount, imgCount, hasSpecialFormat };
       };
 
+      const syncRichEditorToTextarea = () => {
+        if (!pasteAreaEl || !richEditorEl) return;
+        const res = serializeRichDomToQuizText(richEditorEl, false);
+        pasteAreaEl.value = res.text;
+        pasteAreaEl.dispatchEvent(new Event('input'));
+      };
+
+      // Close all toolbar popovers
+      const closeAllPtoolPopovers = () => {
+        document.querySelectorAll('.ptool-popover').forEach(el => el.classList.add('hidden'));
+      };
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('#paste-editor-toolbar')) closeAllPtoolPopovers();
+      });
+
       const pasteToolbar = document.getElementById('paste-editor-toolbar');
       const inpPasteImg = document.getElementById('inp-paste-insert-img');
-      if (pasteToolbar && pasteAreaEl) {
+      const colorBarEl = document.getElementById('ptool-color-bar');
+
+      if (pasteToolbar && richEditorEl) {
+        // Preserve rich editor selection when clicking toolbar buttons (except inside formula text inputs)
+        pasteToolbar.addEventListener('mousedown', (e) => {
+          if (e.target.tagName !== 'INPUT') {
+            saveRichSelection();
+            e.preventDefault();
+          }
+        });
+
+        const applyColorToSelection = (hexOrReset) => {
+          restoreRichSelection();
+          if (hexOrReset === 'reset') {
+            document.execCommand('removeFormat', false, null);
+          } else {
+            _activeTextColor = hexOrReset;
+            if (colorBarEl) colorBarEl.style.background = hexOrReset;
+            document.execCommand('styleWithCSS', false, true);
+            document.execCommand('foreColor', false, hexOrReset);
+          }
+          saveRichSelection();
+          syncRichEditorToTextarea();
+        };
+
+        pasteToolbar.querySelectorAll('[data-pcolor]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            applyColorToSelection(btn.dataset.pcolor);
+            closeAllPtoolPopovers();
+          });
+        });
+
+        pasteToolbar.querySelectorAll('[data-pins]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            insertTextIntoRichEditor(btn.dataset.pins);
+            closeAllPtoolPopovers();
+          });
+        });
+
+        const applySmartScript = (kind, popId) => {
+          restoreRichSelection();
+          const sel = window.getSelection();
+          const selTxt = sel ? sel.toString() : '';
+          if (selTxt) {
+            const uni = toUnicodeScript(selTxt, kind === 'sup' ? SUP_MAP : SUB_MAP);
+            if (uni) {
+              insertTextIntoRichEditor(uni);
+            } else {
+              insertTextIntoRichEditor(kind === 'sup' ? `$^{${selTxt}}$` : `$_{${selTxt}}$`);
+            }
+            closeAllPtoolPopovers();
+          } else {
+            const pop = document.getElementById(popId);
+            const wasHidden = pop ? pop.classList.contains('hidden') : true;
+            closeAllPtoolPopovers();
+            if (pop && wasHidden) pop.classList.remove('hidden');
+          }
+        };
+
+        // Visual Fraction & Sqrt popover live previews
+        const inpNum = document.getElementById('inp-ptool-num');
+        const inpDen = document.getElementById('inp-ptool-den');
+        const pvFrac = document.getElementById('ptool-frac-preview');
+        const btnFracIns = document.getElementById('btn-ptool-frac-insert');
+        const updateFracPreview = () => {
+          if (!pvFrac) return;
+          const n = (inpNum?.value || '').trim() || 'a';
+          const d = (inpDen?.value || '').trim() || 'b';
+          pvFrac.innerHTML = renderMathHtml(`$\\frac{${n}}{${d}}$`);
+        };
+        if (inpNum) inpNum.addEventListener('input', updateFracPreview);
+        if (inpDen) inpDen.addEventListener('input', updateFracPreview);
+        if (btnFracIns) btnFracIns.addEventListener('click', () => {
+          const n = (inpNum?.value || '').trim() || 'a';
+          const d = (inpDen?.value || '').trim() || 'b';
+          insertTextIntoRichEditor(` $\\frac{${n}}{${d}}$ `);
+          if (inpNum) inpNum.value = '';
+          if (inpDen) inpDen.value = '';
+          closeAllPtoolPopovers();
+        });
+
+        const inpSqrt = document.getElementById('inp-ptool-sqrt');
+        const pvSqrt = document.getElementById('ptool-sqrt-preview');
+        const btnSqrtIns = document.getElementById('btn-ptool-sqrt-insert');
+        const updateSqrtPreview = () => {
+          if (!pvSqrt) return;
+          const v = (inpSqrt?.value || '').trim() || 'x';
+          pvSqrt.innerHTML = renderMathHtml(`$\\sqrt{${v}}$`);
+        };
+        if (inpSqrt) inpSqrt.addEventListener('input', updateSqrtPreview);
+        if (btnSqrtIns) btnSqrtIns.addEventListener('click', () => {
+          const v = (inpSqrt?.value || '').trim() || 'x';
+          insertTextIntoRichEditor(` $\\sqrt{${v}}$ `);
+          if (inpSqrt) inpSqrt.value = '';
+          closeAllPtoolPopovers();
+        });
+
         pasteToolbar.querySelectorAll('button[data-ptool]').forEach(btn => {
           btn.addEventListener('click', () => {
             const tool = btn.dataset.ptool;
-            if (tool === 'star') {
-              const pos = pasteAreaEl.selectionStart || 0;
-              const val = pasteAreaEl.value;
-              const lineStart = val.lastIndexOf('\n', Math.max(0, pos - 1)) + 1;
-              if (val.slice(lineStart, lineStart + 1) === '*') {
-                pasteAreaEl.value = val.slice(0, lineStart) + val.slice(lineStart + 1);
-                pasteAreaEl.setSelectionRange(Math.max(lineStart, pos - 1), Math.max(lineStart, pos - 1));
-              } else {
-                pasteAreaEl.value = val.slice(0, lineStart) + '*' + val.slice(lineStart);
-                pasteAreaEl.setSelectionRange(pos + 1, pos + 1);
+            if (tool === 'bold') {
+              restoreRichSelection();
+              document.execCommand('bold', false, null);
+              saveRichSelection();
+              syncRichEditorToTextarea();
+            } else if (tool === 'underline') {
+              restoreRichSelection();
+              document.execCommand('underline', false, null);
+              saveRichSelection();
+              syncRichEditorToTextarea();
+            } else if (tool === 'color-apply') {
+              applyColorToSelection(_activeTextColor);
+            } else if (tool === 'color-menu') {
+              const pop = document.getElementById('ptool-pop-color');
+              const wasHidden = pop ? pop.classList.contains('hidden') : true;
+              closeAllPtoolPopovers();
+              if (pop && wasHidden) pop.classList.remove('hidden');
+            } else if (tool === 'star') {
+              // Toggle '*' at start of current line block
+              restoreRichSelection();
+              const sel = window.getSelection();
+              if (sel && sel.rangeCount > 0) {
+                let node = sel.anchorNode;
+                while (node && node !== richEditorEl && node.parentNode !== richEditorEl) node = node.parentNode;
+                if (node && node !== richEditorEl) {
+                  const txt = node.textContent || '';
+                  if (txt.trimStart().startsWith('*')) {
+                    const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
+                    const firstT = walker.nextNode();
+                    if (firstT) firstT.nodeValue = firstT.nodeValue.replace(/^(\s*)\*/, '$1');
+                  } else {
+                    const tn = document.createTextNode('*');
+                    if (node.nodeType === 3) node.nodeValue = '*' + node.nodeValue;
+                    else node.insertBefore(tn, node.firstChild);
+                  }
+                } else {
+                  insertTextIntoRichEditor('*');
+                }
               }
-              pasteAreaEl.focus();
-              pasteAreaEl.dispatchEvent(new Event('input'));
-            } else if (tool === 'frac') insertAtPasteCursor('$\\frac{', '}{b}$', 'a');
-            else if (tool === 'sup') insertAtPasteCursor('$^{', '}$', '2');
-            else if (tool === 'sub') insertAtPasteCursor('$_{', '}$', '2');
-            else if (tool === 'sqrt') insertAtPasteCursor('$\\sqrt{', '}$', 'x');
-            else if (tool === 'arrow') insertAtPasteCursor(' $\\rightarrow$ ');
-            else if (tool === 'latex') insertAtPasteCursor('$', '$', 'x');
-            else if (tool === 'img' && inpPasteImg) inpPasteImg.click();
+              syncRichEditorToTextarea();
+            } else if (tool === 'sup') {
+              applySmartScript('sup', 'ptool-pop-sup');
+            } else if (tool === 'sub') {
+              applySmartScript('sub', 'ptool-pop-sub');
+            } else if (tool === 'arrow') {
+              insertTextIntoRichEditor(' → ');
+            } else if (tool === 'sym-menu') {
+              const pop = document.getElementById('ptool-pop-sym');
+              const wasHidden = pop ? pop.classList.contains('hidden') : true;
+              closeAllPtoolPopovers();
+              if (pop && wasHidden) pop.classList.remove('hidden');
+            } else if (tool === 'frac') {
+              const pop = document.getElementById('ptool-pop-frac');
+              const wasHidden = pop ? pop.classList.contains('hidden') : true;
+              closeAllPtoolPopovers();
+              if (pop && wasHidden) {
+                pop.classList.remove('hidden');
+                updateFracPreview();
+                setTimeout(() => inpNum && inpNum.focus(), 20);
+              }
+            } else if (tool === 'sqrt') {
+              const pop = document.getElementById('ptool-pop-sqrt');
+              const wasHidden = pop ? pop.classList.contains('hidden') : true;
+              closeAllPtoolPopovers();
+              if (pop && wasHidden) {
+                pop.classList.remove('hidden');
+                updateSqrtPreview();
+                setTimeout(() => inpSqrt && inpSqrt.focus(), 20);
+              }
+            } else if (tool === 'newq') {
+              const curText = (pasteAreaEl?.value || '');
+              const matches = curText.match(/^\s*Câu\s+(\d+)/gim) || [];
+              let maxQ = 0;
+              matches.forEach(m => { const n = parseInt(m.replace(/\D/g, ''), 10); if (n > maxQ) maxQ = n; });
+              const nextN = maxQ + 1;
+              const prefix = curText.trim() ? '\n\n' : '';
+              insertTextIntoRichEditor(`${prefix}Câu ${nextN}: \nA. \nB. \nC. \nD. `);
+            } else if (tool === 'img' && inpPasteImg) {
+              saveRichSelection();
+              inpPasteImg.click();
+            }
           });
         });
       }
-      if (inpPasteImg && pasteAreaEl) {
+
+      if (inpPasteImg && richEditorEl) {
         inpPasteImg.addEventListener('change', async () => {
           const file = inpPasteImg.files && inpPasteImg.files[0];
           inpPasteImg.value = '';
@@ -11602,7 +12075,7 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
             if (!dataUrl) { showToast('Không đọc được file ảnh này.', 'error'); return; }
             const key = nextPendingImgKey();
             state.pendingImportImages[key] = dataUrl;
-            insertAtPasteCursor(` [${key}] `);
+            insertTextIntoRichEditor(` [${key}] `);
             showToast(`🖼️ Đã chèn hình ảnh [${key}] vào câu hỏi!`, 'success');
           } catch (e) {
             showToast('Lỗi chèn hình ảnh: ' + (e.message || e), 'error');
@@ -11610,8 +12083,14 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
         });
       }
 
-      if (pasteAreaEl) {
-        pasteAreaEl.addEventListener('paste', async (e) => {
+      if (richEditorEl) {
+        richEditorEl.addEventListener('keyup', saveRichSelection);
+        richEditorEl.addEventListener('mouseup', saveRichSelection);
+        richEditorEl.addEventListener('input', () => {
+          saveRichSelection();
+          syncRichEditorToTextarea();
+        });
+        richEditorEl.addEventListener('paste', async (e) => {
           const cd = e.clipboardData || window.clipboardData;
           if (!cd) return;
           // 1. Direct image paste from clipboard (screenshots / copied images)
@@ -11626,32 +12105,44 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
                 if (dataUrl) {
                   const key = nextPendingImgKey();
                   state.pendingImportImages[key] = dataUrl;
-                  insertAtPasteCursor(` [${key}] `);
+                  insertTextIntoRichEditor(` [${key}] `);
                   showToast(`🖼️ Đã dán hình ảnh [${key}] vào câu hỏi!`, 'success');
                 }
               } catch (err) {}
             }
             return;
           }
-          // 2. Rich HTML paste from Word / Google Docs (auto-detect red/underline answers, sup/sub, inline images)
+          // 2. Rich HTML paste from Word / Google Docs (preserves bold/underline/color visually AND auto-detects red/underline/highlight answers!)
           const htmlData = cd.getData('text/html');
-          if (htmlData && /<(u|ins|sup|sub|img|font|span|p|div)\b/i.test(htmlData)) {
+          if (htmlData && /<(?:u|ins|span|font|sup|sub|img|mark|b|strong|p|div|li|tr)/i.test(htmlData)) {
             e.preventDefault();
             try {
-              const res = await convertRichHtmlToQuizText(htmlData);
-              if (res.hasSpecialFormat && res.text.trim()) {
-                insertAtPasteCursor(res.text);
+              const doc = new DOMParser().parseFromString(htmlData, 'text/html');
+              const res = serializeRichDomToQuizText(doc.body, true);
+              if (res.text.trim()) {
+                // Render preserved [b]/[u]/[c:#hex] visually inside the WYSIWYG editor (zero raw brackets)
+                restoreRichSelection();
+                const htmlLines = res.text.split('\n').map(ln => {
+                  const formatted = formatInlineRichTokens(escapeHtml(ln));
+                  return `<div>${formatted || '<br>'}</div>`;
+                }).join('');
+                document.execCommand('insertHTML', false, htmlLines);
+                saveRichSelection();
+                syncRichEditorToTextarea();
                 const notes = [];
-                if (res.markedCount > 0) notes.push(`${res.markedCount} đáp án đúng (bôi đỏ/gạch chân)`);
+                if (res.markedCount > 0) notes.push(`${res.markedCount} đáp án đúng (bôi đỏ/gạch chân/tô màu)`);
                 if (res.imgCount > 0) notes.push(`${res.imgCount} hình ảnh`);
                 if (notes.length) showToast(`✨ Đã dán từ Word: tự nhận ${notes.join(' và ')}!`, 'success');
                 return;
               }
             } catch (err) {}
             const plainFallback = cd.getData('text/plain') || '';
-            if (plainFallback) insertAtPasteCursor(plainFallback);
+            if (plainFallback) insertTextIntoRichEditor(plainFallback);
           }
         });
+      }
+
+      if (pasteAreaEl) {
         pasteAreaEl.addEventListener('input', () => {
           if (_pasteParseTimer) clearTimeout(_pasteParseTimer);
           _pasteParseTimer = setTimeout(() => {
@@ -11681,6 +12172,7 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
         state.editingSetId = setId;
         document.getElementById('input-set-name').value = '';
         if (pasteAreaEl) pasteAreaEl.value = '';
+        if (richEditorEl) richEditorEl.innerHTML = '';
         state.pendingImportImages = {};
         const pvBox = document.getElementById('parse-preview-box');
         if (pvBox) pvBox.classList.add('hidden');
