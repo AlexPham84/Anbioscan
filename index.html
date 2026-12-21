@@ -923,7 +923,7 @@
 
     <!-- Bottom-Center Footer: Year + Version + Legal Links -->
     <div id="login-bottom-footer" class="absolute bottom-3 sm:bottom-4 inset-x-4 z-20 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs font-semibold select-none" style="color:#1e293b !important;">
-      <span>© <span id="login-footer-year">2026</span> Anbioscan <span id="login-footer-version">v10.0.9</span></span>
+      <span>© <span id="login-footer-year">2026</span> Anbioscan <span id="login-footer-version">v10.1.0</span></span>
       <span aria-hidden="true" style="color:#64748b !important;">•</span>
       <a href="https://anbioscan.com/privacy.html" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 hover:opacity-75 transition" style="color:#0f172a !important;">Chính sách bảo mật</a>
       <span aria-hidden="true" style="color:#64748b !important;">•</span>
@@ -1063,7 +1063,7 @@
           </div>
           <div class="px-3.5 py-2 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
             <div class="inline-flex items-center gap-1.5">
-              <span class="font-bold text-slate-600">Anbioscan <span id="account-menu-version">v10.0.9</span></span>
+              <span class="font-bold text-slate-600">Anbioscan <span id="account-menu-version">v10.1.0</span></span>
               <button id="btn-account-about" type="button" class="inline-flex items-center justify-center w-5 h-5 rounded-full text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 transition cursor-pointer" title="Về Anbioscan" aria-label="Về Anbioscan">
                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
               </button>
@@ -2250,7 +2250,7 @@
         <div class="grid grid-cols-2 gap-2">
           <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
             <div class="text-[11px] text-slate-500">Phiên bản</div>
-            <div id="about-app-version" class="font-extrabold text-emerald-700 text-sm">v10.0.9</div>
+            <div id="about-app-version" class="font-extrabold text-emerald-700 text-sm">v10.1.0</div>
           </div>
           <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
             <div class="text-[11px] text-slate-500">Năm phát hành</div>
@@ -2281,7 +2281,7 @@
           <span class="w-9 h-9 rounded-xl bg-white/20 border border-white/30 flex items-center justify-center font-black text-xs shrink-0">ABS</span>
           <div class="min-w-0">
             <h3 class="font-extrabold text-sm sm:text-base leading-tight truncate">Hướng dẫn sử dụng Anbioscan</h3>
-            <p class="text-[11px] text-emerald-100 truncate">Dành cho Giáo viên mọi môn học • Phiên bản <span class="guide-ver-sync font-bold">v10.0.9</span></p>
+            <p class="text-[11px] text-emerald-100 truncate">Dành cho Giáo viên mọi môn học • Phiên bản <span class="guide-ver-sync font-bold">v10.1.0</span></p>
           </div>
         </div>
         <div class="flex items-center gap-2 shrink-0">
@@ -2332,7 +2332,7 @@
           <div class="guide-mock-win rounded-2xl border border-slate-300 overflow-hidden bg-slate-50 shadow-xs">
             <div class="guide-mock-chrome px-3 py-1.5 bg-slate-100 border-b border-slate-200 flex items-center justify-between text-[11px] font-semibold text-slate-500">
               <span>https://anbioscan.com</span>
-              <span class="guide-ver-sync">v10.0.9</span>
+              <span class="guide-ver-sync">v10.1.0</span>
             </div>
             <div class="p-3 space-y-2.5 text-xs">
               <div class="guide-surface flex flex-wrap items-center justify-between gap-2 bg-white border border-slate-200 rounded-xl px-3 py-2">
@@ -4453,6 +4453,7 @@
         document.getElementById('ready-class-badge').textContent = state.selectedClass ? `Lớp ${state.selectedClass} (${roster.length} HS)` : 'Chưa có danh sách (0 HS)';
         if (typeof updateLobbyAttendanceUI === 'function') updateLobbyAttendanceUI();
         document.getElementById('ready-count-badge').textContent = formatQuestionCountLabel(list);
+        if (typeof updatePaceModeUI === 'function') updatePaceModeUI();
         const startBtn0 = document.getElementById('btn-start-quiz');
         if (startBtn0) {
           const nInfo0 = getQuestionNumberingInfo(list);
@@ -6532,7 +6533,7 @@
 
     /* ==================== APP VERSION & COPYRIGHT METADATA ==================== */
     const APP_START_YEAR = 2026;
-    const APP_VERSION = 'v10.0.9';
+    const APP_VERSION = 'v10.1.0';
     (function syncAppVersionAndYearUI() {
       const y = String(new Date().getFullYear());
       ['login-footer-year', 'about-app-year', 'about-copyright-years'].forEach(id => {
@@ -7672,7 +7673,7 @@
         }
       } catch (e) {}
       if (state.tvClient && state.tvConnected) {
-        try { state.tvClient.subscribe(`${TOPIC_PREFIX}${state.roomCode}/to_tv`); } catch (e) {}
+        try { state.tvClient.subscribe(`${TOPIC_PREFIX}${state.roomCode}/to_tv`, { qos: 1 }); } catch (e) {}
       }
       const el = document.getElementById('pair-room-code');
       if (el) el.textContent = state.roomCode;
@@ -7706,9 +7707,24 @@
 
         client.on('connect', () => {
           state.tvConnected = true;
-          client.subscribe(`${TOPIC_PREFIX}${state.roomCode}/to_tv`);
+          try { client.subscribe(`${TOPIC_PREFIX}${state.roomCode}/to_tv`, { qos: 1 }); } catch (e) {}
           updateTVPeerUI();
           broadcastTVState(true);
+        });
+
+        client.on('reconnect', () => {
+          state.tvConnected = false;
+          updateTVPeerUI();
+        });
+
+        client.on('offline', () => {
+          state.tvConnected = false;
+          updateTVPeerUI();
+        });
+
+        client.on('close', () => {
+          state.tvConnected = false;
+          updateTVPeerUI();
         });
 
         client.on('message', (topic, payload) => {
@@ -7804,6 +7820,7 @@
         urlEl.href = targetUrl;
       }
       modal.classList.remove('hidden');
+      if (typeof broadcastTVState === 'function') broadcastTVState(true);
     }
 
     // Smart MQTT broadcast: compress images once per question & send tiny delta packets on lock/reveal!
@@ -8195,7 +8212,7 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
         scheduleBroadcastTVState(true, 150);
         showToast('Đã kết nối với Máy quét Điện thoại!', 'success');
       } else if (msg.type === 'student_hello') {
-        scheduleBroadcastTVState(true, 200);
+        scheduleBroadcastTVState(true, 100);
         if (state.quizStarted && state.quizPaceMode === 'student') scheduleRepublishExamPack(500);
       } else if (msg.type === 'request_exam_pack') {
         if (state.quizStarted && state.quizPaceMode === 'student') {
@@ -17801,13 +17818,14 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
             stuState.connected = true;
             stuState.lastReconnectTs = Date.now();
             setConnBadge(true, `✓ Đã kết nối phòng ${roomCode}!`);
-            client.subscribe(`${TOPIC_PREFIX}${roomCode}/to_phone`);
-            client.subscribe(`${TOPIC_PREFIX}${roomCode}/exam_pack`);
+            client.subscribe(`${TOPIC_PREFIX}${roomCode}/to_phone`, { qos: 1 });
+            client.subscribe(`${TOPIC_PREFIX}${roomCode}/exam_pack`, { qos: 1 });
             client.subscribe(`${TOPIC_PREFIX}${roomCode}/exam_img/+`);
             const sendHello = () => {
-              try { client.publish(`${TOPIC_PREFIX}${roomCode}/to_tv`, JSON.stringify({ type: 'student_hello', ts: Date.now() })); } catch (e) {}
+              try { client.publish(`${TOPIC_PREFIX}${roomCode}/to_tv`, JSON.stringify({ type: 'student_hello', ts: Date.now() }), { qos: 1 }); } catch (e) {}
             };
             sendHello();
+            let helloTries = 0;
             if (stuState._helloRetryTimer) clearInterval(stuState._helloRetryTimer);
             stuState._helloRetryTimer = setInterval(() => {
               if (stuState.lastTvState) {
@@ -17815,8 +17833,26 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
                 stuState._helloRetryTimer = null;
                 return;
               }
+              helloTries++;
               sendHello();
-            }, 2200);
+              if (helloTries >= 4 && !stuState.joined) {
+                const loadEl = document.getElementById('stu-join-loading');
+                if (loadEl && !loadEl.classList.contains('hidden')) {
+                  loadEl.classList.remove('animate-pulse');
+                  loadEl.innerHTML = 'Chưa nhận được phản hồi từ máy giáo viên. Hãy kiểm tra GV đang mở phòng này rồi bấm:<br/><button type="button" id="btn-stu-retry-hello" class="mt-2 inline-block px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold">🔄 Thử kết nối lại</button>';
+                  const rb = document.getElementById('btn-stu-retry-hello');
+                  if (rb) {
+                    rb.addEventListener('click', () => {
+                      loadEl.classList.add('animate-pulse');
+                      loadEl.textContent = '⏳ Đang đồng bộ danh sách lớp từ máy giáo viên...';
+                      helloTries = 0;
+                      try { client.subscribe(`${TOPIC_PREFIX}${roomCode}/to_phone`, { qos: 1 }); } catch (e) {}
+                      sendHello();
+                    });
+                  }
+                }
+              }
+            }, 2000);
             if (stuState.joined && !stuState.sessionEnded) {
               if (restored) {
                 try {
