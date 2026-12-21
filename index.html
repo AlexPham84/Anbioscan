@@ -923,7 +923,7 @@
 
     <!-- Bottom-Center Footer: Year + Version + Legal Links -->
     <div id="login-bottom-footer" class="absolute bottom-3 sm:bottom-4 inset-x-4 z-20 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs font-semibold select-none" style="color:#1e293b !important;">
-      <span>© <span id="login-footer-year">2026</span> Anbioscan <span id="login-footer-version">v10.2.1</span></span>
+      <span>© <span id="login-footer-year">2026</span> Anbioscan <span id="login-footer-version">v10.2.4</span></span>
       <span aria-hidden="true" style="color:#64748b !important;">•</span>
       <a href="https://anbioscan.com/privacy.html" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 hover:opacity-75 transition" style="color:#0f172a !important;">Chính sách bảo mật</a>
       <span aria-hidden="true" style="color:#64748b !important;">•</span>
@@ -1063,7 +1063,7 @@
           </div>
           <div class="px-3.5 py-2 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
             <div class="inline-flex items-center gap-1.5">
-              <span class="font-bold text-slate-600">Anbioscan <span id="account-menu-version">v10.2.1</span></span>
+              <span class="font-bold text-slate-600">Anbioscan <span id="account-menu-version">v10.2.4</span></span>
               <button id="btn-account-about" type="button" class="inline-flex items-center justify-center w-5 h-5 rounded-full text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 transition cursor-pointer" title="Về Anbioscan" aria-label="Về Anbioscan">
                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
               </button>
@@ -1581,9 +1581,9 @@
                 <div id="timeup-banner-sub" class="text-xs sm:text-sm text-rose-100 font-medium">Hệ thống đã tự động khóa câu hỏi này.</div>
               </div>
             </div>
-            <button id="btn-unlock-scan" type="button" class="px-3 py-1.5 rounded-xl bg-white/20 hover:bg-white/30 text-white text-xs font-bold transition">
-              Mở khóa
-            </button>
+            <span id="scan-locked-badge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/15 border border-white/25 text-white text-xs font-extrabold tracking-wide select-none">
+              🔒 Đã khóa
+            </span>
           </div>
           <div id="q-body-grid" class="flex-1 flex flex-col gap-3 min-h-0">
             <div id="q-text-col" class="flex-1 min-w-0 flex flex-col gap-3">
@@ -1613,7 +1613,7 @@
               <button id="btn-clear-q" type="button" class="px-3.5 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-300 text-xs sm:text-sm font-bold shadow-xs transition" title="Xóa kết quả lượt câu này để làm lại">
                 Làm lại
               </button>
-              <button id="btn-reveal" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-sm transition">
+              <button id="btn-reveal" type="button" title="Hiện đáp án (Phím tắt: R hoặc Enter)" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-sm transition">
                 Đáp án
               </button>
             </div>
@@ -2250,7 +2250,7 @@
         <div class="grid grid-cols-2 gap-2">
           <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
             <div class="text-[11px] text-slate-500">Phiên bản</div>
-            <div id="about-app-version" class="font-extrabold text-emerald-700 text-sm">v10.2.1</div>
+            <div id="about-app-version" class="font-extrabold text-emerald-700 text-sm">v10.2.4</div>
           </div>
           <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
             <div class="text-[11px] text-slate-500">Năm phát hành</div>
@@ -2281,7 +2281,7 @@
           <span class="w-9 h-9 rounded-xl bg-white/20 border border-white/30 flex items-center justify-center font-black text-xs shrink-0">ABS</span>
           <div class="min-w-0">
             <h3 class="font-extrabold text-sm sm:text-base leading-tight truncate">Hướng dẫn sử dụng Anbioscan</h3>
-            <p class="text-[11px] text-emerald-100 truncate">Dành cho Giáo viên mọi môn học • Phiên bản <span class="guide-ver-sync font-bold">v10.2.1</span></p>
+            <p class="text-[11px] text-emerald-100 truncate">Dành cho Giáo viên mọi môn học • Phiên bản <span class="guide-ver-sync font-bold">v10.2.4</span></p>
           </div>
         </div>
         <div class="flex items-center gap-2 shrink-0">
@@ -2332,7 +2332,7 @@
           <div class="guide-mock-win rounded-2xl border border-slate-300 overflow-hidden bg-slate-50 shadow-xs">
             <div class="guide-mock-chrome px-3 py-1.5 bg-slate-100 border-b border-slate-200 flex items-center justify-between text-[11px] font-semibold text-slate-500">
               <span>https://anbioscan.com</span>
-              <span class="guide-ver-sync">v10.2.1</span>
+              <span class="guide-ver-sync">v10.2.4</span>
             </div>
             <div class="p-3 space-y-2.5 text-xs">
               <div class="guide-surface flex flex-wrap items-center justify-between gap-2 bg-white border border-slate-200 rounded-xl px-3 py-2">
@@ -2655,7 +2655,7 @@
         <button data-ans="D" type="button" class="manual-ans-btn py-2.5 rounded-xl font-extrabold text-base bg-slate-100 hover:bg-emerald-600 hover:text-white transition">D</button>
       </div>
       <div id="manual-short-wrap" class="hidden flex items-center gap-2">
-        <input id="manual-short-input" type="text" inputmode="decimal" placeholder="Nhập số (VD: 3,75)" class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-sm font-mono font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+        <input id="manual-short-input" type="text" inputmode="text" maxlength="120" placeholder="Nhập đáp án (VD: 3,75 hoặc Con gà)" class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-sm font-mono font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
         <button id="btn-manual-short-save" type="button" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">Lưu</button>
       </div>
       <button data-ans="" type="button" class="manual-ans-btn w-full py-2 rounded-xl text-xs font-semibold text-rose-600 bg-rose-50 hover:bg-rose-100 transition">
@@ -3257,7 +3257,6 @@
       soundEnabled: true,
       buzzerEnabled: true,
       soundStyle: 'dingdong',
-      customSounds: [], // [{ id, name, data }]
       bgmEnabled: true,
       bgmMuted: false,
       bgmStyle: 'lyria_focus',
@@ -3335,9 +3334,6 @@
         if (typeof saved.bgmEnabled === 'boolean') state.bgmEnabled = saved.bgmEnabled;
         if (typeof saved.buzzerEnabled === 'boolean') state.buzzerEnabled = saved.buzzerEnabled;
         state.bgmStyle = 'lyria_focus';
-        if (Array.isArray(saved.customSounds)) {
-          state.customSounds = saved.customSounds.filter(x => x && x.id && x.data);
-        }
       } catch (e) {}
     }
 
@@ -3381,15 +3377,11 @@
         bgmEnabled: state.bgmEnabled,
         buzzerEnabled: state.buzzerEnabled,
         bgmStyle: state.bgmStyle,
-        customSounds: state.customSounds.filter(x => x.data && x.data.length < 5000000),
         savedAt: Date.now()
       };
       AnbioscanIDB.set(STORAGE_KEY, stateObj);
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify({
-          ...stateObj,
-          customSounds: state.customSounds.filter(x => x.data && x.data.length < 2200000),
-        }));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(stateObj));
       } catch (e) {
         if (!_quotaWarnedOnce) {
           _quotaWarnedOnce = true;
@@ -3423,8 +3415,7 @@
             if (idbState.completedBuckets) state.completedBuckets = idbState.completedBuckets;
             if (idbState.selectedClass !== undefined) state.selectedClass = idbState.selectedClass;
             if (idbState.activeSetId && state.questionSets.some(s => s.id === idbState.activeSetId)) state.activeSetId = idbState.activeSetId;
-            if (Array.isArray(idbState.customSounds)) state.customSounds = idbState.customSounds;
-            changed = true;
+              changed = true;
           }
         }
         if (changed) {
@@ -3688,6 +3679,30 @@
       } catch (e) {}
     }
 
+    function playRevealSound() {
+      if (state.soundEnabled === false || state.bgmMuted) return;
+      try {
+        const ctx = getSharedAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const notes = [523.25, 659.25, 783.99, 1046.5]; // C5 - E5 - G5 - C6 bright chime
+        notes.forEach((freq, idx) => {
+          const t0 = now + idx * 0.065;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, t0);
+          gain.gain.setValueAtTime(0.001, t0);
+          gain.gain.linearRampToValueAtTime(0.14, t0 + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.001, t0 + 0.34);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(t0);
+          osc.stop(t0 + 0.36);
+        });
+      } catch (e) {}
+    }
+
     /* ==================== GAMESHOW BACKGROUND MUSIC ENGINE ==================== */
     let bgmAudioCtx = null;
     let bgmStepTimer = null;
@@ -3867,16 +3882,6 @@
       if (!forceStyle && (!state.soundEnabled || !state.buzzerEnabled || state.bgmMuted)) return;
       const style = forceStyle || state.soundStyle || 'dingdong';
 
-      // Custom uploaded audio (.mp3, .m4a, .wav, .ogg, .aac...)
-      const customHit = state.customSounds.find(x => x.id === style);
-      if (customHit) {
-        try {
-          const audio = new Audio(customHit.data);
-          audio.play().catch(() => showToast('Trình duyệt không phát được định dạng âm thanh này.', 'warn'));
-          return;
-        } catch (e) {}
-      }
-
       try {
         const ctx = getSharedAudioCtx();
         if (!ctx) return;
@@ -3986,15 +3991,13 @@
       if (!q || !state.quizStarted) return false;
       let cleanAns = answer !== null && answer !== undefined ? String(answer).trim() : '';
       if (q.type === 'short') {
-        cleanAns = cleanAns.replace(/\s+/g, '').slice(0, 16);
-        if (cleanAns && !/^[+-]?[\d.,]+$/.test(cleanAns)) return false;
+        cleanAns = cleanAns.replace(/\s+/g, ' ').trim().slice(0, 120);
       } else {
         cleanAns = cleanAns.toUpperCase();
         if (cleanAns && !['A', 'B', 'C', 'D'].includes(cleanAns)) return false;
       }
       const resp = getQResponses(q.id);
       const times = getQResponseTimes(q.id);
-      const hadPrevAns = resp[stt] !== undefined && String(resp[stt]).trim() !== '';
       const isNew = resp[stt] !== cleanAns;
       if (cleanAns) {
         resp[stt] = cleanAns;
@@ -4010,7 +4013,7 @@
       const allowAnsSfx = state.quizPaceMode === 'student'
         ? (state.spSfxEnabled !== false)
         : (state.gvAnswerSfxEnabled !== false);
-      if (!hadPrevAns && cleanAns && fromRemote && allowAnsSfx) playBeep(920, 0.06);
+      if (isNew && cleanAns && fromRemote && allowAnsSfx) playBeep(920, 0.06);
       if (curQ && String(q.id) === String(curQ.id)) {
         updateLiveVotesUI();
       }
@@ -4101,7 +4104,7 @@
           distBars.innerHTML = '';
           const topEntries = Object.entries(shortCounts).sort((a, b) => b[1] - a[1]).slice(0, 5);
           if (!topEntries.length) {
-            distBars.innerHTML = '<div class="text-xs text-slate-400 italic py-1">Chưa có học sinh nào gửi số...</div>';
+            distBars.innerHTML = '<div class="text-xs text-slate-400 italic py-1">Chưa có học sinh nào gửi câu trả lời...</div>';
           } else {
             topEntries.forEach(([val, cnt]) => {
               const pct = totalScanned > 0 ? Math.round((cnt / totalScanned) * 100) : 0;
@@ -4851,11 +4854,12 @@
       const endEarlyBtn = document.getElementById('btn-end-early');
       if (endEarlyBtn) endEarlyBtn.classList.toggle('hidden', isLast);
 
-      // Reveal button text
+      // Reveal button state (one-way: dims & disables once revealed; reset only via "Làm lại")
       const revBtn = document.getElementById('btn-reveal');
-      revBtn.textContent = isRevealed ? 'Ẩn đáp án' : 'Đáp án';
+      revBtn.textContent = 'Đáp án';
+      revBtn.disabled = isRevealed;
       revBtn.className = isRevealed
-        ? 'px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-sm font-bold shadow-sm transition'
+        ? 'px-4 py-2 rounded-xl bg-emerald-600/45 text-white/75 text-sm font-bold opacity-55 cursor-not-allowed'
         : 'px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-sm transition';
 
       // KPIs
@@ -6502,7 +6506,7 @@
 
     /* ==================== APP VERSION & COPYRIGHT METADATA ==================== */
     const APP_START_YEAR = 2026;
-    const APP_VERSION = 'v10.2.1';
+    const APP_VERSION = 'v10.2.4';
     (function syncAppVersionAndYearUI() {
       const y = String(new Date().getFullYear());
       ['login-footer-year', 'about-app-year', 'about-copyright-years'].forEach(id => {
@@ -6586,7 +6590,6 @@
         bgmStyle: state.bgmStyle,
         bgmEnabled: state.bgmEnabled,
         buzzerEnabled: state.buzzerEnabled,
-        customSounds: state.customSounds,
       };
     }
 
@@ -6603,7 +6606,6 @@
         state.bgmStyle = 'lyria_focus';
         if (typeof data.bgmEnabled === 'boolean') state.bgmEnabled = data.bgmEnabled;
         if (typeof data.buzzerEnabled === 'boolean') state.buzzerEnabled = data.buzzerEnabled;
-        if (Array.isArray(data.customSounds)) state.customSounds = data.customSounds;
         // Only sync data; always reset Home UI state to clean default
         state.selectedClass = '';
         state.activeSetId = null;
@@ -11613,7 +11615,7 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
       if (!state.quizStarted) return;
       if (!state.questionPaused) {
         if (state.scanLocked) {
-          showToast('Câu hỏi đang bị khóa. Bấm "Mở khóa" nếu muốn cho HS làm tiếp.', 'info');
+          showToast('Câu hỏi đang bị khóa. Bấm "Làm lại" nếu muốn cho HS trả lời lại câu này.', 'info');
           return;
         }
         const hadTimer = !!(state.timerRunning && state.timerSeconds > 0);
@@ -11644,13 +11646,14 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
     function toggleReveal() {
       const q = getCurrentQuestion();
       if (!q) return;
-      state.revealed[getRevealKey(q)] = !state.revealed[getRevealKey(q)];
-      if (state.revealed[getRevealKey(q)]) {
-        state.questionPaused = false;
-        state._resumeTimerAfterPause = false;
-        updatePauseBtnUI();
-        stopTimer(false);
-      }
+      const revKey = getRevealKey(q);
+      if (state.revealed[revKey]) return;
+      state.revealed[revKey] = true;
+      state.questionPaused = false;
+      state._resumeTimerAfterPause = false;
+      updatePauseBtnUI();
+      stopTimer(false);
+      playRevealSound();
       renderTV();
     }
 
@@ -11667,7 +11670,7 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
           if (reason === 'prev') {
             if (iconEl) iconEl.textContent = '🔒';
             if (titleEl) titleEl.textContent = 'ĐÃ KHÓA CÂU HỎI';
-            if (subEl) subEl.textContent = 'HS không thể trả lời trừ khi GV bấm "Mở khóa" hoặc "Làm lại".';
+            if (subEl) subEl.textContent = 'HS không thể trả lời câu hỏi này (bấm "Làm lại" nếu muốn mở lại).';
           } else {
             if (iconEl) iconEl.textContent = '⏰';
             if (titleEl) titleEl.textContent = 'HẾT GIỜ TRẢ LỜI!';
@@ -13087,7 +13090,7 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
         if (state.activeTab !== 'tv' || !state.quizStarted) return;
         const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : '';
         if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (e.target && e.target.isContentEditable)) return;
-        const modalIds = ['modal-settings', 'modal-pair', 'modal-media-zoom', 'modal-finish', 'modal-awards', 'modal-manual'];
+        const modalIds = ['modal-settings', 'modal-pair', 'modal-qr-zoom', 'modal-media-zoom', 'modal-finish', 'modal-awards', 'modal-manual', 'modal-user-guide', 'modal-edit-due'];
         if (modalIds.some(id => { const el = document.getElementById(id); return el && !el.classList.contains('hidden'); })) return;
         if (e.key === 'ArrowRight') {
           e.preventDefault();
@@ -13095,6 +13098,16 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
         } else if (e.key === 'ArrowLeft') {
           e.preventDefault();
           changeQuestion(-1);
+        } else if (
+          state.quizPaceMode !== 'student' &&
+          !e.ctrlKey && !e.metaKey && !e.altKey &&
+          (e.key === 'r' || e.key === 'R' || (e.key === 'Enter' && tag !== 'BUTTON' && tag !== 'A'))
+        ) {
+          const curQKey = getCurrentQuestion();
+          if (curQKey && !state.revealed[getRevealKey(curQKey)]) {
+            e.preventDefault();
+            toggleReveal();
+          }
         }
       });
       let _fsBarHideTimer = null;
@@ -13212,15 +13225,6 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
           if (typeof unlockAllCheatingStudents === 'function') unlockAllCheatingStudents();
         });
       }
-      document.getElementById('btn-unlock-scan').addEventListener('click', () => {
-        const q = getCurrentQuestion();
-        if (q) state.revealed[getRevealKey(q)] = false;
-        state.questionStartTime = Date.now();
-        stopTimer(true);
-        renderTV();
-        maybeStartAutoTimer();
-        showToast('Đã mở khóa và bắt đầu tính thời gian cho câu hiện tại.', 'info');
-      });
 
       // Settings Modal & Theme Cards + Anti-Cheat toggle
       document.querySelectorAll('.btn-theme-opt').forEach(btn => {
