@@ -88,10 +88,41 @@
       background: #1e293b !important;
       border-color: #334155 !important;
     }
+    #paste-rich-editor .rich-math-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 5px;
+      margin: 0 2px;
+      border-radius: 6px;
+      background: rgba(16, 185, 129, 0.10);
+      border: 1px solid rgba(16, 185, 129, 0.30);
+      vertical-align: middle;
+      cursor: default;
+      user-select: none;
+    }
+    body.dark-tv #paste-rich-editor .rich-math-chip {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: rgba(52, 211, 153, 0.38);
+    }
+    #paste-rich-editor sup, #paste-rich-editor sub {
+      font-size: 0.78em;
+      line-height: 0;
+    }
     body.dark-tv .ptool-popover {
       background: #0f172a !important;
       border-color: #334155 !important;
       color: #f1f5f9 !important;
+    }
+    body.dark-tv .ptool-popover input {
+      background: #1e293b !important;
+      border-color: #475569 !important;
+      color: #f8fafc !important;
+    }
+    body.dark-tv .ptool-popover #ptool-frac-preview,
+    body.dark-tv .ptool-popover #ptool-sqrt-preview {
+      background: #1e293b !important;
+      border-color: #334155 !important;
+      color: #f8fafc !important;
     }
     .student-tile { transition: transform 0.12s ease, background-color 0.18s ease, border-color 0.18s ease; }
     .student-tile:hover { transform: translateY(-1px); }
@@ -864,7 +895,7 @@
 
     <!-- Bottom-Center Footer: Year + Version + Legal Links -->
     <div id="login-bottom-footer" class="absolute bottom-3 sm:bottom-4 inset-x-4 z-20 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs font-semibold select-none" style="color:#1e293b !important;">
-      <span>© <span id="login-footer-year">2026</span> Anbioscan <span id="login-footer-version">v9.40</span></span>
+      <span>© <span id="login-footer-year">2026</span> Anbioscan <span id="login-footer-version">v9.41</span></span>
       <span aria-hidden="true" style="color:#64748b !important;">•</span>
       <a href="https://anbioscan.com/privacy.html" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 hover:opacity-75 transition" style="color:#0f172a !important;">Chính sách bảo mật</a>
       <span aria-hidden="true" style="color:#64748b !important;">•</span>
@@ -1001,7 +1032,7 @@
           </div>
           <div class="px-3.5 py-2 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
             <div class="inline-flex items-center gap-1.5">
-              <span class="font-bold text-slate-600">Anbioscan <span id="account-menu-version">v9.40</span></span>
+              <span class="font-bold text-slate-600">Anbioscan <span id="account-menu-version">v9.41</span></span>
               <button id="btn-account-about" type="button" class="inline-flex items-center justify-center w-5 h-5 rounded-full text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 transition cursor-pointer" title="Về Anbioscan" aria-label="Về Anbioscan">
                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
               </button>
@@ -2112,7 +2143,7 @@ D. Cần Thơ."></div>
         <div class="grid grid-cols-2 gap-2">
           <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
             <div class="text-[11px] text-slate-500">Phiên bản</div>
-            <div id="about-app-version" class="font-extrabold text-emerald-700 text-sm">v9.40</div>
+            <div id="about-app-version" class="font-extrabold text-emerald-700 text-sm">v9.41</div>
           </div>
           <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
             <div class="text-[11px] text-slate-500">Năm phát hành</div>
@@ -4793,6 +4824,8 @@ D. Cần Thơ."></div>
         const next = s
           .replace(/\[b\]([\s\S]*?)\[\/b\]/g, '<strong>$1</strong>')
           .replace(/\[u\]([\s\S]*?)\[\/u\]/g, '<u class="underline decoration-2 underline-offset-2">$1</u>')
+          .replace(/\[sup\]([\s\S]*?)\[\/sup\]/g, '<sup>$1</sup>')
+          .replace(/\[sub\]([\s\S]*?)\[\/sub\]/g, '<sub>$1</sub>')
           .replace(/\[c:(#[0-9a-fA-F]{6})\]([\s\S]*?)\[\/c\]/g, '<span style="color:$1">$2</span>');
         if (next === s) break;
         s = next;
@@ -6103,7 +6136,7 @@ D. Cần Thơ."></div>
 
     /* ==================== APP VERSION & COPYRIGHT METADATA ==================== */
     const APP_START_YEAR = 2026;
-    const APP_VERSION = 'v9.40';
+    const APP_VERSION = 'v9.41';
     (function syncAppVersionAndYearUI() {
       const y = String(new Date().getFullYear());
       ['login-footer-year', 'about-app-year', 'about-copyright-years'].forEach(id => {
@@ -11601,6 +11634,32 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
         syncRichEditorToTextarea();
       };
 
+      const insertMathChipIntoRichEditor = (texExpr) => {
+        const expr = String(texExpr || '').trim();
+        if (!expr) return;
+        restoreRichSelection();
+        const sel = window.getSelection();
+        if (sel && sel.rangeCount > 0) {
+          const range = sel.getRangeAt(0);
+          range.deleteContents();
+          const chip = document.createElement('span');
+          chip.className = 'rich-math-chip';
+          chip.setAttribute('contenteditable', 'false');
+          chip.setAttribute('data-tex', expr);
+          chip.setAttribute('title', 'Công thức toán học (nhấn Backspace để xóa)');
+          chip.innerHTML = renderMathHtml(`$${expr}$`);
+          const spaceAfter = document.createTextNode('\u00A0');
+          range.insertNode(spaceAfter);
+          range.insertNode(chip);
+          range.setStartAfter(spaceAfter);
+          range.collapse(true);
+          sel.removeAllRanges();
+          sel.addRange(range);
+          _savedRichRange = range.cloneRange();
+        }
+        syncRichEditorToTextarea();
+      };
+
       const nextPendingImgKey = () => {
         if (!state.pendingImportImages || typeof state.pendingImportImages !== 'object') state.pendingImportImages = {};
         let maxN = 0;
@@ -11715,12 +11774,18 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
           }
           const cur = getElFlags(node, inh);
           if (cur.red || cur.underline || cur.highlight || cur.bold || cur.color) hasSpecialFormat = true;
+          const dataTex = node.getAttribute ? node.getAttribute('data-tex') : '';
+          if (dataTex) {
+            hasSpecialFormat = true;
+            runs.push({ text: `$${dataTex}$`, ...cur });
+            return runs;
+          }
           if (tag === 'sup' || tag === 'sub') {
             const innerTxt = (node.textContent || '').trim();
             if (innerTxt) {
               hasSpecialFormat = true;
               const uni = toUnicodeScript(innerTxt, tag === 'sup' ? SUP_MAP : SUB_MAP);
-              runs.push({ text: uni || (tag === 'sup' ? `$^{${innerTxt}}$` : `$_{${innerTxt}}$`), ...cur });
+              runs.push({ text: uni || (tag === 'sup' ? `[sup]${innerTxt}[/sup]` : `[sub]${innerTxt}[/sub]`), ...cur });
             }
             return runs;
           }
@@ -11925,12 +11990,9 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
           const sel = window.getSelection();
           const selTxt = sel ? sel.toString() : '';
           if (selTxt) {
-            const uni = toUnicodeScript(selTxt, kind === 'sup' ? SUP_MAP : SUB_MAP);
-            if (uni) {
-              insertTextIntoRichEditor(uni);
-            } else {
-              insertTextIntoRichEditor(kind === 'sup' ? `$^{${selTxt}}$` : `$_{${selTxt}}$`);
-            }
+            document.execCommand(kind === 'sup' ? 'superscript' : 'subscript', false, null);
+            saveRichSelection();
+            syncRichEditorToTextarea();
             closeAllPtoolPopovers();
           } else {
             const pop = document.getElementById(popId);
@@ -11953,13 +12015,19 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
         };
         if (inpNum) inpNum.addEventListener('input', updateFracPreview);
         if (inpDen) inpDen.addEventListener('input', updateFracPreview);
-        if (btnFracIns) btnFracIns.addEventListener('click', () => {
+        const commitFracInsert = () => {
           const n = (inpNum?.value || '').trim() || 'a';
           const d = (inpDen?.value || '').trim() || 'b';
-          insertTextIntoRichEditor(` $\\frac{${n}}{${d}}$ `);
+          insertMathChipIntoRichEditor(`\\frac{${n}}{${d}}`);
           if (inpNum) inpNum.value = '';
           if (inpDen) inpDen.value = '';
           closeAllPtoolPopovers();
+        };
+        if (btnFracIns) btnFracIns.addEventListener('click', commitFracInsert);
+        [inpNum, inpDen].forEach(el => {
+          if (el) el.addEventListener('keydown', (ev) => {
+            if (ev.key === 'Enter') { ev.preventDefault(); commitFracInsert(); }
+          });
         });
 
         const inpSqrt = document.getElementById('inp-ptool-sqrt');
@@ -11971,11 +12039,15 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
           pvSqrt.innerHTML = renderMathHtml(`$\\sqrt{${v}}$`);
         };
         if (inpSqrt) inpSqrt.addEventListener('input', updateSqrtPreview);
-        if (btnSqrtIns) btnSqrtIns.addEventListener('click', () => {
+        const commitSqrtInsert = () => {
           const v = (inpSqrt?.value || '').trim() || 'x';
-          insertTextIntoRichEditor(` $\\sqrt{${v}}$ `);
+          insertMathChipIntoRichEditor(`\\sqrt{${v}}`);
           if (inpSqrt) inpSqrt.value = '';
           closeAllPtoolPopovers();
+        };
+        if (btnSqrtIns) btnSqrtIns.addEventListener('click', commitSqrtInsert);
+        if (inpSqrt) inpSqrt.addEventListener('keydown', (ev) => {
+          if (ev.key === 'Enter') { ev.preventDefault(); commitSqrtInsert(); }
         });
 
         pasteToolbar.querySelectorAll('button[data-ptool]').forEach(btn => {
