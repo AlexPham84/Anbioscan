@@ -28,14 +28,14 @@
     })();
   </script>
   <title>Anbioscan - Trắc nghiệm cùng bạn</title>
-  <meta name="description" content="Anbioscan - Ứng dụng tổ chức kiểm tra trắc nghiệm trực tuyến trong lớp học và giao bài tập về nhà nhanh gọn, hỗ trợ trắc nghiệm nhiều lựa chọn, Đúng/Sai và trả lời ngắn." />
+  <meta name="description" content="Anbioscan - Ứng dụng trắc nghiệm trực tuyến trong lớp học và giao bài tập về nhà. Học sinh nhập mã phòng hoặc mã bài Anbioscan để làm bài ngay, chấm điểm tự động." />
   <link rel="icon" type="image/png" sizes="192x192" href="https://anbioscan.com/favicon.png" />
   <link rel="shortcut icon" href="https://anbioscan.com/favicon.png" />
   <link rel="apple-touch-icon" sizes="192x192" href="https://anbioscan.com/favicon.png" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Anbioscan" />
   <meta property="og:title" content="Anbioscan - Trắc nghiệm cùng bạn" />
-  <meta property="og:description" content="Tổ chức kiểm tra trắc nghiệm trực tuyến trong lớp học và giao bài tập về nhà nhanh gọn, chấm điểm tự động." />
+  <meta property="og:description" content="Anbioscan - Trắc nghiệm trực tuyến trong lớp học và giao bài tập về nhà nhanh gọn. Nhập mã phòng hoặc mã bài để vào làm bài ngay." />
   <meta property="og:url" content="https://anbioscan.com/" />
   <meta property="og:image" content="https://anbioscan.com/favicon.png" />
   <meta name="application-name" content="Anbioscan" />
@@ -46,6 +46,7 @@
     "@type": "WebSite",
     "name": "Anbioscan",
     "alternateName": ["ABS", "Anbioscan - Trắc nghiệm cùng bạn"],
+    "description": "Ứng dụng trắc nghiệm trực tuyến trong lớp học và giao bài tập về nhà, hỗ trợ nhập mã phòng hoặc mã bài để làm bài ngay.",
     "url": "https://anbioscan.com/"
   }
   </script>
@@ -67,34 +68,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
-    .card-print-item { break-inside: avoid; page-break-inside: avoid; }
-    .card-extra-hidden { display: none !important; }
-    body.clean-fs #app-copyright-footer, body.clean-fullscreen #app-copyright-footer, :fullscreen #app-copyright-footer { display: none !important; }
-    @media (display-mode: fullscreen) { #app-copyright-footer { display: none !important; } }
-    body.dark-tv #app-copyright-footer { color: #94a3b8 !important; border-color: #1e293b !important; }
-    body.dark-tv #modal-about-card { background: #0f172a !important; border-color: #334155 !important; color: #e2e8f0 !important; }
-    body.dark-tv #modal-about-card strong { color: #f8fafc !important; }
-    body.dark-tv #modal-about-card a { color: #818cf8 !important; }
-    body.dark-tv #btn-about-app { color: #cbd5e1 !important; }
-    body.dark-tv #btn-about-app:hover { background: #1e293b !important; color: #ffffff !important; }
     @media print {
-      .card-extra-hidden { display: flex !important; }
       body { background: #ffffff !important; color: #000000 !important; }
       .no-print { display: none !important; }
-      #cards-grid { display: grid !important; gap: 10mm !important; }
-      #cards-grid.layout-2 { grid-template-columns: 1fr !important; }
-      #cards-grid.layout-1 { grid-template-columns: 1fr !important; }
-      .card-print-item {
-        box-shadow: none !important;
-        border: 1.5pt dashed #94a3b8 !important;
-        margin: 0 auto !important;
-      }
       @page { size: A4 portrait; margin: 6mm; }
-      #cards-grid { gap: 4mm !important; }
-      .layout-2 .card-print-item { height: 138mm !important; width: 194mm !important; padding: 3mm !important; }
-      .layout-2 .card-print-item canvas { max-width: 132mm !important; max-height: 132mm !important; width: auto !important; height: 100% !important; }
-      .layout-1 .card-print-item { height: 276mm !important; width: 194mm !important; padding: 5mm !important; page-break-after: always; }
-      .layout-1 .card-print-item canvas { max-width: 186mm !important; max-height: 186mm !important; width: 100% !important; height: auto !important; }
     }
     .student-tile { transition: transform 0.12s ease, background-color 0.18s ease, border-color 0.18s ease; }
     .student-tile:hover { transform: translateY(-1px); }
@@ -845,11 +822,14 @@
                 <rect x="3" y="14" width="7" height="7" rx="1.5"/>
                 <path d="M14 14h3v3h-3zM20 14v3M14 20h7"/>
               </svg>
-              <span>Nhập mã phòng</span>
+              <span>Nhập mã phòng / mã bài</span>
             </button>
-            <div id="gate-stu-code-box" class="hidden flex items-center gap-2">
-              <input id="inp-gate-stu-code" type="text" placeholder="VD: BIO1234" class="flex-1 min-w-0 uppercase font-mono text-xs font-bold px-3 py-2.5 rounded-xl border border-emerald-300 focus:outline-none focus:ring-2 focus:ring-emerald-500" style="background:#f8fafc !important; color:#0f172a !important;" />
-              <button id="btn-gate-stu-go" type="button" class="shrink-0 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs transition cursor-pointer">Vào</button>
+            <div id="gate-stu-code-box" class="hidden space-y-2">
+              <div class="flex items-center gap-2">
+                <input id="inp-gate-stu-code" type="text" autocomplete="off" spellcheck="false" placeholder="VD: BIO1234 hoặc M4FMLM" class="flex-1 min-w-0 uppercase font-mono text-xs font-bold px-3 py-2.5 rounded-xl border border-emerald-300 focus:outline-none focus:ring-2 focus:ring-emerald-500" style="background:#f8fafc !important; color:#0f172a !important;" />
+                <button id="btn-gate-stu-go" type="button" class="shrink-0 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs transition cursor-pointer">Vào</button>
+              </div>
+              <div id="gate-stu-code-err" class="hidden text-[11px] font-bold rounded-xl px-3 py-2 leading-snug" style="color:#be123c !important; background:#fff1f2 !important; border:1px solid #fecdd3 !important;"></div>
             </div>
           </div>
         </div>
@@ -864,7 +844,7 @@
 
     <!-- Bottom-Center Footer: Year + Version + Legal Links -->
     <div id="login-bottom-footer" class="absolute bottom-3 sm:bottom-4 inset-x-4 z-20 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs font-semibold select-none" style="color:#1e293b !important;">
-      <span>© <span id="login-footer-year">2026</span> Anbioscan <span id="login-footer-version">v9.35</span></span>
+      <span>© <span id="login-footer-year">2026</span> Anbioscan <span id="login-footer-version">v9.38</span></span>
       <span aria-hidden="true" style="color:#64748b !important;">•</span>
       <a href="https://anbioscan.com/privacy.html" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 hover:opacity-75 transition" style="color:#0f172a !important;">Chính sách bảo mật</a>
       <span aria-hidden="true" style="color:#64748b !important;">•</span>
@@ -1001,7 +981,7 @@
           </div>
           <div class="px-3.5 py-2 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
             <div class="inline-flex items-center gap-1.5">
-              <span class="font-bold text-slate-600">Anbioscan <span id="account-menu-version">v9.35</span></span>
+              <span class="font-bold text-slate-600">Anbioscan <span id="account-menu-version">v9.38</span></span>
               <button id="btn-account-about" type="button" class="inline-flex items-center justify-center w-5 h-5 rounded-full text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 transition cursor-pointer" title="Về Anbioscan" aria-label="Về Anbioscan">
                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
               </button>
@@ -1168,7 +1148,7 @@
                   </div>
                 </div>
                 <div class="space-y-2">
-                        <h2 id="ready-set-title" class="text-2xl sm:text-4xl font-extrabold text-slate-900 leading-tight">Ôn cuối HKI Sinh 11</h2>
+                        <h2 id="ready-set-title" class="text-2xl sm:text-4xl font-extrabold text-slate-900 leading-tight">Đề ôn tập</h2>
                 </div>
               </div>
               <!-- Quiz Pace Mode Switcher -->
@@ -1570,7 +1550,6 @@
       <!-- Home footer removed per user request (moved to Account -> Thông tin & Bản quyền) -->
     </section>
 
-    <!-- ==================== VIEW 2: PHONE SCANNER ==================== -->
     <!-- ==================== VIEW 4A: STATS ONLY ==================== -->
     <section id="view-stats" class="hidden space-y-4">
       <div class="max-w-5xl mx-auto bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm space-y-4">
@@ -1885,7 +1864,7 @@
             <div id="create-source-paste" class="hidden space-y-3">
               <div>
                 <label for="input-set-name" class="block text-xs font-bold text-slate-700 mb-1">1. Tên đề</label>
-                <input id="input-set-name" type="text" placeholder="VD: Sinh 11 - Ôn tập Bài 11 (để trống sẽ tự đặt tên)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+                <input id="input-set-name" type="text" placeholder="VD: Ôn tập Chương 1 - Đề số 1 (để trống sẽ tự đặt tên)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
               </div>
 
               <div>
@@ -2013,7 +1992,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
         <div class="grid grid-cols-2 gap-2">
           <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
             <div class="text-[11px] text-slate-500">Phiên bản</div>
-            <div id="about-app-version" class="font-extrabold text-emerald-700 text-sm">v9.35</div>
+            <div id="about-app-version" class="font-extrabold text-emerald-700 text-sm">v9.38</div>
           </div>
           <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
             <div class="text-[11px] text-slate-500">Năm phát hành</div>
@@ -2352,6 +2331,16 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
       <div class="text-center space-y-3">
         <div id="hw-share-title" class="text-sm font-extrabold text-slate-900"></div>
         <div id="hw-share-meta" class="text-xs text-slate-500"></div>
+        <div class="rounded-xl bg-emerald-50 border border-emerald-200 px-3.5 py-2.5 space-y-1">
+          <div class="flex items-center justify-center gap-2">
+            <span class="text-[11px] font-bold text-emerald-700 uppercase tracking-wide">Mã bài:</span>
+            <span id="hw-share-code" class="font-mono text-xl font-black tracking-widest text-emerald-800 select-all">------</span>
+            <button id="btn-copy-hw-code" type="button" class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-white hover:bg-emerald-100 text-emerald-700 border border-emerald-200 transition cursor-pointer" title="Sao chép mã bài" aria-label="Sao chép mã bài">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </button>
+          </div>
+          <div class="text-[11px] text-emerald-700/90 font-medium">HS tìm <span class="font-bold">anbioscan.com</span> rồi nhập mã bài này</div>
+        </div>
         <div id="hw-share-qr" class="mx-auto w-48 h-48 p-2.5 bg-white border border-slate-200 rounded-2xl shadow-xs flex items-center justify-center"></div>
         <div class="space-y-1.5">
           <div class="flex items-center gap-1.5">
@@ -2544,7 +2533,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
         </div>
         <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-2.5">
           <div id="stu-sp-q-label" class="text-xs font-extrabold tracking-wider text-sky-400">Câu 1</div>
-          <div id="stu-sp-q-context" class="hidden text-xs sm:text-sm text-slate-300 bg-slate-800/80 border border-slate-700/80 rounded-xl p-3 leading-relaxed whitespace-pre-line"></div>
+          <div id="stu-sp-q-context" class="hidden text-base sm:text-lg text-slate-200 bg-slate-800/80 border border-slate-700/80 rounded-xl p-3 leading-relaxed whitespace-pre-line"></div>
           <div id="stu-sp-q-text" class="text-base sm:text-lg font-bold leading-snug text-white whitespace-pre-line break-words"></div>
           <div id="stu-sp-q-media" class="hidden space-y-2 pt-1"></div>
         </div>
@@ -2598,7 +2587,6 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
     const MARKER_CODES = [63, 207, 243, 252, 343, 363, 411, 423, 603, 615, 663, 683, 783, 821, 826, 860, 940, 963, 1008, 1023, 1117, 1146, 1205, 1238, 1310, 1325, 1393, 1458, 1477, 1496, 1518, 1590, 1593, 1677, 1690, 1745, 1865, 1892, 1926, 1953, 2165, 2205, 2230, 2361, 2381, 2394, 2502, 2513, 2590, 2605, 2680, 2737, 2761, 2770, 2835, 2854, 2949, 2954, 3095, 3115];
     const MARKER_CODES_999 = [24514977, 16450474, 11833546, 2779630, 25834547, 3358935, 33241409, 27981513, 18799246, 6835292, 18503018, 21563874, 11253821, 29539238, 706408, 12471842, 2551288, 29964115, 19898148, 12483232, 23189926, 31478051, 276422, 15681208, 16799221, 18515858, 32174513, 6583837, 18962831, 9958672, 29947840, 8993069, 26338145, 5461491, 1510625, 19226759, 23784118, 6706790, 33084865, 28491930, 32134700, 33040065, 8824489, 19315812, 19784917, 6790593, 20373078, 32809138, 25906653, 4447071, 511384, 23073590, 26062957, 2291625, 1777480, 8122383, 7718588, 16157444, 21674001, 9395856, 20597239, 16331989, 31024284, 25711382, 7816562, 27533979, 11882547, 17079476, 11068691, 28230492, 6230382, 8047937, 22726776, 31751267, 27880882, 4117731, 22881826, 19831112, 30254944, 22328160, 21177068, 20952370, 21051873, 1759044, 10369396, 28722439, 24737416, 28199296, 19436376, 21752771, 18722041, 19490673, 17106379, 7932726, 804078, 9284945, 27571212, 7638493, 29816205, 6994240, 13828205, 9090028, 18741766, 8144808, 13680585, 9375438, 8229287, 5616677, 26872934, 1610926, 13981833, 11486015, 9662380, 15304392, 26949709, 31630672, 32335328, 21830742, 25933133, 31752080, 2532810, 22950472, 13864324, 12011574, 8476362, 23036940, 24307945, 30549454, 11748434, 30490467, 32252666, 10945520, 21467074, 333653, 4960364, 25938892, 10426922, 30163343, 30563476, 26683818, 29592891, 7468191, 21296259, 5619783, 14945524, 22699728, 32993382, 17530379, 16684528, 18802140, 11837324, 2493657, 13835682, 11484265, 25310041, 13085584, 18450404, 27069598, 1366468, 7708289, 14301729, 10692580, 24134650, 19509128, 32112837, 3050353, 2015652, 7474626, 25801347, 24806427, 12823165, 15078495, 24221284, 10089667, 30878988, 26682898, 2504495, 33051489, 23046940, 1776997, 2893997, 8682061, 27841502, 7600282, 11939000, 21175013, 8940849, 18991100, 14174869, 12772760, 19108902, 15766327, 8578550, 18348226, 6671693, 1502057, 19454555, 1426417, 26696054, 24134476, 2255824, 9266995, 15581311, 31988320, 13175245, 27025959, 29180056, 27482376, 11815497, 22421021, 1453139, 30108898, 25956559, 29356113, 10608538, 11243299, 30983698, 13567404, 28611829, 1925021, 31795944, 19148031, 15822336, 17945837, 802608, 12469714, 27184689, 9098534, 30130447, 1370781, 6694601, 30433671, 8125600, 27771598, 23828171, 20115209, 7220546, 11459099, 21166516, 11730026, 2855634, 9707142, 8613493, 32746033, 31664788, 29301768, 4001980, 1626865, 28840661, 15170176, 24821896, 26560948, 9622043, 21974441, 23806122, 23231929, 10116577, 20814901, 926965, 2834125, 9815970, 7087004, 22260901, 10210412, 22572509, 2852678, 19296812, 27871417, 4307523, 8488407, 5117551, 20654738, 17236862, 31876761, 599726, 5664330, 5904986, 16074143, 19860854, 15116567, 11246486, 18364806, 1934953, 1385782, 14463971, 18098674, 25834170, 22908551, 17888836, 23364339, 13848562, 13730693, 5122994, 22165169, 586917, 4249836, 12259438, 3075411, 29170641, 14583319, 2880131, 21003368, 32237700, 26607201, 27144388, 23732983, 11372468, 13094737, 6627259, 29988681, 31650500, 16188452, 23479129, 22811091, 30101071, 11311219, 1326569, 3898049, 13190022, 18701606, 33129893, 28846028, 13477551, 25380184, 3794724, 22753034, 3814557, 25215987, 15408114, 12753850, 29576997, 15818378, 20928549, 14698488, 32217368, 3860337, 25138072, 22251102, 5497543, 10160510, 14584348, 16936276, 32156690, 20471004, 26235852, 3691115, 12780494, 1401435, 27194164, 1804473, 4780844, 13480460, 32129950, 26475570, 29276305, 23458106, 22523406, 17672254, 16072361, 18112205, 27960825, 1843642, 5025948, 28725155, 26614211, 28561896, 33110187, 24368131, 17560906, 17461439, 27691122, 27348702, 22028991, 21290325, 3938098, 1927501, 11948817, 19740356, 23112601, 894648, 31151211, 10769273, 17799614, 22107490, 13965525, 30412790, 18045395, 20597581, 22909105, 697020, 7782733, 32209969, 3925421, 1140537, 14231717, 27693604, 15040920, 30922248, 13884195, 16243809, 7307333, 23624061, 11595670, 17622793, 17770547, 26343001, 6940129, 4865620, 28000736, 4586413, 7167056, 19996273, 28489158, 12110405, 31162628, 20818319, 13739590, 29534964, 64370, 23569808, 18519405, 9911384, 4551016, 47038, 27467477, 10284138, 21426397, 4026533, 29051310, 20815923, 19479197, 11346490, 12932853, 28251462, 30515449, 13768396, 15644516, 27809938, 8245715, 23209563, 22619727, 26043231, 27759994, 11636902, 20463267, 16675273, 9118697, 24261205, 28459478, 23955332, 5687163, 24110132, 33174586, 9149918, 26004672, 7016283, 19969133, 805301, 22678946, 26084207, 13890192, 1552310, 10333799, 25645562, 26266685, 3915338, 16215590, 23342181, 24609022, 23096022, 2210190, 26134063, 15493057, 6205043, 13097587, 1252820, 8977520, 1013717, 4023503, 15053262, 3076917, 24171423, 4095085, 11997913, 24642033, 742852, 5288407, 11547070, 2059937, 16355673, 3496792, 31799009, 8180874, 26568176, 29522163, 21600172, 5166558, 27297579, 30713681, 10396548, 11821207, 26166856, 11581329, 17411718, 15788708, 30476606, 17929521, 12768949, 9131808, 23922764, 7175449, 27165833, 29114487, 9075296, 11042188, 19300581, 18539564, 21110220, 12970513, 25625823, 8303148, 30186270, 5915474, 31402610, 15641018, 2453399, 32859406, 26183980, 4466140, 26071261, 33048023, 11787077, 1959226, 14373687, 25742394, 17974175, 3332392, 23791497, 21532861, 2223942, 25962069, 10244157, 3394820, 33055691, 12968034, 11500081, 13272993, 9493594, 30329490, 6603006, 30462235, 5161207, 22279872, 4898643, 27200261, 11557491, 21451043, 23498914, 32395269, 16080171, 3826350, 30339669, 3619345, 29738213, 4168656, 24945576, 28902244, 1367740, 8661303, 7799802, 5743826, 15050366, 155622, 31689891, 17356366, 14558133, 27774916, 15377075, 7943585, 320869, 5090296, 7894388, 10737036, 13504598, 12847774, 9513983, 32073222, 30239921, 18513612, 5398280, 23093133, 7130414, 9135623, 18864833, 26687271, 7784147, 14467180, 6808672, 1474679, 18691046, 30380493, 18860149, 11953165, 5696713, 28030982, 10198210, 19703276, 13903842, 28407121, 26350386, 6044439, 19795494, 1150827, 6871323, 22056570, 7302264, 21568188, 7255849, 23318999, 16724684, 5090980, 20036161, 8855402, 27949699, 26567659, 21284124, 16123827, 1775297, 12996750, 501728, 32190256, 19640758, 5012905, 26734601, 1875225, 26286742, 31049648, 18935603, 17505379, 12201107, 9920279, 2627554, 14216391, 5866999, 23165485, 17492067, 4899774, 7436978, 17195133, 22235978, 20768135, 24906074, 23884390, 22087085, 21472977, 13340379, 17125063, 17773249, 18041063, 29940365, 30091628, 31006360, 5742112, 13271863, 29554735, 29483770, 15554262, 28936002, 26527019, 516563, 24757454, 26220528, 10230009, 12301590, 22187957, 6673614, 5555138, 3032060, 8053821, 16898973, 938387, 16765254, 19568433, 5993476, 29246677, 607995, 3418868, 8690013, 26538237, 21698481, 26698067, 14527913, 2965626, 19793376, 29942140, 15524453, 29548417, 31012372, 14960499, 25866538, 3240028, 22888907, 24853267, 21701663, 12439700, 29993910, 19699502, 3637005, 21388489, 29834176, 31708514, 25900246, 6806821, 32193607, 8450647, 388532, 24085049, 4501171, 22994017, 22737950, 20169591, 27919537, 15158433, 5810367, 3519735, 17363269, 17497222, 25918067, 30786397, 30739586, 20590302, 20727527, 18868633, 33362078, 7958469, 9042155, 1814901, 11355294, 27742599, 27105672, 13052999, 4525986, 30365340, 25601930, 31744464, 24813056, 24115234, 11887504, 29243280, 19796971, 19571250, 22949336, 18227882, 24908143, 11564464, 24792982, 31591242, 22066595, 4518335, 22477332, 32537794, 12208284, 5368475, 1820994, 19189622, 31156841, 6408696, 8326809, 13440439, 17092571, 13132495, 20637958, 14805142, 14839532, 4951411, 6003136, 6621628, 25006157, 30015790, 29502191, 28095606, 21794143, 19702403, 19726702, 6859126, 4770425, 16907755, 18745715, 24913935, 27431029, 19100338, 14316196, 19502846, 6897217, 15646755, 11038510, 10589778, 26386605, 1881440, 27081061, 31737900, 15862323, 14975608, 7669168, 28115701, 30014129, 10090950, 10693135, 21660885, 18838095, 12654439, 28486046, 1602663, 1888975, 6320851, 1863382, 17036860, 3566159, 12028789, 31885827, 25124364, 33215200, 13199752, 30495144, 29401271, 2193341, 3735142, 22530130, 24264434, 26798368, 5196445, 30706647, 19208393, 31696333, 13706303, 13163750, 17972619, 28595038, 13996907, 24404843, 25940687, 3029997, 20965387, 13712949, 32399663, 29820258, 21958996, 14529177, 28187123, 172414, 25697207, 23882467, 28675698, 16068613, 27953507, 12989164, 26294216, 28640695, 23392902, 20627667, 25328180, 26233103, 17532147, 29957070, 17774717, 15058135, 24089773, 6242874, 5872957, 30370476, 31672524, 4313541, 1794513, 5343201, 10000118, 26321174, 6212568, 11543017, 24729452, 9506277, 16600454, 25024752, 16363027, 28298764, 19129424, 2774375, 31519094, 26346327, 31727921, 32395987, 3653446, 9858869, 904925, 1997487, 2238655, 16201059, 28203753, 6202371, 8965103, 4597658, 8062655, 27777248, 22267426, 26777420, 4067921, 20145669, 20030650, 33219618, 30979278, 19315340, 28394936, 1096501, 15463445, 3030537, 14213642, 21499327, 26120635, 26454891, 13187958, 23605232, 30031391, 6733568, 25614954, 3541494, 3779281, 3775144, 23831273, 22154936, 16163781, 19800646, 25804965, 21567069, 33235547, 31616436, 30542813, 21923172, 28347586, 25434879, 14896382, 30845769, 21091771, 15486595, 6542981, 15539434, 4948711, 16586320, 22902210, 19030893, 26572572, 2338523, 18749091, 24342914, 16840733, 13942934, 24724352, 17341717, 31814201, 18472096, 10558810, 26412817, 14496140, 10556187, 4778928, 12501387, 30041341, 10884321, 18187955, 27339582, 33067689, 5303478, 30152235, 9098944, 21665000, 4648541, 25364718, 30614292, 17495674, 14572827, 14033286, 11039461, 24141536, 6938827, 28252076, 6704188, 366563, 30954158, 3810131, 27967826, 17701484, 3620039, 20680459, 32068418, 27864202, 12547280, 11397256, 30379553, 32686980, 17539948, 9821305];
 
-    /* ==================== ARUCO 4x4 ENGINE (PURE JS) ==================== */
     /* ==================== APP STATE ==================== */
     const STORAGE_KEY = 'anbioscan_state_v2';
     const SETS_STORAGE_KEY = 'anbioscan_sets_v2';
@@ -2731,16 +2719,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
       tvClient: null,
       tvConnected: false,
       phoneCount: 0,
-      scannerClient: null,
-      scannerConnected: false,
-      bc: null,
-      // Camera state
-      camStream: null,
-      camRaf: null,
-      selectedCamId: '',
-      snapPauseUntil: 0,
-      wakeLock: null,
-      confirmBuffer: {} // key `${id}_${ans}` -> consecutive frames count
+      bc: null
     };
 
     function loadSavedState() {
@@ -4495,7 +4474,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
       });
       }
 
-      // Sync current question label to any connected phone scanner
+      // Sync current question state to connected student devices
       broadcastTVState();
 
       // Auto-fit synchronously BEFORE browser paint so frame never jumps up/down!
@@ -5990,7 +5969,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
 
     /* ==================== APP VERSION & COPYRIGHT METADATA ==================== */
     const APP_START_YEAR = 2026;
-    const APP_VERSION = 'v9.35';
+    const APP_VERSION = 'v9.38';
     (function syncAppVersionAndYearUI() {
       const y = String(new Date().getFullYear());
       ['login-footer-year', 'about-app-year', 'about-copyright-years'].forEach(id => {
@@ -6018,6 +5997,16 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
 
     let fbAuth = null;
     let fbDb = null;
+    const HW_COLLECTION = 'homework_assignments';
+    function ensureFirestoreDb() {
+      if (fbDb) return fbDb;
+      if (typeof firebase === 'undefined' || !firebase.firestore) return null;
+      try {
+        if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
+        fbDb = firebase.firestore();
+        return fbDb;
+      } catch (e) { return null; }
+    }
     let currentAuthUser = null;
     let _userBlockUnsub = null;
     let _driveSyncTimer = null;
@@ -6468,9 +6457,9 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
       }
 
       const urlP = parseStudentParamsFromUrl();
-      const isStudentOrScanner = !!(urlP.join || urlP.scan || urlP.hw || urlP.room || urlP.mode === 'student' || urlP.mode === 'phone');
-      // Never block Student (?join=... / ?hw=...) or Phone Scanner (?scan=...) links!
-      if (isStudentOrScanner) {
+      const isStudentLink = !!(urlP.join || urlP.hw || urlP.room || urlP.mode === 'student');
+      // Never block Student (?join=... / ?hw=...) links!
+      if (isStudentLink) {
         const g = document.getElementById('gv-login-gate');
         if (g) g.classList.add('hidden');
         return;
@@ -6498,7 +6487,69 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
         });
       }
 
-      // Wire manual student room code entry on login gate (fallback if QR scanner strips ?join=)
+      // Wire manual student code entry on login gate (supports live room BIO..., BTVN short code, HW-XXXXXX, or full URL)
+      const errGateStu = document.getElementById('gate-stu-code-err');
+      const setGateStuErr = (msg) => {
+        if (!errGateStu) return;
+        if (msg) {
+          errGateStu.textContent = msg;
+          errGateStu.classList.remove('hidden');
+        } else {
+          errGateStu.textContent = '';
+          errGateStu.classList.add('hidden');
+        }
+      };
+      const resolveAndJoinStuCode = async (rawVal, triggerBtn) => {
+        setGateStuErr('');
+        let raw = String(rawVal || '').trim();
+        if (!raw) {
+          setGateStuErr('Vui lòng nhập mã phòng hoặc mã bài.');
+          return;
+        }
+        const base = window.location.href.split('?')[0].split('#')[0];
+        // Handle pasted full Anbioscan URL
+        try {
+          if (/^https?:\/\//i.test(raw)) {
+            const u = new URL(raw);
+            const hwP = u.searchParams.get('hw');
+            const joinP = u.searchParams.get('join');
+            if (hwP) { window.location.href = `${base}?hw=${encodeURIComponent(hwP.trim().toUpperCase())}`; return; }
+            if (joinP) { window.location.href = `${base}?join=${encodeURIComponent(joinP.trim().toUpperCase())}`; return; }
+          }
+        } catch (_) {}
+        const code = raw.toUpperCase().replace(/\s+/g, '');
+        if (!code) {
+          setGateStuErr('Vui lòng nhập mã phòng hoặc mã bài.');
+          return;
+        }
+        // Live quiz room code (e.g. BIO1234)
+        if (/^BIO\d{3,}$/.test(code)) {
+          window.location.href = `${base}?join=${encodeURIComponent(code)}`;
+          return;
+        }
+        // Verify BTVN code on Firestore before navigating (supports both M4FMLM and HW-M4FMLM)
+        const targetHwId = code.startsWith('HW-') ? code : ('HW-' + code);
+        const prevTxt = triggerBtn ? triggerBtn.textContent : '';
+        if (triggerBtn) { triggerBtn.disabled = true; triggerBtn.textContent = '⏳...'; }
+        try {
+          const db = ensureFirestoreDb();
+          if (!db) {
+            setGateStuErr('Không kết nối được máy chủ. Vui lòng kiểm tra mạng và thử lại.');
+            return;
+          }
+          const snap = await db.collection(HW_COLLECTION).doc(targetHwId).get();
+          if (snap.exists) {
+            window.location.href = `${base}?hw=${encodeURIComponent(targetHwId)}`;
+            return;
+          }
+          setGateStuErr('Không tìm thấy mã bài hoặc mã phòng này. Kiểm tra lại ký tự nhé!');
+        } catch (_) {
+          setGateStuErr('Không thể kiểm tra mã bài lúc này. Vui lòng thử lại.');
+        } finally {
+          if (triggerBtn) { triggerBtn.disabled = false; triggerBtn.textContent = prevTxt; }
+        }
+      };
+
       const btnTogGateStu = document.getElementById('btn-toggle-stu-code-gate');
       const boxGateStu = document.getElementById('gate-stu-code-box');
       const inpGateStu = document.getElementById('inp-gate-stu-code');
@@ -6507,18 +6558,17 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
         btnTogGateStu.dataset.bound = '1';
         btnTogGateStu.addEventListener('click', () => {
           boxGateStu.classList.toggle('hidden');
+          setGateStuErr('');
           if (!boxGateStu.classList.contains('hidden') && inpGateStu) inpGateStu.focus();
         });
-        const goStuRoom = () => {
-          const code = String(inpGateStu ? inpGateStu.value : '').trim().toUpperCase();
-          if (!code) return;
-          const base = window.location.href.split('?')[0].split('#')[0];
-          const isHw = code.startsWith('HW-');
-          window.location.href = `${base}?${isHw ? 'hw' : 'join'}=${encodeURIComponent(code)}`;
-        };
+        const goStuRoom = () => resolveAndJoinStuCode(inpGateStu ? inpGateStu.value : '', btnGoGateStu);
         if (btnGoGateStu) btnGoGateStu.addEventListener('click', goStuRoom);
-        if (inpGateStu) inpGateStu.addEventListener('keydown', (e) => { if (e.key === 'Enter') goStuRoom(); });
+        if (inpGateStu) {
+          inpGateStu.addEventListener('input', () => setGateStuErr(''));
+          inpGateStu.addEventListener('keydown', (e) => { if (e.key === 'Enter') goStuRoom(); });
+        }
       }
+
 
       const gate = document.getElementById('gv-login-gate');
       const loadingBox = document.getElementById('gv-login-loading');
@@ -6986,7 +7036,6 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
       return {
         hw: pick('hw'),
         join: pick('join'),
-        scan: pick('scan'),
         room: pick('room'),
         mode: pick('mode').toLowerCase()
       };
@@ -10892,7 +10941,6 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
       state.textFitMode = false;
       state.questionStartTime = Date.now();
       recentScans.clear();
-      state.confirmBuffer = {};
       stopTimer(true);
       const nextQ = list[nextIdx];
       if (delta < 0 || isQuestionVisitedOrDone(nextQ)) {
@@ -11218,7 +11266,6 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
           btn.classList.toggle('text-emerald-800', active);
         });
       }
-      const HW_COLLECTION = 'homework_assignments';
       // Route Student QR (?join= / ?hw=) IMMEDIATELY before teacher UI setup so no teacher error can ever expose TV UI!
       try {
         const earlyP = parseStudentParamsFromUrl();
@@ -12168,18 +12215,6 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
         });
       }
       syncBgmQuickMuteUI();
-      const toggleAllSoundMute = () => {
-        state.bgmMuted = !state.bgmMuted;
-        if (state.bgmMuted) {
-          stopBgm();
-        } else if ((state.timerRunning || (state.quizStarted && state.quizPaceMode === 'student')) && state.bgmEnabled) {
-          startBgm();
-        }
-        syncBgmQuickMuteUI();
-        const spIcon = document.getElementById('sp-mute-icon');
-        if (spIcon) spIcon.textContent = state.bgmMuted ? '🔇' : '🔊';
-        saveState();
-      };
       const btnQuickMute = document.getElementById('btn-bgm-quick-mute');
       const gvSoundDropdown = document.getElementById('gv-sound-dropdown');
       const chkGvAll = document.getElementById('chk-gv-sound-all');
@@ -13001,34 +13036,11 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
         showToast(`Đã xóa "${delName}".`, 'info');
       });
 
-      // Auto-open Student Mode (?join=ROOM) or Scanner (?scan=ROOM)
-      try {
-        const params = new URLSearchParams(window.location.search);
-        const hashParams = window.location.hash || '';
-        const hwParam = params.get('hw') || (hashParams.toLowerCase().startsWith('#hw=') ? decodeURIComponent(hashParams.slice(4)) : '');
-        const joinRoom = params.get('join');
-        if (hwParam) {
-          initStudentHomeworkMode(hwParam.trim().toUpperCase());
-        } else if (joinRoom) {
-          initStudentKahootMode(joinRoom.trim().toUpperCase());
-        } else {
-          initTVPeer();
-        }
-      } catch (e) {}
+      // Initialize Teacher TV Relay (Student ?hw= / ?join= already routed early above)
+      try { initTVPeer(); } catch (e) {}
 
-
-      // ==================== HOMEWORK MODE ENGINE (FIRESTORE — v3.7) ====================
+      // ==================== HOMEWORK MODE ENGINE (FIRESTORE) ====================
       let _hwCurrentResultsCache = { hw: null, subs: [] };
-
-      function ensureFirestoreDb() {
-        if (fbDb) return fbDb;
-        if (typeof firebase === 'undefined' || !firebase.firestore) return null;
-        try {
-          if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
-          fbDb = firebase.firestore();
-          return fbDb;
-        } catch (e) { return null; }
-      }
 
       function generateHwCode() {
         const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -13050,6 +13062,9 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
         document.getElementById('hw-share-title').textContent = `${hw.setTitle || 'Bài tập về nhà'}${_hwClsLbl ? ' • ' + _hwClsLbl : ''}`;
         const dueStr = hw.dueAt ? ('Hạn nộp: ' + new Date(hw.dueAt).toLocaleString('vi-VN')) : 'Không giới hạn hạn nộp';
         document.getElementById('hw-share-meta').textContent = `${(hw.questions || []).length} câu • ${dueStr}`;
+        const shortCode = String(hw.hwId || '').replace(/^HW-/i, '');
+        const codeEl = document.getElementById('hw-share-code');
+        if (codeEl) codeEl.textContent = shortCode || hw.hwId || '';
         document.getElementById('hw-share-url').value = url;
         const createdEl = document.getElementById('hw-share-created');
         if (createdEl) {
@@ -13272,7 +13287,10 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
               <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
                 <div class="flex items-start justify-between gap-2">
                   <div class="min-w-0">
-                    <div class="font-extrabold text-slate-800 truncate">${escapeHtml(hw.setTitle || hw.hwId)}</div>
+                    <div class="flex items-center gap-1.5 min-w-0">
+                      <div class="font-extrabold text-slate-800 truncate">${escapeHtml(hw.setTitle || hw.hwId)}</div>
+                      <button type="button" data-hw-copy-code="${escapeHtml(String(hw.hwId || '').replace(/^HW-/i, ''))}" title="Bấm để sao chép mã bài" class="btn-hw-copy-code shrink-0 px-1.5 py-0.5 rounded-md bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 font-mono text-[10px] font-black tracking-wider transition cursor-pointer">🔑 ${escapeHtml(String(hw.hwId || '').replace(/^HW-/i, ''))}</button>
+                    </div>
                     <div class="text-[11px] text-slate-500">${hw.className ? ((hw.openMode || hw.className === 'Mở tự do' ? 'Mở tự do' : 'Lớp ' + escapeHtml(hw.className)) + ' • ') : ''}${formatQuestionCountLabel(hw.questions || [])} • ${dueTxt}</div>
                     ${hw.createdAt ? `<div class="text-[10px] text-slate-400">🕒 Tạo lúc ${new Date(hw.createdAt).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', year: 'numeric' })}</div>` : ''}
                   </div>
@@ -13377,6 +13395,15 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
                 }
               }, () => {});
             _hwCardLockUnsubs.push(unsub);
+          });
+          listEl.querySelectorAll('.btn-hw-copy-code').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+              e.stopPropagation();
+              const code = btn.dataset.hwCopyCode || '';
+              if (!code) return;
+              if (navigator.clipboard) navigator.clipboard.writeText(code).then(() => showToast(`📋 Đã sao chép mã bài: ${code}`, 'success'));
+              else showToast(`Mã bài: ${code}`, 'info');
+            });
           });
           listEl.querySelectorAll('.btn-hw-act').forEach(btn => {
             btn.addEventListener('click', async () => {
@@ -14089,6 +14116,15 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
       if (btnCreateHw) btnCreateHw.addEventListener('click', createHomeworkAssignment);
       const btnCloseHwShare = document.getElementById('btn-close-hw-share');
       if (btnCloseHwShare) btnCloseHwShare.addEventListener('click', () => document.getElementById('modal-hw-share').classList.add('hidden'));
+      const btnCopyHwCode = document.getElementById('btn-copy-hw-code');
+      if (btnCopyHwCode) {
+        btnCopyHwCode.addEventListener('click', () => {
+          const code = (document.getElementById('hw-share-code')?.textContent || '').trim();
+          if (!code) return;
+          if (navigator.clipboard) navigator.clipboard.writeText(code).then(() => showToast(`📋 Đã sao chép mã bài: ${code}`, 'success'));
+          else showToast(`Mã bài: ${code}`, 'info');
+        });
+      }
       const btnCopyHwUrl = document.getElementById('btn-copy-hw-url');
       if (btnCopyHwUrl) {
         btnCopyHwUrl.addEventListener('click', () => {
@@ -14617,7 +14653,7 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
           }
 
           const qLblEl = document.getElementById('stu-sp-q-label');
-          if (qLblEl) qLblEl.textContent = hwCurInfo ? `Câu ${hwCurInfo.logicalNum} / ${hwCurInfo.totalLogical}` : `Câu ${hwState.curIdx + 1} / ${total}`;
+          if (qLblEl) qLblEl.textContent = hwCurInfo ? `Câu ${hwCurInfo.logicalNum}` : `Câu ${hwState.curIdx + 1}`;
           const ctxEl = document.getElementById('stu-sp-q-context');
           if (ctxEl) {
             if (q.context) { ctxEl.innerHTML = renderMathHtml(q.context); ctxEl.classList.remove('hidden'); }
@@ -15729,7 +15765,7 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
           }
 
           const lblEl = document.getElementById('stu-sp-q-label');
-          const spBaseLbl = spCurInfo ? `Câu ${spCurInfo.logicalNum} / ${spCurInfo.totalLogical}` : `Câu ${stuState.spCurrentIdx + 1} / ${total}`;
+          const spBaseLbl = spCurInfo ? `Câu ${spCurInfo.logicalNum}` : `Câu ${stuState.spCurrentIdx + 1}`;
           if (lblEl) lblEl.textContent = spBaseLbl;
 
           const ctxEl = document.getElementById('stu-sp-q-context');
