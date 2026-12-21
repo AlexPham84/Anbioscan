@@ -923,7 +923,7 @@
 
     <!-- Bottom-Center Footer: Year + Version + Legal Links -->
     <div id="login-bottom-footer" class="absolute bottom-3 sm:bottom-4 inset-x-4 z-20 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs font-semibold select-none" style="color:#1e293b !important;">
-      <span>© <span id="login-footer-year">2026</span> Anbioscan <span id="login-footer-version">v10.1.2</span></span>
+      <span>© <span id="login-footer-year">2026</span> Anbioscan <span id="login-footer-version">v10.2.1</span></span>
       <span aria-hidden="true" style="color:#64748b !important;">•</span>
       <a href="https://anbioscan.com/privacy.html" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 hover:opacity-75 transition" style="color:#0f172a !important;">Chính sách bảo mật</a>
       <span aria-hidden="true" style="color:#64748b !important;">•</span>
@@ -1063,7 +1063,7 @@
           </div>
           <div class="px-3.5 py-2 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
             <div class="inline-flex items-center gap-1.5">
-              <span class="font-bold text-slate-600">Anbioscan <span id="account-menu-version">v10.1.2</span></span>
+              <span class="font-bold text-slate-600">Anbioscan <span id="account-menu-version">v10.2.1</span></span>
               <button id="btn-account-about" type="button" class="inline-flex items-center justify-center w-5 h-5 rounded-full text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 transition cursor-pointer" title="Về Anbioscan" aria-label="Về Anbioscan">
                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
               </button>
@@ -1544,7 +1544,7 @@
                     </span>
                   </label>
                   <label class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100 cursor-pointer select-none">
-                    <span class="text-xs font-semibold text-slate-700">🎵 Nhạc nền (Lyria AI)</span>
+                    <span class="text-xs font-semibold text-slate-700">🎵 Nhạc nền</span>
                     <span class="relative inline-flex items-center shrink-0">
                       <input id="chk-gv-sound-bgm" type="checkbox" checked class="sr-only peer" />
                       <div class="w-9 h-5 bg-slate-300 peer-checked:bg-indigo-500 rounded-full transition-colors after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:w-4 after:h-4 after:bg-white after:rounded-full after:shadow-xs after:transition-transform peer-checked:after:translate-x-4"></div>
@@ -2250,7 +2250,7 @@
         <div class="grid grid-cols-2 gap-2">
           <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
             <div class="text-[11px] text-slate-500">Phiên bản</div>
-            <div id="about-app-version" class="font-extrabold text-emerald-700 text-sm">v10.1.2</div>
+            <div id="about-app-version" class="font-extrabold text-emerald-700 text-sm">v10.2.1</div>
           </div>
           <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
             <div class="text-[11px] text-slate-500">Năm phát hành</div>
@@ -2281,7 +2281,7 @@
           <span class="w-9 h-9 rounded-xl bg-white/20 border border-white/30 flex items-center justify-center font-black text-xs shrink-0">ABS</span>
           <div class="min-w-0">
             <h3 class="font-extrabold text-sm sm:text-base leading-tight truncate">Hướng dẫn sử dụng Anbioscan</h3>
-            <p class="text-[11px] text-emerald-100 truncate">Dành cho Giáo viên mọi môn học • Phiên bản <span class="guide-ver-sync font-bold">v10.1.2</span></p>
+            <p class="text-[11px] text-emerald-100 truncate">Dành cho Giáo viên mọi môn học • Phiên bản <span class="guide-ver-sync font-bold">v10.2.1</span></p>
           </div>
         </div>
         <div class="flex items-center gap-2 shrink-0">
@@ -2332,7 +2332,7 @@
           <div class="guide-mock-win rounded-2xl border border-slate-300 overflow-hidden bg-slate-50 shadow-xs">
             <div class="guide-mock-chrome px-3 py-1.5 bg-slate-100 border-b border-slate-200 flex items-center justify-between text-[11px] font-semibold text-slate-500">
               <span>https://anbioscan.com</span>
-              <span class="guide-ver-sync">v10.1.2</span>
+              <span class="guide-ver-sync">v10.2.1</span>
             </div>
             <div class="p-3 space-y-2.5 text-xs">
               <div class="guide-surface flex flex-wrap items-center justify-between gap-2 bg-white border border-slate-200 rounded-xl px-3 py-2">
@@ -3261,7 +3261,6 @@
       bgmEnabled: true,
       bgmMuted: false,
       bgmStyle: 'lyria_focus',
-      customBgms: [], // [{ id, name, data }]
       // Cloud Relay (MQTT over WSS) + Local BroadcastChannel state
       roomCode: '',
       tvClient: null,
@@ -3339,9 +3338,6 @@
         if (Array.isArray(saved.customSounds)) {
           state.customSounds = saved.customSounds.filter(x => x && x.id && x.data);
         }
-        if (Array.isArray(saved.customBgms)) {
-          state.customBgms = saved.customBgms.filter(x => x && x.id && x.data);
-        }
       } catch (e) {}
     }
 
@@ -3386,7 +3382,6 @@
         buzzerEnabled: state.buzzerEnabled,
         bgmStyle: state.bgmStyle,
         customSounds: state.customSounds.filter(x => x.data && x.data.length < 5000000),
-        customBgms: state.customBgms.filter(x => x.data && x.data.length < 8000000),
         savedAt: Date.now()
       };
       AnbioscanIDB.set(STORAGE_KEY, stateObj);
@@ -3394,7 +3389,6 @@
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
           ...stateObj,
           customSounds: state.customSounds.filter(x => x.data && x.data.length < 2200000),
-          customBgms: state.customBgms.filter(x => x.data && x.data.length < 2200000)
         }));
       } catch (e) {
         if (!_quotaWarnedOnce) {
@@ -3430,7 +3424,6 @@
             if (idbState.selectedClass !== undefined) state.selectedClass = idbState.selectedClass;
             if (idbState.activeSetId && state.questionSets.some(s => s.id === idbState.activeSetId)) state.activeSetId = idbState.activeSetId;
             if (Array.isArray(idbState.customSounds)) state.customSounds = idbState.customSounds;
-            if (Array.isArray(idbState.customBgms)) state.customBgms = idbState.customBgms;
             changed = true;
           }
         }
@@ -3439,7 +3432,6 @@
           renderSetsManager();
           renderTV();
           renderStats();
-          if (typeof populateSoundSelectors === 'function') populateSoundSelectors();
         }
       } catch (e) {}
     }
@@ -3770,9 +3762,9 @@
           if (!state.bgmEnabled) return;
         }
       }
-      const style = 'lyria_focus';
+      const style = forceStyle || (isSpRunning ? 'lyria_focus' : 'wayground');
 
-      // Built-in Lyria 3.5 AI Focus BGM track (gapless Web Audio API loop)
+      // Built-in Lyria Focus BGM track for Student-paced mode (gapless Web Audio API loop)
       if (style === 'lyria_focus') {
         const myToken = _bgmPlayToken;
         _playGaplessLyriaBgm(myToken, previewMs).catch(() => {
@@ -3788,54 +3780,20 @@
         return;
       }
 
-      // Custom uploaded BGM file
-      const customHit = state.customBgms.find(x => x.id === style);
-      if (customHit) {
-        try {
-          bgmCustomAudioEl = new Audio(customHit.data);
-          bgmCustomAudioEl.loop = !previewMs;
-          bgmCustomAudioEl.volume = 0.42;
-          bgmCustomAudioEl.play().catch(() => {});
-          if (previewMs) setTimeout(stopBgm, previewMs);
-          return;
-        } catch (e) {}
-      }
-
       try {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         if (!AudioCtx) return;
         bgmAudioCtx = new AudioCtx();
         bgmStepIdx = 0;
 
-        // 16-step musical patterns (MIDI notes, 0 = rest)
-        const patterns = {
-          // Wayground / Quizizz inspired upbeat synth-funk & marimba groove
-          wayground: {
-            bpm: 124,
-            bass:   [48, 0, 48, 55, 53, 0, 53, 55, 57, 0, 57, 55, 53, 0, 55, 50],
-            lead:   [72, 0, 76, 79, 0, 76, 74, 0, 72, 74, 76, 0, 79, 76, 74, 0],
-            leadType: 'triangle',
-            bassType: 'sine'
-          },
-          // Kahoot-style energetic driving gameshow arpeggio
-          kahoot: {
-            bpm: 134,
-            bass:   [45, 45, 52, 45, 48, 48, 55, 48, 50, 50, 57, 50, 52, 52, 55, 52],
-            lead:   [69, 72, 76, 72, 72, 76, 79, 76, 74, 77, 81, 77, 76, 79, 83, 79],
-            leadType: 'square',
-            bassType: 'triangle'
-          },
-          // Millionaire-style tense clockwork suspense pulse
-          suspense: {
-            bpm: 108,
-            bass:   [40, 0, 40, 0, 40, 0, 43, 0, 41, 0, 41, 0, 43, 0, 47, 0],
-            lead:   [64, 0, 0, 67, 0, 0, 71, 0, 64, 0, 0, 66, 0, 0, 67, 0],
-            leadType: 'sine',
-            bassType: 'triangle'
-          }
+        // Sole GV mode BGM: Wayground upbeat synth-funk & marimba 16-step groove
+        const pat = {
+          bpm: 124,
+          bass:   [48, 0, 48, 55, 53, 0, 53, 55, 57, 0, 57, 55, 53, 0, 55, 50],
+          lead:   [72, 0, 76, 79, 0, 76, 74, 0, 72, 74, 76, 0, 79, 76, 74, 0],
+          leadType: 'triangle',
+          bassType: 'sine'
         };
-
-        const pat = patterns[style] || patterns.wayground;
         const midiToHz = m => 440 * Math.pow(2, (m - 69) / 12);
 
         function scheduleNextStep() {
@@ -5432,7 +5390,6 @@
       tgt.questions.forEach(q => {
         const rMap = clsResp[q.id] || {};
         const tMap = clsTimes[q.id] || {};
-        const normKey = String(q.answer || '').trim().toUpperCase();
         const entries = Object.entries(rMap);
         if (entries.length > 0) {
           qsWithData++;
@@ -5918,12 +5875,10 @@
         if (preCtx && preCtx.state === 'suspended') preCtx.resume().catch(() => {});
       } catch (e) {}
       const tgt = getStatsTarget();
-      const cls = tgt.className || 'Lớp';
       const roster = tgt.roster;
       const bk = tgt.bucketKey;
       const clsResp = state.responses[bk] || {};
       const clsTimes = state.responseTimes[bk] || {};
-      const activeSet = tgt.setObj;
 
       // Aggregate scores & response times
       const stuMap = {};
@@ -5932,7 +5887,6 @@
       tgt.questions.forEach(q => {
         const rMap = clsResp[q.id] || {};
         const tMap = clsTimes[q.id] || {};
-        const normKey = String(q.answer || '').trim().toUpperCase();
         const entries = Object.entries(rMap);
         if (entries.length > 0) {
           qsWithData++;
@@ -6158,14 +6112,14 @@
       };
 
       const items = roster.map(st => {
-        let done = 0, corr = 0, sumTimeMs = 0, timedCnt = 0;
+        let done = 0, corr = 0, sumTimeMs = 0;
         const qCols = answeredQs.map(q => {
           const a = (clsResp[q.id] || {})[st.stt] || '';
           if (a) {
             done++;
             if (isAnswerCorrect(a, q)) corr++;
             const ms = Number((clsTimes[q.id] || {})[st.stt]);
-            if (isFinite(ms) && ms > 0) { sumTimeMs += ms; timedCnt++; }
+            if (isFinite(ms) && ms > 0) sumTimeMs += ms;
           }
           return a;
         });
@@ -6548,7 +6502,7 @@
 
     /* ==================== APP VERSION & COPYRIGHT METADATA ==================== */
     const APP_START_YEAR = 2026;
-    const APP_VERSION = 'v10.1.2';
+    const APP_VERSION = 'v10.2.1';
     (function syncAppVersionAndYearUI() {
       const y = String(new Date().getFullYear());
       ['login-footer-year', 'about-app-year', 'about-copyright-years'].forEach(id => {
@@ -6633,7 +6587,6 @@
         bgmEnabled: state.bgmEnabled,
         buzzerEnabled: state.buzzerEnabled,
         customSounds: state.customSounds,
-        customBgms: state.customBgms
       };
     }
 
@@ -6651,7 +6604,6 @@
         if (typeof data.bgmEnabled === 'boolean') state.bgmEnabled = data.bgmEnabled;
         if (typeof data.buzzerEnabled === 'boolean') state.buzzerEnabled = data.buzzerEnabled;
         if (Array.isArray(data.customSounds)) state.customSounds = data.customSounds;
-        if (Array.isArray(data.customBgms)) state.customBgms = data.customBgms;
         // Only sync data; always reset Home UI state to clean default
         state.selectedClass = '';
         state.activeSetId = null;
@@ -6662,7 +6614,6 @@
         renderSetsManager();
         renderTV();
         renderStats();
-        if (typeof populateSoundSelectors === 'function') populateSoundSelectors();
         ['chk-ready-anti-cheat', 'chk-sp-anti-cheat'].forEach(id => { const el = document.getElementById(id); if (el) el.checked = !!state.antiCheat; });
       } finally {
         _suppressDriveAutoSync = false;
@@ -6762,7 +6713,7 @@
         if (!metaSnap.exists) {
           if (switchedAccount) {
             _suppressDriveAutoSync = true;
-            state.questionSets = JSON.parse(JSON.stringify(DEFAULT_SETS));
+            state.questionSets = [];
             state.rosters = {};
             state.selectedClass = '';
             state.activeSetId = null;
@@ -7418,7 +7369,7 @@
           closeLoginMenu();
           setLoginPillBusy(true, 'Đang đăng nhập...');
           try {
-            const res = await popupPromise;
+            await popupPromise;
           } catch (err) {
             window._absFreshLoginFlag = false;
             const code = err && err.code ? String(err.code) : '';
@@ -8680,7 +8631,8 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'visible') {
         if (state.quizStarted && state.quizPaceMode === 'student' && state.spBgmEnabled !== false && !state.bgmMuted && state.soundEnabled !== false) {
-          try { if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume(); } catch (e) {}
+          try { const ctx = getSharedAudioCtx(); if (ctx && ctx.state === 'suspended') ctx.resume(); } catch (e) {}
+          try { if (bgmAudioCtx && bgmAudioCtx.state === 'suspended') bgmAudioCtx.resume(); } catch (e) {}
           if (!_lyriaBgmSource && !bgmCustomAudioEl) startBgm('lyria_focus');
         }
       }
@@ -8947,7 +8899,7 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
               const selector = stream[pos++] || 0;
               let variation = stream[pos++] || 0;
               if (variation & 0x80) variation = (variation & 0x7F) | ((stream[pos++] || 0) << 8);
-              const tmplOpt = stream[pos++] || 0;
+              pos++;
               const slots = [];
               while (pos < stream.length) {
                 const peek = stream[pos];
@@ -11010,8 +10962,9 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
           const qs = getActiveQuestions();
           const bk = getRespBucketKey();
           const clsResp = state.responses[bk] || {};
+          const nInfoEnd = getQuestionNumberingInfo(qs);
           const answerKey = qs.map((q, idx) => {
-            const disp = (typeof getQuestionDisplayInfo === 'function') ? getQuestionDisplayInfo(qs, idx) : null;
+            const disp = nInfoEnd[idx] || null;
             return {
               qId: q.id,
               qNum: idx + 1,
@@ -11586,6 +11539,9 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
       );
     }
 
+    let _nextQConfirmTs = 0;
+    let _nextQConfirmQId = null;
+
     function changeQuestion(delta) {
       const list = getFilteredQuestions();
       const prevQ = list[state.currentQIndex];
@@ -11594,6 +11550,26 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
         showToast('Bạn đang ở câu hỏi đầu tiên.', 'info');
         return;
       }
+      if (
+        delta > 0 &&
+        state.quizStarted &&
+        state.quizPaceMode !== 'student' &&
+        state.timerRunning &&
+        !state.scanLocked &&
+        prevQ &&
+        !state.revealed[getRevealKey(prevQ)] &&
+        Object.keys(getQResponses(prevQ.id)).length === 0
+      ) {
+        const nowTs = Date.now();
+        if (_nextQConfirmQId !== prevQ.id || (nowTs - _nextQConfirmTs) > 3500) {
+          _nextQConfirmQId = prevQ.id;
+          _nextQConfirmTs = nowTs;
+          showToast('Chưa có HS nào gửi bài và đồng hồ đang chạy — bấm Câu tiếp lần nữa trong 3 giây để xác nhận!', 'warn');
+          return;
+        }
+      }
+      _nextQConfirmTs = 0;
+      _nextQConfirmQId = null;
       if (nextIdx >= list.length) {
         if (prevQ && state.quizStarted) state.visitedQuestions[prevQ.id] = true;
         openFinishModal(true);
@@ -11603,7 +11579,6 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
       state.currentQIndex = nextIdx;
       state.textFitMode = false;
       state.questionStartTime = Date.now();
-      recentScans.clear();
       stopTimer(true);
       const nextQ = list[nextIdx];
       if (delta < 0 || isQuestionVisitedOrDone(nextQ)) {
@@ -15104,7 +15079,7 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
       if (btnSaveEditDue) {
         btnSaveEditDue.addEventListener('click', async () => {
           if (!editingDueHwId) return;
-          const db = getFirestoreDb();
+          const db = fbDb;
           if (!db) return;
           const hasOpen = !!(chkEditOpen && chkEditOpen.checked);
           let newOpenAt = 0;
@@ -17421,13 +17396,12 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
           const revList = document.getElementById('stu-review-list');
           if (!revWrap || !revList || !Array.isArray(answerKey) || !answerKey.length) return;
           revList.innerHTML = '';
-          let okCnt = 0, answeredCnt = 0;
+          let okCnt = 0;
           answerKey.forEach(item => {
             const tvMap = (tvResponses && tvResponses[item.qId]) ? tvResponses[item.qId] : null;
             const recorded = (tvMap && stuState.stt && tvMap[stuState.stt] !== undefined)
               ? tvMap[stuState.stt]
               : (stuState.myAnswers[item.qId] || '');
-            if (recorded) answeredCnt++;
             const isOk = recorded ? isAnswerCorrect(recorded, { type: item.qType, answer: item.answer }) : false;
             if (isOk) okCnt++;
             const fmtAns = (val) => {
