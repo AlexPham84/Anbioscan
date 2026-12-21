@@ -857,7 +857,7 @@
 
     <!-- Bottom-Center Footer: Year + Version + Legal Links -->
     <div id="login-bottom-footer" class="absolute bottom-3 sm:bottom-4 inset-x-4 z-20 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs font-semibold select-none" style="color:#1e293b !important;">
-      <span>© <span id="login-footer-year">2026</span> Anbioscan <span id="login-footer-version">v9.25</span></span>
+      <span>© <span id="login-footer-year">2026</span> Anbioscan <span id="login-footer-version">v9.28</span></span>
       <span aria-hidden="true" style="color:#64748b !important;">•</span>
       <a href="https://anbioscan.com/privacy.html" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 hover:opacity-75 transition" style="color:#0f172a !important;">Chính sách bảo mật</a>
       <span aria-hidden="true" style="color:#64748b !important;">•</span>
@@ -994,7 +994,7 @@
           </div>
           <div class="px-3.5 py-2 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
             <div class="inline-flex items-center gap-1.5">
-              <span class="font-bold text-slate-600">Anbioscan <span id="account-menu-version">v9.25</span></span>
+              <span class="font-bold text-slate-600">Anbioscan <span id="account-menu-version">v9.28</span></span>
               <button id="btn-account-about" type="button" class="inline-flex items-center justify-center w-5 h-5 rounded-full text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 transition cursor-pointer" title="Về Anbioscan" aria-label="Về Anbioscan">
                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
               </button>
@@ -1189,6 +1189,38 @@
                 </div>
                 <!-- Homework Assignment Config Box (v4.5) -->
                 <div id="homework-config-box" class="hidden pt-2 border-t border-slate-100 space-y-3">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                      <span class="text-xs font-bold text-slate-700">🕒 Giờ mở bài</span>
+                      <label class="relative inline-flex items-center cursor-pointer select-none" title="Bật/tắt hẹn giờ mở bài tự động">
+                        <input id="chk-hw-has-open" type="checkbox" class="sr-only peer" />
+                        <div class="w-9 h-5 bg-slate-300 peer-checked:bg-emerald-500 rounded-full transition-colors after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:w-4 after:h-4 after:bg-white after:rounded-full after:shadow-xs after:transition-transform peer-checked:after:translate-x-4"></div>
+                      </label>
+                    </div>
+                    <div id="hw-open-picker-wrap" class="flex items-center gap-1.5">
+                      <div class="relative">
+                        <input id="inp-hw-open-date" type="hidden" value="" />
+                        <button id="btn-hw-open-date" type="button" disabled aria-label="Ngày mở bài" class="hw-due-input px-2.5 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center justify-between gap-2 min-w-[118px] focus:outline-none focus:ring-2 focus:ring-emerald-500 transition cursor-pointer">
+                          <span id="lbl-hw-open-date" class="opacity-70">dd/mm/yyyy</span>
+                          <svg class="w-3.5 h-3.5 opacity-80 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                        </button>
+                        <div id="menu-hw-open-date" class="hw-time-menu hw-cal-pop hidden absolute right-0 sm:left-0 sm:right-auto top-full mt-1 w-64 rounded-2xl border border-slate-200 bg-white shadow-2xl z-50 p-3 select-none"></div>
+                      </div>
+                      <div class="relative">
+                        <button id="btn-hw-open-hour" type="button" disabled data-val="7" aria-label="Giờ mở bài" class="hw-due-input w-12 px-2 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center justify-center gap-1 focus:outline-none focus:ring-2 focus:ring-emerald-500 transition cursor-pointer">
+                          <span id="lbl-hw-open-hour">7</span><span class="text-[9px] opacity-60">▾</span>
+                        </button>
+                        <div id="menu-hw-open-hour" class="hw-time-menu hidden absolute right-0 top-full mt-1 w-14 max-h-40 overflow-y-auto rounded-xl border border-slate-200 bg-white shadow-xl z-50 py-1"></div>
+                      </div>
+                      <span class="text-xs font-bold text-slate-400">:</span>
+                      <div class="relative">
+                        <button id="btn-hw-open-min" type="button" disabled data-val="00" aria-label="Phút mở bài" class="hw-due-input w-12 px-2 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center justify-center gap-1 focus:outline-none focus:ring-2 focus:ring-emerald-500 transition cursor-pointer">
+                          <span id="lbl-hw-open-min">00</span><span class="text-[9px] opacity-60">▾</span>
+                        </button>
+                        <div id="menu-hw-open-min" class="hw-time-menu hidden absolute right-0 top-full mt-1 w-14 max-h-40 overflow-y-auto rounded-xl border border-slate-200 bg-white shadow-xl z-50 py-1"></div>
+                      </div>
+                    </div>
+                  </div>
                   <div class="flex flex-wrap items-center justify-between gap-2">
                     <div class="flex items-center gap-2">
                       <span class="text-xs font-bold text-slate-700">📅 Hạn nộp</span>
@@ -2170,7 +2202,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
         <div class="grid grid-cols-2 gap-2">
           <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
             <div class="text-[11px] text-slate-500">Phiên bản</div>
-            <div id="about-app-version" class="font-extrabold text-emerald-700 text-sm">v9.25</div>
+            <div id="about-app-version" class="font-extrabold text-emerald-700 text-sm">v9.28</div>
           </div>
           <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
             <div class="text-[11px] text-slate-500">Năm phát hành</div>
@@ -2494,6 +2526,16 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
           <button id="btn-close-hw-results" type="button" class="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-500 font-bold">✕</button>
         </div>
       </div>
+      <div id="hw-res-locks-box" class="hidden mt-3 rounded-xl border border-rose-300 bg-rose-50/90 p-3 space-y-2 shrink-0">
+        <div class="flex items-center justify-between gap-2">
+          <div class="text-xs font-extrabold text-rose-700 flex items-center gap-1.5">
+            <span>🔒 Học sinh bị tạm khóa — chờ phê duyệt</span>
+            <span id="hw-res-locks-count" class="px-1.5 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-black">0</span>
+          </div>
+          <button id="btn-hw-approve-all" type="button" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold transition shadow-2xs">✅ Duyệt tất cả</button>
+        </div>
+        <div id="hw-res-locks-list" class="max-h-36 overflow-y-auto space-y-1.5"></div>
+      </div>
       <div id="hw-res-kpi" class="grid grid-cols-3 gap-2 py-3 shrink-0"></div>
       <div class="flex-1 min-h-0 overflow-y-auto border border-slate-200 rounded-xl">
         <table class="w-full text-xs text-left">
@@ -2573,10 +2615,29 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
         </div>
         <input id="stu-input-name" type="text" disabled placeholder="Nhập họ tên của bạn (VD: Nguyễn Minh Anh)" class="hidden w-full px-3.5 py-3 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm font-bold placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
         <input id="stu-input-class" type="text" disabled placeholder="Nhập lớp của bạn (VD: 11A5)" class="hidden w-full px-3.5 py-3 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm font-bold placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-        <div id="hw-anti-cheat-notice" class="hidden rounded-xl border border-amber-500/40 bg-amber-950/40 px-3 py-2 text-[11px] font-semibold text-amber-200 leading-snug text-center">⚠️ Bài tập này có ghi nhận số lần rời khỏi màn hình. Bạn vui lòng giữ nguyên trang khi làm bài.</div>
+        <div id="hw-wait-open-box" class="hidden rounded-xl border border-sky-500/40 bg-sky-950/40 px-4 py-4 text-center space-y-1.5">
+          <div class="text-2xl">🕒</div>
+          <div class="text-sm font-extrabold text-white">Bài tập chưa đến giờ mở</div>
+          <div id="hw-wait-open-time" class="text-xs text-sky-200 font-semibold"></div>
+          <div id="hw-wait-open-countdown" class="text-lg font-mono font-black text-emerald-300 pt-1"></div>
+        </div>
+        <div id="hw-anti-cheat-notice" class="hidden rounded-xl border border-amber-500/40 bg-amber-950/40 px-3 py-2 text-[11px] font-semibold text-amber-200 leading-snug text-center">⚠️ Bài tập này có giám sát hành vi bất thường. Nếu rời khỏi màn hình, bài làm sẽ bị tạm khóa cho đến khi giáo viên phê duyệt mở lại.</div>
         <button id="btn-stu-join" type="button" disabled class="w-full py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed text-slate-950 font-black text-base shadow-lg transition">
           ⏳ Đang tải phòng thi...
         </button>
+      </div>
+    </div>
+
+    <!-- Homework Lock Overlay (Abnormal Behavior) -->
+    <div id="hw-lock-overlay" class="hidden fixed inset-0 z-[95] bg-slate-950/95 backdrop-blur-sm flex items-center justify-center p-5">
+      <div class="max-w-sm w-full bg-slate-900 border border-rose-500/50 rounded-2xl p-6 text-center shadow-2xl space-y-3">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-rose-500/20 border border-rose-500/40 flex items-center justify-center text-3xl">🔒</div>
+        <h3 class="text-lg font-extrabold text-white">Bài làm đã bị tạm khóa</h3>
+        <p id="hw-lock-reason" class="text-xs text-rose-200 leading-relaxed">Hệ thống phát hiện hành vi bất thường (rời khỏi màn hình làm bài).</p>
+        <div class="rounded-xl bg-slate-800/80 border border-slate-700 px-3 py-2.5 text-xs text-amber-200 font-semibold animate-pulse">
+          ⏳ Đang chờ giáo viên phê duyệt để tiếp tục làm bài...
+        </div>
+        <p class="text-[11px] text-slate-400">Hãy báo giáo viên biết. Màn hình sẽ tự động mở lại ngay khi giáo viên bấm phê duyệt.</p>
       </div>
     </div>
 
@@ -6625,7 +6686,7 @@ A. 2 ngăn.   B. 3 ngăn.   C. 4 ngăn.   D. 5 ngăn.
 
     /* ==================== APP VERSION & COPYRIGHT METADATA ==================== */
     const APP_START_YEAR = 2026;
-    const APP_VERSION = 'v9.25';
+    const APP_VERSION = 'v9.28';
     (function syncAppVersionAndYearUI() {
       const y = String(new Date().getFullYear());
       ['login-footer-year', 'about-app-year', 'about-copyright-years'].forEach(id => {
@@ -14170,6 +14231,15 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
           return;
         }
         const activeSet = getActiveSet();
+        const hasOpen = !!(document.getElementById('chk-hw-has-open') && document.getElementById('chk-hw-has-open').checked);
+        const openDateVal = (document.getElementById('inp-hw-open-date')?.value || '').trim();
+        const openHourVal = String(document.getElementById('btn-hw-open-hour')?.dataset.val || '7').padStart(2, '0');
+        const openMinVal = String(document.getElementById('btn-hw-open-min')?.dataset.val || '00').padStart(2, '0');
+        if (hasOpen && !openDateVal) {
+          showToast('Vui lòng chọn ngày mở bài tự động!', 'warn');
+          return;
+        }
+        const openAt = (hasOpen && openDateVal) ? new Date(`${openDateVal}T${openHourVal}:${openMinVal}:00`).getTime() : 0;
         const hasDue = !!(document.getElementById('chk-hw-has-due') && document.getElementById('chk-hw-has-due').checked);
         const dueDateVal = (document.getElementById('inp-hw-due-date')?.value || '').trim();
         const dueHourVal = String(document.getElementById('btn-hw-due-hour')?.dataset.val || '23').padStart(2, '0');
@@ -14181,6 +14251,10 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
         const dueAt = (hasDue && dueDateVal) ? new Date(`${dueDateVal}T${dueHourVal}:${dueMinVal}:00`).getTime() : 0;
         if (hasDue && (!dueAt || !isFinite(dueAt) || dueAt <= Date.now())) {
           showToast('Hạn nộp phải lớn hơn thời điểm hiện tại!', 'warn');
+          return;
+        }
+        if (hasOpen && hasDue && openAt >= dueAt) {
+          showToast('Giờ mở bài phải trước hạn nộp bài!', 'warn');
           return;
         }
         const openMode = !!(document.getElementById('chk-hw-open') && document.getElementById('chk-hw-open').checked);
@@ -14263,6 +14337,7 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
           allowRetake,
           showAnswersAfterSubmit,
           trackTabSwitch,
+          openAt: isFinite(openAt) && openAt > 0 ? openAt : 0,
           dueAt: isFinite(dueAt) && dueAt > 0 ? dueAt : 0,
           closed: false,
           createdAt: Date.now(),
@@ -14303,7 +14378,13 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
         }
       }
 
+      let _hwCardLockUnsubs = [];
+      const clearHwCardLockWatchers = () => {
+        _hwCardLockUnsubs.forEach(fn => { try { fn(); } catch (e) {} });
+        _hwCardLockUnsubs = [];
+      };
       async function loadTeacherHomeworkList() {
+        clearHwCardLockWatchers();
         const listEl = document.getElementById('hw-teacher-list');
         if (!listEl) return;
         const db = ensureFirestoreDb();
@@ -14323,11 +14404,15 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
           }
           listEl.innerHTML = items.map(hw => {
             const isExpired = !!(hw.dueAt && Date.now() > hw.dueAt);
+            const isNotOpenYet = !!(hw.openAt && Date.now() < hw.openAt);
             const isClosed = !!hw.closed || isExpired;
             const statusBadge = isClosed
               ? '<span class="px-1.5 py-0.5 rounded-full bg-slate-200 text-slate-600 text-[10px] font-bold">Đã đóng</span>'
-              : '<span class="px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[10px] font-bold">Đang mở</span>';
-            const dueTxt = hw.dueAt ? ('Hạn: ' + new Date(hw.dueAt).toLocaleString('vi-VN', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })) : 'Không hạn';
+              : (isNotOpenYet
+                  ? '<span class="px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-700 text-[10px] font-bold">Chưa mở</span>'
+                  : '<span class="px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[10px] font-bold">Đang mở</span>');
+            const openTxt = hw.openAt ? ('Mở: ' + new Date(hw.openAt).toLocaleString('vi-VN', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) + ' • ') : '';
+            const dueTxt = openTxt + (hw.dueAt ? ('Hạn: ' + new Date(hw.dueAt).toLocaleString('vi-VN', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })) : 'Không hạn');
             return `
               <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
                 <div class="flex items-start justify-between gap-2">
@@ -14345,8 +14430,112 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
                   <button type="button" data-hw-act="toggle" data-hw-id="${hw.hwId}" class="btn-hw-act px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-[11px] font-bold">${hw.closed ? '🔓 Mở lại' : '🔒 Đóng'}</button>
                   <button type="button" data-hw-act="delete" data-hw-id="${hw.hwId}" title="Xóa BTVN" class="btn-hw-act px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white border border-rose-500 shadow-xs text-[11px] font-bold ml-auto">🗑️ Xóa</button>
                 </div>
+                <div data-hw-lock-wrap="${hw.hwId}" class="hidden relative pt-0.5">
+                  <button type="button" data-hw-lock-toggle="${hw.hwId}" class="w-full px-2.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-extrabold shadow-xs transition flex items-center justify-between gap-2 cursor-pointer">
+                    <span data-hw-lock-label="${hw.hwId}">🔒 Chờ phê duyệt (0)</span>
+                    <span class="text-[10px] opacity-85">▾</span>
+                  </button>
+                  <div data-hw-inline-locks="${hw.hwId}" class="hw-time-menu hidden absolute left-0 right-0 top-full mt-1 rounded-xl border border-slate-200 bg-white shadow-xl z-50 p-2 space-y-1.5"></div>
+                </div>
               </div>`;
           }).join('');
+          const openLockPopovers = new Set();
+          const closeAllCardLockMenus = () => {
+            openLockPopovers.clear();
+            listEl.querySelectorAll('[data-hw-inline-locks]').forEach(el => el.classList.add('hidden'));
+          };
+          if (!window._hwCardLockDocClickWired) {
+            window._hwCardLockDocClickWired = true;
+            document.addEventListener('click', (e) => {
+              if (!e.target.closest('[data-hw-lock-wrap]')) {
+                document.querySelectorAll('[data-hw-inline-locks]').forEach(el => el.classList.add('hidden'));
+              }
+            });
+          }
+          items.filter(x => x.trackTabSwitch && !x.closed).forEach(x => {
+            const toggleBtn = listEl.querySelector(`[data-hw-lock-toggle="${x.hwId}"]`);
+            const boxInit = listEl.querySelector(`[data-hw-inline-locks="${x.hwId}"]`);
+            if (toggleBtn && boxInit) {
+              toggleBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const opening = boxInit.classList.contains('hidden');
+                closeAllCardLockMenus();
+                if (opening) {
+                  boxInit.classList.remove('hidden');
+                  openLockPopovers.add(x.hwId);
+                }
+              });
+            }
+            const unsub = db.collection(HW_COLLECTION).doc(x.hwId).collection('locks')
+              .where('locked', '==', true)
+              .onSnapshot((lSnap) => {
+                const wrap = listEl.querySelector(`[data-hw-lock-wrap="${x.hwId}"]`);
+                const lbl = listEl.querySelector(`[data-hw-lock-label="${x.hwId}"]`);
+                const box = listEl.querySelector(`[data-hw-inline-locks="${x.hwId}"]`);
+                const lockedDocs = [];
+                lSnap.forEach(d => lockedDocs.push({ id: d.id, ...(d.data() || {}) }));
+                lockedDocs.sort((a, b) => (b.lockedAt || 0) - (a.lockedAt || 0));
+                if (!wrap || !box) return;
+                if (!lockedDocs.length) {
+                  wrap.classList.add('hidden');
+                  box.classList.add('hidden');
+                  openLockPopovers.delete(x.hwId);
+                  box.innerHTML = '';
+                  return;
+                }
+                wrap.classList.remove('hidden');
+                if (lbl) lbl.textContent = `🔒 Chờ phê duyệt mở khóa (${lockedDocs.length})`;
+                box.innerHTML = `
+                  <div class="flex items-center justify-between gap-2 pb-1 border-b border-slate-200/70">
+                    <span class="text-[11px] font-extrabold text-rose-500">Đang tạm khóa (${lockedDocs.length})</span>
+                    <button type="button" data-card-approve-all="${x.hwId}" class="px-2 py-0.5 rounded-md !bg-emerald-600 hover:!bg-emerald-700 !text-white text-[10px] font-bold transition cursor-pointer">✅ Duyệt tất cả</button>
+                  </div>
+                  <div class="max-h-40 overflow-y-auto space-y-1 pr-0.5">
+                    ${lockedDocs.map(lk => {
+                      const sttP = lk.stt ? `${String(lk.stt).padStart(2, '0')}. ` : '';
+                      const tStr = lk.lockedAt ? new Date(lk.lockedAt).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }) : '';
+                      return `<div class="flex items-center justify-between gap-2 rounded-lg border border-slate-200/70 px-2 py-1 text-[11px]">
+                        <div class="min-w-0 truncate" title="${escapeHtml(sttP + (lk.name || 'Học sinh'))}">
+                          <span class="font-bold">${sttP}${escapeHtml(lk.name || 'Học sinh')}</span>
+                          <span class="text-[10px] text-rose-500 font-semibold ml-1">⚠️ Lần ${lk.tabSwitchCount || 1}${tStr ? ` (${tStr})` : ''}</span>
+                        </div>
+                        <button type="button" data-card-approve-one="${escapeHtml(lk.id)}" class="shrink-0 px-2 py-0.5 rounded-md !bg-emerald-600 hover:!bg-emerald-700 !text-white text-[10px] font-bold transition cursor-pointer">✅ Duyệt</button>
+                      </div>`;
+                    }).join('')}
+                  </div>`;
+                if (openLockPopovers.has(x.hwId)) box.classList.remove('hidden');
+                box.querySelectorAll('[data-card-approve-one]').forEach(btnOne => {
+                  btnOne.addEventListener('click', async () => {
+                    const lid = btnOne.dataset.cardApproveOne;
+                    btnOne.disabled = true; btnOne.textContent = '⏳...';
+                    try {
+                      await db.collection(HW_COLLECTION).doc(x.hwId).collection('locks').doc(lid).update({ locked: false, approvedAt: Date.now() });
+                      showToast('Đã phê duyệt mở khóa cho học sinh.', 'success');
+                    } catch (e) {
+                      btnOne.disabled = false; btnOne.textContent = '✅ Duyệt';
+                      showToast('Không thể phê duyệt (kiểm tra Firestore Rules mục locks).', 'error');
+                    }
+                  });
+                });
+                const btnAll = box.querySelector('[data-card-approve-all]');
+                if (btnAll) {
+                  btnAll.addEventListener('click', async () => {
+                    btnAll.disabled = true;
+                    try {
+                      await Promise.all(lockedDocs.map(lk =>
+                        db.collection(HW_COLLECTION).doc(x.hwId).collection('locks').doc(lk.id).update({ locked: false, approvedAt: Date.now() })
+                      ));
+                      showToast(`Đã phê duyệt mở khóa cho ${lockedDocs.length} học sinh.`, 'success');
+                    } catch (e) {
+                      showToast('Không thể duyệt tất cả (kiểm tra kết nối hoặc Rules).', 'error');
+                    } finally {
+                      btnAll.disabled = false;
+                    }
+                  });
+                }
+              }, () => {});
+            _hwCardLockUnsubs.push(unsub);
+          });
           listEl.querySelectorAll('.btn-hw-act').forEach(btn => {
             btn.addEventListener('click', async () => {
               const act = btn.dataset.hwAct;
@@ -14365,7 +14554,7 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
                 btn.textContent = '⏳ Đang xóa...';
                 try {
                   const hwRef = db.collection(HW_COLLECTION).doc(id);
-                  for (const sub of ['images', 'submissions']) {
+                  for (const sub of ['images', 'submissions', 'locks']) {
                     try {
                       const subSnap = await hwRef.collection(sub).get();
                       if (!subSnap.empty) {
@@ -14390,7 +14579,12 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
         }
       }
 
+      let _hwLocksUnsub = null;
+      const stopHwLocksWatch = () => {
+        try { if (_hwLocksUnsub) { _hwLocksUnsub(); _hwLocksUnsub = null; } } catch (e) {}
+      };
       async function openHwResultsModal(hw) {
+        stopHwLocksWatch();
         const modal = document.getElementById('modal-hw-results');
         if (!modal || !hw) return;
         const db = ensureFirestoreDb();
@@ -14406,6 +14600,65 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
         tbody.innerHTML = `<tr><td colspan="${colSpan}" class="py-6 text-center text-slate-400">⏳ Đang tải kết quả...</td></tr>`;
         kpi.innerHTML = '';
         modal.classList.remove('hidden');
+        const locksBox = document.getElementById('hw-res-locks-box');
+        const locksList = document.getElementById('hw-res-locks-list');
+        const locksCnt = document.getElementById('hw-res-locks-count');
+        const btnApproveAll = document.getElementById('btn-hw-approve-all');
+        if (locksBox) locksBox.classList.add('hidden');
+        if (hw.trackTabSwitch && db && locksBox && locksList) {
+          _hwLocksUnsub = db.collection(HW_COLLECTION).doc(hw.hwId).collection('locks')
+            .where('locked', '==', true)
+            .onSnapshot((lSnap) => {
+              const lockedDocs = [];
+              lSnap.forEach(d => lockedDocs.push({ id: d.id, ...(d.data() || {}) }));
+              lockedDocs.sort((a, b) => (b.lockedAt || 0) - (a.lockedAt || 0));
+              if (!lockedDocs.length) {
+                locksBox.classList.add('hidden');
+                return;
+              }
+              locksBox.classList.remove('hidden');
+              if (locksCnt) locksCnt.textContent = String(lockedDocs.length);
+              locksList.innerHTML = lockedDocs.map(lk => {
+                const tStr = lk.lockedAt ? new Date(lk.lockedAt).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) : '';
+                const sttPrefix = lk.stt ? `${String(lk.stt).padStart(2, '0')}. ` : '';
+                return `<div class="flex items-center justify-between gap-2 bg-white border border-rose-200 rounded-lg px-2.5 py-1.5 text-xs">
+                  <div class="min-w-0">
+                    <div class="font-bold text-slate-900 truncate">${sttPrefix}${escapeHtml(lk.name || 'Học sinh')}${lk.className ? ` <span class="text-[10px] font-bold text-sky-700">(${escapeHtml(lk.className)})</span>` : ''}</div>
+                    <div class="text-[10px] text-rose-600 font-semibold">⚠️ Rời màn hình lần ${lk.tabSwitchCount || 1}${tStr ? ` • lúc ${tStr}` : ''}</div>
+                  </div>
+                  <button type="button" data-approve-lock="${escapeHtml(lk.id)}" class="btn-hw-approve-one shrink-0 px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold transition">✅ Phê duyệt</button>
+                </div>`;
+              }).join('');
+              locksList.querySelectorAll('.btn-hw-approve-one').forEach(b => {
+                b.addEventListener('click', async () => {
+                  const lid = b.dataset.approveLock;
+                  b.disabled = true; b.textContent = '⏳...';
+                  try {
+                    await db.collection(HW_COLLECTION).doc(hw.hwId).collection('locks').doc(lid).update({ locked: false, approvedAt: Date.now() });
+                    showToast('Đã phê duyệt mở khóa cho học sinh.', 'success');
+                  } catch (e) {
+                    b.disabled = false; b.textContent = '✅ Phê duyệt';
+                    showToast('Không thể phê duyệt (kiểm tra Firestore Rules mục locks).', 'error');
+                  }
+                });
+              });
+              if (btnApproveAll) {
+                btnApproveAll.onclick = async () => {
+                  btnApproveAll.disabled = true;
+                  try {
+                    await Promise.all(lockedDocs.map(lk =>
+                      db.collection(HW_COLLECTION).doc(hw.hwId).collection('locks').doc(lk.id).update({ locked: false, approvedAt: Date.now() })
+                    ));
+                    showToast(`Đã phê duyệt mở khóa cho ${lockedDocs.length} học sinh.`, 'success');
+                  } catch (e) {
+                    showToast('Không thể duyệt tất cả (kiểm tra kết nối hoặc Rules).', 'error');
+                  } finally {
+                    btnApproveAll.disabled = false;
+                  }
+                };
+              }
+            }, () => {});
+        }
         try {
           const snap = await db.collection(HW_COLLECTION).doc(hw.hwId).collection('submissions').get();
           const subs = [];
@@ -14450,7 +14703,7 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
       }
 
       // Wire Teacher Homework UI events (shared Google-style Date + 24h Time Picker factory)
-      const createHwDateTimePicker = ({ inpDate, btnDate, lblDate, menuDate, btnHour, lblHour, menuHour, btnMin, lblMin, menuMin }) => {
+      const createHwDateTimePicker = ({ inpDate, btnDate, lblDate, menuDate, btnHour, lblHour, menuHour, btnMin, lblMin, menuMin, defaultHour = 23, defaultMin = 59 }) => {
         const calState = { year: new Date().getFullYear(), month: new Date().getMonth(), view: 'days' };
         const closeMenus = () => {
           if (menuDate) menuDate.classList.add('hidden');
@@ -14713,11 +14966,26 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
           if (btnDate) btnDate.disabled = disabled;
           if (btnHour) btnHour.disabled = disabled;
           if (btnMin) btnMin.disabled = disabled;
-          if (disabled) { closeMenus(); setDate(''); setHour(23); setMin(59); }
+          if (disabled) { closeMenus(); setDate(''); setHour(defaultHour); setMin(defaultMin); }
         };
         return { closeMenus, setDate, setHour, setMin, setDisabled };
       };
 
+      const chkHwHasOpen = document.getElementById('chk-hw-has-open');
+      const hwOpenPicker = createHwDateTimePicker({
+        inpDate: document.getElementById('inp-hw-open-date'),
+        btnDate: document.getElementById('btn-hw-open-date'),
+        lblDate: document.getElementById('lbl-hw-open-date'),
+        menuDate: document.getElementById('menu-hw-open-date'),
+        btnHour: document.getElementById('btn-hw-open-hour'),
+        lblHour: document.getElementById('lbl-hw-open-hour'),
+        menuHour: document.getElementById('menu-hw-open-hour'),
+        btnMin: document.getElementById('btn-hw-open-min'),
+        lblMin: document.getElementById('lbl-hw-open-min'),
+        menuMin: document.getElementById('menu-hw-open-min'),
+        defaultHour: 7,
+        defaultMin: 0
+      });
       const chkHwHasDue = document.getElementById('chk-hw-has-due');
       const hwMainPicker = createHwDateTimePicker({
         inpDate: document.getElementById('inp-hw-due-date'),
@@ -14831,8 +15099,11 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
         });
       }
 
+      const syncHwOpenToggle = () => hwOpenPicker.setDisabled(!(chkHwHasOpen && chkHwHasOpen.checked));
       const syncHwDueToggle = () => hwMainPicker.setDisabled(!(chkHwHasDue && chkHwHasDue.checked));
       window.resetHwConfigToDefault = () => {
+        if (chkHwHasOpen) chkHwHasOpen.checked = false;
+        syncHwOpenToggle();
         if (chkHwHasDue) chkHwHasDue.checked = false;
         syncHwDueToggle();
         const cOpen = document.getElementById('chk-hw-open');
@@ -14846,6 +15117,8 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
         if (cRev) cRev.checked = true;
         if (cAntiCheat) cAntiCheat.checked = false;
       };
+      if (chkHwHasOpen) chkHwHasOpen.addEventListener('change', syncHwOpenToggle);
+      syncHwOpenToggle();
       if (chkHwHasDue) chkHwHasDue.addEventListener('change', syncHwDueToggle);
       syncHwDueToggle();
       const chkHwOpen = document.getElementById('chk-hw-open');
@@ -14880,7 +15153,7 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
         });
       }
       const btnCloseHwRes = document.getElementById('btn-close-hw-results');
-      if (btnCloseHwRes) btnCloseHwRes.addEventListener('click', () => document.getElementById('modal-hw-results').classList.add('hidden'));
+      if (btnCloseHwRes) btnCloseHwRes.addEventListener('click', () => { stopHwLocksWatch(); document.getElementById('modal-hw-results').classList.add('hidden'); });
       const btnExportHwRes = document.getElementById('btn-hw-res-export');
       if (btnExportHwRes) {
         btnExportHwRes.addEventListener('click', () => {
@@ -14985,6 +15258,49 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
         }
         if (loadEl) loadEl.classList.add('hidden');
 
+        // Auto-open countdown if hw.openAt is in the future
+        let hwOpenTimer = null;
+        const waitOpenBox = document.getElementById('hw-wait-open-box');
+        const waitOpenTimeEl = document.getElementById('hw-wait-open-time');
+        const waitOpenCdEl = document.getElementById('hw-wait-open-countdown');
+        let hwNotOpenYet = !!(hw.openAt && Date.now() < hw.openAt);
+        const setHwPreOpenUI = (waiting) => {
+          hwNotOpenYet = waiting;
+          if (waitOpenBox) waitOpenBox.classList.toggle('hidden', !waiting);
+          if (joinBtn) {
+            if (waiting) { joinBtn.disabled = true; joinBtn.classList.add('hidden'); }
+            else { joinBtn.classList.remove('hidden'); }
+          }
+          if (waiting && waitOpenTimeEl && hw.openAt) {
+            const d = new Date(hw.openAt);
+            waitOpenTimeEl.textContent = `Tự động mở lúc ${d.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })} ngày ${d.toLocaleDateString('vi-VN')}`;
+          }
+        };
+        const formatOpenCountdown = (ms) => {
+          const sec = Math.max(0, Math.ceil(ms / 1000));
+          const days = Math.floor(sec / 86400);
+          const hrs = Math.floor((sec % 86400) / 3600);
+          const mins = Math.floor((sec % 3600) / 60);
+          const s = sec % 60;
+          const pad = (n) => String(n).padStart(2, '0');
+          return days > 0 ? `Còn ${days} ngày ${pad(hrs)}:${pad(mins)}:${pad(s)}` : `Còn ${pad(hrs)}:${pad(mins)}:${pad(s)}`;
+        };
+        if (hwNotOpenYet) {
+          setHwPreOpenUI(true);
+          const tickOpen = () => {
+            const rem = (hw.openAt || 0) - Date.now();
+            if (rem <= 0) {
+              if (hwOpenTimer) { clearInterval(hwOpenTimer); hwOpenTimer = null; }
+              setHwPreOpenUI(false);
+              if (typeof applyHwAuthUI === 'function') applyHwAuthUI(hwStuUser);
+              return;
+            }
+            if (waitOpenCdEl) waitOpenCdEl.textContent = formatOpenCountdown(rem);
+          };
+          tickOpen();
+          hwOpenTimer = setInterval(tickOpen, 1000);
+        }
+
         // Real-time watcher: immediately kick student out if teacher deletes the assignment
         let hwWakeLock = null;
         let hwQuizActive = false;
@@ -15001,13 +15317,62 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
           } catch (e) {}
         };
         let _lastHwFlagAt = 0;
+        let hwLockUnsub = null;
+        const getHwDocKey = () => hwState.uid ? `uid_${hwState.uid}` : (hwState.stt ? `stt_${hwState.stt}` : `dev_${stuDevId}`);
+        const setHwLockUI = (isLocked) => {
+          const ov = document.getElementById('hw-lock-overlay');
+          const rsn = document.getElementById('hw-lock-reason');
+          if (rsn) rsn.textContent = `Hệ thống phát hiện hành vi bất thường (rời khỏi màn hình làm bài — lần ${hwState.tabSwitchCount || 1}).`;
+          if (ov) ov.classList.toggle('hidden', !isLocked);
+        };
+        const stopHwStuLockWatch = () => {
+          try { if (hwLockUnsub) { hwLockUnsub(); hwLockUnsub = null; } } catch (e) {}
+        };
+        const watchHwStuLock = (docKey) => {
+          if (hwLockUnsub || !db || !docKey) return;
+          hwLockUnsub = db.collection(HW_COLLECTION).doc(hwId).collection('locks').doc(docKey).onSnapshot((lSnap) => {
+            if (!lSnap.exists) return;
+            const ld = lSnap.data() || {};
+            if (ld.locked === false && hwState.locked) {
+              hwState.locked = false;
+              _lastHwFlagAt = Date.now() + 1500;
+              setHwLockUI(false);
+              saveHwDraft();
+              if (hwQuizActive && !hwState.submitted) acquireHwWakeLock();
+            } else if (ld.locked === true && !hwState.locked && hwQuizActive && !hwState.submitted) {
+              hwState.locked = true;
+              if (Number(ld.tabSwitchCount || 0) > (hwState.tabSwitchCount || 0)) hwState.tabSwitchCount = Number(ld.tabSwitchCount);
+              releaseHwWakeLock();
+              setHwLockUI(true);
+              saveHwDraft();
+            }
+          }, () => {});
+        };
         const recordHwTabSwitch = () => {
-          if (!hw.trackTabSwitch || !hwQuizActive || hwState.submitted) return;
+          if (!hw.trackTabSwitch || !hwQuizActive || hwState.submitted || hwState.locked) return;
           const now = Date.now();
           if (now - _lastHwFlagAt < 1200) return;
           _lastHwFlagAt = now;
           hwState.tabSwitchCount = (hwState.tabSwitchCount || 0) + 1;
+          hwState.locked = true;
+          releaseHwWakeLock();
+          setHwLockUI(true);
           saveHwDraft();
+          const docKey = getHwDocKey();
+          if (db && docKey) {
+            db.collection(HW_COLLECTION).doc(hwId).collection('locks').doc(docKey).set({
+              docKey,
+              stt: hwState.stt || 0,
+              name: hwState.name || '',
+              className: hwState.className || '',
+              email: hwState.email || '',
+              uid: hwState.uid || '',
+              locked: true,
+              tabSwitchCount: hwState.tabSwitchCount,
+              lockedAt: Date.now()
+            }, { merge: true }).catch(() => {});
+            watchHwStuLock(docKey);
+          }
         };
         document.addEventListener('visibilitychange', () => {
           if (document.hidden) recordHwTabSwitch();
@@ -15021,6 +15386,10 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
 
         const showHwTerminated = (msg) => {
           hwQuizActive = false;
+          hwState.locked = false;
+          setHwLockUI(false);
+          stopHwStuLockWatch();
+          if (hwOpenTimer) { clearInterval(hwOpenTimer); hwOpenTimer = null; }
           releaseHwWakeLock();
           try { localStorage.removeItem('anbioscan_hw_draft_' + hwId); } catch (e) {}
           ['stu-join-panel', 'stu-play-panel', 'stu-self-paced-box', 'stu-finish-box', 'stu-waiting-box', 'stu-question-box'].forEach(pid => {
@@ -15121,7 +15490,8 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
             if (classInp) { classInp.classList.add('hidden'); classInp.disabled = true; }
           }
           if (joinBtn) {
-            joinBtn.disabled = !ready;
+            joinBtn.disabled = !ready || hwNotOpenYet;
+            joinBtn.classList.toggle('hidden', hwNotOpenYet);
             joinBtn.textContent = ready ? 'Bắt đầu làm BTVN 🏠' : '🔒 Đăng nhập Google ở trên để tiếp tục';
           }
         };
@@ -15166,7 +15536,7 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
         } catch (e) { stuDevId = 'dev_' + Date.now(); }
 
         const hwState = {
-          stt: 0, name: '', className: '', email: '', uid: '', order: [], myAnswers: {}, curIdx: 0, startedAt: 0, attempts: 0, submitted: false, tabSwitchCount: 0, imgCache: {}
+          stt: 0, name: '', className: '', email: '', uid: '', order: [], myAnswers: {}, curIdx: 0, startedAt: 0, attempts: 0, submitted: false, tabSwitchCount: 0, locked: false, imgCache: {}
         };
         const getHwDraftKey = () => `anbioscan_hw_draft_${hwId}_${hwState.uid || stuDevId}`;
         const saveHwDraft = () => {
@@ -15176,6 +15546,7 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
               curIdx: hwState.curIdx,
               startedAt: hwState.startedAt,
               tabSwitchCount: hwState.tabSwitchCount || 0,
+              locked: !!hwState.locked,
               ts: Date.now()
             }));
           } catch (e) {}
@@ -15190,6 +15561,7 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
             if (typeof d.curIdx === 'number' && d.curIdx >= 0) hwState.curIdx = d.curIdx;
             if (typeof d.startedAt === 'number' && d.startedAt > 0) hwState.startedAt = d.startedAt;
             if (typeof d.tabSwitchCount === 'number' && d.tabSwitchCount > 0) hwState.tabSwitchCount = d.tabSwitchCount;
+            if (d.locked === true) hwState.locked = true;
           } catch (e) {}
         };
         const clearHwDraft = () => {
@@ -15454,6 +15826,9 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
 
         const showHwFinishScreen = (summary, answersObj) => {
           hwQuizActive = false;
+          hwState.locked = false;
+          setHwLockUI(false);
+          stopHwStuLockWatch();
           releaseHwWakeLock();
           const total = summary.totalQ || hwState.order.length || (hw.questions || []).length;
           document.getElementById('stu-waiting-box').classList.add('hidden');
@@ -15512,6 +15887,8 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
               hwState.curIdx = 0;
               hwState.submitted = false;
               hwState.tabSwitchCount = 0;
+              hwState.locked = false;
+              setHwLockUI(false);
               hwState.startedAt = Date.now();
               clearHwDraft();
               buildHwOrder();
@@ -15641,10 +16018,17 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
             joinBtn.disabled = true;
             joinBtn.textContent = '⏳ Đang kiểm tra trạng thái...';
             let prevSub = null;
+            let remoteLock = null;
             try {
               const prevSnap = await db.collection(HW_COLLECTION).doc(hwId).collection('submissions').doc(docKey).get();
               if (prevSnap.exists) prevSub = prevSnap.data();
             } catch (e) {}
+            if (hw.trackTabSwitch) {
+              try {
+                const lockSnap = await db.collection(HW_COLLECTION).doc(hwId).collection('locks').doc(docKey).get();
+                if (lockSnap.exists) remoteLock = lockSnap.data();
+              } catch (e) {}
+            }
             joinBtn.disabled = false;
             joinBtn.textContent = 'Bắt đầu làm BTVN 🏠';
 
@@ -15665,10 +16049,20 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
 
             hwState.startedAt = Date.now();
             loadHwDraft();
+            if (hw.trackTabSwitch && remoteLock) {
+              if (Number(remoteLock.tabSwitchCount || 0) > (hwState.tabSwitchCount || 0)) hwState.tabSwitchCount = Number(remoteLock.tabSwitchCount);
+              hwState.locked = !!remoteLock.locked;
+            }
             buildHwOrder();
             renderHwQ();
             hwQuizActive = true;
-            acquireHwWakeLock();
+            if (hw.trackTabSwitch && hwState.locked) {
+              setHwLockUI(true);
+              watchHwStuLock(docKey);
+            } else {
+              setHwLockUI(false);
+              acquireHwWakeLock();
+            }
           };
         }
       }
