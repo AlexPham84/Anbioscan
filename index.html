@@ -51,7 +51,7 @@
   }
   </script>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/jszip@3.10.2/dist/jszip.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
@@ -923,7 +923,7 @@
 
     <!-- Bottom-Center Footer: Year + Version + Legal Links -->
     <div id="login-bottom-footer" class="absolute bottom-3 sm:bottom-4 inset-x-4 z-20 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs font-semibold select-none" style="color:#1e293b !important;">
-      <span>© <span id="login-footer-year">2026</span> Anbioscan <span id="login-footer-version">v10.1.0</span></span>
+      <span>© <span id="login-footer-year">2026</span> Anbioscan <span id="login-footer-version">v10.1.1</span></span>
       <span aria-hidden="true" style="color:#64748b !important;">•</span>
       <a href="https://anbioscan.com/privacy.html" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 hover:opacity-75 transition" style="color:#0f172a !important;">Chính sách bảo mật</a>
       <span aria-hidden="true" style="color:#64748b !important;">•</span>
@@ -1063,7 +1063,7 @@
           </div>
           <div class="px-3.5 py-2 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
             <div class="inline-flex items-center gap-1.5">
-              <span class="font-bold text-slate-600">Anbioscan <span id="account-menu-version">v10.1.0</span></span>
+              <span class="font-bold text-slate-600">Anbioscan <span id="account-menu-version">v10.1.1</span></span>
               <button id="btn-account-about" type="button" class="inline-flex items-center justify-center w-5 h-5 rounded-full text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 transition cursor-pointer" title="Về Anbioscan" aria-label="Về Anbioscan">
                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
               </button>
@@ -2250,7 +2250,7 @@
         <div class="grid grid-cols-2 gap-2">
           <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
             <div class="text-[11px] text-slate-500">Phiên bản</div>
-            <div id="about-app-version" class="font-extrabold text-emerald-700 text-sm">v10.1.0</div>
+            <div id="about-app-version" class="font-extrabold text-emerald-700 text-sm">v10.1.1</div>
           </div>
           <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
             <div class="text-[11px] text-slate-500">Năm phát hành</div>
@@ -2281,7 +2281,7 @@
           <span class="w-9 h-9 rounded-xl bg-white/20 border border-white/30 flex items-center justify-center font-black text-xs shrink-0">ABS</span>
           <div class="min-w-0">
             <h3 class="font-extrabold text-sm sm:text-base leading-tight truncate">Hướng dẫn sử dụng Anbioscan</h3>
-            <p class="text-[11px] text-emerald-100 truncate">Dành cho Giáo viên mọi môn học • Phiên bản <span class="guide-ver-sync font-bold">v10.1.0</span></p>
+            <p class="text-[11px] text-emerald-100 truncate">Dành cho Giáo viên mọi môn học • Phiên bản <span class="guide-ver-sync font-bold">v10.1.1</span></p>
           </div>
         </div>
         <div class="flex items-center gap-2 shrink-0">
@@ -2332,7 +2332,7 @@
           <div class="guide-mock-win rounded-2xl border border-slate-300 overflow-hidden bg-slate-50 shadow-xs">
             <div class="guide-mock-chrome px-3 py-1.5 bg-slate-100 border-b border-slate-200 flex items-center justify-between text-[11px] font-semibold text-slate-500">
               <span>https://anbioscan.com</span>
-              <span class="guide-ver-sync">v10.1.0</span>
+              <span class="guide-ver-sync">v10.1.1</span>
             </div>
             <div class="p-3 space-y-2.5 text-xs">
               <div class="guide-surface flex flex-wrap items-center justify-between gap-2 bg-white border border-slate-200 rounded-xl px-3 py-2">
@@ -3097,6 +3097,21 @@
         document.head.appendChild(s);
       });
       return _lazyScriptCache[url];
+    }
+
+    async function ensureMqttLoaded() {
+      if (typeof mqtt !== 'undefined') return true;
+      const urls = [
+        'https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js',
+        'https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js'
+      ];
+      for (const u of urls) {
+        try {
+          await loadExternalScriptOnce(u);
+          if (typeof mqtt !== 'undefined') return true;
+        } catch (e) {}
+      }
+      return false;
     }
 
     async function ensurePdfJs() {
@@ -6533,7 +6548,7 @@
 
     /* ==================== APP VERSION & COPYRIGHT METADATA ==================== */
     const APP_START_YEAR = 2026;
-    const APP_VERSION = 'v10.1.0';
+    const APP_VERSION = 'v10.1.1';
     (function syncAppVersionAndYearUI() {
       const y = String(new Date().getFullYear());
       ['login-footer-year', 'about-app-year', 'about-copyright-years'].forEach(id => {
@@ -7696,7 +7711,12 @@
       } catch (e) {}
 
       if (typeof mqtt === 'undefined') {
-        document.getElementById('pair-status-text').textContent = 'Không tải được thư viện đồng bộ mạng. Vui lòng kiểm tra kết nối Internet và tải lại trang.';
+        const pst = document.getElementById('pair-status-text');
+        if (pst) pst.textContent = 'Đang tải lại thư viện đồng bộ mạng...';
+        ensureMqttLoaded().then(ok => {
+          if (ok) initTVPeer();
+          else if (pst) pst.textContent = 'Không tải được thư viện đồng bộ mạng. Vui lòng kiểm tra kết nối Internet và tải lại trang.';
+        });
         return;
       }
 
@@ -11890,7 +11910,18 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
           initStudentKahootMode(earlyP.join.toUpperCase());
           return;
         }
-      } catch (e) {}
+      } catch (e) {
+        const cEl = document.getElementById('stu-conn-msg');
+        if (cEl) {
+          cEl.textContent = '🔴 Lỗi khởi tạo phòng thi: ' + (e && e.message ? e.message : String(e));
+          cEl.className = 'text-xs text-rose-400 font-bold';
+        }
+        const lEl = document.getElementById('stu-join-loading');
+        if (lEl) {
+          lEl.classList.remove('animate-pulse');
+          lEl.textContent = 'Vui lòng tải lại trang hoặc mở liên kết bằng Chrome/Safari.';
+        }
+      }
 
       if (window.matchMedia) {
         try {
@@ -17775,46 +17806,120 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
           }
         });
 
+        const setConnBadge = (ok, txt, isErr = false) => {
+          const connEl = document.getElementById('stu-conn-msg');
+          if (connEl) {
+            connEl.textContent = txt;
+            connEl.className = ok
+              ? 'text-xs text-emerald-400 font-bold'
+              : (isErr ? 'text-xs text-rose-400 font-bold' : 'text-xs text-amber-300 font-semibold');
+          }
+        };
+        const showStuRetryBox = (msgHtml) => {
+          const loadEl = document.getElementById('stu-join-loading');
+          if (!loadEl || loadEl.classList.contains('hidden')) return;
+          loadEl.classList.remove('animate-pulse');
+          loadEl.innerHTML = `${msgHtml}<br/><button type="button" id="btn-stu-retry-conn" class="mt-2 inline-block px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold">🔄 Thử kết nối lại</button>`;
+          const rb = document.getElementById('btn-stu-retry-conn');
+          if (rb) {
+            rb.addEventListener('click', () => {
+              loadEl.classList.add('animate-pulse');
+              loadEl.textContent = '⏳ Đang đồng bộ danh sách lớp từ máy giáo viên...';
+              if (stuState.client && stuState.connected) {
+                try { stuState.client.subscribe(`${TOPIC_PREFIX}${roomCode}/to_phone`, { qos: 1 }); } catch (e) {}
+                try { stuState.client.publish(`${TOPIC_PREFIX}${roomCode}/to_tv`, JSON.stringify({ type: 'student_hello', ts: Date.now() }), { qos: 1 }); } catch (e) {}
+              } else {
+                startStudentMqtt(true);
+              }
+            });
+          }
+        };
+        const handleNetworkDropAnomaly = () => {
+          stuState.connected = false;
+          setConnBadge(false, '🟡 Mất kết nối mạng, đang kết nối lại...');
+        };
+        window.addEventListener('offline', handleNetworkDropAnomaly);
+        window.addEventListener('online', () => {
+          stuState.lastReconnectTs = Date.now();
+          if (!stuState.connected && stuState.client) {
+            try { stuState.client.reconnect(); } catch (e) {}
+          }
+        });
+
         const btnSync = document.getElementById('btn-stu-sync');
         if (btnSync) {
           btnSync.addEventListener('click', () => {
             btnSync.textContent = '⏳ Đang đồng bộ...';
-            if (stuState.client) {
+            if (stuState.client && stuState.connected) {
               try {
+                stuState.client.subscribe(`${TOPIC_PREFIX}${roomCode}/to_phone`, { qos: 1 });
                 stuState.client.publish(`${TOPIC_PREFIX}${roomCode}/to_tv`, JSON.stringify({
                   type: 'student_hello', stt: stuState.stt, name: stuState.name, ts: Date.now()
-                }));
+                }), { qos: 1 });
               } catch (e) {}
+            } else {
+              startStudentMqtt(true);
             }
             setTimeout(() => { btnSync.textContent = '🔄 Đồng bộ'; }, 1200);
           });
         }
 
-        if (typeof mqtt !== 'undefined') {
-          const cid = 'stu_' + roomCode + '_' + Math.random().toString(16).slice(2, 8);
-          const client = mqtt.connect(MQTT_BROKER, getMqttConnectOptions(cid));
-          stuState.client = client;
-          const setConnBadge = (ok, txt) => {
-            const connEl = document.getElementById('stu-conn-msg');
-            if (connEl) {
-              connEl.textContent = txt;
-              connEl.className = ok ? 'text-xs text-emerald-400 font-bold' : 'text-xs text-amber-300 font-semibold';
-            }
-          };
-          const handleNetworkDropAnomaly = () => {
+        let _connectWatchdog = null;
+        const startStudentMqtt = async (forceReset = false) => {
+          if (_connectWatchdog) { clearTimeout(_connectWatchdog); _connectWatchdog = null; }
+          if (forceReset && stuState.client) {
+            try { stuState.client.end(true); } catch (e) {}
+            stuState.client = null;
             stuState.connected = false;
-            setConnBadge(false, '🟡 Mất kết nối mạng, đang kết nối lại...');
-          };
+          }
+          if (typeof mqtt === 'undefined') {
+            setConnBadge(false, '⏳ Đang tải thư viện kết nối mạng...');
+            const loaded = await ensureMqttLoaded();
+            if (!loaded) {
+              setConnBadge(false, '🔴 Không tải được thư viện kết nối mạng.', true);
+              showStuRetryBox('Điện thoại chưa tải được thư viện kết nối (có thể do mạng yếu hoặc trình duyệt chặn). Hãy kiểm tra Wi-Fi/4G hoặc mở bằng Chrome/Safari.');
+              return;
+            }
+          }
+          setConnBadge(false, 'Đang kết nối tới phòng thi của giáo viên...');
+          let client;
+          try {
+            const cid = 'stu_' + roomCode + '_' + Math.random().toString(16).slice(2, 8);
+            client = mqtt.connect(MQTT_BROKER, getMqttConnectOptions(cid));
+          } catch (err) {
+            setConnBadge(false, '🔴 Lỗi khởi tạo kết nối: ' + (err && err.message ? err.message : String(err)), true);
+            showStuRetryBox('Không thể mở kết nối tới máy chủ phòng thi.');
+            return;
+          }
+          stuState.client = client;
+          _connectWatchdog = setTimeout(() => {
+            if (!stuState.connected) {
+              setConnBadge(false, '🔴 Kết nối quá thời gian chờ. Kiểm tra mạng!', true);
+              if (!stuState.joined) {
+                showStuRetryBox('Chưa kết nối được máy chủ phòng thi. Hãy thử đổi Wi-Fi/4G hoặc mở liên kết bằng Chrome/Safari.');
+              }
+            }
+          }, 7000);
           client.on('offline', handleNetworkDropAnomaly);
-          window.addEventListener('offline', handleNetworkDropAnomaly);
           client.on('reconnect', () => {
             stuState.connected = false;
             setConnBadge(false, '🟡 Đang kết nối lại phòng thi...');
           });
-          window.addEventListener('online', () => {
-            stuState.lastReconnectTs = Date.now();
+          client.on('close', () => {
+            if (stuState.client === client && !stuState.connected) {
+              setConnBadge(false, '🟡 Chưa kết nối được phòng thi, đang thử lại...');
+            }
+          });
+          client.on('error', (err) => {
+            stuState.connected = false;
+            const em = err && err.message ? err.message : 'Lỗi mạng';
+            setConnBadge(false, `🔴 Lỗi kết nối máy chủ: ${em}`, true);
+            if (!stuState.joined) {
+              showStuRetryBox(`Không kết nối được máy chủ phòng thi (${escapeHtml(em)}).`);
+            }
           });
           client.on('connect', () => {
+            if (_connectWatchdog) { clearTimeout(_connectWatchdog); _connectWatchdog = null; }
             stuState.connected = true;
             stuState.lastReconnectTs = Date.now();
             setConnBadge(true, `✓ Đã kết nối phòng ${roomCode}!`);
@@ -18088,7 +18193,8 @@ Thiết bị này sẽ bị đẩy ra ngay và không thể vào lại phòng ch
               }
             } catch (e) {}
           });
-        }
+        };
+        startStudentMqtt(false);
       }
     });
 
