@@ -171,5 +171,36 @@ check('Hệ thống chú thích bền vững (data-tip trong Quản lý người
   return 'Quản lý người dùng + thanh tiêu đề dùng data-tip & có sắp xếp nhanh';
 });
 
+// 12. Đồng bộ trạng thái Đang sửa ở tab Đề & Danh sách khi Reload / về mặc định trang chủ
+check('Đồng bộ trạng thái Đang sửa (tab Đề & Danh sách khi Reload trang chủ)', () => {
+  const resetFn = mainJs.match(/function resetCurrentSetSession\([\s\S]{0,1200}/);
+  assert(resetFn, 'Không tìm thấy hàm resetCurrentSetSession');
+  assert(resetFn[0].includes('state.editingSetId = null'), 'resetCurrentSetSession chưa xóa state.editingSetId');
+  assert(resetFn[0].includes("state.editingRosterClass = ''"), 'resetCurrentSetSession chưa xóa state.editingRosterClass');
+  assert(resetFn[0].includes("switchSetsEditorSubtab('paste')"), 'resetCurrentSetSession chưa đưa khung sửa đề về tạo mới');
+  assert(resetFn[0].includes("switchRosterEditorMode('create')"), 'resetCurrentSetSession chưa đưa khung sửa lớp về tạo mới');
+  const clearHomeFn = mainJs.match(/function clearHomeSelection\(\)\s*\{[\s\S]{0,1200}/);
+  assert(clearHomeFn, 'Không tìm thấy hàm clearHomeSelection');
+  assert(clearHomeFn[0].includes('state.editingSetId = null') && clearHomeFn[0].includes("state.editingRosterClass = ''"), 'clearHomeSelection chưa xóa trạng thái đang sửa');
+  const gotoSets = mainJs.match(/getElementById\('btn-goto-sets'\)\.addEventListener\('click',[\s\S]{0,200}/);
+  assert(gotoSets && gotoSets[0].indexOf("switchSetsEditorSubtab('paste')") < gotoSets[0].indexOf("switchTab('sets')"), '#btn-goto-sets phải chuyển về paste trước khi gọi switchTab');
+  return 'Reload/về mặc định xóa sạch Đang sửa ở cả tab Đề & Danh sách';
+});
+
+// 13. An toàn phía học sinh/BTVN (không còn alert/confirm mặc định & không lỗi TDZ)
+check('An toàn phía Học sinh & BTVN (hộp thoại nội bộ + không lỗi rẽ nhánh sớm)', () => {
+  const stuIdx = mainJs.indexOf('function showStuConfirmModal');
+  assert(stuIdx > 0, 'Không tìm thấy showStuConfirmModal');
+  const stuSlice = mainJs.slice(stuIdx);
+  const nativeDialogs = (stuSlice.match(/\b(?:alert|confirm|prompt)\s*\(/g) || []).filter(s => !s.includes('confirm'));
+  // Allow only the single fallback window.confirm(message) inside showStuConfirmModal
+  const confirmCalls = stuSlice.match(/\bconfirm\s*\(/g) || [];
+  assert(nativeDialogs.length === 0, `Còn ${nativeDialogs.length} lệnh alert/prompt mặc định phía học sinh`);
+  assert(confirmCalls.length <= 1, `Còn ${confirmCalls.length} lệnh confirm() mặc định phía học sinh`);
+  assert(!stuSlice.includes('let _stuConfirmResolver'), 'Không được khai báo let _stuConfirmResolver ở phạm vi dễ dính lỗi TDZ');
+  assert(mainJs.includes('initStuJoinEnterKey();'), 'Chưa gọi initStuJoinEnterKey() trong chế độ học sinh/BTVN');
+  return '0 alert/confirm gây đơ WebView + khởi tạo an toàn';
+});
+
 console.log(`\n=== KẾT QUẢ: ${passed} ĐẠT / ${failed} LỖI ===`);
 process.exit(failed > 0 ? 1 : 0);
