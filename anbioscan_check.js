@@ -157,5 +157,19 @@ check('Luồng Quản lý người dùng (4 tab + tách buộc thoát + chặn h
   return '4 tab khớp 1-1 với bộ đếm';
 });
 
+// 11. Hệ thống tooltip bền vững (data-tip không tự tắt khi rê chuột)
+check('Hệ thống chú thích bền vững (data-tip trong Quản lý người dùng)', () => {
+  assert(mainJs.includes('function initFloatingTooltips()'), 'Thiếu bộ điều khiển initFloatingTooltips');
+  assert(html.includes('#abs-floating-tooltip'), 'Thiếu CSS #abs-floating-tooltip');
+  const modalBlock = html.match(/<div id="modal-admin-users"[\s\S]*?<!-- Top Navigation -->/);
+  assert(modalBlock, 'Không tìm thấy khối HTML #modal-admin-users');
+  assert(!/\btitle=/.test(modalBlock[0]), 'Còn sót thuộc tính title= gốc dễ tự tắt nhanh trong #modal-admin-users');
+  assert(modalBlock[0].includes('data-tip='), 'Thiếu thuộc tính data-tip trong #modal-admin-users');
+  const hdrBlock = html.match(/<header id="app-header"[\s\S]*?<\/header>/);
+  assert(hdrBlock && !/\btitle=/.test(hdrBlock[0]) && hdrBlock[0].includes('data-tip='), 'Thanh tiêu đề #app-header chưa chuyển hết sang data-tip');
+  assert(staticIds.has('btn-admin-sort-users') && mainJs.includes('syncAdminSortBtnUI'), 'Thiếu nút sắp xếp nhanh #btn-admin-sort-users');
+  return 'Quản lý người dùng + thanh tiêu đề dùng data-tip & có sắp xếp nhanh';
+});
+
 console.log(`\n=== KẾT QUẢ: ${passed} ĐẠT / ${failed} LỖI ===`);
 process.exit(failed > 0 ? 1 : 0);
