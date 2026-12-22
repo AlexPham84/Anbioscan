@@ -1,0 +1,28 @@
+name: Anbioscan Regression Check
+
+on:
+  push:
+    paths:
+      - 'index.html'
+      - 'anbioscan_check.js'
+      - '.github/workflows/check.yml'
+  pull_request:
+    paths:
+      - 'index.html'
+      - 'anbioscan_check.js'
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Lấy mã nguồn
+        uses: actions/checkout@v4
+
+      - name: Thiết lập Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Chạy kiểm tra hồi quy Anbioscan
+        run: node anbioscan_check.js index.html
