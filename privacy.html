@@ -164,7 +164,7 @@
 
     <main class="card">
       <h1 class="page-title">Chính sách bảo mật (Privacy Policy)</h1>
-      <p class="updated">Cập nhật lần cuối / Last updated: 17/12/2026 &middot; Tên miền: <a href="https://anbioscan.com">https://anbioscan.com</a></p>
+      <p class="updated">Cập nhật lần cuối / Last updated: 22/12/2026 &middot; Tên miền: <a href="https://anbioscan.com">https://anbioscan.com</a></p>
 
       <p>
         <strong>Anbioscan</strong> là ứng dụng web hỗ trợ giáo viên và học sinh tổ chức ôn tập, kiểm tra trắc nghiệm trực tuyến và giao bài tập về nhà (BTVN). Chúng tôi tôn trọng quyền riêng tư của người dùng và cam kết bảo vệ dữ liệu cá nhân theo các nguyên tắc minh bạch dưới đây.
@@ -173,7 +173,7 @@
       <h2>1. Thông tin chúng tôi thu thập</h2>
       <ul>
         <li><strong>Thông tin đăng nhập Google (Google Sign-In):</strong> Khi giáo viên hoặc học sinh đăng nhập bằng tài khoản Google, ứng dụng chỉ yêu cầu các thông tin hồ sơ cơ bản gồm <em>Họ tên (display name)</em>, <em>địa chỉ Email</em> và <em>ảnh đại diện</em> để định danh người dùng.</li>
-        <li><strong>Dữ liệu học tập:</strong> Bộ đề câu hỏi, danh sách lớp do giáo viên tạo, câu trả lời và kết quả bài làm (bao gồm bài tập về nhà BTVN) nhằm phục vụ chấm điểm và thống kê kết quả học tập.</li>
+        <li><strong>Dữ liệu học tập:</strong> Đề câu hỏi, danh sách lớp do giáo viên tạo, câu trả lời và kết quả bài làm (bao gồm bài tập về nhà BTVN) nhằm phục vụ chấm điểm và thống kê kết quả học tập.</li>
         <li><strong>Lưu trữ cục bộ trên trình duyệt (Local Storage):</strong> Dùng để lưu tạm câu trả lời đang làm dở giúp học sinh không bị mất bài khi tải lại trang hoặc mất kết nối tạm thời.</li>
       </ul>
 
@@ -186,14 +186,15 @@
 
       <h2>3. Chia sẻ và bảo vệ dữ liệu</h2>
       <ul>
-        <li>Dữ liệu được lưu trữ an toàn trên hạ tầng <strong>Google Firebase / Cloud Firestore</strong> với quy tắc phân quyền nghiêm ngặt: học sinh chỉ xem được bài làm của chính mình, giáo viên chỉ quản lý dữ liệu lớp học của mình.</li>
+        <li>Dữ liệu đồng bộ của giáo viên (đề, danh sách lớp, thống kê kết quả, cài đặt) và bài tập về nhà được lưu trữ trên hạ tầng <strong>Google Firebase / Cloud Firestore</strong>, tách biệt theo từng tài khoản bằng quy tắc phân quyền nghiêm ngặt: học sinh chỉ xem được bài làm của chính mình, giáo viên khác hoàn toàn không thể truy cập dữ liệu của nhau.</li>
+        <li><strong>Mã hóa dữ liệu đồng bộ &amp; cam kết bảo mật:</strong> Gói dữ liệu đồng bộ cá nhân của giáo viên được tự động mã hóa bằng chuẩn <strong>AES-GCM 256-bit</strong> trên trình duyệt trước khi lưu lên cơ sở dữ liệu nhằm tránh hiển thị nội dung dạng văn bản thuần. Quản trị viên hệ thống cam kết <strong>không xem, không sao chép, không khai thác và không chia sẻ</strong> dữ liệu học liệu hay thống kê của người dùng, ngoại trừ trường hợp hỗ trợ kỹ thuật khi có yêu cầu trực tiếp từ chính chủ tài khoản.</li>
         <li>Chúng tôi <strong>không bán, không cho thuê và không chia sẻ</strong> thông tin cá nhân của người dùng cho bất kỳ bên thứ ba nào vì mục đích quảng cáo hoặc thương mại.</li>
         <li>Việc sử dụng thông tin nhận được từ Google API tuân thủ đầy đủ <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">Google API Services User Data Policy</a>, bao gồm yêu cầu về Giới hạn sử dụng (Limited Use).</li>
       </ul>
 
       <h2>4. Lưu trữ và quyền xóa dữ liệu</h2>
       <p>
-        Giáo viên có thể chủ động xóa đề thi, danh sách lớp hoặc bài tập về nhà bất cứ lúc nào ngay trong ứng dụng. Nếu giáo viên hoặc học sinh muốn yêu cầu xóa toàn bộ dữ liệu tài khoản khỏi hệ thống, vui lòng gửi email về địa chỉ liên hệ bên dưới; yêu cầu sẽ được xử lý trong vòng 7 ngày làm việc.
+        Mỗi tài khoản giáo viên được cấp hạn mức lưu trữ đám mây <strong>20 MB</strong> (đủ lưu nhiều đề, danh sách lớp, thống kê và bài tập về nhà). Giáo viên có thể chủ động xóa đề, danh sách lớp, thống kê hoặc bài tập về nhà bất cứ lúc nào ngay trong ứng dụng để giải phóng dung lượng. Nếu giáo viên hoặc học sinh muốn yêu cầu xóa toàn bộ dữ liệu tài khoản khỏi hệ thống, vui lòng gửi email về địa chỉ liên hệ bên dưới; yêu cầu sẽ được xử lý trong vòng 7 ngày làm việc. Ngoài ra, để tối ưu tài nguyên lưu trữ cho cộng đồng, các tài khoản <strong>không hoạt động (không đăng nhập) liên tục trong 12 tháng</strong> sẽ bị xóa tài khoản cùng toàn bộ dữ liệu liên quan (đề, danh sách lớp, thống kê và bài tập về nhà).
       </p>
 
       <h2>5. Thông tin liên hệ</h2>
@@ -211,7 +212,7 @@
           <strong>Anbioscan</strong> (<a href="https://anbioscan.com">https://anbioscan.com</a>) is an educational web application for interactive classroom quizzes and homework assignments.
         </p>
         <ul>
-          <li><strong>Data Collected:</strong> When users sign in via Google OAuth, Anbioscan accesses only basic profile information (name, email address, and profile picture) to identify teachers and students. Quiz sets and student submissions are stored in Google Cloud Firestore solely for grading and classroom analytics.</li>
+          <li><strong>Data Collected &amp; Encryption:</strong> When users sign in via Google OAuth, Anbioscan accesses only basic profile information (name, email address, and profile picture) to identify teachers and students. Synced teacher data (quizzes, rosters, statistics, and settings) and homework submissions are stored on Google Cloud Firestore under per-account access rules (20 MB quota per standard teacher account). Personal sync payloads are encrypted with AES-GCM 256-bit before storage to prevent plaintext exposure; administrators commit never to inspect, copy, or share user data unless technical assistance is explicitly requested by the account owner.</li>
           <li><strong>Data Use &amp; Sharing:</strong> User data is strictly used to provide quiz and homework functionality. We never sell, rent, or share personal data with third parties or advertisers. Anbioscan's use of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">Google API Services User Data Policy</a>, including the Limited Use requirements.</li>
           <li><strong>Data Deletion &amp; Contact:</strong> Users may delete their assignments inside the app or request complete data deletion at any time by contacting <a href="mailto:phamduong84@gmail.com">phamduong84@gmail.com</a>.</li>
         </ul>
