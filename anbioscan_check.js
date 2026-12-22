@@ -1,0 +1,161 @@
+#!/usr/bin/env node
+/**
+ * Anbioscan — Kịch bản kiểm tra hồi quy tự động trước khi triển khai
+ * Chạy: node anbioscan_check.js [đường_dẫn_index.html]
+ * Không cần cài thêm thư viện ngoài (chỉ dùng Node.js chuẩn).
+ */
+'use strict';
+
+const fs = require('fs');
+const os = require('os');
+const path = require('path');
+const { execFileSync } = require('child_process');
+
+const targetFile = process.argv[2] || path.join(__dirname, 'index.html');
+if (!fs.existsSync(targetFile)) {
+  console.error(`❌ Không tìm thấy tệp: ${targetFile}`);
+  process.exit(1);
+}
+
+const html = fs.readFileSync(targetFile, 'utf8');
+let passed = 0;
+let failed = 0;
+
+function check(name, fn) {
+  try {
+    const detail = fn();
+    passed++;
+    console.log(`✅ [PASS] ${name}${detail ? ` — ${detail}` : ''}`);
+  } catch (err) {
+    failed++;
+    console.error(`❌ [FAIL] ${name} — ${err.message}`);
+  }
+}
+
+function assert(cond, msg) {
+  if (!cond) throw new Error(msg);
+}
+
+// 1. Đồng bộ phiên bản (APP_VERSION và 6 vị trí hiển thị)
+check('Đồng bộ số phiên bản (6 vị trí)', () => {
+  const m = html.match(/const\s+APP_VERSION\s*=\s*'(v\d+\.\d+\.\d+)'/);
+  assert(m, 'Không tìm thấy hằng APP_VERSION');
+  const ver = m[1];
+  const count = html.split(ver).length - 1;
+  assert(count === 6, `Tìm thấy ${count} vị trí khớp ${ver} (cần đúng 6 vị trí)`);
+  return `${ver} (${count}/6 vị trí)`;
+});
+
+// 2. Hợp lệ JSON-LD
+check('Cấu trúc dữ liệu JSON-LD', () => {
+  const blocks = [...html.matchAll(/<script\s+type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)];
+  assert(blocks.length >= 1, 'Thiếu khối JSON-LD');
+  blocks.forEach((b, i) => {
+    try {
+      JSON.parse(b[1]);
+    } catch (e) {
+      throw new Error(`JSON-LD #${i + 1} lỗi: ${e.message}`);
+    }
+  });
+  return `${blocks.length} khối hợp lệ`;
+});
+
+// 3. Kiểm tra cú pháp toàn bộ inline <script> bằng node --check
+const inlineScripts = [...html.matchAll(/<script(?:\s+([^>]*))?>([\s\S]*?)<\/script>/gi)].filter(m => {
+  const attrs = m[1] || '';
+  return !/\bsrc\s*=/i.test(attrs) && !/ld\+json/i.test(attrs);
+});
+
+check('Cú pháp JavaScript (node --check)', () => {
+  assert(inlineScripts.length >= 1, 'Không tìm thấy khối script nội tuyến');
+  inlineScripts.forEach((m, i) => {
+    const tmp = path.join(os.tmpdir(), `anbioscan_chk_${process.pid}_${i}.js`);
+    fs.writeFileSync(tmp, m[2], 'utf8');
+    try {
+      execFileSync(process.execPath, ['--check', tmp], { stdio: 'pipe' });
+    } catch (e) {
+      throw new Error(`Script #${i + 1} lỗi cú pháp: ${(e.stderr || e.message).toString().trim()}`);
+    } finally {
+      try { fs.unlinkSync(tmp); } catch (_) {}
+    }
+  });
+  return `${inlineScripts.length} khối script sạch cú pháp`;
+});
+
+// 4. Không trùng lặp ID tĩnh trong HTML
+const htmlOnly = html.replace(/<script[\s\S]*?<\/script>/gi, '');
+const staticIds = new Set();
+check('Không trùng lặp thuộc tính id tĩnh trong HTML', () => {
+  const dups = [];
+  for (const m of htmlOnly.matchAll(/\bid="([^"]+)"/g)) {
+    const id = m[1];
+    if (staticIds.has(id)) dups.push(id);
+    staticIds.add(id);
+  }
+  assert(dups.length === 0, `ID trùng lặp: ${[...new Set(dups)].join(', ')}`);
+  return `${staticIds.size} ID duy nhất`;
+});
+
+// 5. Không gắn .addEventListener trực tiếp lên ID không tồn tại
+const mainJs = inlineScripts[inlineScripts.length - 1]?.[2] || '';
+check('Liên kết getElementById(...).addEventListener hợp lệ', () => {
+  const missing = [];
+  for (const m of mainJs.matchAll(/document\.getElementById\(['"]([^'"]+)['"]\)\.addEventListener/g)) {
+    if (!staticIds.has(m[1])) missing.push(m[1]);
+  }
+  assert(missing.length === 0, `ID không tồn tại trong HTML: ${missing.join(', ')}`);
+  return '0 liên kết gãy';
+});
+
+// 6. Thuật ngữ chuẩn (chống lọt thuật ngữ cũ)
+check('Chuẩn thuật ngữ tiếng Việt (không lọt từ cũ)', () => {
+  const banned = ['Thẻ số', 'THPT 2025'];
+  const found = banned.filter(term => htmlOnly.includes(term));
+  assert(found.length === 0, `Còn sót thuật ngữ cũ trong HTML: ${found.join(', ')}`);
+  return 'Đạt chuẩn';
+});
+
+// 7. Luồng cốt lõi 1: Cô lập bộ nhớ đệm khi đổi tài khoản
+check('Luồng đổi tài khoản (xóa cache ảnh & chunk trước khi tải)', () => {
+  const fnMatch = mainJs.match(/async function pullFromGoogleDrive\([\s\S]*?const metaSnap = await syncCol\.doc\('meta'\)\.get\(\);/);
+  assert(fnMatch, 'Không tìm thấy đầu hàm pullFromGoogleDrive');
+  const head = fnMatch[0];
+  for (const key of ['switchedAccount', '_uploadedCloudImgIds', '_lastSyncedImageIds', '_localCloudImgCache', '_cachedHwStorageBytes', '_lastSyncedChunkCount']) {
+    assert(head.includes(key), `Thiếu đặt lại ${key} trước khi đọc meta`);
+  }
+  return 'Đủ 5 biến đệm được làm sạch';
+});
+
+// 8. Luồng cốt lõi 2: Đồng bộ mã hóa AES-GCM & tách ảnh chống trùng lặp
+check('Luồng đồng bộ ảnh mã hóa & dọn sạch (sync_images)', () => {
+  for (const sym of ['SYNC_ENC_PREFIX', 'SYNC_IMG_REF_PREFIX', 'extractSyncImages', 'restoreSyncImages', "collection('sync_images')"]) {
+    assert(mainJs.includes(sym), `Thiếu thành phần đồng bộ ảnh: ${sym}`);
+  }
+  const purgeFn = mainJs.match(/async function purgeUserCloudData\([\s\S]*?\n    \}/);
+  assert(purgeFn && purgeFn[0].includes('sync_images'), 'purgeUserCloudData chưa xóa collection sync_images');
+  return 'Mã hóa + chống trùng + dọn sạch đầy đủ';
+});
+
+// 9. Luồng cốt lõi 3: Kết thúc bài GV/HS không làm ẩn bảng tổng quan trang chủ
+check('Luồng kết thúc bài HS/GV (renderTV luôn hiện bảng trang chủ)', () => {
+  const renderTvHead = mainJs.match(/function renderTV\(\)[\s\S]{0,2000}/);
+  assert(renderTvHead, 'Không tìm thấy hàm renderTV');
+  assert(renderTvHead[0].includes("rightCol0.classList.remove('hidden')"), 'renderTV thiếu khôi phục hiển thị #tv-right-col khi về trang chủ');
+  assert(!mainJs.includes('state.hideRightPanel'), 'Còn sót biến chết state.hideRightPanel');
+  return 'Bảng trang chủ luôn được khôi phục';
+});
+
+// 10. Luồng cốt lõi 4: Quản lý người dùng 4 tab & nút Chặn tất cả
+check('Luồng Quản lý người dùng (4 tab + tách buộc thoát + chặn hàng loạt)', () => {
+  for (const id of ['tab-admin-active', 'tab-admin-forced-out', 'tab-admin-blocked', 'tab-admin-inactive', 'admin-tab-forced-cnt']) {
+    assert(staticIds.has(id), `Thiếu phần tử HTML #${id}`);
+  }
+  assert(mainJs.includes("const activeUsers = _adminUsersCache.filter(u => !u.blocked && !u.forcedOut);"), 'activeUsers chưa tách riêng người dùng đã buộc thoát');
+  assert(mainJs.includes("const forcedOutUsers = _adminUsersCache.filter(u => !u.blocked && !!u.forcedOut);"), 'Thiếu tập forcedOutUsers');
+  assert(mainJs.includes("${activeUsers.length} hoạt động • ${forcedOutUsers.length} buộc thoát • ${blockedUsers.length} chặn"), 'Dòng tóm tắt chưa tách đủ 3 chỉ số');
+  assert(mainJs.includes("const targets = _adminUsersCache.filter(u => (u.email || '').toLowerCase() !== ADMIN_EMAIL && !u.blocked);"), 'Nút Chặn tất cả chưa bao gồm người dùng đã buộc thoát');
+  return '4 tab khớp 1-1 với bộ đếm';
+});
+
+console.log(`\n=== KẾT QUẢ: ${passed} ĐẠT / ${failed} LỖI ===`);
+process.exit(failed > 0 ? 1 : 0);
