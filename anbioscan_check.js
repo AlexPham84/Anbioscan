@@ -202,5 +202,22 @@ check('An toàn phía Học sinh & BTVN (hộp thoại nội bộ + không lỗi
   return '0 alert/confirm gây đơ WebView + khởi tạo an toàn';
 });
 
+// 14. Giao diện tinh gọn Phương án B (tab Đề & Danh sách + nút thu gọn Công cụ định dạng + HDSD)
+check('Giao diện tinh gọn Phương án B (tab Đề & Danh sách + HDSD)', () => {
+  assert(staticIds.has('btn-toggle-paste-toolbar') && staticIds.has('paste-editor-toolbar'), 'Thiếu nút thu gọn #btn-toggle-paste-toolbar hoặc #paste-editor-toolbar');
+  assert(html.includes('id="paste-editor-toolbar" class="hidden '), '#paste-editor-toolbar phải thu gọn (hidden) mặc định');
+  assert(mainJs.includes('data-act="del" type="button" data-tip="Xóa"'), 'Thẻ createLibraryCard chưa dùng icon thùng rác với data-tip="Xóa"');
+  assert(html.includes('Thanh <strong>Công cụ định dạng</strong> được thu gọn mặc định'), 'Hướng dẫn sử dụng chưa cập nhật mô tả Công cụ định dạng mới');
+  return 'Cả 2 tab gọn thoáng + thanh định dạng thu gọn + HDSD đã đồng bộ';
+});
+
+// 15. Kiểm tra phạm vi toàn cục của các hàm dùng chung giữa GV và Học sinh/BTVN
+check('Phạm vi toàn cục hàm dùng chung (isAnbioscanInAppBrowser không bị nhốt trong hàm con)', () => {
+  const fnIdx = mainJs.indexOf('\n    function isAnbioscanInAppBrowser(');
+  const gateIdx = mainJs.indexOf('\n    function initTeacherLoginGate(');
+  assert(fnIdx > 0 && gateIdx > 0 && fnIdx < gateIdx, 'isAnbioscanInAppBrowser phải khai báo ở phạm vi ngoài (trước initTeacherLoginGate)');
+  return 'isAnbioscanInAppBrowser nằm đúng phạm vi toàn cục';
+});
+
 console.log(`\n=== KẾT QUẢ: ${passed} ĐẠT / ${failed} LỖI ===`);
 process.exit(failed > 0 ? 1 : 0);
