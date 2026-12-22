@@ -109,10 +109,13 @@ check('Liên kết getElementById(...).addEventListener hợp lệ', () => {
 
 // 6. Thuật ngữ chuẩn (chống lọt thuật ngữ cũ)
 check('Chuẩn thuật ngữ tiếng Việt (không lọt từ cũ)', () => {
+  const visibleHtml = htmlOnly.replace(/<style[\s\S]*?<\/style>/gi, '');
   const banned = ['Thẻ số', 'THPT 2025'];
-  const found = banned.filter(term => htmlOnly.includes(term));
+  const found = banned.filter(term => visibleHtml.includes(term));
+  if (/(?<!toàn\s)bộ đề/i.test(visibleHtml)) found.push('bộ đề');
+  if (/gian lận/i.test(visibleHtml)) found.push('gian lận');
   assert(found.length === 0, `Còn sót thuật ngữ cũ trong HTML: ${found.join(', ')}`);
-  return 'Đạt chuẩn';
+  return 'Đạt chuẩn (chặn Thẻ số, THPT 2025, bộ đề, gian lận)';
 });
 
 // 7. Luồng cốt lõi 1: Cô lập bộ nhớ đệm khi đổi tài khoản
@@ -227,6 +230,41 @@ check('Chống dính tooltip cảm ứng + icon Buộc thoát mới + tách Admi
   assert(bulkBtn && bulkBtn[0].includes('circle cx="7.5"'), 'Nút Buộc thoát tất cả chưa đổi sang icon hình người + dấu X');
   assert(mainJs.includes("const icoLogout = '<svg") && mainJs.includes('circle cx="8.5"'), 'Icon Buộc thoát từng dòng chưa đổi sang hình người + dấu X');
   return 'Chạm ngón tay không dính tooltip + icon rõ nghĩa + tách riêng Admin';
+});
+
+// 17. Hộp thoại xác nhận nội bộ GV/Admin + sạch mã chết isMe + đồng nhất data-tip thanh định dạng
+check('Hộp thoại nội bộ GV/Admin + sạch mã chết isMe + data-tip thanh định dạng', () => {
+  assert(staticIds.has('app-confirm-modal') && mainJs.includes('function showAppConfirm('), 'Thiếu hộp thoại nội bộ #app-confirm-modal hoặc hàm showAppConfirm');
+  const stuIdx = mainJs.indexOf('function showStuConfirmModal');
+  const teacherSlice = stuIdx > 0 ? mainJs.slice(0, stuIdx) : mainJs;
+  const teacherAlertPrompt = teacherSlice.match(/\b(?:alert|prompt)\s*\(/g) || [];
+  const teacherConfirm = teacherSlice.match(/\bconfirm\s*\(/g) || [];
+  assert(teacherAlertPrompt.length === 0, `Còn ${teacherAlertPrompt.length} lệnh alert/prompt mặc định phía GV/Admin`);
+  assert(teacherConfirm.length <= 1, `Còn ${teacherConfirm.length} lệnh confirm() mặc định phía GV/Admin`);
+  const renderAdminFn = mainJs.match(/function renderAdminUsersList\([\s\S]{0,4500}/);
+  assert(renderAdminFn && !renderAdminFn[0].includes('const isMe'), 'Còn sót biến chết const isMe trong renderAdminUsersList');
+  const tbMatch = htmlOnly.match(/<div id="paste-editor-toolbar"[\s\S]*?<div id="paste-rich-editor"/);
+  assert(tbMatch && !/\btitle=/.test(tbMatch[0]) && tbMatch[0].includes('data-tip='), 'Thanh #paste-editor-toolbar chưa chuyển hết title= sang data-tip=');
+  const printBtnMatch = htmlOnly.match(/<button id="btn-print-user-guide"[^>]*>/);
+  assert(printBtnMatch && !/\btitle=/.test(printBtnMatch[0]) && printBtnMatch[0].includes('data-tip='), 'Nút #btn-print-user-guide chưa chuyển sang data-tip=');
+  return '0 alert/confirm mặc định GV + sạch isMe + 100% data-tip';
+});
+
+
+// 18. Gói v10.6.0: Âm báo HS + Loa, sửa tô đỏ Đ/S, xếp mới lên đầu, Giao bài (giới hạn giờ + hẹn mở điểm + đồng bộ ĐA), Xuất .docx/PDF
+check('Gói tính năng v10.6.0 (SFX HS, Đ/S tô đỏ, xếp đầu, Giao bài, Xuất .docx/PDF)', () => {
+  assert(staticIds.has('btn-stu-sfx-toggle') && mainJs.includes('function playStuSelectSfx(') && mainJs.includes('function playStuSubmitSfx('), 'Thiếu nút loa #btn-stu-sfx-toggle hoặc hàm âm báo học sinh');
+  assert(mainJs.includes('function isRedRgb(') && mainJs.includes('_missingTfKey'), 'Thiếu bộ nhận diện màu đỏ thống nhất isRedRgb hoặc cảnh báo Đ/S thiếu ý Đúng');
+  assert(mainJs.includes('function putRosterAtTop(') && mainJs.includes('state.questionSets.unshift({ id: setId'), 'Chưa đẩy danh sách lớp và đề mới lên đầu hàng');
+  assert(staticIds.has('chk-hw-has-limit') && staticIds.has('sel-hw-reveal-mode') && staticIds.has('btn-hw-res-sync'), 'Thiếu cấu hình thời gian làm bài, hẹn giờ mở điểm hoặc nút Đồng bộ ĐA');
+  assert(mainJs.includes('async function syncHomeworkWithSet(') && mainJs.includes('startHwCountdownTimer'), 'Thiếu hàm đồng bộ đáp án chấm lại hoặc đếm ngược Giao bài');
+  assert(staticIds.has('modal-export-set') && staticIds.has('btn-export-current-set') && mainJs.includes('async function exportSetToDocx('), 'Thiếu hộp thoại hoặc trình xuất file Word (.docx)');
+  assert(mainJs.includes('data-act="export"') && mainJs.includes('onExport: () => openExportSetModal(s)'), 'Thiếu nút icon xuất đề trên thẻ đề cột trái');
+  assert(mainJs.includes("querySelectorAll('.guide-ver-sync')"), 'syncAppVersionAndYearUI chưa đồng bộ .guide-ver-sync');
+  assert(htmlOnly.includes('🏠 Giao bài'), 'Nút chế độ thứ 3 chưa đổi tên sang Giao bài');
+  const strayTitles = htmlOnly.match(/<(?:button|label|span|a|div|input|select)\b[^>]*\stitle="[^"]+"/g) || [];
+  assert(strayTitles.length === 0, `Còn ${strayTitles.length} thuộc tính title= trên nút/thẻ HTML chưa chuyển sang data-tip=`);
+  return 'Đủ 6 cụm tính năng v10.6.0 + 0 title= lạc nhịp';
 });
 
 console.log(`\n=== KẾT QUẢ: ${passed} ĐẠT / ${failed} LỖI ===`);
