@@ -150,8 +150,8 @@ check('Luồng Quản lý người dùng (4 tab + tách buộc thoát + chặn h
   for (const id of ['tab-admin-active', 'tab-admin-forced-out', 'tab-admin-blocked', 'tab-admin-inactive', 'admin-tab-forced-cnt']) {
     assert(staticIds.has(id), `Thiếu phần tử HTML #${id}`);
   }
-  assert(mainJs.includes("const activeUsers = _adminUsersCache.filter(u => !u.blocked && !u.forcedOut);"), 'activeUsers chưa tách riêng người dùng đã buộc thoát');
-  assert(mainJs.includes("const forcedOutUsers = _adminUsersCache.filter(u => !u.blocked && !!u.forcedOut);"), 'Thiếu tập forcedOutUsers');
+  assert(mainJs.includes("const activeUsers = managedUsers.filter(u => !u.blocked && !u.forcedOut);"), 'activeUsers chưa tách riêng người dùng đã buộc thoát');
+  assert(mainJs.includes("const forcedOutUsers = managedUsers.filter(u => !u.blocked && !!u.forcedOut);"), 'Thiếu tập forcedOutUsers');
   assert(mainJs.includes("${activeUsers.length} hoạt động • ${forcedOutUsers.length} buộc thoát • ${blockedUsers.length} chặn"), 'Dòng tóm tắt chưa tách đủ 3 chỉ số');
   assert(mainJs.includes("const targets = _adminUsersCache.filter(u => (u.email || '').toLowerCase() !== ADMIN_EMAIL && !u.blocked);"), 'Nút Chặn tất cả chưa bao gồm người dùng đã buộc thoát');
   return '4 tab khớp 1-1 với bộ đếm';
@@ -217,6 +217,16 @@ check('Phạm vi toàn cục hàm dùng chung (isAnbioscanInAppBrowser không b�
   const gateIdx = mainJs.indexOf('\n    function initTeacherLoginGate(');
   assert(fnIdx > 0 && gateIdx > 0 && fnIdx < gateIdx, 'isAnbioscanInAppBrowser phải khai báo ở phạm vi ngoài (trước initTeacherLoginGate)');
   return 'isAnbioscanInAppBrowser nằm đúng phạm vi toàn cục';
+});
+
+// 16. Chống dính tooltip trên cảm ứng + icon Buộc thoát mới + tách Admin khỏi danh sách thống kê
+check('Chống dính tooltip cảm ứng + icon Buộc thoát mới + tách Admin', () => {
+  assert(mainJs.includes('_isRecentTouch()') && mainJs.includes("matches(':focus-visible')"), 'initFloatingTooltips chưa chặn dính tooltip khi chạm ngón tay');
+  assert(mainJs.includes('const managedUsers = _adminUsersCache.filter(u => !isAdminAccount(u));'), 'Chưa tách tài khoản Admin khỏi danh sách & bộ đếm người dùng');
+  const bulkBtn = html.match(/id="btn-admin-force-logout-all"[\s\S]{0,1000}<\/button>/);
+  assert(bulkBtn && bulkBtn[0].includes('circle cx="7.5"'), 'Nút Buộc thoát tất cả chưa đổi sang icon hình người + dấu X');
+  assert(mainJs.includes("const icoLogout = '<svg") && mainJs.includes('circle cx="8.5"'), 'Icon Buộc thoát từng dòng chưa đổi sang hình người + dấu X');
+  return 'Chạm ngón tay không dính tooltip + icon rõ nghĩa + tách riêng Admin';
 });
 
 console.log(`\n=== KẾT QUẢ: ${passed} ĐẠT / ${failed} LỖI ===`);
