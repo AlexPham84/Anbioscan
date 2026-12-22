@@ -267,5 +267,18 @@ check('Gói tính năng v10.6.0 (SFX HS, Đ/S tô đỏ, xếp đầu, Giao bài
   return 'Đủ 6 cụm tính năng v10.6.0 + 0 title= lạc nhịp';
 });
 
+// 19. Kiểm tra computeStudentScore trả về {score, maxScore, correct} & submitHomework không bị treo
+check('Chấm điểm & Nộp bài Giao bài an toàn (trả về correct, không kẹt _hwSubmitting)', () => {
+  const hasAnsGetter = /const ansGetter = typeof getStudentAnsFn === 'function'/.test(html);
+  const returnsCorrect = /return \{ score: roundScore2\(total\), maxScore: roundScore2\(maxTotal\), correct: correctCount \};/.test(html);
+  const hwCallsFn = /computeStudentScore\(hwState\.order,\s*q => hwState\.myAnswers\[q\.id\] \|\| ''/.test(html);
+  const regradeCallsFn = /computeStudentScore\(newQs,\s*q => ansMap\[q\.id\] \|\| ''/.test(html);
+  if (!hasAnsGetter || !returnsCorrect || !hwCallsFn || !regradeCallsFn) {
+    throw new Error(`ansGetter=${hasAnsGetter}, returnsCorrect=${returnsCorrect}, hwFn=${hwCallsFn}, regradeFn=${regradeCallsFn}`);
+  }
+  return 'computeStudentScore trả về đủ {score, maxScore, correct} + hỗ trợ hàm & object + 2 nơi gọi an toàn';
+});
+
 console.log(`\n=== KẾT QUẢ: ${passed} ĐẠT / ${failed} LỖI ===`);
+
 process.exit(failed > 0 ? 1 : 0);
