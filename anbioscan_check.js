@@ -533,6 +533,22 @@ check('Nhãn 🔄 Đã cập nhật ĐA trên thẻ bài đã giao (v10.7.20)', 
   return 'Đủ nhãn 🔄 Đã cập nhật ĐA kèm data-tip mốc giờ ngay trên danh sách bài đã giao';
 });
 
+// 40. Bản vá v10.7.21 (Đồng bộ dấu chấm thập phân 0.25 cho ô thang điểm NLC, TLN và điểm từng câu)
+check('Đồng bộ dấu chấm thập phân 0.25 cho thang điểm (v10.7.21)', () => {
+  assert(html.includes('id="input-score-mcq" type="text" inputmode="decimal" value="0.25"'), 'Ô điểm NLC chưa dùng inputmode="decimal" để luôn hiển thị dấu chấm 0.25');
+  assert(html.includes('id="input-score-short" type="text" inputmode="decimal" value="0.25"'), 'Ô điểm TLN chưa dùng inputmode="decimal" để luôn hiển thị dấu chấm 0.25');
+  assert(mainJs.includes('data-f="points" type="text" inputmode="decimal"'), 'Ô điểm riêng từng câu chưa dùng inputmode="decimal"');
+  assert(mainJs.includes("replace(',', '.')"), 'Thiếu bộ chuẩn hóa dấu phẩy sang dấu chấm khi GV nhập điểm');
+  return 'Ô thang điểm NLC, TLN và điểm từng câu luôn hiển thị dấu chấm 0.25 đồng bộ với Đ/S trên mọi ngôn ngữ trình duyệt';
+});
+
+// 41. Bản vá v10.7.22 (Tùy chọn áp dụng điểm cho cả cụm đoạn văn đọc hiểu / đục lỗ)
+check('Áp dụng điểm cho cả cụm đoạn văn đọc hiểu / đục lỗ (v10.7.22)', () => {
+  assert(mainJs.includes('data-f="sync-group-pts"'), 'Thiếu checkbox data-f="sync-group-pts" trong form sửa câu');
+  assert(mainJs.includes('hasPassageGroup && syncPtsChk && syncPtsChk.checked'), 'Thiếu logic áp dụng điểm đồng loạt cho cụm đoạn văn');
+  return 'Đủ checkbox Áp dụng cả cụm (N câu) cho điểm bài đọc hiểu / đục lỗ + cập nhật tổng điểm tức thì';
+});
+
 console.log(`\n=== KẾT QUẢ: ${passed} ĐẠT / ${failed} LỖI ===`);
 
 process.exit(failed > 0 ? 1 : 0);
