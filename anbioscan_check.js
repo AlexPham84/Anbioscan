@@ -112,7 +112,7 @@ check('Chuẩn thuật ngữ tiếng Việt (không lọt từ cũ)', () => {
   const visibleHtml = htmlOnly.replace(/<style[\s\S]*?<\/style>/gi, '');
   const banned = ['Thẻ số', 'THPT 2025'];
   const found = banned.filter(term => visibleHtml.includes(term));
-  if (/(?<!toàn\s)bộ đề/i.test(visibleHtml)) found.push('bộ đề');
+  if (/(?<!(?:toàn|đồng)\s)bộ đề/i.test(visibleHtml)) found.push('bộ đề');
   if (/gian lận/i.test(visibleHtml)) found.push('gian lận');
   assert(found.length === 0, `Còn sót thuật ngữ cũ trong HTML: ${found.join(', ')}`);
   return 'Đạt chuẩn (chặn Thẻ số, THPT 2025, bộ đề, gian lận)';
@@ -256,7 +256,7 @@ check('Gói tính năng v10.6.0 (SFX HS, Đ/S tô đỏ, xếp đầu, Giao bài
   assert(staticIds.has('btn-stu-sfx-toggle') && mainJs.includes('function playStuSelectSfx(') && mainJs.includes('function playStuSubmitSfx('), 'Thiếu nút loa #btn-stu-sfx-toggle hoặc hàm âm báo học sinh');
   assert(mainJs.includes('function isRedRgb(') && mainJs.includes('_missingTfKey'), 'Thiếu bộ nhận diện màu đỏ thống nhất isRedRgb hoặc cảnh báo Đ/S thiếu ý Đúng');
   assert(mainJs.includes('function putRosterAtTop(') && mainJs.includes('state.questionSets.unshift({ id: setId'), 'Chưa đẩy danh sách lớp và đề mới lên đầu hàng');
-  assert(staticIds.has('chk-hw-has-limit') && staticIds.has('sel-hw-reveal-mode') && staticIds.has('btn-hw-res-sync'), 'Thiếu cấu hình thời gian làm bài, hẹn giờ mở điểm hoặc nút Đồng bộ ĐA');
+  assert(staticIds.has('chk-hw-has-limit') && staticIds.has('sel-hw-reveal-mode') && html.includes('promptSyncMatchingHomeworksForSet'), 'Thiếu cấu hình thời gian làm bài, hẹn giờ mở điểm hoặc nút Đồng bộ ĐA');
   assert(mainJs.includes('async function syncHomeworkWithSet(') && mainJs.includes('startHwCountdownTimer'), 'Thiếu hàm đồng bộ đáp án chấm lại hoặc đếm ngược Giao bài');
   assert(staticIds.has('modal-export-set') && staticIds.has('btn-export-current-set') && mainJs.includes('async function exportSetToDocx('), 'Thiếu hộp thoại hoặc trình xuất file Word (.docx)');
   assert(mainJs.includes('data-act="export"') && mainJs.includes('onExport: () => openExportSetModal(s)'), 'Thiếu nút icon xuất đề trên thẻ đề cột trái');
@@ -517,13 +517,13 @@ check('Đồng bộ đáp án Kho đề -> Bài đã giao & chống kẹt phạm
   return 'Đủ export window.* + khớp setId/tên đề chuẩn hóa + okText đúng + 0 hàm bị kẹt phạm vi DOMContentLoaded';
 });
 
-// 38. Bản vá v10.7.19 (Hiển thị mốc thời gian "Cập nhật đáp án lúc HH:MM" trong bảng kết quả Giao bài)
+// 38. Bản vá v10.7.19 (Hiển thị mốc thời gian "Cập nhật đề & đáp án lúc HH:MM" trong bảng kết quả Giao bài)
 check('Hiển thị mốc thời gian đồng bộ đáp án trong bảng kết quả (v10.7.19)', () => {
   assert(staticIds.has('hw-res-synced'), 'Thiếu phần tử #hw-res-synced trong modal kết quả Giao bài');
   assert(mainJs.includes('function formatHwSyncedTime('), 'Thiếu hàm formatHwSyncedTime');
   assert(mainJs.includes('hwObj.syncedAt = syncedAt;'), 'syncHomeworkWithSet chưa lưu syncedAt vào hwObj');
   assert(mainJs.includes('formatHwSyncedTime(hw.syncedAt'), 'openHwResultsModal chưa hiển thị thời gian đồng bộ đáp án');
-  return 'Đủ lưu syncedAt trên Firestore + hiển thị dòng 🔄 Cập nhật đáp án lúc HH:MM ngay dưới tiêu đề bảng kết quả';
+  return 'Đủ lưu syncedAt trên Firestore + hiển thị dòng 🔄 Cập nhật đề & đáp án lúc HH:MM ngay dưới tiêu đề bảng kết quả';
 });
 
 // 39. Bản vá v10.7.20 (Nhãn 🔄 Đã cập nhật ĐA ngay trên thẻ bài đã giao)
@@ -552,12 +552,12 @@ check('Áp dụng điểm cho cả cụm đoạn văn đọc hiểu / đục l�
 // 42. Bản vá v10.7.23 (Đồng bộ thang điểm từng phần + ghi giờ cập nhật vào Excel + chặn xuất file trống)
 check('Đồng bộ thang điểm + mốc giờ trong Excel + chặn xuất file trống (v10.7.23)', () => {
   assert(mainJs.includes('const scCfg = sourceSet.scoring || hwObj.scoring'), 'syncHomeworkWithSet chưa ưu tiên thang điểm mới từ đề gốc');
-  assert(mainJs.includes("'Cập nhật đáp án lúc'"), 'File Excel kết quả Giao bài chưa ghi cột Cập nhật đáp án lúc');
+  assert(mainJs.includes("'Cập nhật đề & đáp án lúc'"), 'File Excel kết quả Giao bài chưa ghi cột Cập nhật đề & đáp án lúc');
   assert(mainJs.includes('KetQua_GiaoBai') && mainJs.includes('GiaoBai_${hw.hwId}.xlsx'), 'Tên sheet/file Excel Giao bài chưa chuẩn hóa sang GiaoBai');
   assert(mainJs.includes('Vui lòng chọn một đề trước khi xuất file thống kê!'), 'exportExcelXLSX chưa chặn khi chưa chọn đề');
   assert(mainJs.includes('Đề này chưa có học sinh nào làm bài để xuất thống kê!'), 'exportExcelXLSX chưa chặn khi chưa có bài làm');
   assert(mainJs.includes('Vui lòng chọn một đề trước khi xuất file!'), 'openExportSetModal chưa tách thông báo khi chưa chọn đề');
-  return 'Đủ đồng bộ thang điểm từng phần + cột Cập nhật đáp án lúc trong Excel GiaoBai + chặn xuất file khi chưa chọn bài/chưa có dữ liệu';
+  return 'Đủ đồng bộ thang điểm từng phần + cột Cập nhật đề & đáp án lúc trong Excel GiaoBai + chặn xuất file khi chưa chọn bài/chưa có dữ liệu';
 });
 
 // 43. Bản vá v10.7.24 (Đổi nút Giao bài & Chia sẻ -> Tạo & Chia sẻ màu chàm-tím tách biệt tab Giao bài)
@@ -592,9 +592,9 @@ check('Bảo mật Mức 3: tách đáp án & chấm điểm Cloud Functions (v1
     assert(html.includes('hwPublicQuestions') && html.includes('hwKeyQuestions'), 'Chưa tách riêng đáp án khỏi homework_assignments khi tạo bài');
     assert(html.includes('newQsPublic') && html.includes('newQsKey'), 'Chưa tách riêng đáp án khi đồng bộ Kho đề -> Bài đã giao');
     assert(html.includes('db.collection(HW_KEYS_COLLECTION).doc(id).delete()'), 'Chưa dọn khóa đáp án khi xóa bài đã giao');
-    assert(html.includes('🔐 Mức 3'), 'Thiếu nhãn 🔐 Mức 3 trên thẻ bài đã giao');
+    assert(html.includes('🛡️ Mức 3'), 'Thiếu nhãn 🛡️ Mức 3 trên thẻ bài đã giao');
     assert(html.includes('hasReviewAnswers'), 'Thiếu nhánh hiển thị an toàn khi học sinh tải lại trang sau khi nộp bài bảo mật');
-    return 'Đủ SDK Functions + tách khóa homework_answer_keys (tạo/đồng bộ/xóa) + gọi submitHomeworkSecure + nhãn 🔐 Mức 3';
+    return 'Đủ SDK Functions + tách khóa homework_answer_keys (tạo/đồng bộ/xóa) + gọi submitHomeworkSecure + nhãn 🛡️ Mức 3';
   });
 
   
@@ -608,7 +608,7 @@ check('Tự động mở khóa đáp án theo đồng hồ máy chủ (v10.8.1)'
 
   
 // 48. Rút gọn chú thích badge 🔐 Mức 3 thành "Đáp án đã được bảo mật" (v10.8.2)
-check('Chú thích gọn trên nhãn 🔐 Mức 3 (v10.8.2)', () => {
+check('Chú thích gọn trên nhãn 🛡️ Mức 3 (v10.8.2)', () => {
   assert(html.includes('data-tip="Đáp án đã được bảo mật"'), 'Chưa rút gọn data-tip của nhãn 🔐 Mức 3');
   assert(!html.includes('chấm điểm qua Cloud Functions"'), 'Vẫn còn chú thích dài cũ trên nhãn 🔐 Mức 3');
   return 'Đã rút gọn chú thích nhãn 🔐 Mức 3 thành "Đáp án đã được bảo mật" gọn thoáng';
@@ -632,6 +632,36 @@ check('Gom gọn mã lặp & khóa sửa điểm Mức 3 (v10.8.4)', () => {
   const dupCleanOpts = (html.match(/cleanOpts\.A = 'ĐÚNG';/g) || []).length;
   assert(dupCleanOpts === 1, `Còn lặp khối cleanOpts (${dupCleanOpts} chỗ, chỉ được 1 chỗ trong buildHwQuestionPayloads)`);
   return 'Sạch 3 cụm mã lặp (buildHwQuestionPayloads, getHwDocKey, applyServerAnswerKey) + máy chủ ghi trọn bài nộp Mức 3';
+});
+
+  
+// 51. Bỏ nút Đồng bộ ĐA dư thừa trong Xem điểm & đổi icon 🛡️ Mức 3 tránh trùng ổ khóa (v10.8.5)
+check('Bỏ nút Đồng bộ ĐA dư thừa & đổi icon 🛡️ Mức 3 (v10.8.5)', () => {
+  assert(!html.includes('btn-hw-res-sync'), 'Vẫn còn nút/mã thừa btn-hw-res-sync trong bảng Xem điểm');
+  assert(html.includes('🛡️ Mức 3') && !html.includes('🔐 Mức 3'), 'Chưa đổi biểu tượng nhãn Mức 3 sang khiên 🛡️ để tách biệt nút ổ khóa Đóng bài');
+  return 'Đã gỡ sạch btn-hw-res-sync (0 mã thừa) + đổi nhãn bảo mật sang 🛡️ Mức 3 tách biệt hoàn toàn nút ổ khóa Đóng bài';
+});
+
+
+// 52. Chốt tự phục hồi chống trống khung phải, chống lỗi dữ liệu rỗng/null & global switchRosterEditorMode (v10.8.6)
+check('Chốt tự phục hồi chống trống khung phải Kho đề & Danh sách lớp (v10.8.6)', () => {
+  assert(html.includes('if (!isListModeVisible && !isPasteModeVisible)'), 'Thiếu chốt tự phục hồi chống trống khung phải trong renderSetsManager');
+  assert(html.includes('if (!isEditVisible && !isCreateVisible)'), 'Thiếu chốt tự phục hồi chống trống khung phải trong Kho lớp');
+  assert(html.includes("if (!q || typeof q !== 'object') return;"), 'Thiếu chốt chống crash câu hỏi null trong renderSetQuestionsList');
+  assert(html.includes("if (!st || typeof st !== 'object') return;"), 'Thiếu chốt chống crash học sinh null trong renderInteractiveRosterTable');
+  assert(html.includes('Không tìm thấy học sinh phù hợp với từ khóa'), 'Thiếu thông báo khi tìm kiếm học sinh không có kết quả');
+  assert(html.includes('function switchRosterEditorMode(mode)'), 'switchRosterEditorMode chưa được đưa ra global scope');
+  assert(!html.includes('window.switchRosterEditorMode = function'), 'Vẫn còn bản định nghĩa cũ của switchRosterEditorMode trong DOMContentLoaded');
+  return 'Đủ chốt tự phục hồi 2 khung Kho đề/Lớp + chống crash null/rỗng + thông báo tìm kiếm trống + global switchRosterEditorMode';
+});
+
+// 53. Đổi nhãn đồng bộ sang "đề & đáp án" + bỏ icon bút ✏️ ở dòng "Đã sửa X lần" (v10.8.6)
+check('Nhãn đồng bộ "đề & đáp án" & bỏ icon bút ở dòng Đã sửa (v10.8.6)', () => {
+  assert(html.includes('🔄 Cập nhật đề & đáp án'), 'Chưa đổi nhãn trạng thái sang Cập nhật đề & đáp án');
+  assert(html.includes('Đồng bộ đề & đáp án cho bài đã giao'), 'Chưa đổi tiêu đề hộp thoại đồng bộ sang đề & đáp án');
+  assert(!html.includes('✏️ Đã sửa'), 'Vẫn còn icon cây bút ✏️ ở dòng trạng thái Đã sửa X lần');
+  assert(!html.includes('🔄 Đồng bộ ĐA'), 'Vẫn còn nhắc nút 🔄 Đồng bộ ĐA cũ trong hướng dẫn tích hợp');
+  return 'Chuẩn hóa nhãn "Cập nhật/Đồng bộ đề & đáp án" + gỡ sạch icon bút ✏️ gây hiểu nhầm ở dòng Đã sửa';
 });
 
   console.log(`\n=== KẾT QUẢ: ${passed} ĐẠT / ${failed} LỖI ===`);
