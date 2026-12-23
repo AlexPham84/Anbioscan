@@ -657,12 +657,25 @@ check('Chốt tự phục hồi chống trống khung phải Kho đề & Danh s�
 
 // 53. Đổi nhãn đồng bộ sang "đề & đáp án" + bỏ icon bút ✏️ ở dòng "Đã sửa X lần" (v10.8.6)
 check('Nhãn đồng bộ "đề & đáp án" & bỏ icon bút ở dòng Đã sửa (v10.8.6)', () => {
-  assert(html.includes('🔄 Cập nhật đề & đáp án'), 'Chưa đổi nhãn trạng thái sang Cập nhật đề & đáp án');
+  assert(html.includes('${prefix}Cập nhật đề & đáp án'), 'Chưa đổi nhãn trạng thái sang Cập nhật đề & đáp án');
   assert(html.includes('Đồng bộ đề & đáp án cho bài đã giao'), 'Chưa đổi tiêu đề hộp thoại đồng bộ sang đề & đáp án');
   assert(!html.includes('✏️ Đã sửa'), 'Vẫn còn icon cây bút ✏️ ở dòng trạng thái Đã sửa X lần');
   assert(!html.includes('🔄 Đồng bộ ĐA'), 'Vẫn còn nhắc nút 🔄 Đồng bộ ĐA cũ trong hướng dẫn tích hợp');
   assert(!html.includes('🔄 Cập nhật ĐA ('), 'Vẫn còn nhãn cũ Cập nhật ĐA chưa đổi sang Cập nhật đề & ĐA');
   return 'Chuẩn hóa nhãn "Cập nhật/Đồng bộ đề & đáp án" + gỡ sạch icon bút ✏️ gây hiểu nhầm ở dòng Đã sửa';
+});
+
+
+// 54. Quy tắc chú thích (data-tip) chỉ dùng chữ thuần, không chứa icon/emoji
+check('Chú thích data-tip chỉ dùng chữ thuần (không chứa icon/emoji)', () => {
+  const iconRe = /[\u{1F300}-\u{1FAFF}\u2600-\u27BF\u2300-\u23FF\u2B50\u2B55\u2934\u2935\u25AA-\u25FE\u2139\u2194-\u21AA\u203C\u2049\uFE0F]/u;
+  const badTips = [];
+  for (const m of html.matchAll(/data-tip="([^"]*)"/g)) {
+    if (iconRe.test(m[1])) badTips.push(m[1].slice(0, 60));
+  }
+  assert(badTips.length === 0, `Còn ${badTips.length} chú thích data-tip chứa icon: ${badTips.join(' | ')}`);
+  assert(html.includes('formatHwSyncedTime(hw.syncedAt, syncCnt, false)'), 'Chú thích syncedTip trên thẻ bài đã giao chưa tắt icon (withIcon = false)');
+  return '100% chú thích data-tip là chữ thuần (0 icon/emoji) + syncedTip tắt icon hoàn toàn';
 });
 
   console.log(`\n=== KẾT QUẢ: ${passed} ĐẠT / ${failed} LỖI ===`);
