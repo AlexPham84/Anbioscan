@@ -18274,7 +18274,7 @@
             const syncCnt = Number(hw.syncCount) || (hw.syncedAt ? 1 : 0);
             const syncedTip = formatHwSyncedTime(hw.syncedAt, syncCnt);
             const syncedBadge = syncedTip
-              ? `<span data-tip="${escapeHtml(syncedTip)}" class="px-1.5 py-0.5 rounded-full bg-sky-100 text-sky-700 text-[10px] font-bold whitespace-nowrap">🔄 Cập nhật ĐA (lần ${syncCnt})</span>`
+              ? `<span data-tip="${escapeHtml(syncedTip)}" class="px-1.5 py-0.5 rounded-full bg-sky-100 text-sky-700 text-[10px] font-bold whitespace-nowrap">🔄 Cập nhật đề & ĐA (lần ${syncCnt})</span>`
               : '';
             const secureBadge = hw.secureGrading
               ? `<span data-tip="Đáp án đã được bảo mật" class="px-1.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700 text-[10px] font-bold whitespace-nowrap">🛡️ Mức 3</span>`

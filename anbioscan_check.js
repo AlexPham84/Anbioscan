@@ -528,7 +528,7 @@ check('Hiển thị mốc thời gian đồng bộ đáp án trong bảng kết 
 
 // 39. Bản vá v10.7.20 (Nhãn 🔄 Đã cập nhật ĐA ngay trên thẻ bài đã giao)
 check('Nhãn 🔄 Đã cập nhật ĐA trên thẻ bài đã giao (v10.7.20)', () => {
-  assert(mainJs.includes('🔄 Cập nhật ĐA (lần ${syncCnt})') || mainJs.includes('🔄 Đã cập nhật ĐA'), 'Thiếu nhãn cập nhật ĐA trên thẻ bài đã giao');
+  assert(mainJs.includes('🔄 Cập nhật đề & ĐA (lần ${syncCnt})') || mainJs.includes('🔄 Đã cập nhật ĐA'), 'Thiếu nhãn cập nhật ĐA trên thẻ bài đã giao');
   assert(mainJs.includes('const syncedTip = formatHwSyncedTime(hw.syncedAt'), 'Thiếu gắn tooltip mốc giờ đồng bộ lên thẻ bài đã giao');
   return 'Đủ nhãn 🔄 Đã cập nhật ĐA kèm data-tip mốc giờ ngay trên danh sách bài đã giao';
 });
@@ -571,7 +571,7 @@ check('Nút 🚀 Tạo & Chia sẻ màu chàm-tím tách biệt tab Giao bài (v
 check('Đếm số lần sửa Đề gốc (editCount) & đồng bộ Bài đã giao (syncCount) (v10.7.25)', () => {
   assert(mainJs.includes('function markSetEdited(setObj)') && mainJs.includes('function formatSetEditBadge(setObj)'), 'Thiếu hàm markSetEdited / formatSetEditBadge');
   assert(mainJs.includes('hwObj.syncCount = syncCount;'), 'syncHomeworkWithSet chưa lưu syncCount');
-  assert(mainJs.includes('🔄 Cập nhật ĐA (lần ${syncCnt})'), 'Thẻ bài đã giao chưa hiển thị số lần đồng bộ');
+  assert(mainJs.includes('🔄 Cập nhật đề & ĐA (lần ${syncCnt})'), 'Thẻ bài đã giao chưa hiển thị số lần đồng bộ');
   return 'Đủ bộ đếm số lần sửa Đề gốc (✏️ Đã sửa N lần • HH:MM) + số lần đồng bộ Bài đã giao trên thẻ, bảng điểm & Excel';
 });
 
@@ -661,6 +661,7 @@ check('Nhãn đồng bộ "đề & đáp án" & bỏ icon bút ở dòng Đã s�
   assert(html.includes('Đồng bộ đề & đáp án cho bài đã giao'), 'Chưa đổi tiêu đề hộp thoại đồng bộ sang đề & đáp án');
   assert(!html.includes('✏️ Đã sửa'), 'Vẫn còn icon cây bút ✏️ ở dòng trạng thái Đã sửa X lần');
   assert(!html.includes('🔄 Đồng bộ ĐA'), 'Vẫn còn nhắc nút 🔄 Đồng bộ ĐA cũ trong hướng dẫn tích hợp');
+  assert(!html.includes('🔄 Cập nhật ĐA ('), 'Vẫn còn nhãn cũ Cập nhật ĐA chưa đổi sang Cập nhật đề & ĐA');
   return 'Chuẩn hóa nhãn "Cập nhật/Đồng bộ đề & đáp án" + gỡ sạch icon bút ✏️ gây hiểu nhầm ở dòng Đã sửa';
 });
 
