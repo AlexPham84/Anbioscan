@@ -299,6 +299,48 @@ check('Gói v10.7.0 (Chuông thông báo, Cài đặt trong Avatar, Mở rộng 
   return 'Chuông thông báo + Cài đặt gọn trong Avatar + Hạn mức động + Dọn listener sạch sẽ';
 });
 
+
+// 21. Bản vá v10.7.1: Nhập đề Word dạng a)., phương án dính nhau, bảng gộp ô gridSpan và chống vỡ cột danh sách câu hỏi
+check('Bản vá nhập đề v10.7.1 (a)., phương án dính dấu chấm, bảng gridSpan, chống vỡ cột)', () => {
+  assert(mainJs.includes('const tfStmtRe = /^(\\*?)\\s*([a-d])\\s*(?:\\)\\.?|\\.)\\s+(.*)$/;'), 'tfStmtRe chưa hỗ trợ dạng a). / b). / c). / d).');
+  assert(mainJs.includes('const startsWithOpt =') && mainJs.includes('idx: om.index + punct.length'), 'optRe chưa hỗ trợ tách phương án dính sát dấu chấm (VD: thường biến.D.)');
+  assert(mainJs.includes("ommlFirstChild(tcPr, 'gridSpan')"), 'Trình đọc bảng Word chưa giãn ô gộp ngang w:gridSpan');
+  assert(mainJs.includes('min-w-0 flex-1 break-words font-bold text-slate-900') && mainJs.includes('max-w-[160px] truncate'), 'Khung hiển thị câu hỏi chưa có chống co bóp chữ dọc khi đáp án dài');
+  return 'Hỗ trợ đầy đủ a)., tách phương án dính dấu câu, bảng gộp ô gridSpan & chống vỡ cột';
+});
+
+
+// 22. Bản vá v10.7.2: Lọc đơn điệu A,T,G,C Sinh học + cảnh báo nhập đề + bỏ vạch trắng + header mobile + z-index modal hạn mức
+check('Bản vá v10.7.2 (A,T,G,C + cảnh báo nhập đề + header mobile + z-index hạn mức)', () => {
+  assert(staticIds.has('import-warnings-banner') && staticIds.has('import-warnings-list') && staticIds.has('btn-dismiss-import-warnings'), 'Thiếu khung cảnh báo nhập đề #import-warnings-banner');
+  assert(mainJs.includes('parsed._warnings = importWarnings;') && mainJs.includes('hasSkippedInBetween'), 'Thiếu bộ lọc đơn điệu A,T,G,C hoặc thu thập cảnh báo importWarnings');
+  const notifWrap = htmlOnly.match(/<div id="notif-menu-wrap"[^>]*>/);
+  assert(notifWrap && !notifWrap[0].includes('border-l'), 'Vẫn còn vạch dọc border-l trên #notif-menu-wrap');
+  const editQuotaModal = htmlOnly.match(/<div id="modal-admin-edit-quota"[^>]*>/);
+  const reqQuotaModal = htmlOnly.match(/<div id="modal-quota-request"[^>]*>/);
+  const notifComposeModal = htmlOnly.match(/<div id="modal-admin-notif-compose"[^>]*>/);
+  assert(editQuotaModal && editQuotaModal[0].includes('z-[130]'), '#modal-admin-edit-quota phải có z-[130] để nổi trên #modal-admin-users (z-[110])');
+  assert(reqQuotaModal && reqQuotaModal[0].includes('z-[130]') && notifComposeModal && notifComposeModal[0].includes('z-[130]'), 'Các modal dung lượng/thông báo phải có z-[130]');
+  const btnAcc = htmlOnly.match(/<button id="btn-account-menu"[^>]*>/);
+  assert(btnAcc && btnAcc[0].includes('w-8 h-8 sm:w-9 sm:h-9'), 'Avatar header chưa thu gọn w-8 h-8 trên màn hình điện thoại');
+  assert(mainJs.includes('nav-btn px-1.5 sm:px-2.5 py-1.5'), 'switchTab chưa giữ padding gọn px-1.5 sm:px-2.5 trên điện thoại');
+  return 'Đủ bộ lọc A,T,G,C + cảnh báo cấu trúc + bỏ vạch trắng + vừa khít mobile + modal z-[130]';
+});
+
+
+
+// 23. Bản vá v10.7.3: Nhập nhiều file đề + chống trùng đề + nén ảnh + thanh công cụ sửa từng câu + dọn sạch BTVN/title= + tách ảnh HDSD
+check('Bản vá v10.7.3 (nhập nhiều file, chống trùng đề, toolbar sửa câu, dọn BTVN/title=, tách ảnh HDSD)', () => {
+  assert(staticIds.has('app-confirm-alt'), 'Thiếu nút lựa chọn thứ 3 #app-confirm-alt trong #app-confirm-modal');
+  assert(mainJs.includes('async function handleQuestionFilesBatch(') && mainJs.includes('async function resolveDuplicateSetAction('), 'Thiếu hàm nhập nhiều file đề hoặc phát hiện trùng đề');
+  assert(mainJs.includes('function makeUniqueSetId(') && mainJs.includes('function computeQuestionsSignature('), 'Thiếu hàm sinh setId chống trùng hoặc chữ ký nội dung đề');
+  assert(mainJs.includes('data-q-toolbar="1"') && mainJs.includes('data-edit-preview="1"'), 'Thiếu thanh công cụ định dạng/công thức trực tiếp trong khung sửa từng câu');
+  assert(!/\btitle="[^"]+"/.test(html.replace(/<iframe[^>]*>/g, '').replace(/<link[^>]*>/g, '')), 'Vẫn còn thuộc tính title= gốc trong HTML/JS');
+  assert(html.includes('src="assets/guide/guide-1.webp"') && html.includes('src="assets/guide/guide-5.webp"'), 'Ảnh HDSD chưa được tách ra assets/guide/guide-*.webp');
+  assert(!html.includes('Xóa BTVN') && !html.includes('Chia sẻ bài tập về nhà') && !html.includes('Anbioscan_BTVN_'), 'Vẫn còn chuỗi BTVN / bài tập về nhà trong giao diện');
+  return 'Đủ nhập nhiều file + chống trùng đề + toolbar sửa câu + sạch title=/BTVN + tách 5 ảnh HDSD';
+});
+
 console.log(`\n=== KẾT QUẢ: ${passed} ĐẠT / ${failed} LỖI ===`);
 
 process.exit(failed > 0 ? 1 : 0);
