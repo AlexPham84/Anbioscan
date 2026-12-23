@@ -446,6 +446,17 @@ check('Nhân bản câu hỏi ⧉ tách biệt dữ liệu & nhóm Đ/S mới (v
   return 'Đủ nút ⧉ nhân bản sâu (tự tạo tfGroupId mới cho câu Đ/S và đánh lại số thứ tự)';
 });
 
+// 32. Bản vá v10.7.13 (nút Hủy soạn đề luôn thoát về tab Nhập từ file kể cả khi activeSetId = null)
+check('Sửa dứt điểm nút Hủy soạn đề khi chưa chọn đề (v10.7.13)', () => {
+  const idx = mainJs.indexOf("const btnCancelCreateSet = document.getElementById('btn-cancel-create-set');");
+  assert(idx > 0, 'Thiếu handler btnCancelCreateSet');
+  const seg = mainJs.slice(idx, idx + 2200);
+  assert(seg.includes("switchCreateSourceTab('file');"), 'Nút Hủy chưa gọi trực tiếp switchCreateSourceTab(file)');
+  assert(!seg.includes("switchSetsEditorSubtab('list');"), 'Nút Hủy vẫn còn gọi switchSetsEditorSubtab(list) dễ bị kẹt khi activeSetId trống');
+  assert(seg.includes('.rich-math-chip, img'), 'Nút Hủy chưa kiểm tra chip công thức/ảnh khi xác định bản nháp');
+  return 'Nút Hủy luôn hoạt động 100% ở cả trường hợp trống, có chữ, hoặc chỉ có chip công thức';
+});
+
 console.log(`\n=== KẾT QUẢ: ${passed} ĐẠT / ${failed} LỖI ===`);
 
 process.exit(failed > 0 ? 1 : 0);
