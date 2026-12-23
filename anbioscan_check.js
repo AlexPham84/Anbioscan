@@ -493,6 +493,46 @@ check('Nút ⏸ / ▶ tạm dừng & tiếp tục đồng hồ đếm ngược (
   return 'Đủ nút ⏸ / ▶ tạm dừng & tiếp tục đồng hồ giữ đúng thời gian còn lại (hỗ trợ +15s khi đang dừng)';
 });
 
+// 37. Bản vá v10.7.18 (Đồng bộ đáp án Kho đề -> Bài đã giao & chống kẹt phạm vi DOMContentLoaded)
+check('Đồng bộ đáp án Kho đề -> Bài đã giao & chống kẹt phạm vi (v10.7.18)', () => {
+  assert(mainJs.includes('window.promptSyncMatchingHomeworksForSet = promptSyncMatchingHomeworksForSet;'), 'Thiếu export window.promptSyncMatchingHomeworksForSet');
+  assert(mainJs.includes('window.syncHomeworkWithSet = syncHomeworkWithSet;'), 'Thiếu export window.syncHomeworkWithSet');
+  assert(mainJs.includes('window.loadTeacherHomeworkList = loadTeacherHomeworkList;'), 'Thiếu export window.loadTeacherHomeworkList');
+  assert(mainJs.includes('window.spMakeRng = spMakeRng;') && mainJs.includes('window.spShuffleArr = spShuffleArr;'), 'Thiếu export window.spMakeRng / window.spShuffleArr');
+  assert(mainJs.includes('window.promptSyncMatchingHomeworksForSet(editedSetObj)'), 'renderSetsManager chưa gọi window.promptSyncMatchingHomeworksForSet(editedSetObj)');
+  assert(!mainJs.includes("confirmText: 'Đồng bộ & chấm lại'"), 'Vẫn còn tham số sai confirmText thay vì okText trong showAppConfirm');
+  const domIdx = mainJs.indexOf("window.addEventListener('DOMContentLoaded'");
+  assert(domIdx > 0, 'Không tìm thấy DOMContentLoaded');
+  const outerJs = mainJs.slice(0, domIdx);
+  const innerJs = mainJs.slice(domIdx);
+  const innerFns = new Set([...innerJs.matchAll(/\b(?:async\s+)?function\s+([A-Za-z_$][\w$]*)\s*\(/g)].map(m => m[1]));
+  const exposed = new Set([...innerJs.matchAll(/window\.([A-Za-z_$][\w$]*)\s*=/g)].map(m => m[1]));
+  const trapped = [];
+  for (const fn of innerFns) {
+    if (exposed.has(fn)) continue;
+    if (new RegExp(`\\bfunction\\s+${fn}\\s*\\(`).test(outerJs)) continue;
+    if (new RegExp(`(?<![.\\w$])${fn}\\s*\\(`).test(outerJs)) trapped.push(fn);
+  }
+  assert(trapped.length === 0, `Phát hiện hàm trong DOMContentLoaded bị gọi từ phạm vi ngoài nhưng chưa export window.*: ${trapped.join(', ')}`);
+  return 'Đủ export window.* + khớp setId/tên đề chuẩn hóa + okText đúng + 0 hàm bị kẹt phạm vi DOMContentLoaded';
+});
+
+// 38. Bản vá v10.7.19 (Hiển thị mốc thời gian "Cập nhật đáp án lúc HH:MM" trong bảng kết quả Giao bài)
+check('Hiển thị mốc thời gian đồng bộ đáp án trong bảng kết quả (v10.7.19)', () => {
+  assert(staticIds.has('hw-res-synced'), 'Thiếu phần tử #hw-res-synced trong modal kết quả Giao bài');
+  assert(mainJs.includes('function formatHwSyncedTime('), 'Thiếu hàm formatHwSyncedTime');
+  assert(mainJs.includes('hwObj.syncedAt = syncedAt;'), 'syncHomeworkWithSet chưa lưu syncedAt vào hwObj');
+  assert(mainJs.includes('formatHwSyncedTime(hw.syncedAt)'), 'openHwResultsModal chưa hiển thị thời gian đồng bộ đáp án');
+  return 'Đủ lưu syncedAt trên Firestore + hiển thị dòng 🔄 Cập nhật đáp án lúc HH:MM ngay dưới tiêu đề bảng kết quả';
+});
+
+// 39. Bản vá v10.7.20 (Nhãn 🔄 Đã cập nhật ĐA ngay trên thẻ bài đã giao)
+check('Nhãn 🔄 Đã cập nhật ĐA trên thẻ bài đã giao (v10.7.20)', () => {
+  assert(mainJs.includes('🔄 Đã cập nhật ĐA'), 'Thiếu nhãn 🔄 Đã cập nhật ĐA trên thẻ bài đã giao');
+  assert(mainJs.includes('const syncedTip = formatHwSyncedTime(hw.syncedAt);'), 'Thiếu gắn tooltip mốc giờ đồng bộ lên thẻ bài đã giao');
+  return 'Đủ nhãn 🔄 Đã cập nhật ĐA kèm data-tip mốc giờ ngay trên danh sách bài đã giao';
+});
+
 console.log(`\n=== KẾT QUẢ: ${passed} ĐẠT / ${failed} LỖI ===`);
 
 process.exit(failed > 0 ? 1 : 0);
