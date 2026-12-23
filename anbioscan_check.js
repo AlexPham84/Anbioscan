@@ -404,6 +404,48 @@ check('Nháy đúp sửa/xóa chip công thức tại chỗ + tab TeX (v10.7.8)'
   return 'Nháy đúp sửa/xóa trực tiếp trên chip KaTeX + đủ 6 tab (a/b, √, ∫, log, d/dx, TeX)';
 });
 
+// 28. Bản vá v10.7.9 (thanh công cụ cho + Thêm 1 câu thủ công, sửa lỗi bấm 2 lần Công cụ định dạng, thêm nút Hủy khi soạn đề)
+check('Đồng bộ toolbar thêm câu thủ công + mở 1 chạm + nút Hủy soạn đề (v10.7.9)', () => {
+  assert(staticIds.has('btn-cancel-create-set'), 'Thiếu nút Hủy #btn-cancel-create-set cạnh nút Lưu đề');
+  assert(staticIds.has('sq-toolbar-slot'), 'Thiếu vị trí gắn thanh công cụ #sq-toolbar-slot trong #single-q-form');
+  ['sq-stem', 'sq-a', 'sq-b', 'sq-c', 'sq-d'].forEach(id => {
+    const m = htmlOnly.match(new RegExp(`<div id="${id}"[^>]*>`));
+    assert(m && m[0].includes('contenteditable="true"') && m[0].includes('data-q-editor="1"'), `#${id} chưa chuyển sang ô soạn thảo WYSIWYG [data-q-editor="1"]`);
+  });
+  assert(mainJs.includes('window.syncPasteToolbarToggleUI =') && mainJs.includes('window.isSharedToolbarHome ='), 'Thiếu hàm đồng bộ trạng thái mở/đóng 1 chạm cho Công cụ định dạng');
+  assert(mainJs.includes('window.editHtmlToMarkup = editHtmlToMarkup;'), 'Chưa mở phạm vi window.editHtmlToMarkup cho nút Thêm vào đề');
+  return 'Đủ toolbar cho + Thêm 1 câu thủ công + mở/đóng 1 chạm + nút Hủy soạn đề';
+});
+
+// 29. Bản vá v10.7.10 (thêm bộ chuyển dạng NLC / Đ/S / TLN trong khung + Thêm 1 câu thủ công)
+check('Chuyển dạng NLC / Đ/S / TLN khi thêm câu thủ công (v10.7.10)', () => {
+  ['sq-pane-mcq', 'sq-pane-tf', 'sq-pane-short', 'sq-short-ans', 'sq-mcq-ans-wrap', 'sq-type-hint'].forEach(id => {
+    assert(staticIds.has(id), `Thiếu phần tử #${id} trong khung #single-q-form`);
+  });
+  ['a', 'b', 'c', 'd'].forEach(k => {
+    const m = htmlOnly.match(new RegExp(`<div id="sq-tf-${k}"[^>]*>`));
+    assert(m && m[0].includes('contenteditable="true"') && m[0].includes('data-q-editor="1"'), `#sq-tf-${k} chưa phải ô soạn thảo WYSIWYG`);
+    assert(staticIds.has(`sq-tf-ans-${k}`), `Thiếu select đáp án Đúng/Sai #sq-tf-ans-${k}`);
+  });
+  assert(htmlOnly.includes('data-sq-type="mcq"') && htmlOnly.includes('data-sq-type="tf"') && htmlOnly.includes('data-sq-type="short"'), 'Thiếu nút chuyển 3 dạng NLC / Đ/S / TLN');
+  assert(mainJs.includes("tfGroupId: grpId") && mainJs.includes("type: 'short'") && mainJs.includes("level: 'TLN'"), 'Cấu trúc lưu câu Đ/S hoặc TLN chưa khớp chuẩn parser');
+  return 'Đủ 3 dạng NLC / Đ/S (4 ý gộp nhóm) / TLN + dùng chung toolbar định dạng & công thức';
+});
+
+// 30. Bản vá v10.7.11 (nút ▲ / ▼ đổi nhanh thứ tự câu hỏi, giữ nguyên nhóm Đ/S 4 ý)
+check('Sắp xếp thứ tự câu hỏi ▲ / ▼ giữ nguyên nhóm Đ/S (v10.7.11)', () => {
+  assert(mainJs.includes('const buildQuestionBlocks =') && mainJs.includes('const moveQuestionBlock ='), 'Thiếu hàm buildQuestionBlocks / moveQuestionBlock');
+  assert(mainJs.includes('data-move-q="-1"') && mainJs.includes('data-move-q="1"'), 'Thiếu nút ▲ / ▼ đổi vị trí câu trong danh sách');
+  return 'Đủ nút ▲ / ▼ di chuyển câu hỏi (tự gộp nhóm Đ/S 4 ý và đánh lại số thứ tự)';
+});
+
+// 31. Bản vá v10.7.12 (nút ⧉ nhân bản câu hỏi, sao chép sâu & cấp tfGroupId mới cho câu Đ/S)
+check('Nhân bản câu hỏi ⧉ tách biệt dữ liệu & nhóm Đ/S mới (v10.7.12)', () => {
+  assert(mainJs.includes('const duplicateQuestionBlock ='), 'Thiếu hàm duplicateQuestionBlock');
+  assert(mainJs.includes('data-dup-q="1"'), 'Thiếu nút nhân bản câu hỏi data-dup-q="1"');
+  return 'Đủ nút ⧉ nhân bản sâu (tự tạo tfGroupId mới cho câu Đ/S và đánh lại số thứ tự)';
+});
+
 console.log(`\n=== KẾT QUẢ: ${passed} ĐẠT / ${failed} LỖI ===`);
 
 process.exit(failed > 0 ? 1 : 0);
