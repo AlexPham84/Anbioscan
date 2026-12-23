@@ -606,6 +606,34 @@ check('Tự động mở khóa đáp án theo đồng hồ máy chủ (v10.8.1)'
   return 'Đủ getHomeworkAnswerKey + chống chỉnh sớm đồng hồ máy + tự động hiện đáp án chi tiết khi tới giờ mở điểm';
 });
 
+  
+// 48. Rút gọn chú thích badge 🔐 Mức 3 thành "Đáp án đã được bảo mật" (v10.8.2)
+check('Chú thích gọn trên nhãn 🔐 Mức 3 (v10.8.2)', () => {
+  assert(html.includes('data-tip="Đáp án đã được bảo mật"'), 'Chưa rút gọn data-tip của nhãn 🔐 Mức 3');
+  assert(!html.includes('chấm điểm qua Cloud Functions"'), 'Vẫn còn chú thích dài cũ trên nhãn 🔐 Mức 3');
+  return 'Đã rút gọn chú thích nhãn 🔐 Mức 3 thành "Đáp án đã được bảo mật" gọn thoáng';
+});
+
+  
+// 49. Đồng bộ nền nút thống kê (Xem điểm) trên thẻ bài đã giao & bỏ từ kỹ thuật (v10.8.3)
+check('Đồng bộ nền nút Xem điểm & bỏ từ kỹ thuật (v10.8.3)', () => {
+  assert(html.includes('data-hw-act="results"') && html.includes('hover:bg-emerald-50 text-slate-600 hover:text-emerald-700 border border-slate-200 hover:border-emerald-300'), 'Nút Xem điểm trên thẻ bài đã giao chưa đồng bộ nền với các nút bên cạnh');
+  assert(!html.includes('chấm điểm tự động qua Cloud Functions'), 'Hướng dẫn tích hợp vẫn còn cụm kỹ thuật Cloud Functions');
+  return 'Nút Xem điểm đồng bộ nền hoàn toàn với các nút bên cạnh + HDSD gọn, thân thiện';
+});
+
+  
+// 50. Gom gọn mã lặp & bịt kín bảo mật Mức 3 (v10.8.4)
+check('Gom gọn mã lặp & khóa sửa điểm Mức 3 (v10.8.4)', () => {
+  assert(html.includes('function buildHwQuestionPayloads('), 'Thiếu hàm dùng chung buildHwQuestionPayloads');
+  assert(html.includes('const applyServerAnswerKey ='), 'Thiếu hàm dùng chung applyServerAnswerKey');
+  const dupDocKey = (html.match(/hwState\.uid \? `uid_\$\{hwState\.uid\}`/g) || []).length;
+  assert(dupDocKey === 1, `Còn lặp biểu thức docKey (${dupDocKey} chỗ, chỉ được 1 chỗ trong getHwDocKey)`);
+  const dupCleanOpts = (html.match(/cleanOpts\.A = 'ĐÚNG';/g) || []).length;
+  assert(dupCleanOpts === 1, `Còn lặp khối cleanOpts (${dupCleanOpts} chỗ, chỉ được 1 chỗ trong buildHwQuestionPayloads)`);
+  return 'Sạch 3 cụm mã lặp (buildHwQuestionPayloads, getHwDocKey, applyServerAnswerKey) + máy chủ ghi trọn bài nộp Mức 3';
+});
+
   console.log(`\n=== KẾT QUẢ: ${passed} ĐẠT / ${failed} LỖI ===`);
 
 process.exit(failed > 0 ? 1 : 0);
