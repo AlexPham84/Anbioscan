@@ -84,34 +84,31 @@
       background: #1e293b !important;
       border-color: #334155 !important;
     }
-    body.dark-tv [data-q-toolbar] button {
+    body.dark-tv [data-q-toolbar] button[data-q-act],
+    body.dark-tv [data-q-toolbar] button[data-q-color="reset"],
+    body.dark-tv [data-q-toolbar] button[data-q-hl="reset"] {
       background: #0f172a !important;
       border-color: #334155 !important;
       color: #e2e8f0 !important;
     }
-    body.dark-tv [data-q-toolbar] button:hover {
+    body.dark-tv [data-q-toolbar] button[data-q-act]:hover,
+    body.dark-tv [data-q-toolbar] button[data-q-color="reset"]:hover,
+    body.dark-tv [data-q-toolbar] button[data-q-hl="reset"]:hover {
       background: #334155 !important;
     }
-    body.dark-tv [data-q-toolbar] button[data-q-act="red"] {
-      color: #f87171 !important;
+    [data-q-editor]:empty::before {
+      content: attr(data-placeholder);
+      color: #94a3b8;
+      pointer-events: none;
     }
-    body.dark-tv [data-q-toolbar] button[data-q-act="blue"] {
-      color: #60a5fa !important;
-    }
-    body.dark-tv [data-q-toolbar] button[data-q-act="hl"] {
-      background: #fef08a !important;
-      color: #0f172a !important;
-      border-color: #eab308 !important;
-    }
-    body.dark-tv [data-q-toolbar] button[data-q-act="preview"].is-active {
-      background: #059669 !important;
-      color: #ffffff !important;
-      border-color: #10b981 !important;
-    }
-    body.dark-tv [data-edit-preview] {
+    body.dark-tv [data-q-editor] {
       background: #0f172a !important;
       border-color: #334155 !important;
       color: #f1f5f9 !important;
+    }
+    body.dark-tv [data-q-pop] {
+      background: #1e293b !important;
+      border-color: #475569 !important;
     }
     #paste-rich-editor .rich-math-chip {
       display: inline-flex;
@@ -1115,7 +1112,7 @@
 
     <!-- Bottom-Center Footer: Year + Version + Legal Links -->
     <div id="login-bottom-footer" class="absolute bottom-3 sm:bottom-4 inset-x-4 z-20 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs font-semibold select-none" style="color:#1e293b !important;">
-      <span>© <span id="login-footer-year">2026</span> Anbioscan <span id="login-footer-version">v10.7.5</span></span>
+      <span>© <span id="login-footer-year">2026</span> Anbioscan <span id="login-footer-version">v10.7.6</span></span>
       <span aria-hidden="true" style="color:#64748b !important;">•</span>
       <a href="https://anbioscan.com/privacy.html" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 hover:opacity-75 transition" style="color:#0f172a !important;">Chính sách bảo mật</a>
       <span aria-hidden="true" style="color:#64748b !important;">•</span>
@@ -1355,7 +1352,7 @@
           </div>
           <div class="px-3.5 py-2 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
             <div class="inline-flex items-center gap-1.5">
-              <span class="font-bold text-slate-600">Anbioscan <span id="account-menu-version">v10.7.5</span></span>
+              <span class="font-bold text-slate-600">Anbioscan <span id="account-menu-version">v10.7.6</span></span>
               <button id="btn-account-about" type="button" class="inline-flex items-center justify-center w-5 h-5 rounded-full text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 transition cursor-pointer" data-tip="Về Anbioscan" aria-label="Về Anbioscan">
                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
               </button>
@@ -2573,7 +2570,7 @@
         <div class="grid grid-cols-2 gap-2">
           <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
             <div class="text-[11px] text-slate-500">Phiên bản</div>
-            <div id="about-app-version" class="font-extrabold text-emerald-700 text-sm">v10.7.5</div>
+            <div id="about-app-version" class="font-extrabold text-emerald-700 text-sm">v10.7.6</div>
           </div>
           <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
             <div class="text-[11px] text-slate-500">Năm phát hành</div>
@@ -2604,7 +2601,7 @@
           <span class="w-9 h-9 rounded-xl bg-white/20 border border-white/30 flex items-center justify-center font-black text-xs shrink-0">ABS</span>
           <div class="min-w-0">
             <h3 class="font-extrabold text-sm sm:text-base leading-tight truncate">Hướng dẫn sử dụng Anbioscan</h3>
-            <p class="text-[11px] text-emerald-100 truncate">Dành cho Giáo viên mọi môn học • Phiên bản <span class="guide-ver-sync font-bold">v10.7.5</span></p>
+            <p class="text-[11px] text-emerald-100 truncate">Dành cho Giáo viên mọi môn học • Phiên bản <span class="guide-ver-sync font-bold">v10.7.6</span></p>
           </div>
         </div>
         <div class="flex items-center gap-2 shrink-0">
@@ -2773,7 +2770,7 @@
           </ul>
           <div class="pt-3 border-t border-slate-200 flex flex-wrap justify-between gap-2 text-[11px] text-slate-500">
             <span><strong>Tác giả:</strong> ThS. Phạm Ngọc Trung Dương — Trường THPT Trần Hưng Đạo, TP. HCM</span>
-            <span><strong>Anbioscan</strong> <span class="guide-ver-sync font-bold">v10.7.5</span> • phamduong84@gmail.com • anbioscan.com</span>
+            <span><strong>Anbioscan</strong> <span class="guide-ver-sync font-bold">v10.7.6</span> • phamduong84@gmail.com • anbioscan.com</span>
           </div>
         </section>
       </div>
@@ -7561,7 +7558,7 @@
 
     /* ==================== APP VERSION & COPYRIGHT METADATA ==================== */
     const APP_START_YEAR = 2026;
-    const APP_VERSION = 'v10.7.5';
+    const APP_VERSION = 'v10.7.6';
     (function syncAppVersionAndYearUI() {
       const y = String(new Date().getFullYear());
       ['login-footer-year', 'about-app-year', 'about-copyright-years'].forEach(id => {
@@ -13477,38 +13474,126 @@
           });
         };
 
+        const markupToEditHtml = (raw) => {
+          const escaped = escapeHtml(String(raw || ''));
+          return escaped
+            .replace(/\[b\]/g, '<b>').replace(/\[\/b\]/g, '</b>')
+            .replace(/\[i\]/g, '<i>').replace(/\[\/i\]/g, '</i>')
+            .replace(/\[u\]/g, '<u>').replace(/\[\/u\]/g, '</u>')
+            .replace(/\[sup\]/g, '<sup>').replace(/\[\/sup\]/g, '</sup>')
+            .replace(/\[sub\]/g, '<sub>').replace(/\[\/sub\]/g, '</sub>')
+            .replace(/\[c:(#[0-9a-fA-F]{6})\]/g, '<span style="color:$1">').replace(/\[\/c\]/g, '</span>')
+            .replace(/\[bg:(#[0-9a-fA-F]{6})\]/g, '<mark style="background-color:$1;color:#0f172a;padding:0 2px;border-radius:3px;">').replace(/\[\/bg\]/g, '</mark>')
+            .replace(/\n/g, '<br>');
+        };
+        const rgbToHexEdit = (val) => {
+          if (!val) return '';
+          const s = String(val).trim().toLowerCase();
+          if (s === 'transparent' || s === 'rgba(0, 0, 0, 0)' || s === 'inherit' || s === 'initial') return '';
+          const mh = s.match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/);
+          if (mh) {
+            const h = mh[1];
+            return h.length === 3 ? '#' + h.split('').map(c => c + c).join('') : '#' + h;
+          }
+          const mr = s.match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/);
+          if (!mr) return '';
+          return '#' + [mr[1], mr[2], mr[3]].map(n => Math.max(0, Math.min(255, Number(n))).toString(16).padStart(2, '0')).join('');
+        };
+        const editHtmlToMarkup = (el) => {
+          if (!el) return '';
+          const walk = (node) => {
+            if (node.nodeType === 3) return node.nodeValue || '';
+            if (node.nodeType !== 1) return '';
+            const tag = node.tagName.toLowerCase();
+            if (tag === 'br') return '\n';
+            let inner = '';
+            for (const child of node.childNodes) inner += walk(child);
+            if (!inner) return '';
+            if (tag === 'div' || tag === 'p') return (node.previousSibling ? '\n' : '') + inner;
+            if (tag === 'b' || tag === 'strong') return `[b]${inner}[/b]`;
+            if (tag === 'i' || tag === 'em') return `[i]${inner}[/i]`;
+            if (tag === 'u') return `[u]${inner}[/u]`;
+            if (tag === 'sup') return `[sup]${inner}[/sup]`;
+            if (tag === 'sub') return `[sub]${inner}[/sub]`;
+            let out = inner;
+            const st = node.style || {};
+            if (st.fontWeight === 'bold' || Number(st.fontWeight) >= 600) out = `[b]${out}[/b]`;
+            if (st.fontStyle === 'italic') out = `[i]${out}[/i]`;
+            if (st.textDecoration && st.textDecoration.includes('underline')) out = `[u]${out}[/u]`;
+            if (tag === 'mark' || (st.backgroundColor && rgbToHexEdit(st.backgroundColor))) {
+              const bgHex = rgbToHexEdit(st.backgroundColor) || '#fef08a';
+              if (bgHex && bgHex !== '#ffffff' && bgHex !== '#0f172a' && bgHex !== '#1e293b') {
+                out = `[bg:${bgHex}]${out}[/bg]`;
+              }
+            }
+            const colAttr = tag === 'font' ? node.getAttribute('color') : '';
+            const cHex = rgbToHexEdit(st.color || colAttr);
+            if (cHex && tag !== 'mark' && cHex !== '#0f172a' && cHex !== '#1e293b' && cHex !== '#f1f5f9' && cHex !== '#f8fafc' && cHex !== '#000000') {
+              out = `[c:${cHex}]${out}[/c]`;
+            }
+            return out;
+          };
+          let res = '';
+          for (const ch of el.childNodes) res += walk(ch);
+          return res.replace(/\u00a0/g, ' ').replace(/\n{3,}/g, '\n\n').trim();
+        };
+
         const renderEditView = () => {
           row.className = 'rounded-xl border-2 border-emerald-400 p-3 bg-white space-y-2 text-xs shadow-sm';
           row.innerHTML = `
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="font-extrabold text-emerald-700">Đang sửa ${escapeHtml(lbl)}</div>
-              <span class="text-[11px] text-slate-400">Bôi đen chữ rồi bấm công cụ, hoặc bấm trực tiếp để chèn</span>
+              <span class="text-[11px] text-slate-400">Bôi đen chữ rồi chọn định dạng như Word</span>
             </div>
             <div data-q-toolbar="1" class="flex flex-wrap items-center gap-1 p-1.5 rounded-lg bg-slate-100 border border-slate-200 select-none">
-              <button type="button" data-q-act="b" data-tip="In đậm ([b]...[/b])" class="px-2 py-0.5 rounded bg-white hover:bg-slate-200 border border-slate-300 text-slate-800 font-extrabold">B</button>
-              <button type="button" data-q-act="i" data-tip="In nghiêng ([i]...[/i])" class="px-2 py-0.5 rounded bg-white hover:bg-slate-200 border border-slate-300 text-slate-800 italic font-serif font-bold">I</button>
-              <button type="button" data-q-act="u" data-tip="Gạch chân ([u]...[/u])" class="px-2 py-0.5 rounded bg-white hover:bg-slate-200 border border-slate-300 text-slate-800 underline font-bold">U</button>
-              <button type="button" data-q-act="red" data-tip="Tô chữ đỏ" class="px-2 py-0.5 rounded bg-white hover:bg-rose-50 border border-slate-300 text-red-600 font-extrabold">A</button>
-              <button type="button" data-q-act="blue" data-tip="Tô chữ xanh dương" class="px-2 py-0.5 rounded bg-white hover:bg-sky-50 border border-slate-300 text-blue-600 font-extrabold">A</button>
-              <button type="button" data-q-act="hl" data-tip="Tô nền vàng chữ" class="px-2 py-0.5 rounded bg-white hover:bg-amber-50 border border-slate-300 text-slate-800 font-bold"><span style="border-bottom:3px solid #facc15;padding:0 1px;">ab</span></button>
+              <button type="button" data-q-act="b" data-tip="In đậm" class="px-2 py-0.5 rounded bg-white hover:bg-slate-200 border border-slate-300 text-slate-800 font-extrabold">B</button>
+              <button type="button" data-q-act="i" data-tip="In nghiêng" class="px-2 py-0.5 rounded bg-white hover:bg-slate-200 border border-slate-300 text-slate-800 italic font-serif font-bold">I</button>
+              <button type="button" data-q-act="u" data-tip="Gạch chân" class="px-2 py-0.5 rounded bg-white hover:bg-slate-200 border border-slate-300 text-slate-800 underline font-bold">U</button>
+              <div class="relative inline-flex items-center">
+                <button type="button" data-q-act="color-apply" data-tip="Tô màu chữ" class="px-1.5 py-0.5 rounded-l bg-white hover:bg-slate-200 border border-slate-300 text-slate-800 font-extrabold flex flex-col items-center leading-none">
+                  <span class="text-[11px]">A</span>
+                  <span data-q-color-bar="1" class="w-3 h-[3px] rounded-full mt-[1px]" style="background:#dc2626;"></span>
+                </button>
+                <button type="button" data-q-act="color-menu" data-tip="Chọn màu chữ" class="px-1 py-0.5 rounded-r bg-white hover:bg-slate-200 border border-l-0 border-slate-300 text-slate-500 text-[10px]">▾</button>
+                <div data-q-pop="color" class="hidden absolute left-0 top-full mt-1 z-50 p-1.5 rounded-xl bg-white border border-slate-200 shadow-xl flex items-center gap-1.5">
+                  <button type="button" data-q-color="#dc2626" data-tip="Đỏ" class="w-5 h-5 rounded-full border border-white ring-1 ring-slate-300 cursor-pointer" style="background:#dc2626;"></button>
+                  <button type="button" data-q-color="#2563eb" data-tip="Xanh dương" class="w-5 h-5 rounded-full border border-white ring-1 ring-slate-300 cursor-pointer" style="background:#2563eb;"></button>
+                  <button type="button" data-q-color="#059669" data-tip="Xanh lá" class="w-5 h-5 rounded-full border border-white ring-1 ring-slate-300 cursor-pointer" style="background:#059669;"></button>
+                  <button type="button" data-q-color="#d97706" data-tip="Cam" class="w-5 h-5 rounded-full border border-white ring-1 ring-slate-300 cursor-pointer" style="background:#d97706;"></button>
+                  <button type="button" data-q-color="#7c3aed" data-tip="Tím" class="w-5 h-5 rounded-full border border-white ring-1 ring-slate-300 cursor-pointer" style="background:#7c3aed;"></button>
+                  <button type="button" data-q-color="reset" data-tip="Màu mặc định" class="px-1.5 h-5 rounded border border-slate-300 text-[10px] font-bold cursor-pointer whitespace-nowrap">Bỏ</button>
+                </div>
+              </div>
+              <div class="relative inline-flex items-center">
+                <button type="button" data-q-act="hl-apply" data-tip="Tô nền chữ" class="px-1.5 py-0.5 rounded-l bg-white hover:bg-slate-200 border border-slate-300 text-slate-800 font-bold flex flex-col items-center leading-none">
+                  <span class="text-[11px]">ab</span>
+                  <span data-q-hl-bar="1" class="w-3.5 h-[3px] rounded-full mt-[1px]" style="background:#fef08a;"></span>
+                </button>
+                <button type="button" data-q-act="hl-menu" data-tip="Chọn màu nền chữ" class="px-1 py-0.5 rounded-r bg-white hover:bg-slate-200 border border-l-0 border-slate-300 text-slate-500 text-[10px]">▾</button>
+                <div data-q-pop="hl" class="hidden absolute left-0 top-full mt-1 z-50 p-1.5 rounded-xl bg-white border border-slate-200 shadow-xl flex items-center gap-1.5">
+                  <button type="button" data-q-hl="#fef08a" data-tip="Vàng" class="w-5 h-5 rounded-full border border-white ring-1 ring-slate-300 cursor-pointer" style="background:#fef08a;"></button>
+                  <button type="button" data-q-hl="#bbf7d0" data-tip="Xanh lá nhạt" class="w-5 h-5 rounded-full border border-white ring-1 ring-slate-300 cursor-pointer" style="background:#bbf7d0;"></button>
+                  <button type="button" data-q-hl="#bfdbfe" data-tip="Xanh dương nhạt" class="w-5 h-5 rounded-full border border-white ring-1 ring-slate-300 cursor-pointer" style="background:#bfdbfe;"></button>
+                  <button type="button" data-q-hl="#fecdd3" data-tip="Hồng nhạt" class="w-5 h-5 rounded-full border border-white ring-1 ring-slate-300 cursor-pointer" style="background:#fecdd3;"></button>
+                  <button type="button" data-q-hl="reset" data-tip="Bỏ màu nền" class="px-1.5 h-5 rounded border border-slate-300 text-[10px] font-bold cursor-pointer whitespace-nowrap">Bỏ</button>
+                </div>
+              </div>
               <span class="w-px h-4 bg-slate-300 mx-0.5"></span>
-              <button type="button" data-q-act="sup" data-tip="Chỉ số trên / Số mũ (vd: x², 2ⁿ)" class="px-2 py-0.5 rounded bg-white hover:bg-slate-200 border border-slate-300 text-slate-800 font-semibold">x<sup>2</sup></button>
-              <button type="button" data-q-act="sub" data-tip="Chỉ số dưới (vd: H₂O, CO₂)" class="px-2 py-0.5 rounded bg-white hover:bg-slate-200 border border-slate-300 text-slate-800 font-semibold">x<sub>2</sub></button>
-              <button type="button" data-q-act="frac" data-tip="Chèn phân số (bôi đen 'AB/ab' rồi bấm để đổi nhanh)" class="px-2 py-0.5 rounded bg-white hover:bg-slate-200 border border-slate-300 text-slate-800 font-bold">a/b</button>
+              <button type="button" data-q-act="sup" data-tip="Chỉ số trên / Số mũ" class="px-2 py-0.5 rounded bg-white hover:bg-slate-200 border border-slate-300 text-slate-800 font-semibold">x<sup>2</sup></button>
+              <button type="button" data-q-act="sub" data-tip="Chỉ số dưới" class="px-2 py-0.5 rounded bg-white hover:bg-slate-200 border border-slate-300 text-slate-800 font-semibold">x<sub>2</sub></button>
+              <button type="button" data-q-act="frac" data-tip="Chèn phân số (bôi đen 'AB/ab' để đổi nhanh)" class="px-2 py-0.5 rounded bg-white hover:bg-slate-200 border border-slate-300 text-slate-800 font-bold">a/b</button>
               <button type="button" data-q-act="sqrt" data-tip="Chèn căn bậc hai (√x)" class="px-2 py-0.5 rounded bg-white hover:bg-slate-200 border border-slate-300 text-slate-800 font-bold">√x</button>
               <span class="w-px h-4 bg-slate-300 mx-0.5"></span>
               <button type="button" data-q-act="sym" data-sym="→" data-tip="Chèn mũi tên →" class="px-1.5 py-0.5 rounded bg-white hover:bg-slate-200 border border-slate-300 text-slate-800 font-bold">→</button>
               <button type="button" data-q-act="sym" data-sym="⇌" data-tip="Chèn mũi tên thuận nghịch ⇌" class="px-1.5 py-0.5 rounded bg-white hover:bg-slate-200 border border-slate-300 text-slate-800 font-bold">⇌</button>
               <button type="button" data-q-act="sym" data-sym="×" data-tip="Chèn dấu lai / nhân ×" class="px-1.5 py-0.5 rounded bg-white hover:bg-slate-200 border border-slate-300 text-slate-800 font-bold">×</button>
               <button type="button" data-q-act="sym" data-sym="°" data-tip="Chèn ký hiệu độ °" class="px-1.5 py-0.5 rounded bg-white hover:bg-slate-200 border border-slate-300 text-slate-800 font-bold">°</button>
-              <button type="button" data-q-act="preview" data-tip="Bật/tắt xem trước định dạng & công thức" class="ml-auto px-2 py-0.5 rounded bg-white hover:bg-emerald-50 border border-slate-300 text-emerald-700 font-bold">👁 Xem trước</button>
             </div>
-            ${q.type === 'tf' || q.context ? `<textarea data-f="context" rows="2" placeholder="Đoạn dẫn / ngữ cảnh..." class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs">${escapeHtml(q.context || '')}</textarea>` : ''}
-            <textarea data-f="question" rows="2" placeholder="Nội dung câu hỏi..." class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold text-slate-900">${escapeHtml(q.question || '')}</textarea>
+            ${q.type === 'tf' || q.context ? `<div data-q-editor="1" data-f="context" contenteditable="true" data-placeholder="Đoạn dẫn / ngữ cảnh..." class="w-full min-h-[44px] px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs leading-relaxed focus:outline-none focus:ring-2 focus:ring-emerald-400">${markupToEditHtml(q.context || '')}</div>` : ''}
+            <div data-q-editor="1" data-f="question" contenteditable="true" data-placeholder="Nội dung câu hỏi..." class="w-full min-h-[48px] px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-900 leading-relaxed focus:outline-none focus:ring-2 focus:ring-emerald-400">${markupToEditHtml(q.question || '')}</div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              ${letters.map(l => `<div class="flex items-center gap-1.5"><span class="font-extrabold text-slate-700 w-4">${l}.</span><input data-opt="${l}" type="text" value="${escapeHtml((q.options && q.options[l]) || '')}" class="flex-1 px-2 py-1 rounded-lg border border-slate-300 text-xs" /></div>`).join('')}
+              ${letters.map(l => `<div class="flex items-center gap-1.5"><span class="font-extrabold text-slate-700 w-4">${l}.</span><div data-q-editor="1" data-opt="${l}" contenteditable="true" data-placeholder="Phương án ${l}..." class="flex-1 min-h-[30px] px-2 py-1 rounded-lg border border-slate-300 bg-white text-xs leading-snug focus:outline-none focus:ring-2 focus:ring-emerald-400">${markupToEditHtml((q.options && q.options[l]) || '')}</div></div>`).join('')}
             </div>
-            <div data-edit-preview="1" class="hidden rounded-lg border border-emerald-200 bg-slate-50/80 p-2.5 space-y-1.5 text-xs"></div>
             <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
               <div class="flex flex-wrap items-center gap-3">
                 <label class="flex items-center gap-1.5 font-bold text-slate-700">
@@ -13529,123 +13614,147 @@
               </div>
             </div>
           `;
-          let activeField = row.querySelector('[data-f="question"]');
-          const previewBox = row.querySelector('[data-edit-preview]');
-          const refreshPreview = () => {
-            if (!previewBox || previewBox.classList.contains('hidden')) return;
-            const ctxEl = row.querySelector('[data-f="context"]');
-            const qEl = row.querySelector('[data-f="question"]');
-            const ctxVal = ctxEl ? ctxEl.value.trim() : '';
-            const qVal = qEl ? qEl.value.trim() : '';
-            const optsHtml = letters.map(l => {
-              const oEl = row.querySelector(`[data-opt="${l}"]`);
-              const oVal = oEl ? oEl.value : '';
-              return `<div><span class="font-bold">${l}.</span> ${renderMathHtml(oVal)}</div>`;
-            }).join('');
-            previewBox.innerHTML = `
-              <div class="text-[10px] font-bold uppercase tracking-wide text-emerald-600">Xem trước hiển thị</div>
-              ${ctxVal ? `<div class="text-[11px] text-indigo-700 bg-indigo-50/70 rounded px-2 py-1 break-words">${renderMathHtml(ctxVal)}</div>` : ''}
-              <div class="font-bold break-words">${escapeHtml(lbl)}: ${renderMathHtml(qVal)}</div>
-              ${optsHtml ? `<div class="grid grid-cols-1 sm:grid-cols-2 gap-1">${optsHtml}</div>` : ''}
-            `;
-          };
-          row.querySelectorAll('textarea, input[type="text"]').forEach(el => {
-            el.addEventListener('focus', () => { activeField = el; });
-            el.addEventListener('input', refreshPreview);
-          });
-          const applyToolbarInsert = (act, sym) => {
-            const el = activeField || row.querySelector('[data-f="question"]');
-            if (!el) return;
-            el.focus();
-            const start = typeof el.selectionStart === 'number' ? el.selectionStart : el.value.length;
-            const end = typeof el.selectionEnd === 'number' ? el.selectionEnd : el.value.length;
-            const sel = el.value.slice(start, end);
-            let insertText = '';
-            let selStartOffset = 0;
-            let selEndOffset = 0;
-            const wrapWith = (pre, suf, ph) => {
-              const inner = sel || ph;
-              insertText = pre + inner + suf;
-              if (sel) {
-                selStartOffset = insertText.length;
-                selEndOffset = insertText.length;
-              } else {
-                selStartOffset = pre.length;
-                selEndOffset = pre.length + inner.length;
-              }
-            };
-            if (act === 'b') wrapWith('[b]', '[/b]', 'chữ đậm');
-            else if (act === 'i') wrapWith('[i]', '[/i]', 'chữ nghiêng');
-            else if (act === 'u') wrapWith('[u]', '[/u]', 'gạch chân');
-            else if (act === 'red') wrapWith('[c:#dc2626]', '[/c]', 'chữ đỏ');
-            else if (act === 'blue') wrapWith('[c:#2563eb]', '[/c]', 'chữ xanh');
-            else if (act === 'hl') wrapWith('[bg:#fef08a]', '[/bg]', 'nổi bật');
-            else if (act === 'sup') wrapWith('[sup]', '[/sup]', '2');
-            else if (act === 'sub') wrapWith('[sub]', '[/sub]', '2');
-            else if (act === 'sqrt') wrapWith('$\sqrt{', '}$', 'x');
-            else if (act === 'frac') {
-              if (sel && sel.includes('/')) {
-                const slashIdx = sel.indexOf('/');
-                const num = sel.slice(0, slashIdx).trim() || 'a';
-                const den = sel.slice(slashIdx + 1).trim() || 'b';
-                insertText = `$\frac{${num}}{${den}}$`;
-                selStartOffset = insertText.length;
-                selEndOffset = insertText.length;
-              } else if (sel) {
-                const pre = `$\frac{${sel}}{`;
-                const ph = 'b';
-                insertText = pre + ph + '}$';
-                selStartOffset = pre.length;
-                selEndOffset = pre.length + ph.length;
-              } else {
-                const pre = '$\frac{';
-                const ph = 'a';
-                insertText = pre + ph + '}{b}$';
-                selStartOffset = pre.length;
-                selEndOffset = pre.length + ph.length;
-              }
-            } else if (act === 'sym') {
-              insertText = sym || '';
-              selStartOffset = insertText.length;
-              selEndOffset = insertText.length;
+
+          let activeColor = '#dc2626';
+          let activeHl = '#fef08a';
+          let activeEditor = row.querySelector('[data-f="question"]');
+          let savedRange = null;
+
+          const closePops = () => row.querySelectorAll('[data-q-pop]').forEach(p => p.classList.add('hidden'));
+          const saveSel = () => {
+            const sel = window.getSelection();
+            if (sel && sel.rangeCount && activeEditor && activeEditor.contains(sel.anchorNode)) {
+              savedRange = sel.getRangeAt(0).cloneRange();
             }
-            el.value = el.value.slice(0, start) + insertText + el.value.slice(end);
-            el.setSelectionRange(start + selStartOffset, start + selEndOffset);
-            el.dispatchEvent(new Event('input', { bubbles: true }));
           };
+          const restoreSel = () => {
+            if (!activeEditor) return;
+            activeEditor.focus();
+            if (savedRange) {
+              const sel = window.getSelection();
+              sel.removeAllRanges();
+              sel.addRange(savedRange);
+            }
+          };
+
+          row.querySelectorAll('[data-q-editor]').forEach(ed => {
+            ed.addEventListener('focus', () => { activeEditor = ed; closePops(); saveSel(); });
+            ed.addEventListener('mousedown', closePops);
+            ed.addEventListener('keydown', (e) => { if (e.key === 'Escape') closePops(); });
+            ed.addEventListener('keyup', saveSel);
+            ed.addEventListener('mouseup', saveSel);
+            ed.addEventListener('paste', (e) => {
+              e.preventDefault();
+              const plain = (e.clipboardData || window.clipboardData)?.getData('text/plain') || '';
+              document.execCommand('insertText', false, plain);
+            });
+          });
+
+          const applyRichColor = (hex) => {
+            restoreSel();
+            if (hex === 'reset') {
+              document.execCommand('foreColor', false, document.body.classList.contains('dark-tv') ? '#f1f5f9' : '#0f172a');
+            } else {
+              activeColor = hex;
+              const bar = row.querySelector('[data-q-color-bar]');
+              if (bar) bar.style.background = hex;
+              document.execCommand('foreColor', false, hex);
+            }
+            saveSel();
+            closePops();
+          };
+          const applyRichHl = (hex) => {
+            restoreSel();
+            if (hex === 'reset') {
+              document.execCommand('hiliteColor', false, 'transparent');
+            } else {
+              activeHl = hex;
+              const bar = row.querySelector('[data-q-hl-bar]');
+              if (bar) bar.style.background = hex;
+              const sel = window.getSelection();
+              if (sel && !sel.isCollapsed && sel.rangeCount) {
+                document.execCommand('hiliteColor', false, hex);
+                document.execCommand('foreColor', false, '#0f172a');
+              }
+            }
+            saveSel();
+            closePops();
+          };
+
           row.querySelectorAll('[data-q-toolbar] button[data-q-act]').forEach(btn => {
             btn.addEventListener('mousedown', (e) => {
               e.preventDefault();
               const act = btn.getAttribute('data-q-act');
-              if (act === 'preview') {
-                if (!previewBox) return;
-                const willShow = previewBox.classList.contains('hidden');
-                previewBox.classList.toggle('hidden', !willShow);
-                btn.classList.toggle('is-active', willShow);
-                btn.classList.toggle('bg-emerald-600', willShow);
-                btn.classList.toggle('text-white', willShow);
-                btn.classList.toggle('bg-white', !willShow);
-                btn.classList.toggle('text-emerald-700', !willShow);
-                if (willShow) refreshPreview();
+              if (act === 'color-menu') {
+                const pop = row.querySelector('[data-q-pop="color"]');
+                const willOpen = pop && pop.classList.contains('hidden');
+                closePops();
+                if (pop && willOpen) pop.classList.remove('hidden');
                 return;
               }
-              applyToolbarInsert(act, btn.getAttribute('data-sym') || '');
+              if (act === 'hl-menu') {
+                const pop = row.querySelector('[data-q-pop="hl"]');
+                const willOpen = pop && pop.classList.contains('hidden');
+                closePops();
+                if (pop && willOpen) pop.classList.remove('hidden');
+                return;
+              }
+              closePops();
+              restoreSel();
+              if (act === 'b') document.execCommand('bold', false, null);
+              else if (act === 'i') document.execCommand('italic', false, null);
+              else if (act === 'u') document.execCommand('underline', false, null);
+              else if (act === 'sup') document.execCommand('superscript', false, null);
+              else if (act === 'sub') document.execCommand('subscript', false, null);
+              else if (act === 'color-apply') applyRichColor(activeColor);
+              else if (act === 'hl-apply') applyRichHl(activeHl);
+              else if (act === 'sym') document.execCommand('insertText', false, btn.getAttribute('data-sym') || '');
+              else if (act === 'sqrt') {
+                const selText = (window.getSelection()?.toString() || '').trim();
+                document.execCommand('insertText', false, `$\\sqrt{${selText || 'x'}}$`);
+              } else if (act === 'frac') {
+                const selText = (window.getSelection()?.toString() || '').trim();
+                if (selText && selText.includes('/')) {
+                  const sIdx = selText.indexOf('/');
+                  const num = selText.slice(0, sIdx).trim() || 'a';
+                  const den = selText.slice(sIdx + 1).trim() || 'b';
+                  document.execCommand('insertText', false, `$\\frac{${num}}{${den}}$`);
+                } else if (selText) {
+                  document.execCommand('insertText', false, `$\\frac{${selText}}{b}$`);
+                } else {
+                  document.execCommand('insertText', false, `$\\frac{a}{b}$`);
+                }
+              }
+              saveSel();
             });
           });
+          row.querySelectorAll('[data-q-color]').forEach(btn => {
+            btn.addEventListener('mousedown', (e) => {
+              e.preventDefault();
+              applyRichColor(btn.getAttribute('data-q-color'));
+            });
+          });
+          row.querySelectorAll('[data-q-hl]').forEach(btn => {
+            btn.addEventListener('mousedown', (e) => {
+              e.preventDefault();
+              applyRichHl(btn.getAttribute('data-q-hl'));
+            });
+          });
+
           row.querySelector('[data-cancel-edit]').addEventListener('click', () => {
             row.className = 'rounded-xl border border-slate-200 p-2.5 bg-slate-50/60 space-y-1.5 text-xs';
             renderReadView();
           });
           row.querySelector('[data-save-edit]').addEventListener('click', () => {
-            const newQ = row.querySelector('[data-f="question"]').value.trim();
+            const newQ = editHtmlToMarkup(row.querySelector('[data-f="question"]'));
             if (!newQ) { showToast('Nội dung câu hỏi không được trống', 'warn'); return; }
             q.question = newQ;
             const ctxInput = row.querySelector('[data-f="context"]');
-            if (ctxInput) q.context = ctxInput.value.trim();
+            if (ctxInput) q.context = editHtmlToMarkup(ctxInput);
             q.options = q.options || {};
             letters.forEach(l => {
               const inp = row.querySelector(`[data-opt="${l}"]`);
-              if (inp) q.options[l] = inp.value.trim();
+              if (inp) q.options[l] = editHtmlToMarkup(inp);
             });
             q.answer = row.querySelector('[data-f="answer"]').value.trim();
             const ptsEl = row.querySelector('[data-f="points"]');
