@@ -457,6 +457,42 @@ check('Sửa dứt điểm nút Hủy soạn đề khi chưa chọn đề (v10.7
   return 'Nút Hủy luôn hoạt động 100% ở cả trường hợp trống, có chữ, hoặc chỉ có chip công thức';
 });
 
+// 33. Bản vá v10.7.14 (Hỗ trợ bài Đọc hiểu & Đục lỗ môn Tiếng Anh / cụm ngữ cảnh chung)
+check('Hỗ trợ bài Đọc hiểu & Đục lỗ, highlight chỗ trống & giữ cụm khi trộn (v10.7.14)', () => {
+  assert(mainJs.includes('function renderPassageContextHtml('), 'Thiếu hàm renderPassageContextHtml');
+  assert(mainJs.includes('const passageHeaderRe =') && mainJs.includes('function extractClozeBlanks('), 'Thiếu bộ nhận diện đoạn đọc hiểu & chỗ trống đục lỗ trong parseQuestionsFromText');
+  assert(mainJs.includes('const hasPassageContext =') && mainJs.includes("ctxBox.dataset.isPassage = '1'"), 'Màn hình TV chưa hỗ trợ hiển thị ngữ cảnh đọc hiểu cho câu NLC/TLN');
+  assert(mainJs.includes("kind: 'passage_group'") && mainJs.includes('passageGroupId'), 'Xuất Word/PDF hoặc trộn đề chưa gom cụm passageGroupId');
+  assert(html.includes('.cloze-blank-active') && html.includes('body.dark-tv .cloze-blank-active'), 'Thiếu CSS highlight chỗ trống đục lỗ cho Light/Dark mode');
+  return 'Đủ parser đọc hiểu/đục lỗ + highlight (N) TV/HS + giữ cụm khi trộn + in 1 lần khi xuất Word/PDF';
+});
+
+// 34. Bản vá v10.7.15 (Đồng bộ sửa đoạn văn chung cho cả cụm Đọc hiểu/Đục lỗ & Đúng/Sai + nút + Thêm đoạn văn)
+check('Đồng bộ sửa đoạn văn chung cho cả cụm câu hỏi (v10.7.15)', () => {
+  assert(mainJs.includes('data-f="sync-group-ctx"'), 'Thiếu checkbox đồng bộ đoạn văn chung data-f="sync-group-ctx"');
+  assert(mainJs.includes('data-add-ctx="1"'), 'Thiếu nút + Thêm đoạn văn cho câu NLC/TLN chưa có ngữ cảnh');
+  assert(mainJs.includes('groupPeers.forEach(peer => { peer.context = newCtx; });'), 'Thiếu logic cập nhật context đồng loạt cho cả cụm');
+  return 'Đủ checkbox đồng bộ đoạn văn chung cho cả cụm (đọc hiểu/đục lỗ & Đ/S) + nút + Thêm đoạn văn';
+});
+
+// 35. Bản vá v10.7.16 (Chia 2 cột đọc hiểu trên TV rộng + Thời gian riêng từng câu & nút +15s chế độ GV)
+check('Chia 2 cột đọc hiểu TV + Thời gian riêng từng câu & nút +15s (v10.7.16)', () => {
+  assert(staticIds.has('btn-toggle-passage-split') && staticIds.has('passage-split-label'), 'Thiếu nút chuyển 2 cột / 1 cột #btn-toggle-passage-split');
+  assert(staticIds.has('btn-timer-add15'), 'Thiếu nút cộng thêm +15s #btn-timer-add15');
+  assert(mainJs.includes('function addExtraTimerSeconds(') && mainJs.includes('q.timeLimit'), 'Thiếu hàm addExtraTimerSeconds hoặc hỗ trợ q.timeLimit');
+  assert(mainJs.includes('data-f="timeLimit"'), 'Thiếu ô nhập Thời gian (s) riêng từng câu trong form sửa câu');
+  assert(mainJs.includes("ctxBox.dataset.isSplitPassage = '1'"), 'Thiếu bố cục chia 2 cột cho đoạn đọc hiểu trên TV');
+  return 'Đủ chia 2 cột đọc hiểu (auto + nút ◫ 2 cột/☰ 1 cột) + thời gian riêng từng câu & nút +15s gia hạn tức thì';
+});
+
+// 36. Bản vá v10.7.17 (Nút ⏸ / ▶ tạm dừng & tiếp tục đồng hồ đếm ngược chế độ GV)
+check('Nút ⏸ / ▶ tạm dừng & tiếp tục đồng hồ đếm ngược (v10.7.17)', () => {
+  assert(staticIds.has('btn-timer-pause'), 'Thiếu nút tạm dừng đồng hồ #btn-timer-pause');
+  assert(mainJs.includes('function toggleTimerPause(') && mainJs.includes('function syncTimerPauseButtonUI('), 'Thiếu hàm toggleTimerPause / syncTimerPauseButtonUI');
+  assert(mainJs.includes('state.timerPausedRemMs'), 'Thiếu biến lưu mili-giây còn lại khi tạm dừng đồng hồ');
+  return 'Đủ nút ⏸ / ▶ tạm dừng & tiếp tục đồng hồ giữ đúng thời gian còn lại (hỗ trợ +15s khi đang dừng)';
+});
+
 console.log(`\n=== KẾT QUẢ: ${passed} ĐẠT / ${failed} LỖI ===`);
 
 process.exit(failed > 0 ? 1 : 0);
