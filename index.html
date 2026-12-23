@@ -18272,7 +18272,7 @@
             const limTxt = hw.timeLimitMin ? (`⏱ ${hw.timeLimitMin} phút • `) : '';
             const dueTxt = limTxt + openTxt + (hw.dueAt ? ('Hạn: ' + new Date(hw.dueAt).toLocaleString('vi-VN', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })) : 'Không hạn');
             const syncCnt = Number(hw.syncCount) || (hw.syncedAt ? 1 : 0);
-            const syncedTip = formatHwSyncedTime(hw.syncedAt, syncCnt);
+            const syncedTip = formatHwSyncedTime(hw.syncedAt, syncCnt, false);
             const syncedBadge = syncedTip
               ? `<span data-tip="${escapeHtml(syncedTip)}" class="px-1.5 py-0.5 rounded-full bg-sky-100 text-sky-700 text-[10px] font-bold whitespace-nowrap">🔄 Cập nhật đề & ĐA (lần ${syncCnt})</span>`
               : '';
@@ -18490,7 +18490,7 @@
         hwObj.syncCount = syncCount;
         return { updated, syncedAt, syncCount };
       }
-      function formatHwSyncedTime(ts, syncCount = 0) {
+      function formatHwSyncedTime(ts, syncCount = 0, withIcon = true) {
         const num = Number(ts || 0);
         if (!isFinite(num) || num <= 0) return '';
         const d = new Date(num);
@@ -18500,9 +18500,10 @@
         const now = new Date();
         const sameDay = d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth() && d.getDate() === now.getDate();
         const cntTxt = (Number(syncCount) > 0) ? ` lần ${Number(syncCount)}` : '';
+        const prefix = withIcon ? '🔄 ' : '';
         return sameDay
-          ? `🔄 Cập nhật đề & đáp án${cntTxt} lúc ${hhmm}`
-          : `🔄 Cập nhật đề & đáp án${cntTxt} lúc ${hhmm} (${pad(d.getDate())}/${pad(d.getMonth() + 1)})`;
+          ? `${prefix}Cập nhật đề & đáp án${cntTxt} lúc ${hhmm}`
+          : `${prefix}Cập nhật đề & đáp án${cntTxt} lúc ${hhmm} (${pad(d.getDate())}/${pad(d.getMonth() + 1)})`;
       }
       window.syncHomeworkWithSet = syncHomeworkWithSet;
       window.loadTeacherHomeworkList = loadTeacherHomeworkList;
