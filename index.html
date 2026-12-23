@@ -1126,7 +1126,7 @@
 
     <!-- Bottom-Center Footer: Year + Version + Legal Links -->
     <div id="login-bottom-footer" class="absolute bottom-3 sm:bottom-4 inset-x-4 z-20 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs font-semibold select-none" style="color:#1e293b !important;">
-      <span>© <span id="login-footer-year">2026</span> Anbioscan <span id="login-footer-version">v10.7.25</span></span>
+      <span>© <span id="login-footer-year">2026</span> Anbioscan <span id="login-footer-version">v10.7.26</span></span>
       <span aria-hidden="true" style="color:#64748b !important;">•</span>
       <a href="https://anbioscan.com/privacy.html" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 hover:opacity-75 transition" style="color:#0f172a !important;">Chính sách bảo mật</a>
       <span aria-hidden="true" style="color:#64748b !important;">•</span>
@@ -1366,7 +1366,7 @@
           </div>
           <div class="px-3.5 py-2 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
             <div class="inline-flex items-center gap-1.5">
-              <span class="font-bold text-slate-600">Anbioscan <span id="account-menu-version">v10.7.25</span></span>
+              <span class="font-bold text-slate-600">Anbioscan <span id="account-menu-version">v10.7.26</span></span>
               <button id="btn-account-about" type="button" class="inline-flex items-center justify-center w-5 h-5 rounded-full text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 transition cursor-pointer" data-tip="Về Anbioscan" aria-label="Về Anbioscan">
                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
               </button>
@@ -1558,6 +1558,13 @@
                 </div>
                 <!-- Homework Assignment Config Box (v4.5) -->
                 <div id="homework-config-box" class="hidden pt-2 border-t border-slate-100 space-y-3">
+                  <div id="hw-anticheat-row" class="flex items-center justify-between gap-2 pb-2 border-b border-slate-100">
+                    <span class="text-xs font-bold text-slate-700 flex items-center gap-1.5"><span>🛡️</span><span>Cảnh báo hành vi bất thường</span></span>
+                    <label class="relative inline-flex items-center cursor-pointer select-none" data-tip="Tạm khóa bài và báo giáo viên nếu học sinh chuyển tab hoặc rời màn hình">
+                      <input id="chk-hw-anti-cheat" type="checkbox" checked class="sr-only peer" />
+                      <div class="w-10 h-5 bg-slate-300 peer-checked:bg-rose-500 rounded-full transition-colors after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:w-4 after:h-4 after:bg-white after:rounded-full after:shadow-xs after:transition-transform peer-checked:after:translate-x-5"></div>
+                    </label>
+                  </div>
                   <div class="flex flex-wrap items-center justify-between gap-2">
                     <div class="flex items-center gap-2">
                       <span class="text-xs font-bold text-slate-700">🕒 Giờ mở bài</span>
@@ -1663,10 +1670,6 @@
                       </div>
                       <input id="chk-hw-review" type="checkbox" checked class="hidden" />
                     </div>
-                    <label class="flex items-center justify-between gap-2 cursor-pointer select-none">
-                      <span class="font-semibold text-slate-700">⚠️ Ghi nhận hành vi bất thường</span>
-                      <input id="chk-hw-anti-cheat" type="checkbox" class="w-4 h-4 accent-emerald-600 rounded cursor-pointer" />
-                    </label>
                   </div>
                   <button id="btn-create-hw" type="button" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white text-sm font-extrabold shadow-md transition flex items-center justify-center gap-2 cursor-pointer">
                     <span>🚀 Tạo &amp; Chia sẻ</span>
@@ -2624,7 +2627,7 @@
         <div class="grid grid-cols-2 gap-2">
           <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
             <div class="text-[11px] text-slate-500">Phiên bản</div>
-            <div id="about-app-version" class="font-extrabold text-emerald-700 text-sm">v10.7.25</div>
+            <div id="about-app-version" class="font-extrabold text-emerald-700 text-sm">v10.7.26</div>
           </div>
           <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
             <div class="text-[11px] text-slate-500">Năm phát hành</div>
@@ -2655,7 +2658,7 @@
           <span class="w-9 h-9 rounded-xl bg-white/20 border border-white/30 flex items-center justify-center font-black text-xs shrink-0">ABS</span>
           <div class="min-w-0">
             <h3 class="font-extrabold text-sm sm:text-base leading-tight truncate">Hướng dẫn sử dụng Anbioscan</h3>
-            <p class="text-[11px] text-emerald-100 truncate">Dành cho Giáo viên mọi môn học • Phiên bản <span class="guide-ver-sync font-bold">v10.7.25</span></p>
+            <p class="text-[11px] text-emerald-100 truncate">Dành cho Giáo viên mọi môn học • Phiên bản <span class="guide-ver-sync font-bold">v10.7.26</span></p>
           </div>
         </div>
         <div class="flex items-center gap-2 shrink-0">
@@ -2804,8 +2807,8 @@
           </figure>
           <ol class="list-decimal pl-5 space-y-1.5">
             <li><strong>Chọn đối tượng:</strong> Giao theo <strong>Lớp</strong> đã có danh sách (học sinh đăng nhập Google chọn đúng STT) hoặc tích <strong>Mở tự do</strong> để vào làm ngay không cần đăng nhập.</li>
-            <li><strong>Đặt lịch &amp; giám sát hành vi bất thường:</strong> Tùy chọn <strong>Giờ mở bài</strong>, <strong>Hạn nộp</strong>, <strong>Xáo trộn riêng từng HS</strong> và <strong>Ghi nhận hành vi bất thường</strong> (tạm khóa khi rời tab để giáo viên duyệt mở lại).</li>
-            <li><strong>Gửi bài nhanh:</strong> Bấm <strong>Tạo link và mã QR</strong> để gửi link vào nhóm Zalo/Messenger, chiếu mã QR hoặc đọc <strong>mã bài 6 ký tự</strong> (VD: <code>M4FMLM</code>).</li>
+            <li><strong>Đặt lịch &amp; giám sát hành vi bất thường:</strong> Tùy chọn <strong>Giờ mở bài</strong>, <strong>Hạn nộp</strong>, <strong>Xáo trộn riêng từng HS</strong> và <strong>Cảnh báo hành vi bất thường</strong> (tạm khóa khi rời tab để giáo viên duyệt mở lại).</li>
+            <li><strong>Gửi bài nhanh:</strong> Bấm <strong>🚀 Tạo &amp; Chia sẻ</strong> để gửi link vào nhóm Zalo/Messenger, chiếu mã QR hoặc đọc <strong>mã bài 6 ký tự</strong> (VD: <code>M4FMLM</code>).</li>
           </ol>
                   <div class="guide-surface rounded-xl border border-emerald-200 bg-emerald-50/70 p-3 text-xs space-y-1">
             <div class="font-extrabold text-emerald-800">✨ Tính năng mới nổi bật</div>
@@ -2829,7 +2832,7 @@
           </ul>
           <div class="pt-3 border-t border-slate-200 flex flex-wrap justify-between gap-2 text-[11px] text-slate-500">
             <span><strong>Tác giả:</strong> ThS. Phạm Ngọc Trung Dương — Trường THPT Trần Hưng Đạo, TP. HCM</span>
-            <span><strong>Anbioscan</strong> <span class="guide-ver-sync font-bold">v10.7.25</span> • phamduong84@gmail.com • anbioscan.com</span>
+            <span><strong>Anbioscan</strong> <span class="guide-ver-sync font-bold">v10.7.26</span> • phamduong84@gmail.com • anbioscan.com</span>
           </div>
         </section>
       </div>
@@ -3301,12 +3304,12 @@
         </div>
         <div class="flex items-center justify-between gap-3 pt-3 border-t border-slate-200/70">
           <div class="min-w-0">
-            <div class="text-xs font-bold text-slate-700">⚠️ Ghi nhận hành vi bất thường</div>
+            <div class="text-xs font-bold text-slate-700">🛡️ Cảnh báo hành vi bất thường</div>
             <div class="text-[11px] text-slate-500">Khóa bài khi HS rời màn hình, chờ GV phê duyệt</div>
           </div>
           <label class="relative inline-flex items-center cursor-pointer select-none shrink-0">
             <input id="chk-edit-hw-anti-cheat" type="checkbox" class="sr-only peer" />
-            <div class="w-9 h-5 bg-slate-300 peer-checked:bg-emerald-500 rounded-full transition-colors after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:w-4 after:h-4 after:bg-white after:rounded-full after:shadow-xs after:transition-transform peer-checked:after:translate-x-4"></div>
+            <div class="w-9 h-5 bg-slate-300 peer-checked:bg-rose-500 rounded-full transition-colors after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:w-4 after:h-4 after:bg-white after:rounded-full after:shadow-xs after:transition-transform peer-checked:after:translate-x-4"></div>
           </label>
         </div>
       </div>
@@ -7772,7 +7775,7 @@
 
     /* ==================== APP VERSION & COPYRIGHT METADATA ==================== */
     const APP_START_YEAR = 2026;
-    const APP_VERSION = 'v10.7.25';
+    const APP_VERSION = 'v10.7.26';
     (function syncAppVersionAndYearUI() {
       const y = String(new Date().getFullYear());
       ['login-footer-year', 'about-app-year', 'about-copyright-years'].forEach(id => {
@@ -19214,7 +19217,7 @@
         if (cShuf) cShuf.checked = true;
         if (cRetake) cRetake.checked = false;
         if (cRev) cRev.checked = true;
-        if (cAntiCheat) cAntiCheat.checked = false;
+        if (cAntiCheat) cAntiCheat.checked = true;
       };
       if (chkHwHasOpen) chkHwHasOpen.addEventListener('change', syncHwOpenToggle);
       syncHwOpenToggle();

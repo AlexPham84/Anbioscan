@@ -575,6 +575,14 @@ check('Đếm số lần sửa Đề gốc (editCount) & đồng bộ Bài đã 
   return 'Đủ bộ đếm số lần sửa Đề gốc (✏️ Đã sửa N lần • HH:MM) + số lần đồng bộ Bài đã giao trên thẻ, bảng điểm & Excel';
 });
 
+// 45. Bản vá v10.7.26 (Đồng bộ nút gạt 🛡️ Cảnh báo hành vi bất thường mặc định BẬT trên đầu tab Giao bài)
+check('Nút gạt 🛡️ Cảnh báo hành vi bất thường đồng bộ trên đầu tab Giao bài (v10.7.26)', () => {
+  assert(staticIds.has('hw-anticheat-row') && staticIds.has('chk-hw-anti-cheat'), 'Thiếu hàng nút gạt #hw-anticheat-row / #chk-hw-anti-cheat');
+  assert(html.includes('id="chk-hw-anti-cheat" type="checkbox" checked class="sr-only peer"'), 'Nút gạt #chk-hw-anti-cheat chưa dùng kiểu nút gạt mặc định BẬT');
+  assert(!html.includes('Ghi nhận hành vi bất thường'), 'Vẫn còn nhãn cũ Ghi nhận hành vi bất thường ở đáy khung Giao bài');
+  return 'Nút gạt 🛡️ Cảnh báo hành vi bất thường (mặc định BẬT) đồng bộ 100% giữa GV, HS và Giao bài';
+});
+
 console.log(`\n=== KẾT QUẢ: ${passed} ĐẠT / ${failed} LỖI ===`);
 
 process.exit(failed > 0 ? 1 : 0);
