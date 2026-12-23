@@ -279,6 +279,26 @@ check('Chấm điểm & Nộp bài Giao bài an toàn (trả về correct, khôn
   return 'computeStudentScore trả về đủ {score, maxScore, correct} + hỗ trợ hàm & object + 2 nơi gọi an toàn';
 });
 
+
+// 20. Gói v10.7.0: Chuông thông báo, chuyển Cài đặt vào Avatar, bỏ khung tĩnh, Mở rộng dung lượng động
+check('Gói v10.7.0 (Chuông thông báo, Cài đặt trong Avatar, Mở rộng dung lượng động)', () => {
+  const navBlock = (htmlOnly.match(/<nav\b[^>]*>[\s\S]*?<\/nav>/) || [''])[0];
+  const accBlock = (htmlOnly.match(/<div id="account-menu-dropdown"[\s\S]{0,6000}/) || [''])[0];
+  assert(!navBlock.includes('id="btn-open-settings"'), 'Nút #btn-open-settings vẫn còn nằm trên thanh <nav>');
+  assert(accBlock.includes('id="btn-open-settings"'), 'Nút #btn-open-settings chưa được chuyển vào #account-menu-dropdown');
+  assert(!htmlOnly.includes('Đồng bộ đám mây tự động'), 'Khung chú thích tĩnh "Đồng bộ đám mây tự động" trong Cài đặt chưa được gỡ bỏ');
+  const reqIds = [
+    'btn-notif-bell', 'notif-popover', 'notif-bell-badge', 'btn-request-quota',
+    'modal-quota-request', 'modal-admin-edit-quota', 'modal-admin-notif-compose', 'admin-users-req-badge'
+  ];
+  const missIds = reqIds.filter(id => !staticIds.has(id));
+  assert(missIds.length === 0, `Thiếu ID giao diện v10.7.0: ${missIds.join(', ')}`);
+  assert(htmlOnly.includes('>Mở rộng dung lượng<') && htmlOnly.includes('Đề xuất mở rộng dung lượng'), 'Nhãn nút/hộp thoại mở rộng dung lượng chưa đúng Phương án 1');
+  assert(!/Xin Admin|Xin thêm dung lượng|Xin cấp thêm/i.test(html), 'Còn sót từ "Xin" trong giao diện dung lượng');
+  assert(mainJs.includes('function getEffectiveQuotaBytes(') && mainJs.includes('function stopV107RealtimeListeners(') && mainJs.includes('function startV107RealtimeListeners('), 'Thiếu hàm tính hạn mức động hoặc dọn listener v10.7.0');
+  return 'Chuông thông báo + Cài đặt gọn trong Avatar + Hạn mức động + Dọn listener sạch sẽ';
+});
+
 console.log(`\n=== KẾT QUẢ: ${passed} ĐẠT / ${failed} LỖI ===`);
 
 process.exit(failed > 0 ? 1 : 0);

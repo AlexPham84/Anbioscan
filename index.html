@@ -497,15 +497,27 @@
       box-shadow: 0 2px 8px rgba(5, 150, 105, 0.35);
     }
     body.dark-tv #btn-pair-modal,
-    body.dark-tv #btn-open-settings,
     body.dark-tv #btn-fullscreen {
       color: #cbd5e1 !important;
     }
     body.dark-tv #btn-pair-modal:hover,
-    body.dark-tv #btn-open-settings:hover,
     body.dark-tv #btn-fullscreen:hover {
       background-color: #334155 !important;
       color: #ffffff !important;
+    }
+    body.dark-tv #btn-notif-bell {
+      background-color: #1e293b !important;
+      border-color: #334155 !important;
+      color: #cbd5e1 !important;
+    }
+    body.dark-tv #btn-notif-bell:hover {
+      background-color: #334155 !important;
+      border-color: #10b981 !important;
+      color: #6ee7b7 !important;
+    }
+    body.dark-tv #notif-popover {
+      background-color: #0f172a !important;
+      border-color: #334155 !important;
     }
     body.dark-tv #btn-next-q:not(.bg-indigo-600) {
       background-color: #2563eb !important;
@@ -1039,7 +1051,7 @@
 
     <!-- Bottom-Center Footer: Year + Version + Legal Links -->
     <div id="login-bottom-footer" class="absolute bottom-3 sm:bottom-4 inset-x-4 z-20 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs font-semibold select-none" style="color:#1e293b !important;">
-      <span>© <span id="login-footer-year">2026</span> Anbioscan <span id="login-footer-version">v10.6.1</span></span>
+      <span>© <span id="login-footer-year">2026</span> Anbioscan <span id="login-footer-version">v10.7.0</span></span>
       <span aria-hidden="true" style="color:#64748b !important;">•</span>
       <a href="https://anbioscan.com/privacy.html" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 hover:opacity-75 transition" style="color:#0f172a !important;">Chính sách bảo mật</a>
       <span aria-hidden="true" style="color:#64748b !important;">•</span>
@@ -1162,13 +1174,46 @@
           <span id="tv-peer-dot" class="absolute top-1 right-1 w-2 h-2 rounded-full bg-amber-400 ring-2 ring-white"></span>
           <span id="tv-peer-label" class="sr-only">Kết nối Điện thoại</span>
         </button>
-        <button id="btn-open-settings" type="button" class="px-2 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-white transition-all flex items-center justify-center" data-tip="Cài đặt" aria-label="Cài đặt">
-          <svg class="w-4 h-4 sm:w-[18px] sm:h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-        </button>
         <button id="btn-fullscreen" type="button" class="px-2 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-white transition-all flex items-center justify-center" data-tip="Toàn màn hình" aria-label="Toàn màn hình">
           <svg class="w-4 h-4 sm:w-[18px] sm:h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
         </button>
       </nav>
+
+      <!-- Notification Bell & Popover (Personal Cluster) -->
+      <div id="notif-menu-wrap" class="relative shrink-0 pl-1.5 sm:pl-2 border-l border-slate-200/80">
+        <button id="btn-notif-bell" type="button" class="relative w-9 h-9 rounded-full bg-slate-100 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-400 text-slate-600 hover:text-emerald-700 transition flex items-center justify-center cursor-pointer" data-tip="Thông báo" aria-label="Thông báo" aria-haspopup="true" aria-expanded="false">
+          <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span id="notif-bell-badge" class="hidden absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-500 text-white text-[10px] font-extrabold flex items-center justify-center ring-2 ring-white leading-none">0</span>
+        </button>
+
+        <div id="notif-popover" class="hidden absolute right-0 top-full mt-2 w-80 sm:w-[390px] max-w-[94vw] bg-white rounded-2xl shadow-2xl border border-slate-200 z-[95] overflow-hidden text-left">
+          <div class="px-4 py-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 text-sm font-extrabold text-slate-900">
+              <svg class="w-4 h-4 text-emerald-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              <span>Thông báo</span>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button id="btn-notif-mark-read" type="button" class="text-[11px] font-bold text-slate-500 hover:text-emerald-600 transition cursor-pointer">Đánh dấu đã đọc</button>
+              <button id="btn-admin-open-notif-compose" type="button" class="hidden px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-extrabold transition cursor-pointer">+ Gửi tin</button>
+            </div>
+          </div>
+          <div id="notif-popover-body" class="max-h-[70vh] overflow-y-auto p-3 space-y-3">
+            <div id="notif-admin-requests-wrap" class="hidden space-y-2">
+              <div class="text-[11px] font-extrabold uppercase tracking-wide text-amber-600 flex items-center justify-between">
+                <span>Đề xuất mở rộng dung lượng</span>
+                <span id="notif-admin-req-count" class="px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px]">0</span>
+              </div>
+              <div id="notif-admin-requests-list" class="space-y-2"></div>
+            </div>
+            <div class="space-y-2">
+              <div class="text-[11px] font-extrabold uppercase tracking-wide text-slate-400">Thông báo hệ thống</div>
+              <div id="notif-items-list" class="space-y-2">
+                <div class="py-6 text-center text-xs text-slate-400">Chưa có thông báo mới.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
 
       <!-- Google-style Account Avatar & Popover Menu -->
       <div id="account-menu-wrap" class="relative shrink-0">
@@ -1217,19 +1262,27 @@
               <div id="account-quota-bar-bg" class="w-full h-1.5 rounded-full bg-slate-200 overflow-hidden">
                 <div id="account-quota-bar" class="h-full rounded-full bg-emerald-500 transition-all duration-300" style="width: 0%"></div>
               </div>
-              <div id="account-quota-detail" class="text-[10px] text-slate-400 leading-snug">Đề: 0 MB • Thống kê: 0 MB • BTVN: 0 MB</div>
+              <div id="account-quota-detail" class="text-[10px] text-slate-400 leading-snug">Đề: 0 MB • Thống kê: 0 MB • Giao bài: 0 MB</div>
+              <button id="btn-request-quota" type="button" class="hidden mt-1.5 w-full px-2.5 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-300/80 text-amber-800 text-[11px] font-extrabold transition cursor-pointer text-center">Mở rộng dung lượng</button>
             </div>
           </div>
 
           <!-- Actions -->
           <div class="p-2 space-y-1">
-            <button id="btn-open-guide" type="button" class="w-full px-3 py-2 rounded-xl text-left text-xs font-bold text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 transition flex items-center gap-2.5">
+            <button id="btn-open-settings" type="button" class="w-full px-3 py-2 rounded-xl text-left text-xs font-bold text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 transition flex items-center gap-2.5 cursor-pointer">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              <span>Cài đặt</span>
+            </button>
+            <button id="btn-open-guide" type="button" class="w-full px-3 py-2 rounded-xl text-left text-xs font-bold text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 transition flex items-center gap-2.5 cursor-pointer">
               <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
               <span>Hướng dẫn sử dụng</span>
             </button>
-            <button id="btn-admin-users" type="button" class="hidden w-full px-3 py-2 rounded-xl text-left text-xs font-bold text-amber-700 hover:bg-amber-50 transition flex items-center gap-2.5">
-              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
-              <span>Quản lý người dùng</span>
+            <button id="btn-admin-users" type="button" class="hidden w-full px-3 py-2 rounded-xl text-left text-xs font-bold text-amber-700 hover:bg-amber-50 transition flex items-center justify-between gap-2 cursor-pointer">
+              <span class="flex items-center gap-2.5">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+                <span>Quản lý người dùng</span>
+              </span>
+              <span id="admin-users-req-badge" class="hidden px-1.5 py-0.5 rounded-full bg-rose-500 text-white text-[10px] font-extrabold leading-none">0</span>
             </button>
             <button id="btn-gv-logout" type="button" class="w-full px-3 py-2 rounded-xl text-left text-xs font-bold text-rose-600 hover:bg-rose-50 transition flex items-center gap-2.5">
               <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
@@ -1238,7 +1291,7 @@
           </div>
           <div class="px-3.5 py-2 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
             <div class="inline-flex items-center gap-1.5">
-              <span class="font-bold text-slate-600">Anbioscan <span id="account-menu-version">v10.6.1</span></span>
+              <span class="font-bold text-slate-600">Anbioscan <span id="account-menu-version">v10.7.0</span></span>
               <button id="btn-account-about" type="button" class="inline-flex items-center justify-center w-5 h-5 rounded-full text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 transition cursor-pointer" data-tip="Về Anbioscan" aria-label="Về Anbioscan">
                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
               </button>
@@ -2445,7 +2498,7 @@
         <div class="grid grid-cols-2 gap-2">
           <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
             <div class="text-[11px] text-slate-500">Phiên bản</div>
-            <div id="about-app-version" class="font-extrabold text-emerald-700 text-sm">v10.6.1</div>
+            <div id="about-app-version" class="font-extrabold text-emerald-700 text-sm">v10.7.0</div>
           </div>
           <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
             <div class="text-[11px] text-slate-500">Năm phát hành</div>
@@ -2476,7 +2529,7 @@
           <span class="w-9 h-9 rounded-xl bg-white/20 border border-white/30 flex items-center justify-center font-black text-xs shrink-0">ABS</span>
           <div class="min-w-0">
             <h3 class="font-extrabold text-sm sm:text-base leading-tight truncate">Hướng dẫn sử dụng Anbioscan</h3>
-            <p class="text-[11px] text-emerald-100 truncate">Dành cho Giáo viên mọi môn học • Phiên bản <span class="guide-ver-sync font-bold">v10.6.1</span></p>
+            <p class="text-[11px] text-emerald-100 truncate">Dành cho Giáo viên mọi môn học • Phiên bản <span class="guide-ver-sync font-bold">v10.7.0</span></p>
           </div>
         </div>
         <div class="flex items-center gap-2 shrink-0">
@@ -2522,14 +2575,15 @@
           <figure class="guide-mock-win rounded-2xl border border-slate-300 overflow-hidden bg-slate-950 shadow-xs">
             <img src="data:image/webp;base64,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" alt="Màn hình Trang chủ Anbioscan thực tế" loading="lazy" class="w-full h-auto block" />
             <div class="guide-surface grid grid-cols-1 sm:grid-cols-2 gap-1.5 px-3 py-2.5 bg-slate-50 border-t border-slate-200 text-[11px] text-slate-700">
-              <div><span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-emerald-600 text-white font-black text-[10px] mr-1">1</span><strong>Thanh biểu tượng:</strong> Trang chủ, Lớp, Đề, Thống kê, Cài đặt, Tài khoản.</div>
+              <div><span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-emerald-600 text-white font-black text-[10px] mr-1">1</span><strong>Thanh biểu tượng:</strong> Trang chủ, Lớp, Đề, Thống kê, Mã QR, Toàn màn hình; góc phải có <strong>Thông báo (chuông)</strong> và <strong>Tài khoản</strong> (chứa Cài đặt &amp; Dung lượng).</div>
               <div><span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-emerald-600 text-white font-black text-[10px] mr-1">2</span><strong>Chọn nhanh:</strong> Chọn lớp học và đề sẵn sàng cho tiết dạy.</div>
-              <div><span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-emerald-600 text-white font-black text-[10px] mr-1">3</span><strong>3 chế độ:</strong> Chuyển nhanh giữa GV, HS và BTVN.</div>
+              <div><span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-emerald-600 text-white font-black text-[10px] mr-1">3</span><strong>3 chế độ:</strong> Chuyển nhanh giữa GV, HS và Giao bài.</div>
               <div><span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-emerald-600 text-white font-black text-[10px] mr-1">4</span><strong>Tùy chọn thi:</strong> Bật Cảnh báo bất thường &amp; chỉnh Thời gian làm bài.</div>
             </div>
           </figure>
           <ol class="list-decimal pl-5 space-y-1.5">
             <li><strong>Quản lý danh sách lớp:</strong> Mở tab <strong>Danh sách</strong>, bấm <strong>+ Thêm lớp mới</strong> để dán danh sách học sinh theo <strong>STT</strong> (hoặc tải nhanh từ Excel). Bấm vào thẻ lớp để sửa hoặc bấm <strong>Sử dụng</strong> để nạp ra Trang chủ.</li>
+            <li><strong>Thông báo &amp; Mở rộng dung lượng:</strong> Bấm biểu tượng <strong>chuông thông báo</strong> cạnh ảnh đại diện để xem tin mới từ quản trị viên. Bấm ảnh đại diện để mở <strong>Cài đặt</strong>, theo dõi thanh dung lượng đám mây và bấm <strong>Mở rộng dung lượng</strong> khi gần chạm hạn mức.</li>
             <li><strong>Làm mới phiên dạy:</strong> Bấm nút <strong>Tải lại</strong> ở Trang chủ để đưa hệ thống về mặc định sạch sẽ, tự động bỏ chọn trạng thái đang sửa ở cả tab Đề và tab Danh sách.</li>
           </ol>
         </section>
@@ -2644,7 +2698,7 @@
           </ul>
           <div class="pt-3 border-t border-slate-200 flex flex-wrap justify-between gap-2 text-[11px] text-slate-500">
             <span><strong>Tác giả:</strong> ThS. Phạm Ngọc Trung Dương — Trường THPT Trần Hưng Đạo, TP. HCM</span>
-            <span><strong>Anbioscan</strong> <span class="guide-ver-sync font-bold">v10.6.1</span> • phamduong84@gmail.com • anbioscan.com</span>
+            <span><strong>Anbioscan</strong> <span class="guide-ver-sync font-bold">v10.7.0</span> • phamduong84@gmail.com • anbioscan.com</span>
           </div>
         </section>
       </div>
@@ -2720,15 +2774,6 @@
           </div>
         </div>
 
-        <div class="flex items-start gap-2.5 rounded-2xl bg-emerald-50/70 border border-emerald-200/80 px-3.5 py-3">
-          <span class="w-7 h-7 rounded-xl bg-emerald-600/15 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
-          </span>
-          <div class="text-[11.5px] leading-relaxed text-slate-600">
-            <div class="font-bold text-slate-800">Đồng bộ đám mây tự động</div>
-            <div>Đề, danh sách lớp và cài đặt luôn tự lưu theo tài khoản Google. Đổi thiết bị chỉ cần đăng nhập lại là có đủ dữ liệu.</div>
-          </div>
-        </div>
       </div>
 
       <!-- Clean Footer -->
@@ -2739,6 +2784,88 @@
         <button id="btn-done-settings" type="button" class="px-6 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-xs transition cursor-pointer">
           Xong
         </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Đề xuất mở rộng dung lượng (Giáo viên) -->
+  <div id="modal-quota-request" class="hidden fixed inset-0 z-[105] bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="quota-req-title">
+    <div class="bg-white rounded-3xl shadow-2xl border border-slate-200 w-full max-w-md overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+        <h3 id="quota-req-title" class="text-base font-extrabold text-slate-900">Đề xuất mở rộng dung lượng</h3>
+        <button id="btn-close-quota-req" type="button" aria-label="Đóng" class="w-8 h-8 rounded-full hover:bg-slate-100 text-slate-400 hover:text-slate-700 flex items-center justify-center transition cursor-pointer">✕</button>
+      </div>
+      <div class="p-5 space-y-3.5">
+        <div id="quota-req-summary" class="text-xs text-slate-600 bg-slate-50 border border-slate-200 rounded-xl p-3 font-semibold"></div>
+        <div class="space-y-1.5">
+          <label for="inp-quota-req-note" class="text-xs font-bold text-slate-700 block">Ghi chú gửi quản trị viên (không bắt buộc)</label>
+          <textarea id="inp-quota-req-note" rows="3" maxlength="300" placeholder="VD: Cần thêm dung lượng để lưu đề ôn tập có hình ảnh..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+        </div>
+      </div>
+      <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-100 flex items-center justify-end gap-2">
+        <button id="btn-cancel-quota-req" type="button" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 bg-white border border-slate-200 hover:bg-slate-100 transition cursor-pointer">Hủy</button>
+        <button id="btn-submit-quota-req" type="button" class="px-4 py-2 rounded-xl text-xs font-extrabold text-white bg-emerald-600 hover:bg-emerald-700 transition cursor-pointer">Gửi đề xuất</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Admin điều chỉnh hạn mức dung lượng -->
+  <div id="modal-admin-edit-quota" class="hidden fixed inset-0 z-[106] bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="admin-edit-quota-title">
+    <div class="bg-white rounded-3xl shadow-2xl border border-slate-200 w-full max-w-md overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+        <h3 id="admin-edit-quota-title" class="text-base font-extrabold text-slate-900">Điều chỉnh hạn mức dung lượng</h3>
+        <button id="btn-close-admin-edit-quota" type="button" aria-label="Đóng" class="w-8 h-8 rounded-full hover:bg-slate-100 text-slate-400 hover:text-slate-700 flex items-center justify-center transition cursor-pointer">✕</button>
+      </div>
+      <div class="p-5 space-y-4">
+        <div id="admin-edit-quota-user" class="text-xs text-slate-700 bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-0.5"></div>
+        <div class="space-y-2">
+          <div class="text-xs font-bold text-slate-700">Chọn nhanh mức dung lượng</div>
+          <div class="flex flex-wrap gap-1.5" id="admin-quota-presets">
+            <button type="button" data-quota-preset="20" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 hover:bg-emerald-100 text-slate-700 hover:text-emerald-800 border border-slate-200 transition cursor-pointer">20 MB (Mặc định)</button>
+            <button type="button" data-quota-preset="50" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 hover:bg-emerald-100 text-slate-700 hover:text-emerald-800 border border-slate-200 transition cursor-pointer">50 MB</button>
+            <button type="button" data-quota-preset="100" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 hover:bg-emerald-100 text-slate-700 hover:text-emerald-800 border border-slate-200 transition cursor-pointer">100 MB</button>
+            <button type="button" data-quota-preset="200" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 hover:bg-emerald-100 text-slate-700 hover:text-emerald-800 border border-slate-200 transition cursor-pointer">200 MB</button>
+            <button type="button" data-quota-preset="-1" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 transition cursor-pointer">Không giới hạn</button>
+          </div>
+        </div>
+        <div class="space-y-1.5">
+          <label for="inp-admin-quota-mb" class="text-xs font-bold text-slate-700 block">Hoặc nhập số MB tùy chọn (nhập -1 nếu không giới hạn)</label>
+          <input id="inp-admin-quota-mb" type="number" min="-1" max="5000" step="5" value="20" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+        </div>
+      </div>
+      <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-100 flex items-center justify-end gap-2">
+        <button id="btn-cancel-admin-edit-quota" type="button" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 bg-white border border-slate-200 hover:bg-slate-100 transition cursor-pointer">Hủy</button>
+        <button id="btn-save-admin-edit-quota" type="button" class="px-4 py-2 rounded-xl text-xs font-extrabold text-white bg-emerald-600 hover:bg-emerald-700 transition cursor-pointer">Lưu hạn mức</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Admin soạn & gửi thông báo hệ thống -->
+  <div id="modal-admin-notif-compose" class="hidden fixed inset-0 z-[106] bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="admin-notif-compose-title">
+    <div class="bg-white rounded-3xl shadow-2xl border border-slate-200 w-full max-w-md overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+        <h3 id="admin-notif-compose-title" class="text-base font-extrabold text-slate-900">Gửi thông báo mới</h3>
+        <button id="btn-close-admin-notif-compose" type="button" aria-label="Đóng" class="w-8 h-8 rounded-full hover:bg-slate-100 text-slate-400 hover:text-slate-700 flex items-center justify-center transition cursor-pointer">✕</button>
+      </div>
+      <div class="p-5 space-y-3.5">
+        <div class="space-y-1">
+          <label for="sel-admin-notif-target" class="text-xs font-bold text-slate-700 block">Người nhận</label>
+          <select id="sel-admin-notif-target" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            <option value="all">Tất cả giáo viên</option>
+          </select>
+        </div>
+        <div class="space-y-1">
+          <label for="inp-admin-notif-title" class="text-xs font-bold text-slate-700 block">Tiêu đề thông báo</label>
+          <input id="inp-admin-notif-title" type="text" maxlength="120" placeholder="VD: Cập nhật Anbioscan v10.7..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+        </div>
+        <div class="space-y-1">
+          <label for="inp-admin-notif-body" class="text-xs font-bold text-slate-700 block">Nội dung</label>
+          <textarea id="inp-admin-notif-body" rows="3" maxlength="500" placeholder="Nhập nội dung thông báo gửi tới giáo viên..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+        </div>
+      </div>
+      <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-100 flex items-center justify-end gap-2">
+        <button id="btn-cancel-admin-notif-compose" type="button" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 bg-white border border-slate-200 hover:bg-slate-100 transition cursor-pointer">Hủy</button>
+        <button id="btn-send-admin-notif" type="button" class="px-4 py-2 rounded-xl text-xs font-extrabold text-white bg-emerald-600 hover:bg-emerald-700 transition cursor-pointer">Gửi thông báo</button>
       </div>
     </div>
   </div>
@@ -3193,7 +3320,7 @@
             <button id="btn-hw-stu-switch-google" type="button" class="shrink-0 text-[11px] font-bold text-slate-300 hover:text-white underline">Đổi TK</button>
           </div>
           <div id="hw-google-need-login" class="space-y-2 text-center">
-            <div class="text-xs text-amber-200 font-semibold">🔒 Giáo viên yêu cầu xác thực bằng tài khoản Google trước khi làm BTVN.</div>
+            <div class="text-xs text-amber-200 font-semibold">🔒 Giáo viên yêu cầu xác thực bằng tài khoản Google trước khi làm bài.</div>
             <button id="btn-hw-stu-google" type="button" class="w-full py-3 px-4 rounded-xl bg-white hover:bg-slate-100 active:scale-[0.99] text-slate-900 font-bold text-sm shadow-md transition flex items-center justify-center gap-2.5">
               <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
                 <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.3h6.45a5.52 5.52 0 0 1-2.39 3.62v3h3.87c2.26-2.08 3.56-5.15 3.56-8.65z"/>
@@ -7271,7 +7398,7 @@
 
     /* ==================== APP VERSION & COPYRIGHT METADATA ==================== */
     const APP_START_YEAR = 2026;
-    const APP_VERSION = 'v10.6.1';
+    const APP_VERSION = 'v10.7.0';
     (function syncAppVersionAndYearUI() {
       const y = String(new Date().getFullYear());
       ['login-footer-year', 'about-app-year', 'about-copyright-years'].forEach(id => {
@@ -7434,7 +7561,33 @@
     }
 
     const CLOUD_SYNC_CHUNK_SIZE = 350000;
-    const USER_STORAGE_QUOTA_BYTES = 20 * 1024 * 1024;
+    const DEFAULT_USER_QUOTA_MB = 20;
+    const USER_STORAGE_QUOTA_BYTES = DEFAULT_USER_QUOTA_MB * 1024 * 1024;
+    const USER_QUOTAS_COLLECTION = 'user_quotas';
+    const QUOTA_REQUESTS_COLLECTION = 'quota_requests';
+    const APP_NOTIFICATIONS_COLLECTION = 'app_notifications';
+    let _currentUserQuotaMB = null; // null = default 20 MB, -1 = unlimited, >0 = custom MB
+    let _currentUserQuotaReq = null;
+    let _adminUserQuotasMap = {};
+    let _adminPendingQuotaReqs = [];
+    let _appNotificationsList = [];
+    let _userQuotaUnsub = null;
+    let _userQuotaReqUnsub = null;
+    let _appNotifUnsub = null;
+    let _adminQuotaReqUnsub = null;
+
+    function getEffectiveQuotaBytes(quotaMBOverride = undefined) {
+      const qVal = (quotaMBOverride !== undefined) ? quotaMBOverride : _currentUserQuotaMB;
+      if (qVal === -1) return Infinity;
+      const mb = (typeof qVal === 'number' && isFinite(qVal) && qVal > 0) ? qVal : DEFAULT_USER_QUOTA_MB;
+      return mb * 1024 * 1024;
+    }
+
+    function formatQuotaLimitLabel(quotaBytes) {
+      if (!Number.isFinite(quotaBytes)) return 'Không giới hạn';
+      const mb = Math.round((quotaBytes / (1024 * 1024)) * 10) / 10;
+      return `${String(mb).replace(/\.0$/, '')} MB`;
+    }
     const SYNC_ENC_PREFIX = 'ABS_ENC_V1:';
 
     async function deriveSyncCryptoKey(uid) {
@@ -7651,8 +7804,10 @@
       const hwBytes = Math.max(0, Number(_cachedHwStorageBytes || 0));
       const totalBytes = syncBytes + hwBytes;
       const isAdmin = isAdminUser(currentAuthUser);
-      const exceeded = !isAdmin && totalBytes > USER_STORAGE_QUOTA_BYTES;
-      const pct = isAdmin ? 0 : Math.min(100, Math.round((totalBytes / USER_STORAGE_QUOTA_BYTES) * 100));
+      const quotaBytes = isAdmin ? Infinity : getEffectiveQuotaBytes();
+      const isUnlimited = !Number.isFinite(quotaBytes);
+      const exceeded = !isUnlimited && totalBytes > quotaBytes;
+      const pct = isUnlimited ? 0 : Math.min(100, Math.round((totalBytes / quotaBytes) * 100));
       let heaviestHint = '';
       if (Array.isArray(state.questionSets) && state.questionSets.length) {
         let maxSet = null, maxSetB = 0;
@@ -7665,9 +7820,9 @@
         }
       }
       if (hwBytes > setsBytes && hwBytes >= 150000) {
-        heaviestHint = `BTVN đang chiếm ${formatStorageMB(hwBytes)}`;
+        heaviestHint = `Giao bài đang chiếm ${formatStorageMB(hwBytes)}`;
       }
-      return { syncBytes, setsBytes, statsBytes, hwBytes, totalBytes, isAdmin, exceeded, pct, heaviestHint };
+      return { syncBytes, setsBytes, statsBytes, hwBytes, totalBytes, quotaBytes, isUnlimited, isAdmin, exceeded, pct, heaviestHint };
     }
 
     function updateStorageQuotaUI(usageOverride = null) {
@@ -7676,9 +7831,10 @@
       const barBg = document.getElementById('account-quota-bar-bg');
       const barEl = document.getElementById('account-quota-bar');
       const detEl = document.getElementById('account-quota-detail');
+      const reqBtn = document.getElementById('btn-request-quota');
       if (!textEl) return;
       const u = usageOverride || getCloudStorageUsage();
-      if (u.isAdmin) {
+      if (u.isUnlimited) {
         textEl.textContent = `Dung lượng: ${formatStorageMB(u.totalBytes)}`;
         textEl.className = 'font-bold text-slate-700';
         if (pctEl) {
@@ -7686,8 +7842,10 @@
           pctEl.className = 'font-extrabold text-amber-600';
         }
         if (barBg) barBg.classList.add('hidden');
+        if (reqBtn) reqBtn.classList.add('hidden');
       } else {
-        textEl.textContent = `Dung lượng: ${formatStorageMB(u.totalBytes)} / 20 MB`;
+        const limitLbl = formatQuotaLimitLabel(u.quotaBytes);
+        textEl.textContent = `Dung lượng: ${formatStorageMB(u.totalBytes)} / ${limitLbl}`;
         textEl.className = u.exceeded ? 'font-extrabold text-rose-600' : 'font-bold text-slate-700';
         if (pctEl) {
           pctEl.textContent = u.exceeded ? 'Vượt mức!' : `${u.pct}%`;
@@ -7700,9 +7858,16 @@
           barEl.style.width = `${u.exceeded ? 100 : u.pct}%`;
           barEl.className = `h-full rounded-full transition-all duration-300 ${u.exceeded ? 'bg-rose-500' : (u.pct >= 80 ? 'bg-amber-500' : 'bg-emerald-500')}`;
         }
+        if (reqBtn) {
+          const hasPending = !!(_currentUserQuotaReq && _currentUserQuotaReq.status === 'pending');
+          const shouldShow = !u.isAdmin && (hasPending || u.exceeded || u.pct >= 85);
+          reqBtn.classList.toggle('hidden', !shouldShow);
+          reqBtn.disabled = hasPending;
+          reqBtn.textContent = hasPending ? '⏳ Đã gửi đề xuất mở rộng dung lượng' : 'Mở rộng dung lượng';
+        }
       }
       if (detEl) {
-        detEl.textContent = `Đề: ${formatStorageMB(u.setsBytes)} • Thống kê: ${formatStorageMB(u.statsBytes)} • BTVN: ${formatStorageMB(u.hwBytes)}`;
+        detEl.textContent = `Đề: ${formatStorageMB(u.setsBytes)} • Thống kê: ${formatStorageMB(u.statsBytes)} • Giao bài: ${formatStorageMB(u.hwBytes)}`;
       }
     }
 
@@ -7742,11 +7907,12 @@
         updateStorageQuotaUI(usage);
         if (usage.exceeded) {
           const hint = usage.heaviestHint ? ` (${usage.heaviestHint})` : '';
-          updateDriveStatusUI(`Vượt giới hạn 20 MB (${formatStorageMB(usage.totalBytes)}/20 MB) — hãy xóa bớt đề hoặc BTVN.`, 'error');
+          const limLbl = formatQuotaLimitLabel(usage.quotaBytes);
+          updateDriveStatusUI(`Vượt giới hạn ${limLbl} (${formatStorageMB(usage.totalBytes)}/${limLbl}) — hãy xóa bớt đề/Giao bài hoặc đề xuất mở rộng dung lượng.`, 'error');
           const nowTs = Date.now();
           if (!silent || nowTs - _lastQuotaWarnTs > 15000) {
             _lastQuotaWarnTs = nowTs;
-            showToast(`⚠️ Đã vượt hạn mức 20 MB (${formatStorageMB(usage.totalBytes)}). Hãy xóa bớt đề thi, thống kê hoặc BTVN cũ để tiếp tục đồng bộ!${hint}`, 'warn');
+            showToast(`⚠️ Đã vượt hạn mức ${limLbl} (${formatStorageMB(usage.totalBytes)}). Hãy xóa bớt dữ liệu cũ hoặc bấm "Mở rộng dung lượng" trong menu tài khoản!${hint}`, 'warn');
           }
           return false;
         }
@@ -8265,25 +8431,29 @@
           ? '<span class="px-1.5 py-0.5 rounded-md bg-amber-50 text-amber-700 border border-amber-200/80 text-[10px] font-bold leading-none">&gt;12 tháng</span>'
           : '';
         const uBytes = Number(u.totalBytes || 0);
-        const pct = Math.min(100, Math.round((uBytes / USER_STORAGE_QUOTA_BYTES) * 100));
-        const uOver = uBytes > USER_STORAGE_QUOTA_BYTES;
-        const uWarn = !uOver && uBytes >= USER_STORAGE_QUOTA_BYTES * 0.8;
+        const uQuotaMB = _adminUserQuotasMap[u.uid] !== undefined ? _adminUserQuotasMap[u.uid] : DEFAULT_USER_QUOTA_MB;
+        const uQuotaBytes = getEffectiveQuotaBytes(uQuotaMB);
+        const uUnlim = !Number.isFinite(uQuotaBytes);
+        const uLimLbl = formatQuotaLimitLabel(uQuotaBytes);
+        const pct = uUnlim ? 0 : Math.min(100, Math.round((uBytes / uQuotaBytes) * 100));
+        const uOver = !uUnlim && uBytes > uQuotaBytes;
+        const uWarn = !uUnlim && !uOver && uBytes >= uQuotaBytes * 0.8;
         const barCls = uOver ? 'bg-rose-500' : (uWarn ? 'bg-amber-500' : 'bg-emerald-500');
         const txtCls = uOver ? 'text-rose-600' : (uWarn ? 'text-amber-700' : 'text-slate-600');
-        const storageTip = `Dung lượng đám mây — Đề/Lớp/Thống kê: ${formatStorageMB(u.syncBytes)} • BTVN: ${formatStorageMB(u.hwBytes)} (${pct}% hạn mức 20 MB)`;
+        const storageTip = `Dung lượng đám mây — Đề/Lớp/Thống kê: ${formatStorageMB(u.syncBytes)} • Giao bài: ${formatStorageMB(u.hwBytes)} (${uUnlim ? 'Không giới hạn' : pct + '% hạn mức ' + uLimLbl}). Bấm để điều chỉnh hạn mức`;
         const storageHtml = `
-          <div class="hidden sm:flex flex-col items-end gap-1 w-28 shrink-0 cursor-default" data-tip="${escapeHtml(storageTip)}">
-            <span class="text-[11px] font-semibold tabular-nums ${txtCls}">${formatStorageMB(uBytes)} / 20 MB</span>
-            <div class="w-full h-1.5 rounded-full abs-admin-bar-track overflow-hidden"><div class="h-full rounded-full ${barCls}" style="width:${pct}%"></div></div>
-          </div>`;
-        const mobileStorageHtml = `<span class="sm:hidden text-[10px] font-semibold tabular-nums ${txtCls}" data-tip="${escapeHtml(storageTip)}">• ${formatStorageMB(uBytes)}</span>`;
+          <button type="button" data-uid="${escapeHtml(u.uid)}" class="btn-admin-edit-quota hidden sm:flex flex-col items-end gap-1 w-32 shrink-0 cursor-pointer hover:opacity-80 transition text-right" data-tip="${escapeHtml(storageTip)}">
+            <span class="text-[11px] font-semibold tabular-nums ${txtCls} underline decoration-dotted underline-offset-2">${formatStorageMB(uBytes)} / ${uUnlim ? '∞' : uLimLbl}</span>
+            ${uUnlim ? '<span class="text-[10px] font-bold text-amber-600">Không giới hạn</span>' : `<div class="w-full h-1.5 rounded-full abs-admin-bar-track overflow-hidden"><div class="h-full rounded-full ${barCls}" style="width:${pct}%"></div></div>`}
+          </button>`;
+        const mobileStorageHtml = `<button type="button" data-uid="${escapeHtml(u.uid)}" class="btn-admin-edit-quota sm:hidden text-[10px] font-semibold tabular-nums ${txtCls} underline decoration-dotted cursor-pointer" data-tip="${escapeHtml(storageTip)}">• ${formatStorageMB(uBytes)}/${uUnlim ? '∞' : uLimLbl}</button>`;
         const forceLogoutBtn = (!u.blocked && !u.forcedOut)
           ? `<button type="button" data-uid="${escapeHtml(u.uid)}" aria-label="Buộc thoát" data-tip="Buộc đăng xuất ngay phiên hiện tại của tài khoản này (người dùng vẫn có thể đăng nhập lại)" class="btn-force-logout-user w-8 h-8 rounded-lg bg-white hover:bg-amber-50 text-slate-500 hover:text-amber-700 border border-slate-200/90 hover:border-amber-300 flex items-center justify-center transition cursor-pointer">${icoLogout}</button>`
           : '';
         const actionBtn = u.blocked
           ? `<button type="button" data-uid="${escapeHtml(u.uid)}" data-block="0" aria-label="Mở khóa tài khoản" data-tip="Mở khóa tài khoản này để người dùng có thể đăng nhập và sử dụng lại bình thường" class="btn-toggle-user-block w-8 h-8 rounded-lg bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white border border-emerald-200 flex items-center justify-center transition cursor-pointer">${icoUnlock}</button>`
           : `<button type="button" data-uid="${escapeHtml(u.uid)}" data-block="1" aria-label="Chặn tài khoản" data-tip="Chặn tài khoản này: đăng xuất ngay lập tức và không cho đăng nhập lại cho đến khi mở khóa" class="btn-toggle-user-block w-8 h-8 rounded-lg bg-white hover:bg-rose-600 text-slate-500 hover:text-white border border-slate-200/90 hover:border-rose-600 flex items-center justify-center transition cursor-pointer">${icoBan}</button>`;
-        const purgeBtn = `<button type="button" data-uid="${escapeHtml(u.uid)}" aria-label="Xóa sạch dữ liệu đám mây" data-tip="Xóa vĩnh viễn toàn bộ dữ liệu đám mây (kho đề, danh sách lớp, thống kê, BTVN và hồ sơ Firestore) của tài khoản này. Không thể hoàn tác!" class="btn-purge-user-data w-8 h-8 rounded-lg bg-white hover:bg-rose-50 text-slate-400 hover:text-rose-600 border border-slate-200/90 hover:border-rose-300 flex items-center justify-center transition cursor-pointer">${icoTrash}</button>`;
+        const purgeBtn = `<button type="button" data-uid="${escapeHtml(u.uid)}" aria-label="Xóa sạch dữ liệu đám mây" data-tip="Xóa vĩnh viễn toàn bộ dữ liệu đám mây (kho đề, danh sách lớp, thống kê, Giao bài và hồ sơ Firestore) của tài khoản này. Không thể hoàn tác!" class="btn-purge-user-data w-8 h-8 rounded-lg bg-white hover:bg-rose-50 text-slate-400 hover:text-rose-600 border border-slate-200/90 hover:border-rose-300 flex items-center justify-center transition cursor-pointer">${icoTrash}</button>`;
         return `
           <div class="abs-admin-user-row px-2.5 py-2.5 flex items-center justify-between gap-3 rounded-xl">
             <div class="flex items-center gap-3 min-w-0 flex-1">
@@ -8301,6 +8471,13 @@
             <div class="shrink-0 flex items-center gap-1.5">${forceLogoutBtn}${actionBtn}${purgeBtn}</div>
           </div>`;
       }).join('');
+      listEl.querySelectorAll('.btn-admin-edit-quota').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const uid = btn.getAttribute('data-uid');
+          const target = _adminUsersCache.find(x => x.uid === uid);
+          if (target && typeof openAdminEditQuotaModal === 'function') openAdminEditQuotaModal(target);
+        });
+      });
       listEl.querySelectorAll('.btn-force-logout-user').forEach(btn => {
         btn.addEventListener('click', async () => {
           const uid = btn.getAttribute('data-uid');
@@ -8353,11 +8530,11 @@
           const uid = btn.getAttribute('data-uid');
           const target = _adminUsersCache.find(x => x.uid === uid);
           const lbl = target ? (target.email || uid) : uid;
-          if (!(await showAppConfirm(`XÓA SẠCH toàn bộ dữ liệu đám mây của ${lbl}?\n\nGồm: kho đề, danh sách lớp, thống kê, toàn bộ BTVN và hồ sơ người dùng trên Firestore.\nHành động này KHÔNG THỂ hoàn tác!`, { title: 'Xóa sạch dữ liệu đám mây', okText: 'Xóa vĩnh viễn', tone: 'danger' }))) return;
+          if (!(await showAppConfirm(`XÓA SẠCH toàn bộ dữ liệu đám mây của ${lbl}?\n\nGồm: kho đề, danh sách lớp, thống kê, toàn bộ bài Giao bài và hồ sơ người dùng trên Firestore.\nHành động này KHÔNG THỂ hoàn tác!`, { title: 'Xóa sạch dữ liệu đám mây', okText: 'Xóa vĩnh viễn', tone: 'danger' }))) return;
           btn.disabled = true;
           try {
             const res = await purgeUserCloudData(uid, lbl);
-            const okMsg = `Đã xóa sạch dữ liệu của ${lbl} (${res.syncDeleted} mục đồng bộ, ${res.hwDeleted} BTVN).`;
+            const okMsg = `Đã xóa sạch dữ liệu của ${lbl} (${res.syncDeleted} mục đồng bộ, ${res.hwDeleted} bài đã giao).`;
             showAdminUsersFeedback(okMsg, 'success');
             showToast(okMsg, 'success');
             await loadAdminUsersList();
@@ -8422,7 +8599,18 @@
       if (refreshSvg) refreshSvg.classList.add('animate-spin');
       if (listEl && !_adminUsersCache.length) listEl.innerHTML = '<div class="py-10 text-center text-xs text-slate-400">Đang tải danh sách người dùng...</div>';
       try {
-        const snap = await fbDb.collection('users').get();
+        const [snap, qSnap] = await Promise.all([
+          fbDb.collection('users').get(),
+          fbDb.collection(USER_QUOTAS_COLLECTION).get().catch(() => null)
+        ]);
+        const qMap = {};
+        if (qSnap && qSnap.docs) {
+          qSnap.docs.forEach(d => {
+            const qd = d.data() || {};
+            if (typeof qd.quotaMB === 'number') qMap[d.id] = qd.quotaMB;
+          });
+        }
+        _adminUserQuotasMap = qMap;
         _adminUsersCache = snap.docs.map(doc => {
           const d = doc.data() || {};
           const ms = d.lastLoginAt && typeof d.lastLoginAt.toMillis === 'function' ? d.lastLoginAt.toMillis() : 0;
@@ -8448,6 +8636,445 @@
       }
     }
 
+    // === Notifications, Quota Expansion Requests & Dynamic User Quota Engine ===
+    function closeNotifPopover() {
+      const pop = document.getElementById('notif-popover');
+      const bell = document.getElementById('btn-notif-bell');
+      if (pop) pop.classList.add('hidden');
+      if (bell) bell.setAttribute('aria-expanded', 'false');
+    }
+
+    function getNotifReadTsKey() {
+      const uid = (currentAuthUser && currentAuthUser.uid) ? currentAuthUser.uid : 'anon';
+      return `anbioscan_notif_read_ts_${uid}`;
+    }
+
+    function getNotifLastReadTs() {
+      try { return Number(localStorage.getItem(getNotifReadTsKey()) || 0); } catch (e) { return 0; }
+    }
+
+    function setNotifLastReadTs(ts) {
+      try { localStorage.setItem(getNotifReadTsKey(), String(ts || Date.now())); } catch (e) {}
+    }
+
+    function stopV107RealtimeListeners() {
+      if (typeof _userQuotaUnsub === 'function') { try { _userQuotaUnsub(); } catch (e) {} }
+      if (typeof _userQuotaReqUnsub === 'function') { try { _userQuotaReqUnsub(); } catch (e) {} }
+      if (typeof _appNotifUnsub === 'function') { try { _appNotifUnsub(); } catch (e) {} }
+      if (typeof _adminQuotaReqUnsub === 'function') { try { _adminQuotaReqUnsub(); } catch (e) {} }
+      _userQuotaUnsub = null;
+      _userQuotaReqUnsub = null;
+      _appNotifUnsub = null;
+      _adminQuotaReqUnsub = null;
+      _currentUserQuotaMB = null;
+      _currentUserQuotaReq = null;
+      _adminPendingQuotaReqs = [];
+      _appNotificationsList = [];
+      renderNotifPopoverUI();
+      closeNotifPopover();
+    }
+
+    function renderNotifPopoverUI() {
+      const isAdm = !!(currentAuthUser && isAdminUser(currentAuthUser));
+      const badgeEl = document.getElementById('notif-bell-badge');
+      const adminBtn = document.getElementById('btn-admin-open-notif-compose');
+      const adminReqWrap = document.getElementById('notif-admin-requests-wrap');
+      const adminReqCnt = document.getElementById('notif-admin-req-count');
+      const adminReqList = document.getElementById('notif-admin-requests-list');
+      const itemsList = document.getElementById('notif-items-list');
+      const adminMenuBadge = document.getElementById('admin-users-req-badge');
+
+      if (adminBtn) adminBtn.classList.toggle('hidden', !isAdm);
+
+      const pendingReqs = isAdm ? _adminPendingQuotaReqs.filter(r => r.status === 'pending') : [];
+      if (adminMenuBadge) {
+        adminMenuBadge.textContent = String(pendingReqs.length);
+        adminMenuBadge.classList.toggle('hidden', !isAdm || pendingReqs.length === 0);
+      }
+      if (adminReqWrap) {
+        adminReqWrap.classList.toggle('hidden', !isAdm || pendingReqs.length === 0);
+      }
+      if (adminReqCnt) adminReqCnt.textContent = String(pendingReqs.length);
+
+      if (adminReqList && isAdm) {
+        adminReqList.innerHTML = pendingReqs.map(req => {
+          const usedStr = formatStorageMB(req.usedBytes || 0);
+          const curMB = Number(req.currentQuotaMB || DEFAULT_USER_QUOTA_MB);
+          const noteHtml = req.note ? `<div class="text-[11px] text-slate-600 mt-1 italic">"${escapeHtml(req.note)}"</div>` : '';
+          return `
+            <div class="rounded-xl border border-amber-300/80 bg-amber-50/70 p-2.5 space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="text-xs font-extrabold text-slate-900 truncate">${escapeHtml(req.displayName || 'Giáo viên')}</div>
+                  <div class="text-[10.5px] font-mono text-slate-500 truncate">${escapeHtml(req.email || req.uid)}</div>
+                </div>
+                <span class="shrink-0 px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[10px] font-extrabold">${usedStr} / ${curMB} MB</span>
+              </div>
+              ${noteHtml}
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" data-req-uid="${escapeHtml(req.uid)}" data-grant-mb="${curMB + 20}" class="btn-approve-quota-req px-2 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[10.5px] font-extrabold transition cursor-pointer">+20 MB (→ ${curMB + 20} MB)</button>
+                <button type="button" data-req-uid="${escapeHtml(req.uid)}" data-grant-mb="${curMB + 50}" class="btn-approve-quota-req px-2 py-1 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-[10.5px] font-extrabold transition cursor-pointer">+50 MB</button>
+                <button type="button" data-req-uid="${escapeHtml(req.uid)}" class="btn-custom-quota-req px-2 py-1 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-[10.5px] font-bold transition cursor-pointer">Tùy chọn...</button>
+                <button type="button" data-req-uid="${escapeHtml(req.uid)}" class="btn-reject-quota-req px-2 py-1 rounded-lg bg-white hover:bg-rose-50 text-rose-600 border border-rose-200 text-[10.5px] font-bold transition cursor-pointer">Từ chối</button>
+              </div>
+            </div>`;
+        }).join('');
+        adminReqList.querySelectorAll('.btn-approve-quota-req').forEach(b => {
+          b.addEventListener('click', async () => {
+            const uid = b.getAttribute('data-req-uid');
+            const newMB = Number(b.getAttribute('data-grant-mb') || 40);
+            b.disabled = true;
+            await adminApplyUserQuota(uid, newMB, true);
+          });
+        });
+        adminReqList.querySelectorAll('.btn-custom-quota-req').forEach(b => {
+          b.addEventListener('click', () => {
+            const uid = b.getAttribute('data-req-uid');
+            const req = pendingReqs.find(r => r.uid === uid);
+            if (req) openAdminEditQuotaModal({ uid: req.uid, displayName: req.displayName, email: req.email, totalBytes: req.usedBytes || 0 }, true);
+          });
+        });
+        adminReqList.querySelectorAll('.btn-reject-quota-req').forEach(b => {
+          b.addEventListener('click', async () => {
+            const uid = b.getAttribute('data-req-uid');
+            if (!(await showAppConfirm('Từ chối đề xuất mở rộng dung lượng của tài khoản này?', { title: 'Từ chối đề xuất', okText: 'Từ chối', tone: 'warn' }))) return;
+            b.disabled = true;
+            await adminRejectQuotaRequest(uid);
+          });
+        });
+      }
+
+      const uid = currentAuthUser ? currentAuthUser.uid : '';
+      const visibleNotifs = _appNotificationsList.filter(n => n.targetUid === 'all' || n.targetUid === uid || isAdm);
+      const lastRead = getNotifLastReadTs();
+      const unreadNotifs = visibleNotifs.filter(n => Number(n.createdAt || 0) > lastRead && (!isAdm || n.createdBy !== uid)).length;
+      const totalUnread = unreadNotifs + pendingReqs.length;
+
+      if (badgeEl) {
+        badgeEl.textContent = totalUnread > 9 ? '9+' : String(totalUnread);
+        badgeEl.classList.toggle('hidden', totalUnread <= 0);
+      }
+
+      if (itemsList) {
+        if (!visibleNotifs.length) {
+          itemsList.innerHTML = '<div class="py-6 text-center text-xs text-slate-400">Chưa có thông báo mới.</div>';
+        } else {
+          itemsList.innerHTML = visibleNotifs.slice(0, 20).map(n => {
+            const isUnread = Number(n.createdAt || 0) > lastRead && (!isAdm || n.createdBy !== uid);
+            const tStr = n.createdAt ? new Date(n.createdAt).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' }) : '';
+            const scopeTag = isAdm ? `<span class="text-[10px] font-semibold text-slate-400">${n.targetUid === 'all' ? 'Tất cả GV' : ('Riêng: ' + escapeHtml(n.targetLabel || n.targetUid))} • </span>` : '';
+            const delBtn = isAdm ? `<button type="button" data-notif-del="${escapeHtml(n.id)}" class="btn-del-notif text-[10px] font-bold text-slate-400 hover:text-rose-600 transition cursor-pointer ml-2">Xóa</button>` : '';
+            return `
+              <div class="rounded-xl border ${isUnread ? 'border-emerald-300 bg-emerald-50/50 border-l-4 border-l-emerald-500' : 'border-slate-200 bg-slate-50/60'} p-2.5 space-y-1">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="text-xs font-extrabold text-slate-900 leading-snug">${escapeHtml(n.title || 'Thông báo')}</div>
+                  ${delBtn}
+                </div>
+                <div class="text-[11.5px] text-slate-600 leading-relaxed whitespace-pre-line">${escapeHtml(n.body || '')}</div>
+                <div class="text-[10px] text-slate-400">${scopeTag}${escapeHtml(tStr)}</div>
+              </div>`;
+          }).join('');
+          if (isAdm) {
+            itemsList.querySelectorAll('.btn-del-notif').forEach(b => {
+              b.addEventListener('click', async () => {
+                const nid = b.getAttribute('data-notif-del');
+                if (!fbDb || !nid) return;
+                try {
+                  await fbDb.collection(APP_NOTIFICATIONS_COLLECTION).doc(nid).delete();
+                  showToast('Đã xóa thông báo.', 'info');
+                } catch (err) {
+                  showToast('Lỗi xóa thông báo: ' + (err.message || err), 'warn');
+                }
+              });
+            });
+          }
+        }
+      }
+    }
+
+    async function adminApplyUserQuota(targetUid, newQuotaMB, resolveReq = false) {
+      if (!fbDb || !isAdminUser(currentAuthUser) || !targetUid) return false;
+      try {
+        const cleanMB = Number(newQuotaMB) === -1 ? -1 : Math.max(5, Math.min(5000, Math.round(Number(newQuotaMB) || 20)));
+        await fbDb.collection(USER_QUOTAS_COLLECTION).doc(targetUid).set({
+          quotaMB: cleanMB,
+          updatedAt: Date.now(),
+          updatedBy: currentAuthUser.uid
+        }, { merge: true });
+        _adminUserQuotasMap[targetUid] = cleanMB;
+        if (resolveReq || _adminPendingQuotaReqs.some(r => r.uid === targetUid && r.status === 'pending')) {
+          await fbDb.collection(QUOTA_REQUESTS_COLLECTION).doc(targetUid).set({
+            status: 'approved',
+            grantedMB: cleanMB,
+            resolvedAt: Date.now(),
+            resolvedBy: currentAuthUser.uid
+          }, { merge: true }).catch(() => {});
+        }
+        const limTxt = cleanMB === -1 ? 'Không giới hạn' : `${cleanMB} MB`;
+        const targetObj = _adminUsersCache.find(x => x.uid === targetUid) || _adminPendingQuotaReqs.find(x => x.uid === targetUid);
+        await fbDb.collection(APP_NOTIFICATIONS_COLLECTION).add({
+          title: 'Hạn mức dung lượng đã được mở rộng',
+          body: `Quản trị viên đã điều chỉnh hạn mức lưu trữ đám mây của bạn thành ${limTxt}. Bạn có thể tiếp tục đồng bộ và giao bài bình thường.`,
+          targetUid,
+          targetLabel: targetObj ? (targetObj.email || targetObj.displayName || targetUid) : targetUid,
+          type: 'quota',
+          createdAt: Date.now(),
+          createdBy: currentAuthUser.uid
+        }).catch(() => {});
+        showToast(`Đã cập nhật hạn mức thành ${limTxt}!`, 'success');
+        if (typeof renderAdminUsersList === 'function') renderAdminUsersList();
+        renderNotifPopoverUI();
+        return true;
+      } catch (err) {
+        showToast('Không lưu được hạn mức (kiểm tra Firestore Rules): ' + (err.message || err), 'warn');
+        return false;
+      }
+    }
+
+    async function adminRejectQuotaRequest(targetUid) {
+      if (!fbDb || !isAdminUser(currentAuthUser) || !targetUid) return;
+      try {
+        await fbDb.collection(QUOTA_REQUESTS_COLLECTION).doc(targetUid).set({
+          status: 'rejected',
+          resolvedAt: Date.now(),
+          resolvedBy: currentAuthUser.uid
+        }, { merge: true });
+        showToast('Đã từ chối đề xuất mở rộng dung lượng.', 'info');
+      } catch (err) {
+        showToast('Lỗi xử lý đề xuất: ' + (err.message || err), 'warn');
+      }
+    }
+
+    let _editingQuotaTarget = null;
+    let _editingQuotaFromReq = false;
+    function openAdminEditQuotaModal(userObj, fromReq = false) {
+      const modal = document.getElementById('modal-admin-edit-quota');
+      const infoEl = document.getElementById('admin-edit-quota-user');
+      const inp = document.getElementById('inp-admin-quota-mb');
+      if (!modal || !userObj) return;
+      _editingQuotaTarget = userObj;
+      _editingQuotaFromReq = !!fromReq;
+      const curMB = _adminUserQuotasMap[userObj.uid] !== undefined ? _adminUserQuotasMap[userObj.uid] : DEFAULT_USER_QUOTA_MB;
+      if (infoEl) {
+        infoEl.innerHTML = `<div class="font-extrabold text-slate-900">${escapeHtml(userObj.displayName || 'Giáo viên')}</div>
+          <div class="font-mono text-[11px] text-slate-500">${escapeHtml(userObj.email || userObj.uid)}</div>
+          <div class="text-[11px] text-slate-600 pt-1">Đang dùng: <strong>${formatStorageMB(userObj.totalBytes || 0)}</strong> • Hạn mức hiện tại: <strong>${curMB === -1 ? 'Không giới hạn' : curMB + ' MB'}</strong></div>`;
+      }
+      if (inp) inp.value = String(curMB);
+      closeNotifPopover();
+      modal.classList.remove('hidden');
+    }
+
+    function startV107RealtimeListeners(user) {
+      stopV107RealtimeListeners();
+      if (!fbDb || !user || !user.uid) return;
+      const isAdm = isAdminUser(user);
+
+      // 1. Personal custom quota listener (non-Admin)
+      if (!isAdm) {
+        let _firstQuotaLoad = true;
+        _userQuotaUnsub = fbDb.collection(USER_QUOTAS_COLLECTION).doc(user.uid).onSnapshot(snap => {
+          const prevMB = _currentUserQuotaMB;
+          const d = snap.exists ? (snap.data() || {}) : null;
+          _currentUserQuotaMB = (d && typeof d.quotaMB === 'number') ? d.quotaMB : null;
+          updateStorageQuotaUI();
+          if (!_firstQuotaLoad && _currentUserQuotaMB !== prevMB && _currentUserQuotaMB !== null) {
+            const lbl = _currentUserQuotaMB === -1 ? 'Không giới hạn' : `${_currentUserQuotaMB} MB`;
+            showToast(`🎉 Hạn mức lưu trữ đám mây của bạn đã được cập nhật thành ${lbl}!`, 'success');
+            if (typeof scheduleDriveAutoSync === 'function') scheduleDriveAutoSync();
+          }
+          _firstQuotaLoad = false;
+        }, () => {});
+
+        _userQuotaReqUnsub = fbDb.collection(QUOTA_REQUESTS_COLLECTION).doc(user.uid).onSnapshot(snap => {
+          _currentUserQuotaReq = snap.exists ? (snap.data() || null) : null;
+          updateStorageQuotaUI();
+        }, () => {});
+      }
+
+      // 2. App notifications listener (all signed-in users)
+      _appNotifUnsub = fbDb.collection(APP_NOTIFICATIONS_COLLECTION).orderBy('createdAt', 'desc').limit(30).onSnapshot(snap => {
+        _appNotificationsList = snap.docs.map(d => ({ id: d.id, ...(d.data() || {}) }));
+        renderNotifPopoverUI();
+      }, () => {});
+
+      // 3. Admin pending quota requests listener
+      if (isAdm) {
+        _adminQuotaReqUnsub = fbDb.collection(QUOTA_REQUESTS_COLLECTION).where('status', '==', 'pending').onSnapshot(snap => {
+          _adminPendingQuotaReqs = snap.docs.map(d => ({ uid: d.id, ...(d.data() || {}) }))
+            .sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0));
+          renderNotifPopoverUI();
+        }, () => {});
+      }
+    }
+
+    function wireV107NotifAndQuotaUI() {
+      const bellBtn = document.getElementById('btn-notif-bell');
+      const notifPop = document.getElementById('notif-popover');
+      if (bellBtn && notifPop && !bellBtn.dataset.boundV107) {
+        bellBtn.dataset.boundV107 = '1';
+        bellBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const accDd = document.getElementById('account-menu-dropdown');
+          const accBtn = document.getElementById('btn-account-menu');
+          if (accDd) accDd.classList.add('hidden');
+          if (accBtn) accBtn.setAttribute('aria-expanded', 'false');
+          const willOpen = notifPop.classList.contains('hidden');
+          notifPop.classList.toggle('hidden', !willOpen);
+          bellBtn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+          if (willOpen) renderNotifPopoverUI();
+        });
+        notifPop.addEventListener('click', (e) => e.stopPropagation());
+        document.addEventListener('click', () => closeNotifPopover());
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeNotifPopover(); });
+      }
+
+      const markReadBtn = document.getElementById('btn-notif-mark-read');
+      if (markReadBtn && !markReadBtn.dataset.boundV107) {
+        markReadBtn.dataset.boundV107 = '1';
+        markReadBtn.addEventListener('click', () => {
+          setNotifLastReadTs(Date.now());
+          renderNotifPopoverUI();
+        });
+      }
+
+      // Teacher: Mở rộng dung lượng modal
+      const reqBtn = document.getElementById('btn-request-quota');
+      const reqModal = document.getElementById('modal-quota-request');
+      const closeReqModal = () => { if (reqModal) reqModal.classList.add('hidden'); };
+      if (reqBtn && reqModal && !reqBtn.dataset.boundV107) {
+        reqBtn.dataset.boundV107 = '1';
+        reqBtn.addEventListener('click', () => {
+          const accDd = document.getElementById('account-menu-dropdown');
+          if (accDd) accDd.classList.add('hidden');
+          const u = getCloudStorageUsage();
+          const sumEl = document.getElementById('quota-req-summary');
+          if (sumEl) sumEl.textContent = `Hiện đang sử dụng: ${formatStorageMB(u.totalBytes)} / ${formatQuotaLimitLabel(u.quotaBytes)} (${u.pct}%)`;
+          const noteEl = document.getElementById('inp-quota-req-note');
+          if (noteEl) noteEl.value = '';
+          reqModal.classList.remove('hidden');
+        });
+        document.getElementById('btn-close-quota-req')?.addEventListener('click', closeReqModal);
+        document.getElementById('btn-cancel-quota-req')?.addEventListener('click', closeReqModal);
+        reqModal.addEventListener('click', (e) => { if (e.target === reqModal) closeReqModal(); });
+        document.getElementById('btn-submit-quota-req')?.addEventListener('click', async () => {
+          if (!fbDb || !currentAuthUser) return;
+          const submitBtn = document.getElementById('btn-submit-quota-req');
+          const noteEl = document.getElementById('inp-quota-req-note');
+          const u = getCloudStorageUsage();
+          const curMB = _currentUserQuotaMB && _currentUserQuotaMB > 0 ? _currentUserQuotaMB : DEFAULT_USER_QUOTA_MB;
+          if (submitBtn) submitBtn.disabled = true;
+          try {
+            await fbDb.collection(QUOTA_REQUESTS_COLLECTION).doc(currentAuthUser.uid).set({
+              uid: currentAuthUser.uid,
+              email: currentAuthUser.email || '',
+              displayName: currentAuthUser.displayName || 'Giáo viên',
+              usedBytes: u.totalBytes,
+              currentQuotaMB: curMB,
+              note: (noteEl ? noteEl.value : '').trim(),
+              status: 'pending',
+              createdAt: Date.now()
+            });
+            closeReqModal();
+            showToast('Đã gửi đề xuất mở rộng dung lượng tới quản trị viên!', 'success');
+          } catch (err) {
+            showToast('Không gửi được đề xuất: ' + (err.message || err), 'warn');
+          } finally {
+            if (submitBtn) submitBtn.disabled = false;
+          }
+        });
+      }
+
+      // Admin: Edit Quota Modal
+      const editQModal = document.getElementById('modal-admin-edit-quota');
+      const closeEditQ = () => { if (editQModal) editQModal.classList.add('hidden'); };
+      if (editQModal && !editQModal.dataset.boundV107) {
+        editQModal.dataset.boundV107 = '1';
+        document.getElementById('btn-close-admin-edit-quota')?.addEventListener('click', closeEditQ);
+        document.getElementById('btn-cancel-admin-edit-quota')?.addEventListener('click', closeEditQ);
+        editQModal.addEventListener('click', (e) => { if (e.target === editQModal) closeEditQ(); });
+        editQModal.querySelectorAll('[data-quota-preset]').forEach(pBtn => {
+          pBtn.addEventListener('click', () => {
+            const inp = document.getElementById('inp-admin-quota-mb');
+            if (inp) inp.value = pBtn.getAttribute('data-quota-preset') || '20';
+          });
+        });
+        document.getElementById('btn-save-admin-edit-quota')?.addEventListener('click', async () => {
+          if (!_editingQuotaTarget) return;
+          const inp = document.getElementById('inp-admin-quota-mb');
+          const saveB = document.getElementById('btn-save-admin-edit-quota');
+          const val = Number(inp ? inp.value : 20);
+          if (saveB) saveB.disabled = true;
+          const ok = await adminApplyUserQuota(_editingQuotaTarget.uid, val, _editingQuotaFromReq);
+          if (saveB) saveB.disabled = false;
+          if (ok) closeEditQ();
+        });
+      }
+
+      // Admin: Compose & Send Notification Modal
+      const compBtn = document.getElementById('btn-admin-open-notif-compose');
+      const compModal = document.getElementById('modal-admin-notif-compose');
+      const closeComp = () => { if (compModal) compModal.classList.add('hidden'); };
+      if (compBtn && compModal && !compBtn.dataset.boundV107) {
+        compBtn.dataset.boundV107 = '1';
+        compBtn.addEventListener('click', async () => {
+          closeNotifPopover();
+          if (!_adminUsersCache.length && typeof loadAdminUsersList === 'function') {
+            await loadAdminUsersList();
+          }
+          const sel = document.getElementById('sel-admin-notif-target');
+          if (sel) {
+            const opts = ['<option value="all">Tất cả giáo viên</option>'];
+            _adminUsersCache.filter(u => !isAdminUser(u)).forEach(u => {
+              opts.push(`<option value="${escapeHtml(u.uid)}">${escapeHtml((u.displayName || 'GV') + ' (' + (u.email || u.uid) + ')')}</option>`);
+            });
+            sel.innerHTML = opts.join('');
+          }
+          const tInp = document.getElementById('inp-admin-notif-title');
+          const bInp = document.getElementById('inp-admin-notif-body');
+          if (tInp) tInp.value = '';
+          if (bInp) bInp.value = '';
+          compModal.classList.remove('hidden');
+        });
+        document.getElementById('btn-close-admin-notif-compose')?.addEventListener('click', closeComp);
+        document.getElementById('btn-cancel-admin-notif-compose')?.addEventListener('click', closeComp);
+        compModal.addEventListener('click', (e) => { if (e.target === compModal) closeComp(); });
+        document.getElementById('btn-send-admin-notif')?.addEventListener('click', async () => {
+          if (!fbDb || !isAdminUser(currentAuthUser)) return;
+          const sel = document.getElementById('sel-admin-notif-target');
+          const tInp = document.getElementById('inp-admin-notif-title');
+          const bInp = document.getElementById('inp-admin-notif-body');
+          const sendB = document.getElementById('btn-send-admin-notif');
+          const title = (tInp ? tInp.value : '').trim();
+          const body = (bInp ? bInp.value : '').trim();
+          const targetUid = sel ? sel.value : 'all';
+          if (!title || !body) {
+            showToast('Vui lòng nhập đầy đủ tiêu đề và nội dung thông báo!', 'warn');
+            return;
+          }
+          const targetObj = targetUid === 'all' ? null : _adminUsersCache.find(u => u.uid === targetUid);
+          if (sendB) sendB.disabled = true;
+          try {
+            await fbDb.collection(APP_NOTIFICATIONS_COLLECTION).add({
+              title,
+              body,
+              targetUid,
+              targetLabel: targetObj ? (targetObj.email || targetObj.displayName || targetUid) : 'Tất cả GV',
+              type: 'system',
+              createdAt: Date.now(),
+              createdBy: currentAuthUser.uid
+            });
+            closeComp();
+            showToast('Đã gửi thông báo thành công!', 'success');
+          } catch (err) {
+            showToast('Không gửi được thông báo (kiểm tra Firestore Rules): ' + (err.message || err), 'warn');
+          } finally {
+            if (sendB) sendB.disabled = false;
+          }
+        });
+      }
+    }
+
     function isAnbioscanInAppBrowser(uaStr) {
       const ua = String(uaStr || (typeof navigator !== 'undefined' ? navigator.userAgent : '') || '');
       const isIos = /iPhone|iPad|iPod/i.test(ua);
@@ -8463,10 +9090,12 @@
         if (accountDropdownInit) accountDropdownInit.classList.add('hidden');
         if (btnAccountMenuInit) btnAccountMenuInit.setAttribute('aria-expanded', 'false');
       };
+      wireV107NotifAndQuotaUI();
       if (btnAccountMenuInit && accountDropdownInit && !btnAccountMenuInit.dataset.boundMenu) {
         btnAccountMenuInit.dataset.boundMenu = '1';
         btnAccountMenuInit.addEventListener('click', (e) => {
           e.stopPropagation();
+          if (typeof closeNotifPopover === 'function') closeNotifPopover();
           const willOpen = accountDropdownInit.classList.contains('hidden');
           accountDropdownInit.classList.toggle('hidden', !willOpen);
           btnAccountMenuInit.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
@@ -8698,6 +9327,7 @@
           try { localStorage.removeItem('anbioscan_auth_hint'); } catch (e) {}
           currentAuthUser = null;
           updateAccountMenuUI(null);
+          stopV107RealtimeListeners();
           const dd = document.getElementById('account-menu-dropdown');
           if (dd) dd.classList.add('hidden');
             if (btnAdminUsers) btnAdminUsers.classList.add('hidden');
@@ -8824,6 +9454,7 @@
         } else {
           updateDriveStatusUI('Đang tắt — chỉ lưu trên máy', 'paused');
         }
+        startV107RealtimeListeners(user);
         refreshHwStorageUsage();
       };
 
@@ -14526,7 +15157,7 @@
         const chkHwOpenEl = document.getElementById('chk-hw-open');
         if (chkHwOpenEl && chkHwOpenEl.checked && e.target.value) {
           e.target.value = state.selectedClass || '';
-          showToast('Đang bật chế độ "Mở tự do" ở BTVN. Vui lòng bỏ tích "Mở tự do" trước khi chọn lớp cụ thể!', 'warn');
+          showToast('Đang bật chế độ "Mở tự do" ở Giao bài. Vui lòng bỏ tích "Mở tự do" trước khi chọn lớp cụ thể!', 'warn');
           return;
         }
         state._clearHomeOnReturn = false;
@@ -14888,6 +15519,10 @@
       const btnStatsUnlockAllEl = document.getElementById('btn-stats-unlock-all');
       if (btnStatsUnlockAllEl) btnStatsUnlockAllEl.addEventListener('click', unlockAllCheatingStudents);
       document.getElementById('btn-open-settings').addEventListener('click', () => {
+        const accDd = document.getElementById('account-menu-dropdown');
+        const accBtn = document.getElementById('btn-account-menu');
+        if (accDd) accDd.classList.add('hidden');
+        if (accBtn) accBtn.setAttribute('aria-expanded', 'false');
         document.getElementById('modal-settings').classList.remove('hidden');
       });
       updateCopyrightMetadata();
@@ -15713,7 +16348,7 @@
         if (!modal || !hw) return;
         const url = getHomeworkShareUrl(hw.hwId);
         const _hwClsLbl = hw.className ? (hw.openMode || hw.className === 'Mở tự do' ? 'Mở tự do' : 'Lớp ' + hw.className) : '';
-        document.getElementById('hw-share-title').textContent = `${hw.setTitle || 'Bài tập về nhà'}${_hwClsLbl ? ' • ' + _hwClsLbl : ''}`;
+        document.getElementById('hw-share-title').textContent = `${hw.setTitle || 'Giao bài'}${_hwClsLbl ? ' • ' + _hwClsLbl : ''}`;
         const dueStr = hw.dueAt ? ('Hạn nộp: ' + new Date(hw.dueAt).toLocaleString('vi-VN')) : 'Không giới hạn hạn nộp';
         document.getElementById('hw-share-meta').textContent = `${formatQuestionCountLabel(hw.questions || [])} • ${dueStr}`;
         const shortCode = String(hw.hwId || '').replace(/^HW-/i, '');
@@ -15736,7 +16371,7 @@
       async function createHomeworkAssignment() {
         const db = ensureFirestoreDb();
         if (!db || !currentAuthUser) {
-          showToast('Vui lòng đăng nhập Google trước khi tạo BTVN.', 'warn');
+          showToast('Vui lòng đăng nhập Google trước khi tạo bài giao.', 'warn');
           return;
         }
         const list = getFilteredQuestions();
@@ -15778,7 +16413,7 @@
           return;
         }
         if (!openMode && (!state.selectedClass || !curRoster.length)) {
-          showToast('Vui lòng chọn một Lớp có danh sách HS ở phía trên, hoặc tích vào ô "Mở tự do" trước khi giao BTVN!', 'warn');
+          showToast('Vui lòng chọn một Lớp có danh sách HS ở phía trên, hoặc tích vào ô "Mở tự do" trước khi giao bài!', 'warn');
           return;
         }
         const shuffle = !!(document.getElementById('chk-hw-shuffle') && document.getElementById('chk-hw-shuffle').checked);
@@ -15884,8 +16519,9 @@
           if (!isAdminUser(currentAuthUser)) {
             await refreshHwStorageUsage();
             const curUsage = getCloudStorageUsage();
-            if (curUsage.totalBytes + estNewHwBytes > USER_STORAGE_QUOTA_BYTES) {
-              showToast(`⚠️ Không thể giao BTVN mới vì đã chạm giới hạn 20 MB (đang dùng ${formatStorageMB(curUsage.totalBytes)}). Hãy xóa bớt BTVN cũ hoặc đề thi trước!`, 'warn');
+            if (!curUsage.isUnlimited && (curUsage.totalBytes + estNewHwBytes > curUsage.quotaBytes)) {
+              const limLbl = formatQuotaLimitLabel(curUsage.quotaBytes);
+              showToast(`⚠️ Không thể giao bài mới vì đã chạm giới hạn ${limLbl} (đang dùng ${formatStorageMB(curUsage.totalBytes)}). Hãy xóa bớt dữ liệu cũ hoặc bấm "Mở rộng dung lượng" trong menu tài khoản!`, 'warn');
               return;
             }
           }
@@ -15911,7 +16547,7 @@
               await db.collection(HW_COLLECTION).doc(hwId).update({ sizeBytes: safeDocData.sizeBytes + totalHwImgBytes });
             } catch (e) {}
           }
-          showToast(`🏠 Đã tạo BTVN ${hwId} thành công!`, 'success');
+          showToast(`🏠 Đã tạo bài giao ${hwId} thành công!`, 'success');
           openHwShareModal(docData);
           loadTeacherHomeworkList();
         } catch (err) {
@@ -15919,7 +16555,7 @@
           if (String(err.code || '').includes('permission-denied')) {
             await showAppAlert('Firestore chưa mở quyền cho mục homework_assignments. Vui lòng cập nhật Firestore Security Rules trong Firebase Console rồi thử lại!', { title: 'Chưa mở quyền Firestore', okText: 'Đã hiểu', tone: 'warn' });
           } else {
-            showToast('Lỗi tạo BTVN: ' + (err.message || err), 'error');
+            showToast('Lỗi tạo bài giao: ' + (err.message || err), 'error');
           }
         } finally {
           if (btn) { btn.disabled = false; btn.textContent = '🏠 Giao bài & Chia sẻ'; }
@@ -15947,10 +16583,10 @@
         if (!listEl) return;
         const db = ensureFirestoreDb();
         if (!db || !currentAuthUser) {
-          listEl.innerHTML = '<div class="text-slate-400 italic">Đăng nhập để xem BTVN đã giao.</div>';
+          listEl.innerHTML = '<div class="text-slate-400 italic">Đăng nhập để xem danh sách bài đã giao.</div>';
           return;
         }
-        listEl.innerHTML = '<div class="text-slate-400">⏳ Đang tải danh sách BTVN...</div>';
+        listEl.innerHTML = '<div class="text-slate-400">⏳ Đang tải danh sách bài đã giao...</div>';
         try {
           const snap = await db.collection(HW_COLLECTION).where('ownerUid', '==', currentAuthUser.uid).get();
           const items = [];
