@@ -334,11 +334,67 @@ check('Bản vá v10.7.3 (nhập nhiều file, chống trùng đề, toolbar s�
   assert(staticIds.has('app-confirm-alt'), 'Thiếu nút lựa chọn thứ 3 #app-confirm-alt trong #app-confirm-modal');
   assert(mainJs.includes('async function handleQuestionFilesBatch(') && mainJs.includes('async function resolveDuplicateSetAction('), 'Thiếu hàm nhập nhiều file đề hoặc phát hiện trùng đề');
   assert(mainJs.includes('function makeUniqueSetId(') && mainJs.includes('function computeQuestionsSignature('), 'Thiếu hàm sinh setId chống trùng hoặc chữ ký nội dung đề');
-  assert(mainJs.includes('data-q-toolbar="1"') && mainJs.includes('data-edit-preview="1"'), 'Thiếu thanh công cụ định dạng/công thức trực tiếp trong khung sửa từng câu');
+  assert(mainJs.includes('data-q-toolbar="1"') && mainJs.includes('data-q-editor="1"'), 'Thiếu thanh công cụ định dạng/công thức trực tiếp trong khung sửa từng câu');
   assert(!/\btitle="[^"]+"/.test(html.replace(/<iframe[^>]*>/g, '').replace(/<link[^>]*>/g, '')), 'Vẫn còn thuộc tính title= gốc trong HTML/JS');
   assert(html.includes('src="assets/guide/guide-1.webp"') && html.includes('src="assets/guide/guide-5.webp"'), 'Ảnh HDSD chưa được tách ra assets/guide/guide-*.webp');
   assert(!html.includes('Xóa BTVN') && !html.includes('Chia sẻ bài tập về nhà') && !html.includes('Anbioscan_BTVN_'), 'Vẫn còn chuỗi BTVN / bài tập về nhà trong giao diện');
   return 'Đủ nhập nhiều file + chống trùng đề + toolbar sửa câu + sạch title=/BTVN + tách 5 ảnh HDSD';
+});
+
+
+// 24. Kiểm soát tương phản chế độ tối (không lọt lớp nền sáng thiếu body.dark-tv)
+check('Tương phản màu chế độ tối/sáng & nút tô nền gọn nhẹ (v10.7.4)', () => {
+  const styleText = (html.match(/<style[^>]*>[\s\S]*?<\/style>/g) || []).join('\n');
+  const bodyHtml = html.slice(html.indexOf('</head>'));
+  const lightBgRe = /(?<![\w-])(?:(?:hover|focus|active|group-hover|has-\[:checked\]|peer-checked):)?bg-(?:white(?:\/\d+)?|(?:slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-(?:50|100|200)(?:\/\d+)?)(?![\w-])/g;
+  const allowLightBg = new Set(['bg-white/10','bg-white/15','bg-white/20','bg-white/95','hover:bg-white/15','hover:bg-white/20','hover:bg-white/25']);
+  const missingDark = new Set();
+  let lm;
+  while ((lm = lightBgRe.exec(bodyHtml)) !== null) {
+    const cls = lm[0];
+    if (allowLightBg.has(cls)) continue;
+    const esc = cls.replace(/:/g, '\\:').replace(/\//g, '\\/').replace(/\[/g, '\\[').replace(/\]/g, '\\]');
+    if (!styleText.includes('.' + esc) && !styleText.includes('.' + cls)) {
+      missingDark.add(cls);
+    }
+  }
+  const hasCompactHl = html.includes('data-q-act="hl-apply"') && !html.includes('bg-yellow-200');
+  if (missingDark.size) throw new Error('Thiếu dark-tv: ' + [...missingDark].join(', '));
+  if (!hasCompactHl) throw new Error('Nút tô nền chưa đúng kiểu gọn nhẹ');
+  return '0 lớp nền sáng lọt lưới + nút tô nền ab gạch chân vàng gọn nhẹ';
+});
+
+// 25. Bản vá v10.7.5 (xuất Word giữ định dạng + OMML phân số, tách nhạc nền 313KB, gộp Escape)
+check('Bản vá v10.7.5 (Word OMML/định dạng, tách nhạc nền MP3, gộp Escape)', () => {
+  const hasRichDocx = html.includes('const makeRichRuns =') && html.includes('xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math"') && html.includes('<m:oMath><m:f>');
+  const noBase64Audio = !html.includes('data:audio/mpeg;base64,');
+  const hasExtBgm = html.includes("const LYRIA_FOCUS_BGM_URL = 'assets/audio/bgm-focus.mp3'");
+  const noDeadStrip = !html.includes('stripQuizMarkupForWord');
+  const escCount = (html.match(/if \(e\.key === 'Escape'\) (?:hideFloatingTooltip|closeNotifPopover|closeTopSelMenus|closeAllHwPickers)/g) || []).length;
+  if (!hasRichDocx) throw new Error('Thiếu makeRichRuns hoặc OMML phân số');
+  if (!noBase64Audio || !hasExtBgm) throw new Error('Chưa tách nhạc nền Base64 sang assets/audio/bgm-focus.mp3');
+  if (!noDeadStrip) throw new Error('Còn hàm thừa stripQuizMarkupForWord');
+  if (escCount !== 0) throw new Error('Còn ' + escCount + ' Escape listener rời rạc');
+  return 'Word OMML + giữ định dạng, tách nhạc nền (-308 KB), 0 mã ma, gộp Escape';
+});
+
+// 26. Bản vá v10.7.6 (soạn sửa từng câu WYSIWYG như Word, 1 nút màu A▾, 1 nút nền ab▾, bỏ Xem trước)
+check('Thanh sửa câu WYSIWYG kiểu Word v10.7.6 (bỏ BBCode thô, bỏ Xem trước, gộp nút màu)', () => {
+  const hasWysiwyg = html.includes('contenteditable="true"') && html.includes('editHtmlToMarkup') && html.includes('markupToEditHtml');
+  const hasWordColor = html.includes('data-q-act="color-apply"') && html.includes('data-q-act="color-menu"') && !html.includes('data-q-act="blue"');
+  const hasWordHl = html.includes('data-q-act="hl-apply"') && html.includes('data-q-act="hl-menu"');
+  const noPreviewBtn = !html.includes('data-q-act="preview"') && !html.includes('data-edit-preview="1"');
+  const noHlYellowDark = !/body\.dark-tv\s+\[data-q-toolbar\]\s+button\[data-q-act="hl"\]/.test(html);
+  const noFormFeed = !html.includes('\x0crac{');
+  const safeSwatches = !/body\.dark-tv\s+\[data-q-toolbar\]\s+button\s*\{/.test(html) && html.includes('body.dark-tv [data-q-toolbar] button[data-q-act]');
+  if (!hasWysiwyg) throw new Error('Thiếu trình soạn thảo WYSIWYG');
+  if (!hasWordColor) throw new Error('Chưa gộp 1 nút màu A▾ kiểu Word');
+  if (!hasWordHl) throw new Error('Chưa có nút tô nền ab▾ kiểu Word');
+  if (!noPreviewBtn) throw new Error('Vẫn còn nút hoặc khung Xem trước');
+  if (!noHlYellowDark) throw new Error('Còn CSS cũ ép nền vàng nút tô nền ở chế độ tối');
+  if (!noFormFeed) throw new Error('Có ký tự lỗi \\f (form-feed) trong mã phân số');
+  if (!safeSwatches) throw new Error('CSS dark-tv đang đè mất màu các ô chọn màu A▾/ab▾');
+  return 'WYSIWYG trực quan + 1 nút màu A▾ + 1 nút nền ab▾ + sạch Xem trước & CSS vàng';
 });
 
 console.log(`\n=== KẾT QUẢ: ${passed} ĐẠT / ${failed} LỖI ===`);
