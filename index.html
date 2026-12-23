@@ -59,6 +59,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-functions-compat.js"></script>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
   <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1126,7 +1127,7 @@
 
     <!-- Bottom-Center Footer: Year + Version + Legal Links -->
     <div id="login-bottom-footer" class="absolute bottom-3 sm:bottom-4 inset-x-4 z-20 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs font-semibold select-none" style="color:#1e293b !important;">
-      <span>© <span id="login-footer-year">2026</span> Anbioscan <span id="login-footer-version">v10.7.26</span></span>
+      <span>© <span id="login-footer-year">2026</span> Anbioscan <span id="login-footer-version">v10.8.1</span></span>
       <span aria-hidden="true" style="color:#64748b !important;">•</span>
       <a href="https://anbioscan.com/privacy.html" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 hover:opacity-75 transition" style="color:#0f172a !important;">Chính sách bảo mật</a>
       <span aria-hidden="true" style="color:#64748b !important;">•</span>
@@ -1366,7 +1367,7 @@
           </div>
           <div class="px-3.5 py-2 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
             <div class="inline-flex items-center gap-1.5">
-              <span class="font-bold text-slate-600">Anbioscan <span id="account-menu-version">v10.7.26</span></span>
+              <span class="font-bold text-slate-600">Anbioscan <span id="account-menu-version">v10.8.1</span></span>
               <button id="btn-account-about" type="button" class="inline-flex items-center justify-center w-5 h-5 rounded-full text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 transition cursor-pointer" data-tip="Về Anbioscan" aria-label="Về Anbioscan">
                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
               </button>
@@ -2627,7 +2628,7 @@
         <div class="grid grid-cols-2 gap-2">
           <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
             <div class="text-[11px] text-slate-500">Phiên bản</div>
-            <div id="about-app-version" class="font-extrabold text-emerald-700 text-sm">v10.7.26</div>
+            <div id="about-app-version" class="font-extrabold text-emerald-700 text-sm">v10.8.1</div>
           </div>
           <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
             <div class="text-[11px] text-slate-500">Năm phát hành</div>
@@ -2658,7 +2659,7 @@
           <span class="w-9 h-9 rounded-xl bg-white/20 border border-white/30 flex items-center justify-center font-black text-xs shrink-0">ABS</span>
           <div class="min-w-0">
             <h3 class="font-extrabold text-sm sm:text-base leading-tight truncate">Hướng dẫn sử dụng Anbioscan</h3>
-            <p class="text-[11px] text-emerald-100 truncate">Dành cho Giáo viên mọi môn học • Phiên bản <span class="guide-ver-sync font-bold">v10.7.26</span></p>
+            <p class="text-[11px] text-emerald-100 truncate">Dành cho Giáo viên mọi môn học • Phiên bản <span class="guide-ver-sync font-bold">v10.8.1</span></p>
           </div>
         </div>
         <div class="flex items-center gap-2 shrink-0">
@@ -2813,6 +2814,7 @@
                   <div class="guide-surface rounded-xl border border-emerald-200 bg-emerald-50/70 p-3 text-xs space-y-1">
             <div class="font-extrabold text-emerald-800">✨ Tính năng mới nổi bật</div>
             <ul class="list-disc pl-4 space-y-1 text-slate-700">
+              <li><strong>Bảo mật Mức 3 (🔐 Mức 3):</strong> Đáp án đúng của bài giao được lưu tách biệt trên máy chủ Firebase và chấm điểm tự động qua Cloud Functions, giúp ngăn xem trước đáp án trên trình duyệt học sinh.</li>
               <li><strong>Giới hạn thời gian làm bài &amp; Hẹn giờ mở điểm/đáp án:</strong> Dùng được cho cả giao bài tự luyện lẫn bài kiểm tra online tại nhà. Đồng hồ đếm ngược lưu trên máy chủ nên học sinh tải lại trang vẫn giữ nguyên thời gian; tự động thu bài khi hết giờ.</li>
               <li><strong>Đồng bộ đáp án &amp; chấm lại tự động:</strong> Khi sửa đáp án câu hỏi trong <strong>Kho đề</strong>, ứng dụng hỏi đồng bộ sang các bài đã giao và chấm lại toàn bộ bài đã nộp (hoặc bấm nút <strong>🔄 Đồng bộ ĐA</strong> ngay trong bảng kết quả).</li>
               <li><strong>Âm báo chọn đáp án phía Học sinh:</strong> Có tiếng ting gọn khi chọn đáp án hoặc bấm <strong>Enter</strong> (kèm nút <strong>loa</strong> bật/tắt ở góc trên). Ở câu cuối dạng nhập dữ liệu, bấm <strong>Enter</strong> mở ngay hộp thoại xác nhận nộp bài và phát âm báo hoàn thành khi nộp xong.</li>
@@ -2832,7 +2834,7 @@
           </ul>
           <div class="pt-3 border-t border-slate-200 flex flex-wrap justify-between gap-2 text-[11px] text-slate-500">
             <span><strong>Tác giả:</strong> ThS. Phạm Ngọc Trung Dương — Trường THPT Trần Hưng Đạo, TP. HCM</span>
-            <span><strong>Anbioscan</strong> <span class="guide-ver-sync font-bold">v10.7.26</span> • phamduong84@gmail.com • anbioscan.com</span>
+            <span><strong>Anbioscan</strong> <span class="guide-ver-sync font-bold">v10.8.1</span> • phamduong84@gmail.com • anbioscan.com</span>
           </div>
         </section>
       </div>
@@ -7775,7 +7777,7 @@
 
     /* ==================== APP VERSION & COPYRIGHT METADATA ==================== */
     const APP_START_YEAR = 2026;
-    const APP_VERSION = 'v10.7.26';
+    const APP_VERSION = 'v10.8.1';
     (function syncAppVersionAndYearUI() {
       const y = String(new Date().getFullYear());
       ['login-footer-year', 'about-app-year', 'about-copyright-years'].forEach(id => {
@@ -7805,6 +7807,8 @@
     let fbAuth = null;
     let fbDb = null;
     const HW_COLLECTION = 'homework_assignments';
+    const HW_KEYS_COLLECTION = 'homework_answer_keys';
+    const HW_FUNCTIONS_REGION = 'asia-southeast1';
     function ensureFirestoreDb() {
       if (fbDb) return fbDb;
       if (typeof firebase === 'undefined' || !firebase.firestore) return null;
@@ -18083,6 +18087,14 @@
         });
 
         const hwId = generateHwCode();
+        const hwPublicQuestions = hwQuestions.map(({ answer, ...rest }) => rest);
+        const hwKeyQuestions = hwQuestions.map(q => ({
+          id: q.id,
+          type: q.type,
+          tfGroupId: q.tfGroupId || null,
+          points: q.points,
+          answer: String(q.answer || '')
+        }));
         const docData = {
           hwId,
           ownerUid: currentAuthUser.uid,
@@ -18101,11 +18113,12 @@
           revealAt,
           showAnswersAfterSubmit,
           trackTabSwitch,
+          secureGrading: true,
           openAt: isFinite(openAt) && openAt > 0 ? openAt : 0,
           dueAt: isFinite(dueAt) && dueAt > 0 ? dueAt : 0,
           closed: false,
           createdAt: Date.now(),
-          questions: hwQuestions
+          questions: hwPublicQuestions
         };
 
         const btn = document.getElementById('btn-create-hw');
@@ -18124,6 +18137,12 @@
             }
           }
           safeDocData.sizeBytes = estimateUtf8Bytes(JSON.stringify(safeDocData));
+          await db.collection(HW_KEYS_COLLECTION).doc(hwId).set({
+            hwId,
+            ownerUid: currentAuthUser.uid,
+            updatedAt: Date.now(),
+            questions: hwKeyQuestions
+          });
           await db.collection(HW_COLLECTION).doc(hwId).set(safeDocData);
           let totalHwImgBytes = 0;
           for (let i = 0; i < imgQs.length; i++) {
@@ -18218,6 +18237,9 @@
             const syncedBadge = syncedTip
               ? `<span data-tip="${escapeHtml(syncedTip)}" class="px-1.5 py-0.5 rounded-full bg-sky-100 text-sky-700 text-[10px] font-bold whitespace-nowrap">🔄 Cập nhật ĐA (lần ${syncCnt})</span>`
               : '';
+            const secureBadge = hw.secureGrading
+              ? `<span data-tip="Bảo mật Mức 3: đáp án cất riêng trên máy chủ Firebase &amp; chấm điểm qua Cloud Functions" class="px-1.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700 text-[10px] font-bold whitespace-nowrap">🔐 Mức 3</span>`
+              : '';
             return `
               <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
                 <div class="flex items-start justify-between gap-2">
@@ -18228,6 +18250,7 @@
                   </div>
                   <div class="flex flex-col items-end gap-1 shrink-0">
                     ${statusBadge}
+                    ${secureBadge}
                     ${syncedBadge}
                   </div>
                 </div>
@@ -18357,6 +18380,7 @@
                       }
                     } catch (_) {}
                   }
+                  await db.collection(HW_KEYS_COLLECTION).doc(id).delete().catch(() => {});
                   await hwRef.delete();
                   if (typeof window.resetHwConfigToDefault === 'function') window.resetHwConfigToDefault();
                   showToast('Đã xóa bài đã giao cùng toàn bộ dữ liệu liên quan.', 'info');
@@ -18414,8 +18438,26 @@
         });
         const syncedAt = Date.now();
         const syncCount = (Number(hwObj.syncCount) || (hwObj.syncedAt ? 1 : 0)) + 1;
+        const newQsPublic = newQs.map(({ answer, ...rest }) => rest);
+        const newQsKey = newQs.map(q => ({
+          id: q.id,
+          type: q.type,
+          tfGroupId: q.tfGroupId || null,
+          points: q.points,
+          answer: String(q.answer || '')
+        }));
+        const keyOwnerUid = hwObj.ownerUid || (currentAuthUser ? currentAuthUser.uid : '');
+        if (keyOwnerUid) {
+          await db.collection(HW_KEYS_COLLECTION).doc(hwObj.hwId).set({
+            hwId: hwObj.hwId,
+            ownerUid: keyOwnerUid,
+            updatedAt: syncedAt,
+            questions: newQsKey
+          }, { merge: true });
+        }
         await db.collection(HW_COLLECTION).doc(hwObj.hwId).update({
-          questions: newQs,
+          questions: newQsPublic,
+          secureGrading: true,
           setId: sourceSet.id || hwObj.setId || '',
           setTitle: sourceSet.name || hwObj.setTitle || '',
           scoring: scCfg,
@@ -20284,14 +20326,61 @@
               saveBtn.classList.remove('hidden');
               saveBtn.onclick = () => window.print();
             }
-            revList.innerHTML = qListForRev.map((q, i) => {
-              const rawMine = ansSrc[q.id] || '';
-              const ok = isAnswerCorrect(rawMine, q);
-              return `<div class="p-3 rounded-xl border ${ok ? 'border-emerald-500/40 bg-emerald-950/30' : 'border-rose-500/40 bg-rose-950/30'} text-xs space-y-1">
-                <div class="font-bold text-white">${ok ? '✅' : '❌'} Câu ${i + 1}: ${renderMathHtml(q.question || '')}</div>
-                <div class="text-slate-300">Bạn chọn: <strong class="${ok ? 'text-emerald-300' : 'text-rose-300'}">${escapeHtml(formatHwAnsLabel(q, rawMine))}</strong> • Đáp án đúng: <strong class="text-emerald-300">${escapeHtml(formatHwAnsLabel(q, q.answer))}</strong></div>
-              </div>`;
-            }).join('');
+            const hasReviewAnswers = qListForRev.some(q => q && q.answer !== undefined && q.answer !== null && String(q.answer).trim() !== '');
+            if (hasReviewAnswers) {
+              revList.innerHTML = qListForRev.map((q, i) => {
+                const rawMine = ansSrc[q.id] || '';
+                const ok = isAnswerCorrect(rawMine, q);
+                return `<div class="p-3 rounded-xl border ${ok ? 'border-emerald-500/40 bg-emerald-950/30' : 'border-rose-500/40 bg-rose-950/30'} text-xs space-y-1">
+                  <div class="font-bold text-white">${ok ? '✅' : '❌'} Câu ${i + 1}: ${renderMathHtml(q.question || '')}</div>
+                  <div class="text-slate-300">Bạn chọn: <strong class="${ok ? 'text-emerald-300' : 'text-rose-300'}">${escapeHtml(formatHwAnsLabel(q, rawMine))}</strong> • Đáp án đúng: <strong class="text-emerald-300">${escapeHtml(formatHwAnsLabel(q, q.answer))}</strong></div>
+                </div>`;
+              }).join('');
+            } else {
+              const renderSecureNoKey = (noteText) => {
+                revList.innerHTML = `<div class="p-2.5 rounded-xl border border-indigo-400/40 bg-indigo-950/30 text-indigo-200 text-xs font-semibold mb-2">${noteText}</div>` + qListForRev.map((q, i) => {
+                  const rawMine = ansSrc[q.id] || '';
+                  return `<div class="p-3 rounded-xl border border-slate-700 bg-slate-900/50 text-xs space-y-1">
+                    <div class="font-bold text-white">Câu ${i + 1}: ${renderMathHtml(q.question || '')}</div>
+                    <div class="text-slate-300">Bạn đã chọn: <strong class="text-sky-300">${escapeHtml(formatHwAnsLabel(q, rawMine))}</strong></div>
+                  </div>`;
+                }).join('');
+              };
+              const curDocKey = hwState.uid ? `uid_${hwState.uid}` : (hwState.stt ? `stt_${hwState.stt}` : `dev_${stuDevId}`);
+              if (hw.secureGrading && !hwState._hwFetchingKey && !hwState._hwKeyFetchFailed && typeof firebase !== 'undefined' && firebase.app && typeof firebase.app().functions === 'function') {
+                hwState._hwFetchingKey = true;
+                renderSecureNoKey('⏳ Đang tải đáp án chi tiết từ máy chủ bảo mật...');
+                firebase.app().functions(HW_FUNCTIONS_REGION).httpsCallable('getHomeworkAnswerKey')({
+                  hwId,
+                  studentKey: curDocKey
+                }).then(fnRes => {
+                  hwState._hwFetchingKey = false;
+                  const data = (fnRes && fnRes.data) ? fnRes.data : {};
+                  if (data.ok && Array.isArray(data.answerKey) && data.answerKey.length) {
+                    const keyMap = {};
+                    data.answerKey.forEach(item => {
+                      if (item && item.id !== undefined && item.id !== null) keyMap[String(item.id)] = String(item.answer || '');
+                    });
+                    (hw.questions || []).forEach(q => { if (keyMap[String(q.id)] !== undefined) q.answer = keyMap[String(q.id)]; });
+                    (hwState.order || []).forEach(q => { if (keyMap[String(q.id)] !== undefined) q.answer = keyMap[String(q.id)]; });
+                    showHwFinishScreen(summary, answersObj);
+                  } else if (data.locked && data.revealAt && data.serverNow && data.revealAt > data.serverNow) {
+                    const waitMs = Math.min(2147483000, Math.max(2000, data.revealAt - data.serverNow + 800));
+                    renderSecureNoKey('🔒 Chưa đến giờ mở đáp án theo đồng hồ máy chủ. Hệ thống sẽ tự mở khi tới giờ.');
+                    _hwRevealTimer = setTimeout(() => showHwFinishScreen(summary, answersObj), waitMs);
+                  } else {
+                    hwState._hwKeyFetchFailed = true;
+                    renderSecureNoKey('🔐 Điểm số đã được chấm bảo mật trên máy chủ Firebase.');
+                  }
+                }).catch(() => {
+                  hwState._hwFetchingKey = false;
+                  hwState._hwKeyFetchFailed = true;
+                  renderSecureNoKey('🔐 Điểm số đã được chấm bảo mật trên máy chủ Firebase.');
+                });
+              } else {
+                renderSecureNoKey('🔐 Điểm số đã được chấm bảo mật trên máy chủ Firebase.');
+              }
+            }
           } else {
             if (revWrap) revWrap.classList.add('hidden');
             if (saveBtn) saveBtn.classList.add('hidden');
@@ -20355,31 +20444,87 @@
           let nextAttempts = (hwState.attempts || 0) + 1;
           try {
             const elapsedMs = Math.max(1000, Date.now() - hwState.startedAt);
-            const scCfg = hw.scoring || { mcqPoints: 0.25, shortPoints: 0.25, tfMode: 'luy_tien_1d', tfItemPoints: 0.25 };
-            const scRes = computeStudentScore(hwState.order, q => hwState.myAnswers[q.id] || '', scCfg);
-            const score = Number(scRes.score || 0);
-            const maxScore = Number(scRes.maxScore || 0);
-            const correct = Number(scRes.correct || 0);
-
             const docKey = hwState.uid ? `uid_${hwState.uid}` : (hwState.stt ? `stt_${hwState.stt}` : `dev_${stuDevId}`);
-            payload = {
-              stt: hwState.stt || 0,
-              name: hwState.name,
-              className: hwState.className || hw.className || '',
-              email: hwState.email || '',
-              uid: hwState.uid || '',
-              score,
-              maxScore,
-              correct,
-              totalQ: total,
-              elapsedMs,
-              attempts: nextAttempts,
-              submittedAt: Date.now(),
-              deviceId: stuDevId,
-              tabSwitchCount: hw.trackTabSwitch ? (hwState.tabSwitchCount || 0) : 0,
-              answers: hwState.myAnswers
-            };
-            await db.collection(HW_COLLECTION).doc(hwId).collection('submissions').doc(docKey).set(payload, { merge: true });
+            const tabCountVal = hw.trackTabSwitch ? (hwState.tabSwitchCount || 0) : 0;
+
+            if (hw.secureGrading && typeof firebase !== 'undefined' && firebase.app && typeof firebase.app().functions === 'function') {
+              const fn = firebase.app().functions(HW_FUNCTIONS_REGION).httpsCallable('submitHomeworkSecure');
+              const fnRes = await fn({
+                hwId,
+                studentKey: docKey,
+                studentName: hwState.name,
+                studentClass: hwState.className || hw.className || '',
+                answers: hwState.myAnswers,
+                tabSwitchCount: tabCountVal,
+                durationSec: Math.round(elapsedMs / 1000)
+              });
+              const data = (fnRes && fnRes.data) ? fnRes.data : {};
+              if (Array.isArray(data.answerKey) && data.answerKey.length) {
+                const keyMap = {};
+                data.answerKey.forEach(item => {
+                  if (item && item.id !== undefined && item.id !== null) keyMap[String(item.id)] = String(item.answer || '');
+                });
+                (hw.questions || []).forEach(q => {
+                  if (keyMap[String(q.id)] !== undefined) q.answer = keyMap[String(q.id)];
+                });
+                (hwState.order || []).forEach(q => {
+                  if (keyMap[String(q.id)] !== undefined) q.answer = keyMap[String(q.id)];
+                });
+              }
+              payload = {
+                stt: hwState.stt || 0,
+                name: hwState.name,
+                className: hwState.className || hw.className || '',
+                email: hwState.email || '',
+                uid: hwState.uid || '',
+                score: Number(data.score || 0),
+                maxScore: Number(data.maxScore || 0),
+                correct: Number(data.correct || 0),
+                totalQ: total,
+                elapsedMs,
+                attempts: nextAttempts,
+                submittedAt: Number(data.submittedAt || Date.now()),
+                deviceId: stuDevId,
+                tabSwitchCount: tabCountVal,
+                answers: hwState.myAnswers,
+                gradedByServer: true
+              };
+              await db.collection(HW_COLLECTION).doc(hwId).collection('submissions').doc(docKey).set({
+                stt: payload.stt,
+                name: payload.name,
+                className: payload.className,
+                email: payload.email,
+                uid: payload.uid,
+                totalQ: payload.totalQ,
+                elapsedMs: payload.elapsedMs,
+                attempts: payload.attempts,
+                deviceId: payload.deviceId
+              }, { merge: true });
+            } else {
+              const scCfg = hw.scoring || { mcqPoints: 0.25, shortPoints: 0.25, tfMode: 'luy_tien_1d', tfItemPoints: 0.25 };
+              const scRes = computeStudentScore(hwState.order, q => hwState.myAnswers[q.id] || '', scCfg);
+              const score = Number(scRes.score || 0);
+              const maxScore = Number(scRes.maxScore || 0);
+              const correct = Number(scRes.correct || 0);
+              payload = {
+                stt: hwState.stt || 0,
+                name: hwState.name,
+                className: hwState.className || hw.className || '',
+                email: hwState.email || '',
+                uid: hwState.uid || '',
+                score,
+                maxScore,
+                correct,
+                totalQ: total,
+                elapsedMs,
+                attempts: nextAttempts,
+                submittedAt: Date.now(),
+                deviceId: stuDevId,
+                tabSwitchCount: tabCountVal,
+                answers: hwState.myAnswers
+              };
+              await db.collection(HW_COLLECTION).doc(hwId).collection('submissions').doc(docKey).set(payload, { merge: true });
+            }
           } catch (e) {
             console.error('HW submit save error:', e);
             _hwSubmitting = false;

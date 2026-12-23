@@ -583,6 +583,29 @@ check('Nút gạt 🛡️ Cảnh báo hành vi bất thường đồng bộ trê
   return 'Nút gạt 🛡️ Cảnh báo hành vi bất thường (mặc định BẬT) đồng bộ 100% giữa GV, HS và Giao bài';
 });
 
-console.log(`\n=== KẾT QUẢ: ${passed} ĐẠT / ${failed} LỖI ===`);
+
+  // 46. Bảo mật Mức 3: tách đáp án sang homework_answer_keys & chấm điểm qua Cloud Functions (v10.8.0)
+check('Bảo mật Mức 3: tách đáp án & chấm điểm Cloud Functions (v10.8.0)', () => {
+    assert(html.includes('firebase-functions-compat.js'), 'Thiếu SDK firebase-functions-compat.js');
+    assert(html.includes("const HW_KEYS_COLLECTION = 'homework_answer_keys'"), 'Thiếu hằng số HW_KEYS_COLLECTION');
+    assert(html.includes('submitHomeworkSecure'), 'Thiếu lệnh gọi Cloud Function submitHomeworkSecure');
+    assert(html.includes('hwPublicQuestions') && html.includes('hwKeyQuestions'), 'Chưa tách riêng đáp án khỏi homework_assignments khi tạo bài');
+    assert(html.includes('newQsPublic') && html.includes('newQsKey'), 'Chưa tách riêng đáp án khi đồng bộ Kho đề -> Bài đã giao');
+    assert(html.includes('db.collection(HW_KEYS_COLLECTION).doc(id).delete()'), 'Chưa dọn khóa đáp án khi xóa bài đã giao');
+    assert(html.includes('🔐 Mức 3'), 'Thiếu nhãn 🔐 Mức 3 trên thẻ bài đã giao');
+    assert(html.includes('hasReviewAnswers'), 'Thiếu nhánh hiển thị an toàn khi học sinh tải lại trang sau khi nộp bài bảo mật');
+    return 'Đủ SDK Functions + tách khóa homework_answer_keys (tạo/đồng bộ/xóa) + gọi submitHomeworkSecure + nhãn 🔐 Mức 3';
+  });
+
+  
+// 47. Tự động mở khóa đáp án chi tiết theo đồng hồ máy chủ (getHomeworkAnswerKey - v10.8.1)
+check('Tự động mở khóa đáp án theo đồng hồ máy chủ (v10.8.1)', () => {
+  assert(html.includes("httpsCallable('getHomeworkAnswerKey')"), 'Thiếu lệnh gọi Cloud Function getHomeworkAnswerKey');
+  assert(html.includes('_hwFetchingKey') && html.includes('_hwKeyFetchFailed'), 'Thiếu cờ chống lặp vô hạn khi tải đáp án từ máy chủ');
+  assert(html.includes('data.locked && data.revealAt && data.serverNow'), 'Thiếu xử lý đồng bộ đồng hồ máy chủ khi học sinh chỉnh sớm giờ máy');
+  return 'Đủ getHomeworkAnswerKey + chống chỉnh sớm đồng hồ máy + tự động hiện đáp án chi tiết khi tới giờ mở điểm';
+});
+
+  console.log(`\n=== KẾT QUẢ: ${passed} ĐẠT / ${failed} LỖI ===`);
 
 process.exit(failed > 0 ? 1 : 0);
