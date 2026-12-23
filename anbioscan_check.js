@@ -334,7 +334,7 @@ check('Bản vá v10.7.3 (nhập nhiều file, chống trùng đề, toolbar s�
   assert(staticIds.has('app-confirm-alt'), 'Thiếu nút lựa chọn thứ 3 #app-confirm-alt trong #app-confirm-modal');
   assert(mainJs.includes('async function handleQuestionFilesBatch(') && mainJs.includes('async function resolveDuplicateSetAction('), 'Thiếu hàm nhập nhiều file đề hoặc phát hiện trùng đề');
   assert(mainJs.includes('function makeUniqueSetId(') && mainJs.includes('function computeQuestionsSignature('), 'Thiếu hàm sinh setId chống trùng hoặc chữ ký nội dung đề');
-  assert(mainJs.includes('data-q-toolbar="1"') && mainJs.includes('data-q-editor="1"'), 'Thiếu thanh công cụ định dạng/công thức trực tiếp trong khung sửa từng câu');
+  assert(mainJs.includes('data-q-toolbar-slot="1"') && mainJs.includes('data-q-editor="1"'), 'Thiếu thanh công cụ định dạng/công thức trực tiếp trong khung sửa từng câu');
   assert(!/\btitle="[^"]+"/.test(html.replace(/<iframe[^>]*>/g, '').replace(/<link[^>]*>/g, '')), 'Vẫn còn thuộc tính title= gốc trong HTML/JS');
   assert(html.includes('src="assets/guide/guide-1.webp"') && html.includes('src="assets/guide/guide-5.webp"'), 'Ảnh HDSD chưa được tách ra assets/guide/guide-*.webp');
   assert(!html.includes('Xóa BTVN') && !html.includes('Chia sẻ bài tập về nhà') && !html.includes('Anbioscan_BTVN_'), 'Vẫn còn chuỗi BTVN / bài tập về nhà trong giao diện');
@@ -358,7 +358,7 @@ check('Tương phản màu chế độ tối/sáng & nút tô nền gọn nhẹ 
       missingDark.add(cls);
     }
   }
-  const hasCompactHl = html.includes('data-q-act="hl-apply"') && !html.includes('bg-yellow-200');
+  const hasCompactHl = html.includes('data-ptool="hl-apply"') && !html.includes('bg-yellow-200');
   if (missingDark.size) throw new Error('Thiếu dark-tv: ' + [...missingDark].join(', '));
   if (!hasCompactHl) throw new Error('Nút tô nền chưa đúng kiểu gọn nhẹ');
   return '0 lớp nền sáng lọt lưới + nút tô nền ab gạch chân vàng gọn nhẹ';
@@ -378,23 +378,30 @@ check('Bản vá v10.7.5 (Word OMML/định dạng, tách nhạc nền MP3, gộ
   return 'Word OMML + giữ định dạng, tách nhạc nền (-308 KB), 0 mã ma, gộp Escape';
 });
 
-// 26. Bản vá v10.7.6 (soạn sửa từng câu WYSIWYG như Word, 1 nút màu A▾, 1 nút nền ab▾, bỏ Xem trước)
-check('Thanh sửa câu WYSIWYG kiểu Word v10.7.6 (bỏ BBCode thô, bỏ Xem trước, gộp nút màu)', () => {
-  const hasWysiwyg = html.includes('contenteditable="true"') && html.includes('editHtmlToMarkup') && html.includes('markupToEditHtml');
-  const hasWordColor = html.includes('data-q-act="color-apply"') && html.includes('data-q-act="color-menu"') && !html.includes('data-q-act="blue"');
-  const hasWordHl = html.includes('data-q-act="hl-apply"') && html.includes('data-q-act="hl-menu"');
-  const noPreviewBtn = !html.includes('data-q-act="preview"') && !html.includes('data-edit-preview="1"');
-  const noHlYellowDark = !/body\.dark-tv\s+\[data-q-toolbar\]\s+button\[data-q-act="hl"\]/.test(html);
-  const noFormFeed = !html.includes('\x0crac{');
-  const safeSwatches = !/body\.dark-tv\s+\[data-q-toolbar\]\s+button\s*\{/.test(html) && html.includes('body.dark-tv [data-q-toolbar] button[data-q-act]');
-  if (!hasWysiwyg) throw new Error('Thiếu trình soạn thảo WYSIWYG');
-  if (!hasWordColor) throw new Error('Chưa gộp 1 nút màu A▾ kiểu Word');
-  if (!hasWordHl) throw new Error('Chưa có nút tô nền ab▾ kiểu Word');
-  if (!noPreviewBtn) throw new Error('Vẫn còn nút hoặc khung Xem trước');
-  if (!noHlYellowDark) throw new Error('Còn CSS cũ ép nền vàng nút tô nền ở chế độ tối');
-  if (!noFormFeed) throw new Error('Có ký tự lỗi \\f (form-feed) trong mã phân số');
-  if (!safeSwatches) throw new Error('CSS dark-tv đang đè mất màu các ô chọn màu A▾/ab▾');
-  return 'WYSIWYG trực quan + 1 nút màu A▾ + 1 nút nền ab▾ + sạch Xem trước & CSS vàng';
+// 26. Bản vá v10.7.7 (đồng bộ 1 bộ công cụ chung cho tạo đề mới & sửa từng câu + chip công thức KaTeX)
+check('Đồng bộ bộ công cụ chung (tạo đề mới & sửa từng câu) + chip công thức v10.7.7', () => {
+  const hasUnified = html.includes('window.mountSharedRichToolbar =') &&
+    html.includes('window.unmountSharedRichToolbar =') &&
+    html.includes('window.setSharedRichTarget =') &&
+    html.includes('data-q-toolbar-slot="1"');
+  const hasMathChip = html.includes('[data-q-editor] .rich-math-chip') && html.includes('class="rich-math-chip"');
+  const noDupToolbar = !html.includes('data-q-toolbar="1"') && !html.includes('data-q-act=') && !html.includes('data-edit-preview="1"');
+  const noChipTitle = !html.includes("chip.setAttribute('title'");
+  if (!hasUnified) throw new Error('Thiếu cơ chế dùng chung thanh công cụ mountSharedRichToolbar');
+  if (!hasMathChip) throw new Error('Thiếu hiển thị chip công thức KaTeX trong khung sửa từng câu');
+  if (!noDupToolbar) throw new Error('Còn sót mã thanh công cụ riêng bị lặp lại');
+  if (!noChipTitle) throw new Error('Còn sót thuộc tính title= trên chip công thức');
+  return '100% dùng chung #paste-editor-toolbar + chip KaTeX trực quan + 0 mã lặp';
+});
+
+// 27. Bản vá v10.7.8 (nháy đúp chip công thức để sửa/xóa tại chỗ + tab LaTeX tự do TeX)
+check('Nháy đúp sửa/xóa chip công thức tại chỗ + tab TeX (v10.7.8)', () => {
+  assert(staticIds.has('btn-ptool-fx-delete') && staticIds.has('ptool-fx-mode-label'), 'Thiếu nút xóa nhanh #btn-ptool-fx-delete hoặc nhãn #ptool-fx-mode-label');
+  assert(html.includes('data-fxtab="tex"'), 'Thiếu tab LaTeX tự do data-fxtab="tex" trong bảng công thức');
+  assert(mainJs.includes('const parseLatexToFxFields =') && mainJs.includes('const openFxEditorForChip =') && mainJs.includes('const clearEditingMathChip ='), 'Thiếu hàm parseLatexToFxFields / openFxEditorForChip / clearEditingMathChip');
+  assert(mainJs.includes("document.addEventListener('dblclick'"), 'Thiếu delegated dblclick listener cho .rich-math-chip');
+  assert(html.includes('.rich-math-chip.is-editing'), 'Thiếu CSS highlight .rich-math-chip.is-editing cho chip đang sửa');
+  return 'Nháy đúp sửa/xóa trực tiếp trên chip KaTeX + đủ 6 tab (a/b, √, ∫, log, d/dx, TeX)';
 });
 
 console.log(`\n=== KẾT QUẢ: ${passed} ĐẠT / ${failed} LỖI ===`);

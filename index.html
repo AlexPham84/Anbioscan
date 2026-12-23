@@ -80,22 +80,6 @@
       background: #1e293b !important;
       border-color: #334155 !important;
     }
-    body.dark-tv [data-q-toolbar] {
-      background: #1e293b !important;
-      border-color: #334155 !important;
-    }
-    body.dark-tv [data-q-toolbar] button[data-q-act],
-    body.dark-tv [data-q-toolbar] button[data-q-color="reset"],
-    body.dark-tv [data-q-toolbar] button[data-q-hl="reset"] {
-      background: #0f172a !important;
-      border-color: #334155 !important;
-      color: #e2e8f0 !important;
-    }
-    body.dark-tv [data-q-toolbar] button[data-q-act]:hover,
-    body.dark-tv [data-q-toolbar] button[data-q-color="reset"]:hover,
-    body.dark-tv [data-q-toolbar] button[data-q-hl="reset"]:hover {
-      background: #334155 !important;
-    }
     [data-q-editor]:empty::before {
       content: attr(data-placeholder);
       color: #94a3b8;
@@ -106,11 +90,7 @@
       border-color: #334155 !important;
       color: #f1f5f9 !important;
     }
-    body.dark-tv [data-q-pop] {
-      background: #1e293b !important;
-      border-color: #475569 !important;
-    }
-    #paste-rich-editor .rich-math-chip {
+    #paste-rich-editor .rich-math-chip, [data-q-editor] .rich-math-chip {
       display: inline-flex;
       align-items: center;
       padding: 1px 5px;
@@ -119,12 +99,31 @@
       background: rgba(16, 185, 129, 0.10);
       border: 1px solid rgba(16, 185, 129, 0.30);
       vertical-align: middle;
-      cursor: default;
+      cursor: pointer;
       user-select: none;
+      transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
     }
-    body.dark-tv #paste-rich-editor .rich-math-chip {
+    #paste-rich-editor .rich-math-chip:hover, [data-q-editor] .rich-math-chip:hover {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: rgba(16, 185, 129, 0.55);
+    }
+    #paste-rich-editor .rich-math-chip.is-editing, [data-q-editor] .rich-math-chip.is-editing {
+      background: rgba(16, 185, 129, 0.22);
+      border-color: #10b981;
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.42);
+    }
+    body.dark-tv #paste-rich-editor .rich-math-chip, body.dark-tv [data-q-editor] .rich-math-chip {
       background: rgba(16, 185, 129, 0.18);
       border-color: rgba(52, 211, 153, 0.38);
+    }
+    body.dark-tv #paste-rich-editor .rich-math-chip:hover, body.dark-tv [data-q-editor] .rich-math-chip:hover {
+      background: rgba(16, 185, 129, 0.28);
+      border-color: rgba(52, 211, 153, 0.65);
+    }
+    body.dark-tv #paste-rich-editor .rich-math-chip.is-editing, body.dark-tv [data-q-editor] .rich-math-chip.is-editing {
+      background: rgba(16, 185, 129, 0.32);
+      border-color: #34d399;
+      box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.48);
     }
     #paste-rich-editor sup, #paste-rich-editor sub {
       font-size: 0.78em;
@@ -1112,7 +1111,7 @@
 
     <!-- Bottom-Center Footer: Year + Version + Legal Links -->
     <div id="login-bottom-footer" class="absolute bottom-3 sm:bottom-4 inset-x-4 z-20 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs font-semibold select-none" style="color:#1e293b !important;">
-      <span>© <span id="login-footer-year">2026</span> Anbioscan <span id="login-footer-version">v10.7.6</span></span>
+      <span>© <span id="login-footer-year">2026</span> Anbioscan <span id="login-footer-version">v10.7.8</span></span>
       <span aria-hidden="true" style="color:#64748b !important;">•</span>
       <a href="https://anbioscan.com/privacy.html" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 hover:opacity-75 transition" style="color:#0f172a !important;">Chính sách bảo mật</a>
       <span aria-hidden="true" style="color:#64748b !important;">•</span>
@@ -1352,7 +1351,7 @@
           </div>
           <div class="px-3.5 py-2 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
             <div class="inline-flex items-center gap-1.5">
-              <span class="font-bold text-slate-600">Anbioscan <span id="account-menu-version">v10.7.6</span></span>
+              <span class="font-bold text-slate-600">Anbioscan <span id="account-menu-version">v10.7.8</span></span>
               <button id="btn-account-about" type="button" class="inline-flex items-center justify-center w-5 h-5 rounded-full text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 transition cursor-pointer" data-tip="Về Anbioscan" aria-label="Về Anbioscan">
                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
               </button>
@@ -2437,12 +2436,14 @@
                   <div class="relative inline-block">
                     <button type="button" data-ptool="fx-menu" data-tip="Chèn công thức trực quan (phân số, căn, tích phân, logarit, đạo hàm)" class="px-2 py-1 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-bold transition cursor-pointer"><span class="italic font-serif">fx</span> Công thức ▾</button>
                     <div id="ptool-pop-fx" class="ptool-popover hidden absolute right-0 top-full mt-1 z-50 p-2.5 rounded-xl bg-white border border-slate-200 shadow-xl w-72 max-w-[calc(100vw-2rem)] space-y-2">
-                      <div class="grid grid-cols-5 gap-1">
+                      <div id="ptool-fx-mode-label" class="hidden text-[11px] font-bold text-emerald-700">✏️ Đang sửa công thức tại chỗ</div>
+                      <div class="grid grid-cols-6 gap-1">
                         <button type="button" data-fxtab="frac" class="ptool-tab-btn active px-1 py-1 rounded-lg border border-slate-200 text-[11px] font-bold cursor-pointer">a/b</button>
                         <button type="button" data-fxtab="sqrt" class="ptool-tab-btn px-1 py-1 rounded-lg border border-slate-200 text-[11px] font-bold cursor-pointer">√</button>
                         <button type="button" data-fxtab="int" class="ptool-tab-btn px-1 py-1 rounded-lg border border-slate-200 text-[11px] font-bold cursor-pointer">∫</button>
                         <button type="button" data-fxtab="log" class="ptool-tab-btn px-1 py-1 rounded-lg border border-slate-200 text-[11px] font-bold cursor-pointer">log</button>
                         <button type="button" data-fxtab="deriv" class="ptool-tab-btn px-1 py-1 rounded-lg border border-slate-200 text-[11px] font-bold cursor-pointer">d/dx</button>
+                        <button type="button" data-fxtab="tex" class="ptool-tab-btn px-1 py-1 rounded-lg border border-slate-200 text-[11px] font-bold cursor-pointer">TeX</button>
                       </div>
                       <div id="ptool-fx-fields" class="space-y-1.5">
                         <input id="inp-fx-a" type="text" placeholder="Tử số (VD: 1 hoặc x+1)" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs focus:outline-none focus:ring-1 focus:ring-emerald-500" />
@@ -2450,7 +2451,10 @@
                         <input id="inp-fx-c" type="text" placeholder="" class="hidden w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs focus:outline-none focus:ring-1 focus:ring-emerald-500" />
                       </div>
                       <div id="ptool-fx-preview" class="min-h-[34px] px-2 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-center text-sm flex items-center justify-center"></div>
-                      <button type="button" id="btn-ptool-fx-insert" class="w-full py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs cursor-pointer">Chèn công thức</button>
+                      <div class="flex items-center gap-1.5">
+                        <button type="button" id="btn-ptool-fx-insert" class="flex-1 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs cursor-pointer">Chèn công thức</button>
+                        <button type="button" id="btn-ptool-fx-delete" data-tip="Xóa công thức này" class="hidden px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold text-xs cursor-pointer">🗑️</button>
+                      </div>
                     </div>
                   </div>
                   <span class="w-px h-4 bg-slate-300 mx-0.5"></span>
@@ -2570,7 +2574,7 @@
         <div class="grid grid-cols-2 gap-2">
           <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
             <div class="text-[11px] text-slate-500">Phiên bản</div>
-            <div id="about-app-version" class="font-extrabold text-emerald-700 text-sm">v10.7.6</div>
+            <div id="about-app-version" class="font-extrabold text-emerald-700 text-sm">v10.7.8</div>
           </div>
           <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
             <div class="text-[11px] text-slate-500">Năm phát hành</div>
@@ -2601,7 +2605,7 @@
           <span class="w-9 h-9 rounded-xl bg-white/20 border border-white/30 flex items-center justify-center font-black text-xs shrink-0">ABS</span>
           <div class="min-w-0">
             <h3 class="font-extrabold text-sm sm:text-base leading-tight truncate">Hướng dẫn sử dụng Anbioscan</h3>
-            <p class="text-[11px] text-emerald-100 truncate">Dành cho Giáo viên mọi môn học • Phiên bản <span class="guide-ver-sync font-bold">v10.7.6</span></p>
+            <p class="text-[11px] text-emerald-100 truncate">Dành cho Giáo viên mọi môn học • Phiên bản <span class="guide-ver-sync font-bold">v10.7.8</span></p>
           </div>
         </div>
         <div class="flex items-center gap-2 shrink-0">
@@ -2709,7 +2713,7 @@
             </table>
           </div>
           <p class="text-xs rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-950 p-3">
-            <strong>Mẹo nhanh:</strong> Dùng <strong><em>fx</em> Công thức</strong> để nhập Phân số, Căn, Tích phân, Logarit, Đạo hàm trực quan; dùng <strong>Ω Ký hiệu</strong>; nhấn <strong>Ctrl + V</strong> để dán trực tiếp ảnh chụp màn hình vào câu hỏi. Khi nhập đề từ Word/Excel, hệ thống tự bảo vệ các ký hiệu liệt kê như <code>A, T, G, C</code> (không tách nhầm thành phương án), hỗ trợ bảng gộp ô và hiện <strong>khung cảnh báo màu vàng</strong> ngay phía trên danh sách câu hỏi nếu có câu thiếu phương án hoặc chưa đánh dấu đáp án.
+            <strong>Mẹo nhanh:</strong> Dùng <strong><em>fx</em> Công thức</strong> để nhập Phân số, Căn, Tích phân, Logarit, Đạo hàm hoặc LaTeX trực quan (nháy đúp vào công thức đã chèn để sửa hoặc xóa ngay tại chỗ); dùng <strong>Ω Ký hiệu</strong>; nhấn <strong>Ctrl + V</strong> để dán trực tiếp ảnh chụp màn hình vào câu hỏi. Khi nhập đề từ Word/Excel, hệ thống tự bảo vệ các ký hiệu liệt kê như <code>A, T, G, C</code> (không tách nhầm thành phương án), hỗ trợ bảng gộp ô và hiện <strong>khung cảnh báo màu vàng</strong> ngay phía trên danh sách câu hỏi nếu có câu thiếu phương án hoặc chưa đánh dấu đáp án.
           </p>
         </section>
 
@@ -2770,7 +2774,7 @@
           </ul>
           <div class="pt-3 border-t border-slate-200 flex flex-wrap justify-between gap-2 text-[11px] text-slate-500">
             <span><strong>Tác giả:</strong> ThS. Phạm Ngọc Trung Dương — Trường THPT Trần Hưng Đạo, TP. HCM</span>
-            <span><strong>Anbioscan</strong> <span class="guide-ver-sync font-bold">v10.7.6</span> • phamduong84@gmail.com • anbioscan.com</span>
+            <span><strong>Anbioscan</strong> <span class="guide-ver-sync font-bold">v10.7.8</span> • phamduong84@gmail.com • anbioscan.com</span>
           </div>
         </section>
       </div>
@@ -7558,7 +7562,7 @@
 
     /* ==================== APP VERSION & COPYRIGHT METADATA ==================== */
     const APP_START_YEAR = 2026;
-    const APP_VERSION = 'v10.7.6';
+    const APP_VERSION = 'v10.7.8';
     (function syncAppVersionAndYearUI() {
       const y = String(new Date().getFullYear());
       ['login-footer-year', 'about-app-year', 'about-copyright-years'].forEach(id => {
@@ -13332,6 +13336,7 @@
       if (!isPaste && !targetSet) isPaste = true;
 
       document.getElementById('panel-paste-mode').classList.toggle('hidden', !isPaste);
+      if (isPaste && typeof window.unmountSharedRichToolbar === 'function') window.unmountSharedRichToolbar();
       document.getElementById('panel-list-mode').classList.toggle('hidden', isPaste);
       const backBtn = document.getElementById('btn-back-create-set');
       if (backBtn) {
@@ -13392,6 +13397,7 @@
           warnBanner.classList.add('hidden');
         }
       }
+      if (typeof window.unmountSharedRichToolbar === 'function') window.unmountSharedRichToolbar();
       if (!activeSet) {
         const totBadge0 = document.getElementById('set-total-points-badge');
         if (totBadge0) { totBadge0.textContent = ''; totBadge0.classList.add('hidden'); }
@@ -13475,16 +13481,30 @@
         };
 
         const markupToEditHtml = (raw) => {
-          const escaped = escapeHtml(String(raw || ''));
-          return escaped
+          const str = String(raw || '');
+          const mathTokens = [];
+          const withPlaceholders = str.replace(/\$\$([^$]+)\$\$|\$([^$]+)\$/g, (_, dExpr, iExpr) => {
+            const expr = String(dExpr || iExpr || '').trim();
+            if (!expr) return '';
+            const idx = mathTokens.length;
+            const rendered = typeof renderMathHtml === 'function' ? renderMathHtml(`$${expr}$`) : escapeHtml(expr);
+            mathTokens.push(`<span class="rich-math-chip" contenteditable="false" data-tex="${escapeHtml(expr)}" data-tip="Nháy đúp để sửa công thức • Nhấn Backspace để xóa">${rendered}</span>`);
+            return `\u0001M${idx}\u0002`;
+          });
+          let htmlOut = escapeHtml(withPlaceholders)
             .replace(/\[b\]/g, '<b>').replace(/\[\/b\]/g, '</b>')
             .replace(/\[i\]/g, '<i>').replace(/\[\/i\]/g, '</i>')
             .replace(/\[u\]/g, '<u>').replace(/\[\/u\]/g, '</u>')
             .replace(/\[sup\]/g, '<sup>').replace(/\[\/sup\]/g, '</sup>')
             .replace(/\[sub\]/g, '<sub>').replace(/\[\/sub\]/g, '</sub>')
+            .replace(/\[sz:sm\]/g, '<span data-psz="sm" style="font-size:0.88em">').replace(/\[sz:lg\]/g, '<span data-psz="lg" style="font-size:1.18em">').replace(/\[\/sz\]/g, '</span>')
+            .replace(/\[f:serif\]/g, '<span style="font-family:Georgia, \'Times New Roman\', serif">').replace(/\[f:sans\]/g, '<span style="font-family:Arial, Helvetica, sans-serif">').replace(/\[f:mono\]/g, '<span style="font-family:\'Courier New\', monospace">').replace(/\[\/f\]/g, '</span>')
             .replace(/\[c:(#[0-9a-fA-F]{6})\]/g, '<span style="color:$1">').replace(/\[\/c\]/g, '</span>')
             .replace(/\[bg:(#[0-9a-fA-F]{6})\]/g, '<mark style="background-color:$1;color:#0f172a;padding:0 2px;border-radius:3px;">').replace(/\[\/bg\]/g, '</mark>')
+            .replace(/\[align:(?:center|right|justify)\]/g, '').replace(/\[\/align\]/g, '')
             .replace(/\n/g, '<br>');
+          htmlOut = htmlOut.replace(/\u0001M(\d+)\u0002/g, (_, idx) => mathTokens[Number(idx)] || '');
+          return htmlOut;
         };
         const rgbToHexEdit = (val) => {
           if (!val) return '';
@@ -13504,6 +13524,10 @@
           const walk = (node) => {
             if (node.nodeType === 3) return node.nodeValue || '';
             if (node.nodeType !== 1) return '';
+            if (node.classList && node.classList.contains('rich-math-chip')) {
+              const tex = (node.getAttribute('data-tex') || '').trim();
+              return tex ? `$${tex}$` : '';
+            }
             const tag = node.tagName.toLowerCase();
             if (tag === 'br') return '\n';
             let inner = '';
@@ -13520,6 +13544,12 @@
             if (st.fontWeight === 'bold' || Number(st.fontWeight) >= 600) out = `[b]${out}[/b]`;
             if (st.fontStyle === 'italic') out = `[i]${out}[/i]`;
             if (st.textDecoration && st.textDecoration.includes('underline')) out = `[u]${out}[/u]`;
+            const psz = node.getAttribute ? node.getAttribute('data-psz') : '';
+            if (psz === 'sm' || psz === 'lg') out = `[sz:${psz}]${out}[/sz]`;
+            const ff = String(st.fontFamily || '').toLowerCase();
+            if (ff.includes('times') || ff.includes('georgia') || ff.includes('serif') && !ff.includes('sans-serif')) out = `[f:serif]${out}[/f]`;
+            else if (ff.includes('courier') || ff.includes('mono')) out = `[f:mono]${out}[/f]`;
+            else if (ff.includes('arial') || ff.includes('helvetica')) out = `[f:sans]${out}[/f]`;
             if (tag === 'mark' || (st.backgroundColor && rgbToHexEdit(st.backgroundColor))) {
               const bgHex = rgbToHexEdit(st.backgroundColor) || '#fef08a';
               if (bgHex && bgHex !== '#ffffff' && bgHex !== '#0f172a' && bgHex !== '#1e293b') {
@@ -13543,52 +13573,9 @@
           row.innerHTML = `
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="font-extrabold text-emerald-700">Đang sửa ${escapeHtml(lbl)}</div>
-              <span class="text-[11px] text-slate-400">Bôi đen chữ rồi chọn định dạng như Word</span>
+              <span class="text-[11px] text-slate-400">Dùng chung bộ công cụ định dạng & công thức như khi tạo đề mới</span>
             </div>
-            <div data-q-toolbar="1" class="flex flex-wrap items-center gap-1 p-1.5 rounded-lg bg-slate-100 border border-slate-200 select-none">
-              <button type="button" data-q-act="b" data-tip="In đậm" class="px-2 py-0.5 rounded bg-white hover:bg-slate-200 border border-slate-300 text-slate-800 font-extrabold">B</button>
-              <button type="button" data-q-act="i" data-tip="In nghiêng" class="px-2 py-0.5 rounded bg-white hover:bg-slate-200 border border-slate-300 text-slate-800 italic font-serif font-bold">I</button>
-              <button type="button" data-q-act="u" data-tip="Gạch chân" class="px-2 py-0.5 rounded bg-white hover:bg-slate-200 border border-slate-300 text-slate-800 underline font-bold">U</button>
-              <div class="relative inline-flex items-center">
-                <button type="button" data-q-act="color-apply" data-tip="Tô màu chữ" class="px-1.5 py-0.5 rounded-l bg-white hover:bg-slate-200 border border-slate-300 text-slate-800 font-extrabold flex flex-col items-center leading-none">
-                  <span class="text-[11px]">A</span>
-                  <span data-q-color-bar="1" class="w-3 h-[3px] rounded-full mt-[1px]" style="background:#dc2626;"></span>
-                </button>
-                <button type="button" data-q-act="color-menu" data-tip="Chọn màu chữ" class="px-1 py-0.5 rounded-r bg-white hover:bg-slate-200 border border-l-0 border-slate-300 text-slate-500 text-[10px]">▾</button>
-                <div data-q-pop="color" class="hidden absolute left-0 top-full mt-1 z-50 p-1.5 rounded-xl bg-white border border-slate-200 shadow-xl flex items-center gap-1.5">
-                  <button type="button" data-q-color="#dc2626" data-tip="Đỏ" class="w-5 h-5 rounded-full border border-white ring-1 ring-slate-300 cursor-pointer" style="background:#dc2626;"></button>
-                  <button type="button" data-q-color="#2563eb" data-tip="Xanh dương" class="w-5 h-5 rounded-full border border-white ring-1 ring-slate-300 cursor-pointer" style="background:#2563eb;"></button>
-                  <button type="button" data-q-color="#059669" data-tip="Xanh lá" class="w-5 h-5 rounded-full border border-white ring-1 ring-slate-300 cursor-pointer" style="background:#059669;"></button>
-                  <button type="button" data-q-color="#d97706" data-tip="Cam" class="w-5 h-5 rounded-full border border-white ring-1 ring-slate-300 cursor-pointer" style="background:#d97706;"></button>
-                  <button type="button" data-q-color="#7c3aed" data-tip="Tím" class="w-5 h-5 rounded-full border border-white ring-1 ring-slate-300 cursor-pointer" style="background:#7c3aed;"></button>
-                  <button type="button" data-q-color="reset" data-tip="Màu mặc định" class="px-1.5 h-5 rounded border border-slate-300 text-[10px] font-bold cursor-pointer whitespace-nowrap">Bỏ</button>
-                </div>
-              </div>
-              <div class="relative inline-flex items-center">
-                <button type="button" data-q-act="hl-apply" data-tip="Tô nền chữ" class="px-1.5 py-0.5 rounded-l bg-white hover:bg-slate-200 border border-slate-300 text-slate-800 font-bold flex flex-col items-center leading-none">
-                  <span class="text-[11px]">ab</span>
-                  <span data-q-hl-bar="1" class="w-3.5 h-[3px] rounded-full mt-[1px]" style="background:#fef08a;"></span>
-                </button>
-                <button type="button" data-q-act="hl-menu" data-tip="Chọn màu nền chữ" class="px-1 py-0.5 rounded-r bg-white hover:bg-slate-200 border border-l-0 border-slate-300 text-slate-500 text-[10px]">▾</button>
-                <div data-q-pop="hl" class="hidden absolute left-0 top-full mt-1 z-50 p-1.5 rounded-xl bg-white border border-slate-200 shadow-xl flex items-center gap-1.5">
-                  <button type="button" data-q-hl="#fef08a" data-tip="Vàng" class="w-5 h-5 rounded-full border border-white ring-1 ring-slate-300 cursor-pointer" style="background:#fef08a;"></button>
-                  <button type="button" data-q-hl="#bbf7d0" data-tip="Xanh lá nhạt" class="w-5 h-5 rounded-full border border-white ring-1 ring-slate-300 cursor-pointer" style="background:#bbf7d0;"></button>
-                  <button type="button" data-q-hl="#bfdbfe" data-tip="Xanh dương nhạt" class="w-5 h-5 rounded-full border border-white ring-1 ring-slate-300 cursor-pointer" style="background:#bfdbfe;"></button>
-                  <button type="button" data-q-hl="#fecdd3" data-tip="Hồng nhạt" class="w-5 h-5 rounded-full border border-white ring-1 ring-slate-300 cursor-pointer" style="background:#fecdd3;"></button>
-                  <button type="button" data-q-hl="reset" data-tip="Bỏ màu nền" class="px-1.5 h-5 rounded border border-slate-300 text-[10px] font-bold cursor-pointer whitespace-nowrap">Bỏ</button>
-                </div>
-              </div>
-              <span class="w-px h-4 bg-slate-300 mx-0.5"></span>
-              <button type="button" data-q-act="sup" data-tip="Chỉ số trên / Số mũ" class="px-2 py-0.5 rounded bg-white hover:bg-slate-200 border border-slate-300 text-slate-800 font-semibold">x<sup>2</sup></button>
-              <button type="button" data-q-act="sub" data-tip="Chỉ số dưới" class="px-2 py-0.5 rounded bg-white hover:bg-slate-200 border border-slate-300 text-slate-800 font-semibold">x<sub>2</sub></button>
-              <button type="button" data-q-act="frac" data-tip="Chèn phân số (bôi đen 'AB/ab' để đổi nhanh)" class="px-2 py-0.5 rounded bg-white hover:bg-slate-200 border border-slate-300 text-slate-800 font-bold">a/b</button>
-              <button type="button" data-q-act="sqrt" data-tip="Chèn căn bậc hai (√x)" class="px-2 py-0.5 rounded bg-white hover:bg-slate-200 border border-slate-300 text-slate-800 font-bold">√x</button>
-              <span class="w-px h-4 bg-slate-300 mx-0.5"></span>
-              <button type="button" data-q-act="sym" data-sym="→" data-tip="Chèn mũi tên →" class="px-1.5 py-0.5 rounded bg-white hover:bg-slate-200 border border-slate-300 text-slate-800 font-bold">→</button>
-              <button type="button" data-q-act="sym" data-sym="⇌" data-tip="Chèn mũi tên thuận nghịch ⇌" class="px-1.5 py-0.5 rounded bg-white hover:bg-slate-200 border border-slate-300 text-slate-800 font-bold">⇌</button>
-              <button type="button" data-q-act="sym" data-sym="×" data-tip="Chèn dấu lai / nhân ×" class="px-1.5 py-0.5 rounded bg-white hover:bg-slate-200 border border-slate-300 text-slate-800 font-bold">×</button>
-              <button type="button" data-q-act="sym" data-sym="°" data-tip="Chèn ký hiệu độ °" class="px-1.5 py-0.5 rounded bg-white hover:bg-slate-200 border border-slate-300 text-slate-800 font-bold">°</button>
-            </div>
+            <div data-q-toolbar-slot="1"></div>
             ${q.type === 'tf' || q.context ? `<div data-q-editor="1" data-f="context" contenteditable="true" data-placeholder="Đoạn dẫn / ngữ cảnh..." class="w-full min-h-[44px] px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs leading-relaxed focus:outline-none focus:ring-2 focus:ring-emerald-400">${markupToEditHtml(q.context || '')}</div>` : ''}
             <div data-q-editor="1" data-f="question" contenteditable="true" data-placeholder="Nội dung câu hỏi..." class="w-full min-h-[48px] px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-900 leading-relaxed focus:outline-none focus:ring-2 focus:ring-emerald-400">${markupToEditHtml(q.question || '')}</div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -13615,34 +13602,19 @@
             </div>
           `;
 
-          let activeColor = '#dc2626';
-          let activeHl = '#fef08a';
-          let activeEditor = row.querySelector('[data-f="question"]');
-          let savedRange = null;
-
-          const closePops = () => row.querySelectorAll('[data-q-pop]').forEach(p => p.classList.add('hidden'));
-          const saveSel = () => {
-            const sel = window.getSelection();
-            if (sel && sel.rangeCount && activeEditor && activeEditor.contains(sel.anchorNode)) {
-              savedRange = sel.getRangeAt(0).cloneRange();
-            }
-          };
-          const restoreSel = () => {
-            if (!activeEditor) return;
-            activeEditor.focus();
-            if (savedRange) {
-              const sel = window.getSelection();
-              sel.removeAllRanges();
-              sel.addRange(savedRange);
-            }
-          };
+          const toolbarSlot = row.querySelector('[data-q-toolbar-slot]');
+          const qEditor = row.querySelector('[data-f="question"]');
+          if (typeof window.mountSharedRichToolbar === 'function') {
+            window.mountSharedRichToolbar(toolbarSlot, qEditor);
+          }
 
           row.querySelectorAll('[data-q-editor]').forEach(ed => {
-            ed.addEventListener('focus', () => { activeEditor = ed; closePops(); saveSel(); });
-            ed.addEventListener('mousedown', closePops);
-            ed.addEventListener('keydown', (e) => { if (e.key === 'Escape') closePops(); });
-            ed.addEventListener('keyup', saveSel);
-            ed.addEventListener('mouseup', saveSel);
+            const bindTarget = () => {
+              if (typeof window.setSharedRichTarget === 'function') window.setSharedRichTarget(ed);
+            };
+            ed.addEventListener('focus', bindTarget);
+            ed.addEventListener('keyup', bindTarget);
+            ed.addEventListener('mouseup', bindTarget);
             ed.addEventListener('paste', (e) => {
               e.preventDefault();
               const plain = (e.clipboardData || window.clipboardData)?.getData('text/plain') || '';
@@ -13650,104 +13622,15 @@
             });
           });
 
-          const applyRichColor = (hex) => {
-            restoreSel();
-            if (hex === 'reset') {
-              document.execCommand('foreColor', false, document.body.classList.contains('dark-tv') ? '#f1f5f9' : '#0f172a');
-            } else {
-              activeColor = hex;
-              const bar = row.querySelector('[data-q-color-bar]');
-              if (bar) bar.style.background = hex;
-              document.execCommand('foreColor', false, hex);
-            }
-            saveSel();
-            closePops();
-          };
-          const applyRichHl = (hex) => {
-            restoreSel();
-            if (hex === 'reset') {
-              document.execCommand('hiliteColor', false, 'transparent');
-            } else {
-              activeHl = hex;
-              const bar = row.querySelector('[data-q-hl-bar]');
-              if (bar) bar.style.background = hex;
-              const sel = window.getSelection();
-              if (sel && !sel.isCollapsed && sel.rangeCount) {
-                document.execCommand('hiliteColor', false, hex);
-                document.execCommand('foreColor', false, '#0f172a');
-              }
-            }
-            saveSel();
-            closePops();
-          };
-
-          row.querySelectorAll('[data-q-toolbar] button[data-q-act]').forEach(btn => {
-            btn.addEventListener('mousedown', (e) => {
-              e.preventDefault();
-              const act = btn.getAttribute('data-q-act');
-              if (act === 'color-menu') {
-                const pop = row.querySelector('[data-q-pop="color"]');
-                const willOpen = pop && pop.classList.contains('hidden');
-                closePops();
-                if (pop && willOpen) pop.classList.remove('hidden');
-                return;
-              }
-              if (act === 'hl-menu') {
-                const pop = row.querySelector('[data-q-pop="hl"]');
-                const willOpen = pop && pop.classList.contains('hidden');
-                closePops();
-                if (pop && willOpen) pop.classList.remove('hidden');
-                return;
-              }
-              closePops();
-              restoreSel();
-              if (act === 'b') document.execCommand('bold', false, null);
-              else if (act === 'i') document.execCommand('italic', false, null);
-              else if (act === 'u') document.execCommand('underline', false, null);
-              else if (act === 'sup') document.execCommand('superscript', false, null);
-              else if (act === 'sub') document.execCommand('subscript', false, null);
-              else if (act === 'color-apply') applyRichColor(activeColor);
-              else if (act === 'hl-apply') applyRichHl(activeHl);
-              else if (act === 'sym') document.execCommand('insertText', false, btn.getAttribute('data-sym') || '');
-              else if (act === 'sqrt') {
-                const selText = (window.getSelection()?.toString() || '').trim();
-                document.execCommand('insertText', false, `$\\sqrt{${selText || 'x'}}$`);
-              } else if (act === 'frac') {
-                const selText = (window.getSelection()?.toString() || '').trim();
-                if (selText && selText.includes('/')) {
-                  const sIdx = selText.indexOf('/');
-                  const num = selText.slice(0, sIdx).trim() || 'a';
-                  const den = selText.slice(sIdx + 1).trim() || 'b';
-                  document.execCommand('insertText', false, `$\\frac{${num}}{${den}}$`);
-                } else if (selText) {
-                  document.execCommand('insertText', false, `$\\frac{${selText}}{b}$`);
-                } else {
-                  document.execCommand('insertText', false, `$\\frac{a}{b}$`);
-                }
-              }
-              saveSel();
-            });
-          });
-          row.querySelectorAll('[data-q-color]').forEach(btn => {
-            btn.addEventListener('mousedown', (e) => {
-              e.preventDefault();
-              applyRichColor(btn.getAttribute('data-q-color'));
-            });
-          });
-          row.querySelectorAll('[data-q-hl]').forEach(btn => {
-            btn.addEventListener('mousedown', (e) => {
-              e.preventDefault();
-              applyRichHl(btn.getAttribute('data-q-hl'));
-            });
-          });
-
           row.querySelector('[data-cancel-edit]').addEventListener('click', () => {
+            if (typeof window.unmountSharedRichToolbar === 'function') window.unmountSharedRichToolbar();
             row.className = 'rounded-xl border border-slate-200 p-2.5 bg-slate-50/60 space-y-1.5 text-xs';
             renderReadView();
           });
           row.querySelector('[data-save-edit]').addEventListener('click', () => {
             const newQ = editHtmlToMarkup(row.querySelector('[data-f="question"]'));
             if (!newQ) { showToast('Nội dung câu hỏi không được trống', 'warn'); return; }
+            if (typeof window.unmountSharedRichToolbar === 'function') window.unmountSharedRichToolbar();
             q.question = newQ;
             const ctxInput = row.querySelector('[data-f="context"]');
             if (ctxInput) q.context = editHtmlToMarkup(ctxInput);
@@ -14959,23 +14842,27 @@
         return out;
       };
 
+      let _sharedRichTargetEl = null;
+      const getRichTarget = () => (_sharedRichTargetEl && document.contains(_sharedRichTargetEl)) ? _sharedRichTargetEl : richEditorEl;
       const saveRichSelection = () => {
-        if (!richEditorEl) return;
+        const target = getRichTarget();
+        if (!target) return;
         const sel = window.getSelection();
-        if (sel && sel.rangeCount > 0 && richEditorEl.contains(sel.anchorNode)) {
+        if (sel && sel.rangeCount > 0 && target.contains(sel.anchorNode)) {
           _savedRichRange = sel.getRangeAt(0).cloneRange();
         }
       };
       const restoreRichSelection = () => {
-        if (!richEditorEl) return;
-        richEditorEl.focus();
-        if (_savedRichRange && richEditorEl.contains(_savedRichRange.commonAncestorContainer)) {
+        const target = getRichTarget();
+        if (!target) return;
+        target.focus();
+        if (_savedRichRange && target.contains(_savedRichRange.commonAncestorContainer)) {
           const sel = window.getSelection();
           sel.removeAllRanges();
           sel.addRange(_savedRichRange);
         } else {
           const range = document.createRange();
-          range.selectNodeContents(richEditorEl);
+          range.selectNodeContents(target);
           range.collapse(false);
           const sel = window.getSelection();
           sel.removeAllRanges();
@@ -15011,7 +14898,7 @@
           chip.className = 'rich-math-chip';
           chip.setAttribute('contenteditable', 'false');
           chip.setAttribute('data-tex', expr);
-          chip.setAttribute('title', 'Công thức toán học (nhấn Backspace để xóa)');
+          chip.setAttribute('data-tip', 'Nháy đúp để sửa công thức • Nhấn Backspace để xóa');
           chip.innerHTML = renderMathHtml(`$${expr}$`);
           const spaceAfter = document.createTextNode('\u00A0');
           range.insertNode(spaceAfter);
@@ -15335,21 +15222,63 @@
       };
 
       const syncRichEditorToTextarea = () => {
+        if (getRichTarget() !== richEditorEl) return;
         if (!pasteAreaEl || !richEditorEl) return;
         const res = serializeRichDomToQuizText(richEditorEl, false);
         pasteAreaEl.value = res.text;
         pasteAreaEl.dispatchEvent(new Event('input'));
       };
 
+      let _editingMathChip = null;
+      const clearEditingMathChip = () => {
+        if (_editingMathChip && _editingMathChip.classList) _editingMathChip.classList.remove('is-editing');
+        _editingMathChip = null;
+        const insBtn = document.getElementById('btn-ptool-fx-insert');
+        const delBtn = document.getElementById('btn-ptool-fx-delete');
+        const modeLbl = document.getElementById('ptool-fx-mode-label');
+        if (insBtn) insBtn.textContent = 'Chèn công thức';
+        if (delBtn) delBtn.classList.add('hidden');
+        if (modeLbl) modeLbl.classList.add('hidden');
+      };
+
       // Close all toolbar popovers
       const closeAllPtoolPopovers = () => {
         document.querySelectorAll('.ptool-popover').forEach(el => el.classList.add('hidden'));
+        clearEditingMathChip();
       };
       document.addEventListener('click', (e) => {
         if (!e.target.closest('#paste-editor-toolbar')) closeAllPtoolPopovers();
       });
 
       const pasteToolbar = document.getElementById('paste-editor-toolbar');
+      const _pasteToolbarHomeParent = pasteToolbar ? pasteToolbar.parentNode : null;
+      const _pasteToolbarHomeNext = pasteToolbar ? pasteToolbar.nextSibling : null;
+      window.setSharedRichTarget = (el) => {
+        _sharedRichTargetEl = el || richEditorEl;
+        saveRichSelection();
+      };
+      window.mountSharedRichToolbar = (slotEl, initialTargetEl) => {
+        if (!pasteToolbar || !slotEl) return;
+        closeAllPtoolPopovers();
+        slotEl.appendChild(pasteToolbar);
+        pasteToolbar.classList.remove('hidden');
+        pasteToolbar.querySelectorAll('[data-ptool="newq"], [data-ptool="img"]').forEach(b => b.classList.add('hidden'));
+        _sharedRichTargetEl = initialTargetEl || richEditorEl;
+        _savedRichRange = null;
+      };
+      window.unmountSharedRichToolbar = () => {
+        if (!pasteToolbar || !_pasteToolbarHomeParent) return;
+        closeAllPtoolPopovers();
+        pasteToolbar.querySelectorAll('[data-ptool="newq"], [data-ptool="img"]').forEach(b => b.classList.remove('hidden'));
+        if (pasteToolbar.parentNode !== _pasteToolbarHomeParent) {
+          _pasteToolbarHomeParent.insertBefore(pasteToolbar, _pasteToolbarHomeNext);
+        }
+        const toggleBtn = document.getElementById('btn-toggle-paste-toolbar');
+        const expanded = toggleBtn && toggleBtn.getAttribute('aria-expanded') === 'true';
+        pasteToolbar.classList.toggle('hidden', !expanded);
+        _sharedRichTargetEl = richEditorEl;
+        _savedRichRange = null;
+      };
       const inpPasteImg = document.getElementById('inp-paste-insert-img');
       const colorBarEl = document.getElementById('ptool-color-bar');
       const hlBarEl = document.getElementById('ptool-hl-bar');
@@ -15399,7 +15328,7 @@
             document.execCommand('styleWithCSS', false, true);
             document.execCommand('fontName', false, map[fontKey] || map.default);
           } else {
-            richEditorEl.style.fontFamily = fontKey === 'default' ? '' : (map[fontKey] || '');
+            const tEl = getRichTarget(); if (tEl) tEl.style.fontFamily = fontKey === 'default' ? '' : (map[fontKey] || '');
           }
           saveRichSelection();
           syncRichEditorToTextarea();
@@ -15425,7 +15354,7 @@
             }
             _savedRichRange = range.cloneRange();
           } else {
-            richEditorEl.style.fontSize = szKey === 'sm' ? '0.82rem' : (szKey === 'lg' ? '1.05rem' : '');
+            const tEl = getRichTarget(); if (tEl) tEl.style.fontSize = szKey === 'sm' ? '0.82rem' : (szKey === 'lg' ? '1.05rem' : '');
           }
           syncRichEditorToTextarea();
         };
@@ -15501,18 +15430,78 @@
           }
         };
 
-        // Unified Visual Formula Builder (fx Công thức ▾: frac, sqrt, int, log, deriv)
+        // Unified Visual Formula Builder (fx Công thức ▾: frac, sqrt, int, log, deriv, tex + double-click in-place edit)
         const inpFxA = document.getElementById('inp-fx-a');
         const inpFxB = document.getElementById('inp-fx-b');
         const inpFxC = document.getElementById('inp-fx-c');
         const pvFx = document.getElementById('ptool-fx-preview');
         const btnFxIns = document.getElementById('btn-ptool-fx-insert');
+        const btnFxDel = document.getElementById('btn-ptool-fx-delete');
+        const lblFxMode = document.getElementById('ptool-fx-mode-label');
         const FX_CFG = {
           frac:  { a: 'Tử số (VD: 1 hoặc x+1)', b: 'Mẫu số (VD: 2 hoặc n)', c: null, build: (a, b) => `\\frac{${a || 'a'}}{${b || 'b'}}` },
           sqrt:  { a: 'Biểu thức dưới căn (VD: 2 hoặc x+1)', b: null, c: null, build: (a) => `\\sqrt{${a || 'x'}}` },
           int:   { a: 'Cận dưới (VD: 0)', b: 'Cận trên (VD: 1)', c: 'Biểu thức (VD: x^2 dx)', build: (a, b, c) => `\\int_{${a || 'a'}}^{${b || 'b'}} ${c || 'f(x)\,dx'}` },
           log:   { a: 'Cơ số (VD: 2 hoặc 10)', b: 'Biểu thức (VD: x)', c: null, build: (a, b) => `\\log_{${a || 'a'}}(${b || 'x'})` },
-          deriv: { a: 'Biến lấy đạo hàm (VD: y hoặc f)', b: 'Theo biến (VD: x)', c: null, build: (a, b) => `\\frac{d${a || 'y'}}{d${b || 'x'}}` }
+          deriv: { a: 'Biến lấy đạo hàm (VD: y hoặc f)', b: 'Theo biến (VD: x)', c: null, build: (a, b) => `\\frac{d${a || 'y'}}{d${b || 'x'}}` },
+          tex:   { a: 'Mã LaTeX (VD: \\sqrt[3]{8} hoặc x^2+y^2)', b: null, c: null, build: (a) => a || 'x^2' }
+        };
+        const readBalancedBrace = (str, startIdx) => {
+          if (str[startIdx] !== '{') return null;
+          let depth = 0;
+          for (let i = startIdx; i < str.length; i++) {
+            if (str[i] === '\\' && i + 1 < str.length) { i++; continue; }
+            if (str[i] === '{') depth++;
+            else if (str[i] === '}') {
+              depth--;
+              if (depth === 0) return { content: str.slice(startIdx + 1, i), nextIdx: i + 1 };
+            }
+          }
+          return null;
+        };
+        const parseLatexToFxFields = (rawTex) => {
+          const s = String(rawTex || '').trim();
+          if (s.startsWith('\\frac')) {
+            let idx = 5;
+            while (idx < s.length && s[idx] === ' ') idx++;
+            const num = readBalancedBrace(s, idx);
+            if (num) {
+              let idx2 = num.nextIdx;
+              while (idx2 < s.length && s[idx2] === ' ') idx2++;
+              const den = readBalancedBrace(s, idx2);
+              if (den && s.slice(den.nextIdx).trim() === '') {
+                const mdA = /^d([A-Za-z][A-Za-z0-9_]*)$/.exec(num.content.trim());
+                const mdB = /^d([A-Za-z][A-Za-z0-9_]*)$/.exec(den.content.trim());
+                if (mdA && mdB) return { tab: 'deriv', a: mdA[1], b: mdB[1], c: '' };
+                return { tab: 'frac', a: num.content, b: den.content, c: '' };
+              }
+            }
+          }
+          if (s.startsWith('\\sqrt')) {
+            let idx = 5;
+            while (idx < s.length && s[idx] === ' ') idx++;
+            const body = readBalancedBrace(s, idx);
+            if (body && s.slice(body.nextIdx).trim() === '') {
+              return { tab: 'sqrt', a: body.content, b: '', c: '' };
+            }
+          }
+          if (s.startsWith('\\int_')) {
+            const low = readBalancedBrace(s, 5);
+            if (low && s[low.nextIdx] === '^') {
+              const high = readBalancedBrace(s, low.nextIdx + 1);
+              if (high) return { tab: 'int', a: low.content, b: high.content, c: s.slice(high.nextIdx).trim() };
+            }
+          }
+          if (s.startsWith('\\log_')) {
+            const base = readBalancedBrace(s, 5);
+            if (base) {
+              const rest = s.slice(base.nextIdx).trim();
+              if (rest.startsWith('(') && rest.endsWith(')')) {
+                return { tab: 'log', a: base.content, b: rest.slice(1, -1), c: '' };
+              }
+            }
+          }
+          return { tab: 'tex', a: s, b: '', c: '' };
         };
         const updateFxPreview = () => {
           if (!pvFx) return;
@@ -15520,15 +15509,20 @@
           const tex = cfg.build((inpFxA?.value || '').trim(), (inpFxB?.value || '').trim(), (inpFxC?.value || '').trim());
           pvFx.innerHTML = renderMathHtml(`$${tex}$`);
         };
-        const setFxTab = (tabKey) => {
+        const setFxTab = (tabKey, preset) => {
           _activeFxTab = FX_CFG[tabKey] ? tabKey : 'frac';
           const cfg = FX_CFG[_activeFxTab];
           pasteToolbar.querySelectorAll('[data-fxtab]').forEach(b => b.classList.toggle('active', b.dataset.fxtab === _activeFxTab));
-          if (inpFxA) { inpFxA.placeholder = cfg.a || ''; inpFxA.value = ''; }
-          if (inpFxB) { inpFxB.classList.toggle('hidden', !cfg.b); inpFxB.placeholder = cfg.b || ''; inpFxB.value = ''; }
-          if (inpFxC) { inpFxC.classList.toggle('hidden', !cfg.c); inpFxC.placeholder = cfg.c || ''; inpFxC.value = ''; }
+          if (inpFxA) { inpFxA.placeholder = cfg.a || ''; inpFxA.value = preset ? (preset.a || '') : ''; }
+          if (inpFxB) { inpFxB.classList.toggle('hidden', !cfg.b); inpFxB.placeholder = cfg.b || ''; inpFxB.value = preset ? (preset.b || '') : ''; }
+          if (inpFxC) { inpFxC.classList.toggle('hidden', !cfg.c); inpFxC.placeholder = cfg.c || ''; inpFxC.value = preset ? (preset.c || '') : ''; }
           updateFxPreview();
-          setTimeout(() => inpFxA && inpFxA.focus(), 20);
+          setTimeout(() => {
+            if (inpFxA) {
+              inpFxA.focus();
+              if (preset && inpFxA.value) inpFxA.select();
+            }
+          }, 20);
         };
         pasteToolbar.querySelectorAll('[data-fxtab]').forEach(b => {
           b.addEventListener('click', () => setFxTab(b.dataset.fxtab));
@@ -15536,7 +15530,13 @@
         const commitFxInsert = () => {
           const cfg = FX_CFG[_activeFxTab] || FX_CFG.frac;
           const tex = cfg.build((inpFxA?.value || '').trim(), (inpFxB?.value || '').trim(), (inpFxC?.value || '').trim());
-          insertMathChipIntoRichEditor(tex);
+          if (_editingMathChip && document.contains(_editingMathChip)) {
+            _editingMathChip.setAttribute('data-tex', tex);
+            _editingMathChip.innerHTML = renderMathHtml(`$${tex}$`);
+            syncRichEditorToTextarea();
+          } else {
+            insertMathChipIntoRichEditor(tex);
+          }
           if (inpFxA) inpFxA.value = '';
           if (inpFxB) inpFxB.value = '';
           if (inpFxC) inpFxC.value = '';
@@ -15547,9 +15547,52 @@
           el.addEventListener('input', updateFxPreview);
           el.addEventListener('keydown', (ev) => {
             if (ev.key === 'Enter') { ev.preventDefault(); commitFxInsert(); }
+            else if (ev.key === 'Escape') { ev.preventDefault(); ev.stopPropagation(); closeAllPtoolPopovers(); }
           });
         });
         if (btnFxIns) btnFxIns.addEventListener('click', commitFxInsert);
+        if (btnFxDel) btnFxDel.addEventListener('click', () => {
+          if (_editingMathChip && document.contains(_editingMathChip)) {
+            _editingMathChip.remove();
+            syncRichEditorToTextarea();
+          }
+          closeAllPtoolPopovers();
+        });
+
+        const openFxEditorForChip = (chip) => {
+          if (!chip || !pasteToolbar) return;
+          const qEditor = chip.closest('[data-q-editor="1"]');
+          if (qEditor) {
+            if (typeof window.setSharedRichTarget === 'function') window.setSharedRichTarget(qEditor);
+          } else if (richEditorEl && richEditorEl.contains(chip)) {
+            _sharedRichTargetEl = richEditorEl;
+            if (pasteToolbar.classList.contains('hidden')) {
+              pasteToolbar.classList.remove('hidden');
+              const toggleBtn = document.getElementById('btn-toggle-paste-toolbar');
+              if (toggleBtn) toggleBtn.setAttribute('aria-expanded', 'true');
+            }
+          }
+          closeAllPtoolPopovers();
+          _editingMathChip = chip;
+          chip.classList.add('is-editing');
+          if (btnFxIns) btnFxIns.textContent = 'Cập nhật công thức';
+          if (btnFxDel) btnFxDel.classList.remove('hidden');
+          if (lblFxMode) lblFxMode.classList.remove('hidden');
+          const parsed = parseLatexToFxFields(chip.getAttribute('data-tex') || '');
+          const pop = document.getElementById('ptool-pop-fx');
+          if (pop) {
+            pop.classList.remove('hidden');
+            setFxTab(parsed.tab, parsed);
+            clampPopoverToToolbar(pop);
+          }
+        };
+        document.addEventListener('dblclick', (e) => {
+          const chip = e.target && e.target.closest ? e.target.closest('#paste-rich-editor .rich-math-chip, [data-q-editor] .rich-math-chip') : null;
+          if (!chip) return;
+          e.preventDefault();
+          e.stopPropagation();
+          openFxEditorForChip(chip);
+        });
 
         const clampPopoverToToolbar = (pop) => {
           if (!pop || !pasteToolbar) return;
@@ -15620,6 +15663,9 @@
               togglePopover('ptool-pop-sym');
             } else if (tool === 'fx-menu') {
               togglePopover('ptool-pop-fx', () => {
+                if (inpFxA) inpFxA.value = '';
+                if (inpFxB) inpFxB.value = '';
+                if (inpFxC) inpFxC.value = '';
                 updateFxPreview();
                 setTimeout(() => inpFxA && inpFxA.focus(), 20);
               });
@@ -15658,6 +15704,7 @@
       }
 
       if (richEditorEl) {
+        richEditorEl.addEventListener('focus', () => { _sharedRichTargetEl = richEditorEl; saveRichSelection(); });
         richEditorEl.addEventListener('keyup', saveRichSelection);
         richEditorEl.addEventListener('mouseup', saveRichSelection);
         richEditorEl.addEventListener('input', () => {
