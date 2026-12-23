@@ -522,14 +522,14 @@ check('Hiển thị mốc thời gian đồng bộ đáp án trong bảng kết 
   assert(staticIds.has('hw-res-synced'), 'Thiếu phần tử #hw-res-synced trong modal kết quả Giao bài');
   assert(mainJs.includes('function formatHwSyncedTime('), 'Thiếu hàm formatHwSyncedTime');
   assert(mainJs.includes('hwObj.syncedAt = syncedAt;'), 'syncHomeworkWithSet chưa lưu syncedAt vào hwObj');
-  assert(mainJs.includes('formatHwSyncedTime(hw.syncedAt)'), 'openHwResultsModal chưa hiển thị thời gian đồng bộ đáp án');
+  assert(mainJs.includes('formatHwSyncedTime(hw.syncedAt'), 'openHwResultsModal chưa hiển thị thời gian đồng bộ đáp án');
   return 'Đủ lưu syncedAt trên Firestore + hiển thị dòng 🔄 Cập nhật đáp án lúc HH:MM ngay dưới tiêu đề bảng kết quả';
 });
 
 // 39. Bản vá v10.7.20 (Nhãn 🔄 Đã cập nhật ĐA ngay trên thẻ bài đã giao)
 check('Nhãn 🔄 Đã cập nhật ĐA trên thẻ bài đã giao (v10.7.20)', () => {
-  assert(mainJs.includes('🔄 Đã cập nhật ĐA'), 'Thiếu nhãn 🔄 Đã cập nhật ĐA trên thẻ bài đã giao');
-  assert(mainJs.includes('const syncedTip = formatHwSyncedTime(hw.syncedAt);'), 'Thiếu gắn tooltip mốc giờ đồng bộ lên thẻ bài đã giao');
+  assert(mainJs.includes('🔄 Cập nhật ĐA (lần ${syncCnt})') || mainJs.includes('🔄 Đã cập nhật ĐA'), 'Thiếu nhãn cập nhật ĐA trên thẻ bài đã giao');
+  assert(mainJs.includes('const syncedTip = formatHwSyncedTime(hw.syncedAt'), 'Thiếu gắn tooltip mốc giờ đồng bộ lên thẻ bài đã giao');
   return 'Đủ nhãn 🔄 Đã cập nhật ĐA kèm data-tip mốc giờ ngay trên danh sách bài đã giao';
 });
 
@@ -547,6 +547,32 @@ check('Áp dụng điểm cho cả cụm đoạn văn đọc hiểu / đục l�
   assert(mainJs.includes('data-f="sync-group-pts"'), 'Thiếu checkbox data-f="sync-group-pts" trong form sửa câu');
   assert(mainJs.includes('hasPassageGroup && syncPtsChk && syncPtsChk.checked'), 'Thiếu logic áp dụng điểm đồng loạt cho cụm đoạn văn');
   return 'Đủ checkbox Áp dụng cả cụm (N câu) cho điểm bài đọc hiểu / đục lỗ + cập nhật tổng điểm tức thì';
+});
+
+// 42. Bản vá v10.7.23 (Đồng bộ thang điểm từng phần + ghi giờ cập nhật vào Excel + chặn xuất file trống)
+check('Đồng bộ thang điểm + mốc giờ trong Excel + chặn xuất file trống (v10.7.23)', () => {
+  assert(mainJs.includes('const scCfg = sourceSet.scoring || hwObj.scoring'), 'syncHomeworkWithSet chưa ưu tiên thang điểm mới từ đề gốc');
+  assert(mainJs.includes("'Cập nhật đáp án lúc'"), 'File Excel kết quả Giao bài chưa ghi cột Cập nhật đáp án lúc');
+  assert(mainJs.includes('KetQua_GiaoBai') && mainJs.includes('GiaoBai_${hw.hwId}.xlsx'), 'Tên sheet/file Excel Giao bài chưa chuẩn hóa sang GiaoBai');
+  assert(mainJs.includes('Vui lòng chọn một đề trước khi xuất file thống kê!'), 'exportExcelXLSX chưa chặn khi chưa chọn đề');
+  assert(mainJs.includes('Đề này chưa có học sinh nào làm bài để xuất thống kê!'), 'exportExcelXLSX chưa chặn khi chưa có bài làm');
+  assert(mainJs.includes('Vui lòng chọn một đề trước khi xuất file!'), 'openExportSetModal chưa tách thông báo khi chưa chọn đề');
+  return 'Đủ đồng bộ thang điểm từng phần + cột Cập nhật đáp án lúc trong Excel GiaoBai + chặn xuất file khi chưa chọn bài/chưa có dữ liệu';
+});
+
+// 43. Bản vá v10.7.24 (Đổi nút Giao bài & Chia sẻ -> Tạo & Chia sẻ màu chàm-tím tách biệt tab Giao bài)
+check('Nút 🚀 Tạo & Chia sẻ màu chàm-tím tách biệt tab Giao bài (v10.7.24)', () => {
+  assert(html.includes('id="btn-create-hw"') && html.includes('from-indigo-600 to-violet-600') && html.includes('🚀 Tạo &amp; Chia sẻ'), 'Nút #btn-create-hw chưa đổi sang màu chàm-tím và nhãn 🚀 Tạo & Chia sẻ');
+  assert(!html.includes('Giao bài &amp; Chia sẻ') && !mainJs.includes('Giao bài & Chia sẻ'), 'Vẫn còn nhãn cũ Giao bài & Chia sẻ');
+  return 'Nút #btn-create-hw đã đổi sang 🚀 Tạo & Chia sẻ (gradient chàm-tím) tách biệt hẳn tab Giao bài màu cam';
+});
+
+// 44. Bản vá v10.7.25 (Đếm số lần chỉnh sửa Đề gốc & số lần đồng bộ Bài đã giao)
+check('Đếm số lần sửa Đề gốc (editCount) & đồng bộ Bài đã giao (syncCount) (v10.7.25)', () => {
+  assert(mainJs.includes('function markSetEdited(setObj)') && mainJs.includes('function formatSetEditBadge(setObj)'), 'Thiếu hàm markSetEdited / formatSetEditBadge');
+  assert(mainJs.includes('hwObj.syncCount = syncCount;'), 'syncHomeworkWithSet chưa lưu syncCount');
+  assert(mainJs.includes('🔄 Cập nhật ĐA (lần ${syncCnt})'), 'Thẻ bài đã giao chưa hiển thị số lần đồng bộ');
+  return 'Đủ bộ đếm số lần sửa Đề gốc (✏️ Đã sửa N lần • HH:MM) + số lần đồng bộ Bài đã giao trên thẻ, bảng điểm & Excel';
 });
 
 console.log(`\n=== KẾT QUẢ: ${passed} ĐẠT / ${failed} LỖI ===`);
