@@ -181,20 +181,15 @@ check('Hệ thống chú thích bền vững (data-tip trong Quản lý người
   return 'Quản lý người dùng + thanh tiêu đề dùng data-tip & có sắp xếp nhanh';
 });
 
-// 12. Đồng bộ trạng thái Đang sửa ở tab Đề & Danh sách khi Reload / về mặc định trang chủ
-check('Đồng bộ trạng thái Đang sửa (tab Đề & Danh sách khi Reload trang chủ)', () => {
-  const resetFn = mainJs.match(/function resetCurrentSetSession\([\s\S]{0,1200}/);
-  assert(resetFn, 'Không tìm thấy hàm resetCurrentSetSession');
-  assert(resetFn[0].includes('state.editingSetId = null'), 'resetCurrentSetSession chưa xóa state.editingSetId');
-  assert(resetFn[0].includes("state.editingRosterClass = ''"), 'resetCurrentSetSession chưa xóa state.editingRosterClass');
-  assert(resetFn[0].includes("switchSetsEditorSubtab('paste')"), 'resetCurrentSetSession chưa đưa khung sửa đề về tạo mới');
-  assert(resetFn[0].includes("switchRosterEditorMode('create')"), 'resetCurrentSetSession chưa đưa khung sửa lớp về tạo mới');
+// 12. Đồng bộ trạng thái Đang sửa ở tab Đề & Danh sách khi về mặc định trang chủ (và đã gỡ nút Reload thừa)
+check('Đồng bộ trạng thái Đang sửa & gỡ nút Reload trang chủ', () => {
+  assert(!staticIds.has('btn-reset-session') && !mainJs.includes('function resetCurrentSetSession('), 'Vẫn còn nút #btn-reset-session hoặc hàm thừa resetCurrentSetSession');
   const clearHomeFn = mainJs.match(/function clearHomeSelection\(\)\s*\{[\s\S]{0,1200}/);
   assert(clearHomeFn, 'Không tìm thấy hàm clearHomeSelection');
   assert(clearHomeFn[0].includes('state.editingSetId = null') && clearHomeFn[0].includes("state.editingRosterClass = ''"), 'clearHomeSelection chưa xóa trạng thái đang sửa');
   const gotoSets = mainJs.match(/getElementById\('btn-goto-sets'\)\.addEventListener\('click',[\s\S]{0,200}/);
   assert(gotoSets && gotoSets[0].indexOf("switchSetsEditorSubtab('paste')") < gotoSets[0].indexOf("switchTab('sets')"), '#btn-goto-sets phải chuyển về paste trước khi gọi switchTab');
-  return 'Reload/về mặc định xóa sạch Đang sửa ở cả tab Đề & Danh sách';
+  return 'Đã gỡ sạch nút Reload thừa + về mặc định xóa sạch Đang sửa ở cả tab Đề & Danh sách';
 });
 
 // 13. An toàn phía học sinh/BTVN (không còn alert/confirm mặc định & không lỗi TDZ)
@@ -879,8 +874,8 @@ check('Gói đồng bộ GV/HS toàn màn hình, nút Zoom, QR icon, TLN Trả l
   );
   assert(
     html.includes('Đang có phiên thi diễn ra! Vui lòng bấm Kết thúc / Thu bài trước khi đổi sang đề khác.') &&
-    html.includes('const hasHomeSelection = !state.quizStarted && !!(state.selectedClass || state.activeSetId);'),
-    'Chưa ẩn nút Reload và chặn đổi đề khi phiên thi đang diễn ra'
+    !staticIds.has('btn-reset-session'),
+    'Chưa gỡ nút Reload và chặn đổi đề khi phiên thi đang diễn ra'
   );
   assert(
     html.includes("showToast('Chưa có dữ liệu kết quả để mở bảng vinh danh!', 'warn');") &&
@@ -906,7 +901,7 @@ check('Gói đồng bộ GV/HS toàn màn hình, nút Zoom, QR icon, TLN Trả l
 // 71. Vá khóa lan 3-4 câu, tách mô-đun abs-export.js, nhắc kết quả cũ & gom gọn mã lặp (v10.9.11)
 check('Tách abs-export.js, vá khóa câu mới (doneQuestions), nhắc kết quả cũ & gom mã lặp (v10.9.11)', () => {
   assert(
-    html.includes('src="assets/js/abs-export.js?v=10.9.11"') &&
+    /src="assets\/js\/abs-export\.js\?v=v?\d+\.\d+\.\d+"/.test(html) &&
     exportFilePath && exportJs.includes('async function exportSetToDocx(') && exportJs.includes('function exportSetToPrintPdf('),
     'Chưa tách sạch mô-đun assets/js/abs-export.js hoặc chưa nạp trong index.html'
   );
@@ -925,6 +920,18 @@ check('Tách abs-export.js, vá khóa câu mới (doneQuestions), nhắc kết q
     'Thiếu hộp thoại nhắc xóa hoặc giữ kết quả cũ khi bấm Bắt đầu'
   );
   return 'Sạch cú pháp abs-export.js + tách doneQuestions chống khóa lan + nhắc kết quả cũ + gom mã lặp';
+});
+
+
+// 72. Gói nâng cấp v10.9.12 (GV gộp Đ/S tổng kết, STT 01-99, bỏ Reload, xáo tối đa 48 mã đề & dropdown 20 phiên Thống kê)
+check('Gói v10.9.12 (GV gộp Đ/S, tiêu đề sẵn sàng, STT 01-99, bỏ Reload, xuất 1-48 mã đề & dropdown Thống kê)', () => {
+  assert(mainJs.includes('logicalTotalQs') && mainJs.includes('awardUnits'), 'openAwardsCeremony chưa gộp câu Đ/S thành 1 câu hoàn chỉnh như phía HS');
+  assert(!mainJs.includes("padStart(3, '0')") && !mainJs.includes('padStart(3, "0")'), 'Còn sót định dạng STT 3 chữ số padStart(3, "0")');
+  assert(!staticIds.has('btn-reset-session') && !mainJs.includes('function resetCurrentSetSession('), 'Chưa gỡ sạch nút Reload và hàm resetCurrentSetSession');
+  assert(staticIds.has('export-set-shuffle-box') && staticIds.has('inp-export-set-count') && staticIds.has('export-set-key-note'), 'Modal xuất đề chưa có khối xáo 1-48 mã đề và khóa xáo cho bản có đáp án');
+  assert(exportJs.includes('BẢNG ĐÁP ÁN TỔNG HỢP') && exportJs.includes('const shuffle = !withKey && !!opts.shuffle') && exportJs.includes('Math.min(48'), 'abs-export.js chưa hỗ trợ xáo tối đa 48 mã đề gộp 1 file kèm bảng đáp án tổng hợp');
+  assert(staticIds.has('btn-stats-buckets-toggle') && staticIds.has('stats-saved-buckets-panel') && staticIds.has('inp-stats-buckets-search'), 'Tab Thống kê chưa chuyển danh sách phiên sang thanh dropdown gọn có ô tìm nhanh');
+  return 'Đủ 6 cụm v10.9.12: tổng kết GV khớp HS + tên đề lên trên + STT 01-99 + gỡ Reload + xáo 1-48 mã đề gộp 1 file + dropdown Thống kê có tìm kiếm';
 });
 
 console.log(`\n=== KẾT QUẢ: ${passed} ĐẠT / ${failed} LỖI ===`);
