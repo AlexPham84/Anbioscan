@@ -875,6 +875,86 @@
     body.dark-tv .hover\:bg-sky-50:hover { background: rgba(14, 165, 233, 0.16) !important; }
     body.dark-tv .hover\:bg-sky-200:hover { background: rgba(14, 165, 233, 0.28) !important; }
     body.dark-tv .hover\:bg-rose-200:hover { background: rgba(244, 63, 94, 0.28) !important; }
+    /* Unified high-contrast Stats Session Selector (Light & Dark) */
+    .stats-session-bar {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+    }
+    .stats-session-title { color: #0f172a; }
+    .stats-session-cls { color: #059669; }
+    .stats-session-meta { color: #475569; }
+    .stats-session-panel {
+      background: #ffffff;
+      border: 1.5px solid #94a3b8;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
+    }
+    .stats-session-panel-head {
+      background: #f8fafc;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .stats-session-row {
+      border-bottom: 1px solid #e2e8f0;
+      border-left: 4px solid transparent;
+    }
+    .stats-session-row:last-child { border-bottom: none; }
+    .stats-session-row:hover { background: #f1f5f9; }
+    .stats-session-row.is-active {
+      background: #eef2ff;
+      border-left-color: #4f46e5;
+    }
+    .stats-class-chip {
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+    }
+    .stats-class-chip:hover { border-color: #6366f1; color: #312e81; }
+    .stats-class-chip.is-active {
+      background: #4f46e5;
+      color: #ffffff;
+      border-color: #4f46e5;
+    }
+    body.dark-tv .stats-session-bar {
+      background: #1e293b !important;
+      border-color: #475569 !important;
+      box-shadow: 0 4px 14px rgba(2, 6, 23, 0.35);
+    }
+    body.dark-tv .stats-session-title { color: #f8fafc !important; }
+    body.dark-tv .stats-session-cls { color: #34d399 !important; }
+    body.dark-tv .stats-session-meta { color: #cbd5e1 !important; }
+    body.dark-tv .stats-session-panel {
+      background: #0f172a !important;
+      border-color: #475569 !important;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
+    }
+    body.dark-tv .stats-session-panel-head {
+      background: #1e293b !important;
+      border-bottom-color: #334155 !important;
+    }
+    body.dark-tv .stats-session-row {
+      border-bottom-color: #1e293b !important;
+    }
+    body.dark-tv .stats-session-row:hover {
+      background: rgba(99, 102, 241, 0.14) !important;
+    }
+    body.dark-tv .stats-session-row.is-active {
+      background: rgba(16, 185, 129, 0.16) !important;
+      border-left-color: #34d399 !important;
+    }
+    body.dark-tv .stats-class-chip {
+      background: #0f172a !important;
+      color: #e2e8f0 !important;
+      border-color: #475569 !important;
+    }
+    body.dark-tv .stats-class-chip:hover {
+      border-color: #818cf8 !important;
+      color: #ffffff !important;
+    }
+    body.dark-tv .stats-class-chip.is-active {
+      background: #4f46e5 !important;
+      color: #ffffff !important;
+      border-color: #6366f1 !important;
+    }
   </style>
   <style id="dynamic-print-style"></style>
   <script>
@@ -2027,34 +2107,29 @@
           </div>
         </div>
 
-        <div class="flex flex-wrap items-center gap-2 rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
-          <div class="flex items-center gap-1.5 flex-1 min-w-[180px]">
-            <label for="stats-select-set" class="text-[11px] font-bold text-slate-500 shrink-0">Đề:</label>
-            <select id="stats-select-set" class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-slate-800 text-center focus:outline-none focus:ring-2 focus:ring-indigo-400" style="text-align:center;text-align-last:center;"></select>
-          </div>
-          <div class="flex items-center gap-1.5 min-w-[150px]">
-            <label for="stats-select-class" class="text-[11px] font-bold text-slate-500 shrink-0">Lớp:</label>
-            <select id="stats-select-class" class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-slate-800 text-center focus:outline-none focus:ring-2 focus:ring-indigo-400" style="text-align:center;text-align-last:center;"></select>
-          </div>
-        </div>
-
-        <div id="stats-saved-buckets-bar" class="hidden relative rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <button id="btn-stats-buckets-toggle" type="button" class="flex-1 min-w-0 flex items-center justify-between gap-2 px-3 py-1.5 rounded-lg bg-white border border-slate-200 hover:border-indigo-400 text-left transition cursor-pointer">
-              <div class="min-w-0 flex items-center gap-2">
-                <span id="stats-saved-buckets-title" class="shrink-0 px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 text-[11px] font-extrabold">Các phiên đã lưu (0)</span>
-                <span id="stats-saved-buckets-current" class="text-xs font-bold text-slate-700 truncate">Chọn phiên thi đã lưu</span>
-              </div>
-              <span id="stats-buckets-chevron" class="shrink-0 text-slate-400 text-xs transition-transform">▾</span>
-            </button>
-            <button id="btn-stats-purge-orphans" type="button" class="hidden shrink-0 px-2.5 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 text-[11px] font-bold transition cursor-pointer">Dọn thống kê cũ</button>
-          </div>
-          <div id="stats-saved-buckets-panel" class="hidden mt-2 rounded-xl border border-slate-200 bg-white shadow-sm overflow-hidden">
-            <div class="p-2 border-b border-slate-100 flex items-center gap-2">
-              <input id="inp-stats-buckets-search" type="text" placeholder="Tìm nhanh theo tên đề hoặc tên lớp..." class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-400" />
-              <span id="stats-buckets-match-count" class="shrink-0 text-[11px] font-bold text-slate-500"></span>
+        <div id="stats-saved-buckets-bar" class="relative">
+          <div class="stats-session-bar rounded-xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-3">
+            <div id="stats-session-summary" class="flex-1 min-w-[200px] space-y-0.5 cursor-pointer">
+              <div id="stats-saved-buckets-current" class="stats-session-title text-sm font-extrabold leading-snug break-words">Chưa có phiên thi nào được lưu</div>
+              <div id="stats-saved-buckets-meta" class="stats-session-meta text-xs font-semibold">Khi lớp bắt đầu trả lời câu hỏi, kết quả sẽ tự động lưu tại đây.</div>
             </div>
-            <div id="stats-saved-buckets-list" class="max-h-[280px] overflow-y-auto divide-y divide-slate-100"></div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button id="btn-stats-purge-orphans" type="button" class="hidden px-2.5 py-2 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs font-extrabold shadow-xs transition cursor-pointer">Dọn thống kê cũ</button>
+              <button id="btn-stats-buckets-toggle" type="button" class="hidden items-center gap-2 px-3.5 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-xs transition cursor-pointer">
+                <span id="stats-saved-buckets-title">Đổi phiên (0)</span>
+                <span id="stats-buckets-chevron" class="text-[11px] leading-none transition-transform">▾</span>
+              </button>
+            </div>
+          </div>
+          <div id="stats-saved-buckets-panel" class="hidden stats-session-panel mt-2 rounded-xl overflow-hidden">
+            <div class="stats-session-panel-head p-2.5 space-y-2">
+              <div class="flex items-center gap-2">
+                <input id="inp-stats-buckets-search" type="text" placeholder="Tìm nhanh theo tên đề hoặc tên lớp..." class="flex-1 min-w-0 px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-400" />
+                <span id="stats-buckets-match-count" class="shrink-0 text-xs font-bold stats-session-meta"></span>
+              </div>
+              <div id="stats-buckets-class-filters" class="hidden flex flex-wrap items-center gap-1.5"></div>
+            </div>
+            <div id="stats-saved-buckets-list" class="max-h-[300px] overflow-y-auto"></div>
           </div>
         </div>
 
@@ -6338,15 +6413,18 @@
         return !!(obj && Object.values(obj).some(qMap => qMap && Object.keys(qMap).length > 0));
       };
 
-      // Respect explicit user selection in Stats dropdowns first
+      // Respect explicit user selection only if it actually has saved data; otherwise auto-pick a saved session
       let setId = (state.statsSetId && sets.some(s => s.id === state.statsSetId)) ? state.statsSetId : null;
       let cls = state.statsClass || '';
+      if (setId && cls && !hasBucketData(setId, cls)) {
+        setId = null;
+        cls = '';
+      }
 
-      // Only auto-pick active/last session when it actually has recorded test responses
       if (state._statsExplicitBlank) {
         return { setId: null, setObj: null, questions: [], className: '', roster: [], bucketKey: '' };
       }
-      if (!setId && !cls) {
+      if (!setId || !cls) {
         if (state.activeSetId && state.selectedClass && sets.some(s => s.id === state.activeSetId) && hasBucketData(state.activeSetId, state.selectedClass)) {
           setId = state.activeSetId;
           cls = state.selectedClass;
@@ -6388,34 +6466,6 @@
       return { setId, setObj, questions, className: cls, roster, bucketKey: bk };
     }
 
-    function populateStatsSelectors() {
-      const selSet = document.getElementById('stats-select-set');
-      const selCls = document.getElementById('stats-select-class');
-      const tgt = getStatsTarget();
-      if (selSet) {
-        const sets = state.questionSets || [];
-        const phSet = '<option value="">-- Chọn đề --</option>';
-        selSet.innerHTML = phSet + sets.map(s => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.name)}</option>`).join('');
-        selSet.value = (tgt.setId && sets.some(s => s.id === tgt.setId)) ? tgt.setId : '';
-      }
-      if (selCls) {
-        const clsNames = new Set(Object.keys(state.rosters || {}).filter(c => c !== 'Lớp trực tuyến' || (state.rosters[c] && state.rosters[c].length > 0)));
-        if (tgt.className) clsNames.add(tgt.className);
-        if (state.lastCompletedSession && state.lastCompletedSession.className) clsNames.add(state.lastCompletedSession.className);
-        Object.keys(state.responses || {}).forEach(k => {
-          const obj = state.responses[k];
-          if (obj && Object.values(obj).some(qMap => qMap && Object.keys(qMap).length > 0)) {
-            const c = k.includes('::') ? k.split('::').slice(1).join('::') : k;
-            if (c) clsNames.add(c);
-          }
-        });
-        const arr = Array.from(clsNames);
-        const phCls = '<option value="">-- Chọn lớp --</option>';
-        selCls.innerHTML = phCls + arr.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
-        selCls.value = (tgt.className && arr.includes(tgt.className)) ? tgt.className : '';
-      }
-    }
-
     function cleanupEmptyResponseBuckets() {
       if (!state.responses || typeof state.responses !== 'object') return false;
       let removed = false;
@@ -6433,34 +6483,40 @@
 
     let _statsBucketsPanelOpen = false;
     let _statsBucketsSearchQuery = '';
+    let _statsBucketsClassFilter = 'ALL';
     let _statsBucketsWired = false;
 
     function renderStatsSavedBucketsBar() {
       const bar = document.getElementById('stats-saved-buckets-bar');
+      const summaryEl = document.getElementById('stats-session-summary');
       const listEl = document.getElementById('stats-saved-buckets-list');
       const titleEl = document.getElementById('stats-saved-buckets-title');
       const curEl = document.getElementById('stats-saved-buckets-current');
+      const metaEl = document.getElementById('stats-saved-buckets-meta');
       const panelEl = document.getElementById('stats-saved-buckets-panel');
       const toggleBtn = document.getElementById('btn-stats-buckets-toggle');
       const chevEl = document.getElementById('stats-buckets-chevron');
       const searchInp = document.getElementById('inp-stats-buckets-search');
+      const clsFilterEl = document.getElementById('stats-buckets-class-filters');
       const matchEl = document.getElementById('stats-buckets-match-count');
       const purgeBtn = document.getElementById('btn-stats-purge-orphans');
       if (!bar || !listEl) return;
 
+      const togglePanel = (e) => {
+        if (e) e.stopPropagation();
+        if (toggleBtn && toggleBtn.classList.contains('hidden')) return;
+        _statsBucketsPanelOpen = !_statsBucketsPanelOpen;
+        if (panelEl) panelEl.classList.toggle('hidden', !_statsBucketsPanelOpen);
+        if (chevEl) chevEl.style.transform = _statsBucketsPanelOpen ? 'rotate(180deg)' : '';
+        if (_statsBucketsPanelOpen && searchInp) {
+          setTimeout(() => searchInp.focus(), 30);
+        }
+      };
+
       if (!_statsBucketsWired) {
         _statsBucketsWired = true;
-        if (toggleBtn) {
-          toggleBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            _statsBucketsPanelOpen = !_statsBucketsPanelOpen;
-            if (panelEl) panelEl.classList.toggle('hidden', !_statsBucketsPanelOpen);
-            if (chevEl) chevEl.style.transform = _statsBucketsPanelOpen ? 'rotate(180deg)' : '';
-            if (_statsBucketsPanelOpen && searchInp) {
-              setTimeout(() => searchInp.focus(), 30);
-            }
-          });
-        }
+        if (toggleBtn) toggleBtn.addEventListener('click', togglePanel);
+        if (summaryEl) summaryEl.addEventListener('click', togglePanel);
         if (searchInp) {
           searchInp.addEventListener('input', () => {
             _statsBucketsSearchQuery = searchInp.value || '';
@@ -6483,11 +6539,7 @@
       const sets = state.questionSets || [];
       const tgt = getStatsTarget();
       const keys = Object.keys(state.responses || {});
-      if (!keys.length) {
-        _statsBucketsPanelOpen = false;
-        bar.classList.add('hidden');
-        return;
-      }
+
       const validItems = [];
       const orphanKeys = [];
       keys.forEach(k => {
@@ -6527,17 +6579,34 @@
         }
       });
 
-      bar.classList.remove('hidden');
       const totalSessions = validItems.length + orphanKeys.length;
-      if (titleEl) {
-        titleEl.textContent = `Các phiên đã lưu (${totalSessions})`;
+      if (!totalSessions) {
+        _statsBucketsPanelOpen = false;
+        _statsBucketsClassFilter = 'ALL';
+        if (curEl) curEl.textContent = 'Chưa có phiên thi nào được lưu';
+        if (metaEl) metaEl.textContent = 'Khi lớp bắt đầu trả lời câu hỏi, kết quả sẽ tự động lưu tại đây.';
+        if (toggleBtn) { toggleBtn.classList.add('hidden'); toggleBtn.classList.remove('inline-flex'); }
+        if (purgeBtn) purgeBtn.classList.add('hidden');
+        if (panelEl) panelEl.classList.add('hidden');
+        if (summaryEl) summaryEl.classList.remove('cursor-pointer');
+        return;
       }
+
+      if (summaryEl) summaryEl.classList.add('cursor-pointer');
+      if (toggleBtn) { toggleBtn.classList.remove('hidden'); toggleBtn.classList.add('inline-flex'); }
+      if (titleEl) titleEl.textContent = `Đổi phiên (${totalSessions})`;
+
       const activeItem = validItems.find(it => tgt.bucketKey === it.key);
-      if (curEl) {
-        curEl.textContent = activeItem
-          ? `${activeItem.setName} • ${activeItem.cls} (${activeItem.sttCount} HS)`
-          : 'Bấm để chọn phiên thi đã lưu';
+      if (curEl && metaEl) {
+        if (activeItem) {
+          curEl.textContent = activeItem.setName;
+          metaEl.innerHTML = `<span class="stats-session-cls font-extrabold">${escapeHtml(activeItem.cls)}</span> • ${activeItem.sttCount} HS • ${activeItem.qCount} câu`;
+        } else {
+          curEl.textContent = `Có ${totalSessions} phiên thi đã lưu`;
+          metaEl.textContent = 'Bấm nút Đổi phiên ở bên phải để mở xem kết quả.';
+        }
       }
+
       if (panelEl) panelEl.classList.toggle('hidden', !_statsBucketsPanelOpen);
       if (chevEl) chevEl.style.transform = _statsBucketsPanelOpen ? 'rotate(180deg)' : '';
       if (searchInp && searchInp.value !== _statsBucketsSearchQuery) {
@@ -6548,7 +6617,8 @@
         if (orphanKeys.length > 0) {
           purgeBtn.classList.remove('hidden');
           purgeBtn.textContent = `Dọn ${orphanKeys.length} thống kê cũ`;
-          purgeBtn.onclick = async () => {
+          purgeBtn.onclick = async (e) => {
+            e.stopPropagation();
             const ok = await showAppConfirm(`Xóa ${orphanKeys.length} dữ liệu thống kê cũ thuộc đề hoặc lớp đã xóa khỏi tài khoản?`, { title: 'Dọn thống kê cũ', okText: 'Dọn sạch', tone: 'amber' });
             if (!ok) return;
             orphanKeys.forEach(it => {
@@ -6566,23 +6636,65 @@
         }
       }
 
+      // Render quick Class Filter chips when there are 2+ distinct classes
+      const distinctClasses = Array.from(new Set(validItems.map(it => it.cls)));
+      if (_statsBucketsClassFilter !== 'ALL' && !distinctClasses.includes(_statsBucketsClassFilter)) {
+        _statsBucketsClassFilter = 'ALL';
+      }
+      if (clsFilterEl) {
+        if (distinctClasses.length >= 2) {
+          clsFilterEl.classList.remove('hidden');
+          clsFilterEl.innerHTML = '';
+          const allChip = document.createElement('button');
+          allChip.type = 'button';
+          allChip.className = `stats-class-chip px-2.5 py-1 rounded-lg text-[11px] font-bold transition cursor-pointer ${_statsBucketsClassFilter === 'ALL' ? 'is-active' : ''}`;
+          allChip.textContent = `Tất cả (${validItems.length})`;
+          allChip.addEventListener('click', (e) => {
+            e.stopPropagation();
+            _statsBucketsClassFilter = 'ALL';
+            renderStatsSavedBucketsBar();
+          });
+          clsFilterEl.appendChild(allChip);
+          distinctClasses.forEach(cName => {
+            const cnt = validItems.filter(it => it.cls === cName).length;
+            const chip = document.createElement('button');
+            chip.type = 'button';
+            chip.className = `stats-class-chip px-2.5 py-1 rounded-lg text-[11px] font-bold transition cursor-pointer ${_statsBucketsClassFilter === cName ? 'is-active' : ''}`;
+            chip.textContent = `${cName} (${cnt})`;
+            chip.addEventListener('click', (e) => {
+              e.stopPropagation();
+              _statsBucketsClassFilter = cName;
+              renderStatsSavedBucketsBar();
+            });
+            clsFilterEl.appendChild(chip);
+          });
+        } else {
+          clsFilterEl.classList.add('hidden');
+          clsFilterEl.innerHTML = '';
+        }
+      }
+
       const normQ = _statsBucketsSearchQuery.trim().toLowerCase();
-      const filteredValid = normQ
-        ? validItems.filter(it => (`${it.setName} ${it.cls}`).toLowerCase().includes(normQ))
-        : validItems;
-      const filteredOrphans = normQ
-        ? orphanKeys.filter(it => (`đề đã xóa ${it.cls}`).toLowerCase().includes(normQ))
-        : orphanKeys;
+      const filteredValid = validItems.filter(it => {
+        if (_statsBucketsClassFilter !== 'ALL' && it.cls !== _statsBucketsClassFilter) return false;
+        if (normQ && !(`${it.setName} ${it.cls}`).toLowerCase().includes(normQ)) return false;
+        return true;
+      });
+      const filteredOrphans = (_statsBucketsClassFilter === 'ALL')
+        ? (normQ ? orphanKeys.filter(it => (`đề đã xóa ${it.cls}`).toLowerCase().includes(normQ)) : orphanKeys)
+        : [];
 
       if (matchEl) {
         const shown = filteredValid.length + filteredOrphans.length;
-        matchEl.textContent = normQ ? `${shown}/${totalSessions} phiên` : `${totalSessions} phiên`;
+        matchEl.textContent = (normQ || _statsBucketsClassFilter !== 'ALL')
+          ? `${shown}/${totalSessions} phiên`
+          : `${totalSessions} phiên`;
       }
 
       listEl.innerHTML = '';
       if (!filteredValid.length && !filteredOrphans.length) {
         const emptyRow = document.createElement('div');
-        emptyRow.className = 'px-3 py-4 text-center text-xs font-semibold text-slate-400';
+        emptyRow.className = 'px-4 py-5 text-center text-xs font-semibold stats-session-meta';
         emptyRow.textContent = 'Không tìm thấy phiên thi phù hợp.';
         listEl.appendChild(emptyRow);
         return;
@@ -6591,28 +6703,26 @@
       filteredValid.forEach(it => {
         const isActive = (tgt.bucketKey === it.key);
         const row = document.createElement('div');
-        row.className = `flex items-center justify-between gap-2 px-3 py-2 transition ${
-          isActive ? 'bg-indigo-50' : 'hover:bg-slate-50'
-        }`;
+        row.className = `stats-session-row flex items-center justify-between gap-2 px-3.5 py-2.5 transition ${isActive ? 'is-active' : ''}`;
         const openBtn = document.createElement('button');
         openBtn.type = 'button';
         openBtn.className = 'flex-1 min-w-0 text-left cursor-pointer space-y-0.5';
         openBtn.setAttribute('data-tip', `Mở thống kê: ${it.cls} - ${it.setName}`);
         const line1 = document.createElement('div');
-        line1.className = 'flex items-center gap-1.5 flex-wrap';
+        line1.className = 'flex items-center gap-2 flex-wrap';
         const nameSpan = document.createElement('span');
-        nameSpan.className = `text-xs font-extrabold break-words ${isActive ? 'text-indigo-700' : 'text-slate-800'}`;
+        nameSpan.className = 'stats-session-title text-xs font-extrabold break-words';
         nameSpan.textContent = it.setName;
         line1.appendChild(nameSpan);
         if (isActive) {
           const badge = document.createElement('span');
-          badge.className = 'shrink-0 px-1.5 py-0.5 rounded bg-indigo-600 text-white text-[10px] font-bold';
+          badge.className = 'shrink-0 px-2 py-0.5 rounded-md bg-emerald-600 text-white text-[10px] font-extrabold';
           badge.textContent = 'Đang xem';
           line1.appendChild(badge);
         }
         const line2 = document.createElement('div');
-        line2.className = 'text-[11px] font-semibold text-slate-500';
-        line2.textContent = `${it.cls} • ${it.sttCount} HS • ${it.qCount} câu`;
+        line2.className = 'stats-session-meta text-[11px] font-semibold';
+        line2.innerHTML = `<span class="stats-session-cls font-bold">${escapeHtml(it.cls)}</span> • ${it.sttCount} HS • ${it.qCount} câu`;
         openBtn.appendChild(line1);
         openBtn.appendChild(line2);
         openBtn.addEventListener('click', () => {
@@ -6635,6 +6745,10 @@
           delete state.responses[it.key];
           if (state.responseTimes && state.responseTimes[it.key]) delete state.responseTimes[it.key];
           if (state.spTotalTimes && state.spTotalTimes[it.key]) delete state.spTotalTimes[it.key];
+          if (tgt.bucketKey === it.key) {
+            state.statsSetId = null;
+            state.statsClass = '';
+          }
           saveState();
           renderStats();
           showToast('Đã xóa phiên thống kê!', 'success');
@@ -6646,7 +6760,7 @@
 
       filteredOrphans.forEach(it => {
         const row = document.createElement('div');
-        row.className = 'flex items-center justify-between gap-2 px-3 py-2 bg-amber-50';
+        row.className = 'stats-session-row flex items-center justify-between gap-2 px-3.5 py-2.5 bg-amber-50';
         const info = document.createElement('div');
         info.className = 'flex-1 min-w-0 space-y-0.5';
         const l1 = document.createElement('div');
@@ -6768,7 +6882,6 @@
     }
 
     function renderStats() {
-      populateStatsSelectors();
       renderStatsSavedBucketsBar();
       const tgt = getStatsTarget();
       const cls = tgt.className;
@@ -19023,10 +19136,6 @@
       document.getElementById('opt-stt-desc').addEventListener('click', () => { state.statsSortMode = 'stt'; state.statsSortDir = 'desc'; closeSortMenus(); renderStats(); });
       document.addEventListener('click', closeSortMenus);
       const btnStatsReset = document.getElementById('btn-stats-reset-session');
-      const statsSelSet = document.getElementById('stats-select-set');
-      const statsSelCls = document.getElementById('stats-select-class');
-      if (statsSelSet) statsSelSet.addEventListener('change', () => { state._statsExplicitBlank = false; state.statsSetId = statsSelSet.value || null; renderStats(); });
-      if (statsSelCls) statsSelCls.addEventListener('change', () => { state._statsExplicitBlank = false; state.statsClass = statsSelCls.value || ''; renderStats(); });
       if (btnStatsReset) btnStatsReset.addEventListener('click', async () => {
         const tgt = getStatsTarget();
         const clsRespChk = (tgt && tgt.bucketKey && state.responses && state.responses[tgt.bucketKey]) || {};
