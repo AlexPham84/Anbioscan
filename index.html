@@ -1130,7 +1130,7 @@
 
     <!-- Bottom-Center Footer: Year + Version + Legal Links -->
     <div id="login-bottom-footer" class="absolute bottom-3 sm:bottom-4 inset-x-4 z-20 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs font-semibold select-none" style="color:#1e293b !important;">
-      <span>© <span id="login-footer-year">2026</span> Anbioscan <span id="login-footer-version">v10.8.9</span></span>
+      <span>© <span id="login-footer-year">2026</span> Anbioscan <span id="login-footer-version">v10.9.0</span></span>
       <span aria-hidden="true" style="color:#64748b !important;">•</span>
       <a href="https://anbioscan.com/privacy.html" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 hover:opacity-75 transition" style="color:#0f172a !important;">Chính sách bảo mật</a>
       <span aria-hidden="true" style="color:#64748b !important;">•</span>
@@ -1387,7 +1387,7 @@
           </div>
           <div class="px-3.5 py-2 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
             <div class="inline-flex items-center gap-1.5">
-              <span class="font-bold text-slate-600">Anbioscan <span id="account-menu-version">v10.8.9</span></span>
+              <span class="font-bold text-slate-600">Anbioscan <span id="account-menu-version">v10.9.0</span></span>
               <button id="btn-account-about" type="button" class="inline-flex items-center justify-center w-5 h-5 rounded-full text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 transition cursor-pointer" data-tip="Về Anbioscan" aria-label="Về Anbioscan">
                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
               </button>
@@ -2648,7 +2648,7 @@
         <div class="grid grid-cols-2 gap-2">
           <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
             <div class="text-[11px] text-slate-500">Phiên bản</div>
-            <div id="about-app-version" class="font-extrabold text-emerald-700 text-sm">v10.8.9</div>
+            <div id="about-app-version" class="font-extrabold text-emerald-700 text-sm">v10.9.0</div>
           </div>
           <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
             <div class="text-[11px] text-slate-500">Năm phát hành</div>
@@ -2679,7 +2679,7 @@
           <span class="w-9 h-9 rounded-xl bg-white/20 border border-white/30 flex items-center justify-center font-black text-xs shrink-0">ABS</span>
           <div class="min-w-0">
             <h3 class="font-extrabold text-sm sm:text-base leading-tight truncate">Hướng dẫn sử dụng Anbioscan</h3>
-            <p class="text-[11px] text-emerald-100 truncate">Dành cho Giáo viên mọi môn học • Phiên bản <span class="guide-ver-sync font-bold">v10.8.9</span></p>
+            <p class="text-[11px] text-emerald-100 truncate">Dành cho Giáo viên mọi môn học • Phiên bản <span class="guide-ver-sync font-bold">v10.9.0</span></p>
           </div>
         </div>
         <div class="flex items-center gap-2 shrink-0">
@@ -2854,7 +2854,7 @@
           </ul>
           <div class="pt-3 border-t border-slate-200 flex flex-wrap justify-between gap-2 text-[11px] text-slate-500">
             <span><strong>Tác giả:</strong> ThS. Phạm Ngọc Trung Dương — Trường THPT Trần Hưng Đạo, TP. HCM</span>
-            <span><strong>Anbioscan</strong> <span class="guide-ver-sync font-bold">v10.8.9</span> • phamduong84@gmail.com • anbioscan.com</span>
+            <span><strong>Anbioscan</strong> <span class="guide-ver-sync font-bold">v10.9.0</span> • phamduong84@gmail.com • anbioscan.com</span>
           </div>
         </section>
       </div>
@@ -4876,6 +4876,132 @@
       return info;
     }
 
+    function buildLogicalQuestionSteps(list) {
+      const arr = Array.isArray(list) ? list : [];
+      const steps = [];
+      let logicalNum = 0;
+      for (let i = 0; i < arr.length; i++) {
+        const q = arr[i];
+        if (!q || typeof q !== 'object') continue;
+        const isTF = q.type === 'tf';
+        const grpKey = isTF
+          ? (q.tfGroupId ? `tf_${q.tfGroupId}` : `tfq_${q.lesson_num || 0}_${q.q_num_in_lesson || i}`)
+          : null;
+        if (isTF && grpKey) {
+          const items = [{ q, idx: i }];
+          let j = i + 1;
+          while (j < arr.length && arr[j] && arr[j].type === 'tf') {
+            const nextKey = arr[j].tfGroupId
+              ? `tf_${arr[j].tfGroupId}`
+              : `tfq_${arr[j].lesson_num || 0}_${arr[j].q_num_in_lesson || j}`;
+            if (nextKey !== grpKey) break;
+            items.push({ q: arr[j], idx: j });
+            j++;
+          }
+          logicalNum++;
+          steps.push({
+            kind: items.length > 1 ? 'tf_group' : 'single',
+            isTfGroup: items.length > 1,
+            grpKey,
+            logicalNum,
+            startIdx: i,
+            endIdx: j - 1,
+            items
+          });
+          i = j - 1;
+        } else {
+          logicalNum++;
+          steps.push({
+            kind: 'single',
+            isTfGroup: false,
+            grpKey: null,
+            logicalNum,
+            startIdx: i,
+            endIdx: i,
+            items: [{ q, idx: i }]
+          });
+        }
+      }
+      return steps;
+    }
+
+    function getTfGroupAt(list, idx) {
+      const steps = buildLogicalQuestionSteps(list);
+      const sIdx = steps.findIndex(s => idx >= s.startIdx && idx <= s.endIdx);
+      const step = sIdx >= 0 ? steps[sIdx] : null;
+      return { steps, stepIdx: sIdx, step };
+    }
+
+    function buildStuTfSubCardHtml(subQ, subIdx, curVal, opts = {}) {
+      const val = String(curVal || '').trim().toUpperCase();
+      const isD = (val === 'A' || val === 'Đ' || val === 'ĐÚNG');
+      const isS = (val === 'B' || val === 'S' || val === 'SAI');
+      const disabled = !!opts.disabled;
+      const revealed = !!opts.revealed;
+      const correctAns = String(opts.correctAnswer || '').trim().toUpperCase();
+      const corIsD = (correctAns === 'A' || correctAns === 'Đ' || correctAns === 'ĐÚNG');
+      const corIsS = (correctAns === 'B' || correctAns === 'S' || correctAns === 'SAI');
+      const isCorrect = revealed && ((isD && corIsD) || (isS && corIsS));
+      const isWrong = revealed && (isD || isS) && !isCorrect;
+      const attrPrefix = opts.attrPrefix || 'data-tf-sub';
+      let cardCls = 'rounded-2xl border px-3.5 pt-3 pb-2.5 flex flex-col gap-2 transition ';
+      if (revealed) {
+        if (isCorrect) cardCls += 'bg-emerald-950/45 border-emerald-400/80';
+        else if (isWrong) cardCls += 'bg-rose-950/45 border-rose-400/80';
+        else cardCls += 'bg-slate-900/90 border-slate-700';
+      } else if (isD) {
+        cardCls += 'bg-slate-900/95 border-sky-500/60';
+      } else if (isS) {
+        cardCls += 'bg-slate-900/95 border-amber-500/60';
+      } else {
+        cardCls += 'bg-slate-900/90 border-slate-700/80';
+      }
+      // Style 2 colors: Unselected neutral slate; Selected Đ = Sky blue, S = Amber orange; Revealed = Emerald/Rose
+      let btnDCls = 'min-w-[44px] h-[34px] px-3 rounded-lg text-xs sm:text-sm font-black border transition active:scale-95 ';
+      let btnSCls = 'min-w-[44px] h-[34px] px-3 rounded-lg text-xs sm:text-sm font-black border transition active:scale-95 ';
+      if (revealed) {
+        if (corIsD) btnDCls += 'bg-emerald-500 border-emerald-300 text-slate-950 ring-2 ring-emerald-300/70';
+        else if (isD) btnDCls += 'bg-rose-500 border-rose-300 text-white';
+        else btnDCls += 'bg-slate-800/70 border-slate-700 text-slate-500';
+        if (corIsS) btnSCls += 'bg-emerald-500 border-emerald-300 text-slate-950 ring-2 ring-emerald-300/70';
+        else if (isS) btnSCls += 'bg-rose-500 border-rose-300 text-white';
+        else btnSCls += 'bg-slate-800/70 border-slate-700 text-slate-500';
+      } else {
+        btnDCls += isD
+          ? 'bg-sky-500 border-sky-300 text-slate-950 shadow-md ring-2 ring-sky-300/60'
+          : 'bg-slate-800/90 hover:bg-slate-700 border-slate-600/80 text-slate-300';
+        btnSCls += isS
+          ? 'bg-amber-500 border-amber-300 text-slate-950 shadow-md ring-2 ring-amber-300/60'
+          : 'bg-slate-800/90 hover:bg-slate-700 border-slate-600/80 text-slate-300';
+      }
+      const statusHtml = revealed
+        ? (isCorrect
+          ? '<span class="text-[11px] font-extrabold text-emerald-300">✓ Đúng</span>'
+          : (isWrong
+            ? `<span class="text-[11px] font-extrabold text-rose-300">✕ Sai (ĐA: ${corIsD ? 'Đ' : 'S'})</span>`
+            : `<span class="text-[11px] font-bold text-amber-300">ĐA: ${corIsD ? 'Đ' : 'S'}</span>`))
+        : (isD
+          ? '<span class="text-[11px] font-bold text-sky-300">Đã chọn: Đúng</span>'
+          : (isS
+            ? '<span class="text-[11px] font-bold text-amber-300">Đã chọn: Sai</span>'
+            : '<span class="text-[11px] text-slate-500">Chưa chọn</span>'));
+      const rawTxt = String(subQ.question || '').trim();
+      const hasPrefix = /^[a-d]\s*[).]/i.test(rawTxt);
+      const dispTxt = hasPrefix ? rawTxt : `${String.fromCharCode(97 + subIdx)}) ${rawTxt}`;
+      return `
+        <div class="${cardCls}">
+          <div class="text-sm sm:text-base font-semibold text-white leading-snug break-words">${renderMathHtml(dispTxt)}</div>
+          <div class="flex items-center justify-between gap-2 pt-0.5">
+            <div>${statusHtml}</div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" ${disabled ? 'disabled' : ''} ${attrPrefix}-qid="${escapeHtml(String(subQ.id))}" ${attrPrefix}-val="A" class="${btnDCls} ${disabled ? 'cursor-default' : 'cursor-pointer'}">Đ</button>
+              <button type="button" ${disabled ? 'disabled' : ''} ${attrPrefix}-qid="${escapeHtml(String(subQ.id))}" ${attrPrefix}-val="B" class="${btnSCls} ${disabled ? 'cursor-default' : 'cursor-pointer'}">S</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
     function formatQuestionCountLabel(list) {
       const arr = Array.isArray(list) ? list : [];
       const nInfo = getQuestionNumberingInfo(arr);
@@ -5130,9 +5256,14 @@
       const resp = getQResponses(q.id);
       const isRevealed = !!state.revealed[getRevealKey(q)];
 
+      const tvStepInfo = getTfGroupAt(list, state.currentQIndex);
+      const tvCurStep = tvStepInfo.step;
+      const isTvTfGroup = !!(tvCurStep && tvCurStep.isTfGroup);
       const numInfo = getQuestionNumberingInfo(list);
       const curNum = numInfo[state.currentQIndex];
-      document.getElementById('q-index-badge').textContent = curNum ? curNum.badgeLabel : `Câu ${state.currentQIndex + 1} / ${list.length}`;
+      document.getElementById('q-index-badge').textContent = isTvTfGroup
+        ? `Câu ${tvCurStep.logicalNum} / ${tvStepInfo.steps.length}`
+        : (curNum ? curNum.badgeLabel : `Câu ${state.currentQIndex + 1} / ${list.length}`);
       const curScale = { label: '34pt', stemPt: 34, subPt: 32, optPt: 32, badgePx: 46, badgeFont: 22 };
 
       const isTF = q.type === 'tf';
@@ -5174,7 +5305,11 @@
 
       const stemEl = document.getElementById('q-stem');
       stemEl.dataset.isTfSub = hasTFContext ? '1' : '0';
-      if (hasTFContext) {
+      if (isTvTfGroup) {
+        stemEl.innerHTML = '';
+        stemEl.className = 'hidden';
+        stemEl.style.fontSize = '';
+      } else if (hasTFContext) {
         // Sub-statement a), b), c), d): 32pt medium/semibold vs 34pt bold main stem
         stemEl.innerHTML = renderMathHtml(q.question);
         stemEl.className = 'font-medium text-slate-800 leading-snug whitespace-pre-line break-words pl-1';
@@ -5481,7 +5616,32 @@
       };
 
       const activeLetters = isTF ? ['A', 'B'] : ['A', 'B', 'C', 'D'];
-      if (isShort) {
+      if (isTvTfGroup) {
+        optBox.className = 'grid grid-cols-1 gap-2.5';
+        tvCurStep.items.forEach((it, sI) => {
+          const subQ = it.q;
+          const subResp = getQResponses(subQ.id);
+          const subStats = computeQuestionVoteStats(subQ, subResp, roster);
+          const subRev = !!state.revealed[getRevealKey(subQ)] || isRevealed;
+          const corAns = String(subQ.answer || 'A').trim().toUpperCase();
+          const corIsD = corAns === 'A' || corAns === 'Đ' || corAns === 'ĐÚNG';
+          const rawTxt = String(subQ.question || '').trim();
+          const dispTxt = /^[a-d]\s*[).]/i.test(rawTxt) ? rawTxt : `${String.fromCharCode(97 + sI)}) ${rawTxt}`;
+          const pctOk = subStats.totalScanned > 0 ? Math.round((subStats.correctCount / subStats.totalScanned) * 100) : 0;
+          const card = document.createElement('div');
+          card.className = `rounded-2xl border-2 px-4 py-3 flex items-center justify-between gap-4 transition ${subRev ? (corIsD ? 'border-emerald-400 bg-emerald-50' : 'border-rose-300 bg-rose-50') : 'border-slate-200 bg-white'}`;
+          card.innerHTML = `
+            <div class="font-semibold text-slate-900 leading-snug break-words flex-1" style="font-size:${Math.max(20, Math.min(26, optPt - 6))}pt">${renderMathHtml(dispTxt)}</div>
+            <div class="flex items-center gap-2 shrink-0">
+              ${subRev
+                ? `<span class="px-3 py-1 rounded-xl font-black text-base ${corIsD ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white'}">${corIsD ? 'ĐÚNG' : 'SAI'}</span><span class="text-sm font-bold text-slate-600 font-mono">${pctOk}% (${subStats.correctCount}/${subStats.totalScanned})</span>`
+                : `<span class="px-2.5 py-1 rounded-lg bg-slate-100 border border-slate-200 text-slate-500 font-bold text-xs">${subStats.totalScanned}/${roster.length} HS</span>`
+              }
+            </div>
+          `;
+          optBox.appendChild(card);
+        });
+      } else if (isShort) {
         optBox.className = 'grid grid-cols-1 gap-3';
         const card = document.createElement('div');
         if (isRevealed) {
@@ -7826,7 +7986,7 @@
 
     /* ==================== APP VERSION & COPYRIGHT METADATA ==================== */
     const APP_START_YEAR = 2026;
-    const APP_VERSION = 'v10.8.9';
+    const APP_VERSION = 'v10.9.0';
     (function syncAppVersionAndYearUI() {
       const y = String(new Date().getFullYear());
       ['login-footer-year', 'about-app-year', 'about-copyright-years'].forEach(id => {
@@ -11054,10 +11214,25 @@
           qId,
           qIndex: q ? (state.currentQIndex + 1) : 0,
           qTotal: list.length,
-          qDisplayLabel: q ? (getQuestionNumberingInfo(list)[state.currentQIndex]?.badgeLabel || `Câu ${state.currentQIndex + 1} / ${list.length}`) : '',
+          qDisplayLabel: (() => {
+            if (!q) return '';
+            const gi = getTfGroupAt(list, state.currentQIndex);
+            if (gi.step && gi.step.isTfGroup) return `Câu ${gi.step.logicalNum} / ${gi.steps.length}`;
+            return getQuestionNumberingInfo(list)[state.currentQIndex]?.badgeLabel || `Câu ${state.currentQIndex + 1} / ${list.length}`;
+          })(),
           qType: q ? (q.type || 'mcq') : 'mcq',
           revealed: isRev,
           correctAnswer: isRev && q ? String(q.answer || '').trim() : null,
+          tfGroupItems: (() => {
+            if (!state.quizStarted || !q) return null;
+            const gi = getTfGroupAt(list, state.currentQIndex);
+            if (!gi.step || !gi.step.isTfGroup) return null;
+            return gi.step.items.map(it => ({
+              id: it.q.id,
+              question: it.q.question,
+              answer: isRev ? String(it.q.answer || '').trim() : null
+            }));
+          })(),
           lesson: q && q.lesson ? q.lesson.split(':')[0] : '',
           className: state.selectedClass,
           hasRoster,
@@ -11067,7 +11242,12 @@
           antiCheat: !!state.antiCheat,
           qPoints: q ? getQuestionDefaultPoints(q) : 0.25,
           qStartTs: state.questionStartTime || Date.now(),
-          question: (state.quizStarted && q) ? (q.context ? (String(q.context).replace(/^Câu\s*\d+\s*[:.)]\s*/i, '').trim() + '\n' + q.question) : q.question) : '',
+          question: (() => {
+            if (!state.quizStarted || !q) return '';
+            const gi = getTfGroupAt(list, state.currentQIndex);
+            if (gi.step && gi.step.isTfGroup) return String(q.context || '').replace(/^Câu\s*\d+\s*[:.)]\s*/i, '').trim();
+            return q.context ? (String(q.context).replace(/^Câu\s*\d+\s*[:.)]\s*/i, '').trim() + '\n' + q.question) : q.question;
+          })(),
           options: (state.quizStarted && q) ? (q.options || {}) : {},
           table: (state.quizStarted && q && q.table && q.table.length) ? q.table : null,
           tvLiveScores: Object.keys(liveScores).length ? liveScores : null
@@ -11307,7 +11487,9 @@
         const targetQ = msg.qId !== undefined ? msg.qId : (curQ ? curQ.id : null);
         // Ignore stale answers from a different question ONLY in teacher-paced mode
         if (state.quizPaceMode !== 'student') {
-          if (curQ && targetQ !== null && String(targetQ) !== String(curQ.id)) return;
+          const activeGrp = getTfGroupAt(getFilteredQuestions(), state.currentQIndex);
+          const inActiveGrp = !!(activeGrp.step && activeGrp.step.items.some(it => String(it.q.id) === String(targetQ)));
+          if (curQ && targetQ !== null && String(targetQ) !== String(curQ.id) && !inActiveGrp) return;
         } else {
           if (state.selfPacedSubmitted && state.selfPacedSubmitted[stt]) {
             sendAlreadySubmittedAck(stt, String(msg.name || '').trim());
@@ -14259,11 +14441,240 @@
         </div>`;
         return;
       }
+      const renderedTfGroupKeys = new Set();
       qs.forEach((q, idx) => {
         if (!q || typeof q !== 'object') return;
         const blockIdx = qBlocks.findIndex(b => idx >= b.start && idx <= b.end);
+        const curBlock = blockIdx >= 0 ? qBlocks[blockIdx] : null;
         const canMoveUp = blockIdx > 0;
         const canMoveDown = blockIdx >= 0 && blockIdx < qBlocks.length - 1;
+
+        // Word-like unified card for True/False groups (1 card: Câu X -> Câu dẫn chung -> a, b, c, d)
+        if (q.type === 'tf' && curBlock && curBlock.items.length > 1) {
+          const gKey = curBlock.gid || `blk_${curBlock.start}`;
+          if (renderedTfGroupKeys.has(gKey)) return;
+          renderedTfGroupKeys.add(gKey);
+          const groupLogicalNum = numInfo[curBlock.start] ? numInfo[curBlock.start].logicalNum : (blockIdx + 1);
+          const groupTitle = `Câu ${groupLogicalNum}`;
+          const row = document.createElement('div');
+          row.className = 'rounded-xl border border-slate-200 p-2.5 bg-slate-50/60 space-y-2 text-xs';
+
+          const markupToEditHtmlG = (raw) => {
+            const str = String(raw || '');
+            const mathTokens = [];
+            const withPlaceholders = str.replace(/\$\$([^$]+)\$\$|\$([^$]+)\$/g, (_, dExpr, iExpr) => {
+              const expr = String(dExpr || iExpr || '').trim();
+              if (!expr) return '';
+              const mIdx = mathTokens.length;
+              const rendered = typeof renderMathHtml === 'function' ? renderMathHtml(`$${expr}$`) : escapeHtml(expr);
+              mathTokens.push(`<span class="rich-math-chip" contenteditable="false" data-tex="${escapeHtml(expr)}" data-tip="Nháy đúp để sửa công thức • Nhấn Backspace để xóa">${rendered}</span>`);
+              return `\u0001M${mIdx}\u0002`;
+            });
+            let htmlOut = escapeHtml(withPlaceholders)
+              .replace(/\[b\]/g, '<b>').replace(/\[\/b\]/g, '</b>')
+              .replace(/\[i\]/g, '<i>').replace(/\[\/i\]/g, '</i>')
+              .replace(/\[u\]/g, '<u>').replace(/\[\/u\]/g, '</u>')
+              .replace(/\[sup\]/g, '<sup>').replace(/\[\/sup\]/g, '</sup>')
+              .replace(/\[sub\]/g, '<sub>').replace(/\[\/sub\]/g, '</sub>')
+              .replace(/\n/g, '<br>');
+            htmlOut = htmlOut.replace(/\u0001M(\d+)\u0002/g, (_, mIdx) => mathTokens[Number(mIdx)] || '');
+            return htmlOut;
+          };
+
+          const renderTfGroupEditView = (focusSubIdx = -1) => {
+            const sqFormOpen = document.getElementById('single-q-form');
+            if (sqFormOpen && !sqFormOpen.classList.contains('hidden')) sqFormOpen.classList.add('hidden');
+            const firstQ = curBlock.items[0];
+            row.className = 'rounded-xl border-2 border-emerald-400 p-3 bg-white space-y-2.5 text-xs shadow-sm';
+            row.innerHTML = `
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="font-extrabold text-emerald-700">Đang sửa ${escapeHtml(groupTitle)} (Đúng/Sai — ${curBlock.items.length} ý)</div>
+                <span class="text-[11px] text-slate-400">Chỉnh trực tiếp câu dẫn và từng ý a, b, c, d như trên file Word</span>
+              </div>
+              <div data-q-toolbar-slot="1"></div>
+              <div class="space-y-1">
+                <div class="text-[11px] font-bold text-indigo-700">Câu dẫn chung</div>
+                <div data-q-editor="1" data-f="tf-group-ctx" contenteditable="true" data-placeholder="Đoạn dẫn / ngữ cảnh chung..." class="w-full min-h-[44px] max-h-[200px] overflow-y-auto px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs leading-relaxed focus:outline-none focus:ring-2 focus:ring-emerald-400">${markupToEditHtmlG(firstQ.context || '')}</div>
+              </div>
+              <div class="space-y-1.5">
+                ${curBlock.items.map((subQ, sIdx) => {
+                  const subAns = String(subQ.answer || 'A').trim().toUpperCase();
+                  const isD = subAns === 'A' || subAns === 'Đ' || subAns === 'ĐÚNG';
+                  return `
+                    <div class="flex items-start gap-2 rounded-lg border border-slate-200 bg-slate-50/70 p-2">
+                      <div data-q-editor="1" data-tf-sub-idx="${sIdx}" contenteditable="true" data-placeholder="Nội dung ý ${String.fromCharCode(97 + sIdx)}..." class="flex-1 min-h-[34px] px-2 py-1 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-900 leading-snug focus:outline-none focus:ring-2 focus:ring-emerald-400">${markupToEditHtmlG(subQ.question || '')}</div>
+                      <select data-tf-ans-idx="${sIdx}" class="px-2 py-1.5 rounded-lg border border-slate-300 bg-white font-extrabold text-xs ${isD ? 'text-emerald-700' : 'text-rose-700'} shrink-0">
+                        <option value="A" ${isD ? 'selected' : ''}>Đúng</option>
+                        <option value="B" ${!isD ? 'selected' : ''}>Sai</option>
+                      </select>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                <label class="flex items-center gap-1.5 font-bold text-slate-700" data-tip="Thời gian riêng cho cả câu Đúng/Sai này ở chế độ GV (để trống = mặc định)">
+                  Thời gian (s):
+                  <input data-f="tf-group-time" type="number" min="1" max="600" step="5" placeholder="Mặc định" value="${typeof firstQ.timeLimit === 'number' && isFinite(firstQ.timeLimit) ? firstQ.timeLimit : ''}" class="w-24 px-2 py-1 rounded-lg border border-slate-300 bg-white font-mono font-bold text-sky-700 text-center" />
+                </label>
+                <div class="flex items-center gap-1.5">
+                  <button data-cancel-tf-grp="1" type="button" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold cursor-pointer">Hủy</button>
+                  <button data-save-tf-grp="1" type="button" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold cursor-pointer">💾 Lưu cả câu</button>
+                </div>
+              </div>
+            `;
+            const toolbarSlot = row.querySelector('[data-q-toolbar-slot]');
+            const focusEl = focusSubIdx >= 0
+              ? row.querySelector(`[data-tf-sub-idx="${focusSubIdx}"]`)
+              : row.querySelector('[data-f="tf-group-ctx"]');
+            if (typeof window.mountSharedRichToolbar === 'function' && focusEl) {
+              window.mountSharedRichToolbar(toolbarSlot, focusEl);
+            }
+            row.querySelectorAll('[data-q-editor]').forEach(ed => {
+              const bindTarget = () => { if (typeof window.setSharedRichTarget === 'function') window.setSharedRichTarget(ed); };
+              ed.addEventListener('focus', bindTarget);
+              ed.addEventListener('keyup', bindTarget);
+              ed.addEventListener('mouseup', bindTarget);
+              ed.addEventListener('paste', (e) => {
+                e.preventDefault();
+                const plain = (e.clipboardData || window.clipboardData)?.getData('text/plain') || '';
+                document.execCommand('insertText', false, plain);
+              });
+            });
+            if (focusEl) setTimeout(() => focusEl.focus(), 20);
+            row.querySelector('[data-cancel-tf-grp]').addEventListener('click', () => {
+              if (typeof window.unmountSharedRichToolbar === 'function') window.unmountSharedRichToolbar();
+              row.className = 'rounded-xl border border-slate-200 p-2.5 bg-slate-50/60 space-y-2 text-xs';
+              renderTfGroupReadView();
+            });
+            row.querySelector('[data-save-tf-grp]').addEventListener('click', () => {
+              const conv = typeof window.editHtmlToMarkup === 'function' ? window.editHtmlToMarkup : (el => (el ? el.innerText.trim() : ''));
+              const newCtx = conv(row.querySelector('[data-f="tf-group-ctx"]'));
+              const tlRaw = String(row.querySelector('[data-f="tf-group-time"]')?.value || '').trim();
+              const tlNum = tlRaw ? Math.max(1, Math.min(600, Math.round(Number(tlRaw)))) : null;
+              for (let sIdx = 0; sIdx < curBlock.items.length; sIdx++) {
+                const subTxt = conv(row.querySelector(`[data-tf-sub-idx="${sIdx}"]`));
+                if (!subTxt) { showToast(`Nội dung ý ${String.fromCharCode(97 + sIdx)} không được trống`, 'warn'); return; }
+              }
+              if (typeof window.unmountSharedRichToolbar === 'function') window.unmountSharedRichToolbar();
+              curBlock.items.forEach((subQ, sIdx) => {
+                subQ.context = newCtx;
+                subQ.question = conv(row.querySelector(`[data-tf-sub-idx="${sIdx}"]`));
+                const ansSel = row.querySelector(`[data-tf-ans-idx="${sIdx}"]`);
+                if (ansSel) subQ.answer = ansSel.value;
+                if (tlNum && isFinite(tlNum)) subQ.timeLimit = tlNum;
+                else delete subQ.timeLimit;
+              });
+              markSetEdited(activeSet);
+              saveState(true);
+              populateSelectors();
+              renderSetsManager();
+              renderTV();
+              showToast(`Đã lưu ${groupTitle}!`, 'success');
+            });
+          };
+
+          const renderTfGroupReadView = () => {
+            const firstQ = curBlock.items[0];
+            const scCfg = getScoringConfig(activeSet);
+            const hasCustomPts = (typeof firstQ.points === 'number' && isFinite(firstQ.points) && firstQ.points >= 0);
+            const isGraduatedTf = !hasCustomPts && scCfg.tfMode === 'luy_tien_1d';
+            const ptsBadgeText = hasCustomPts
+              ? `${firstQ.points}đ`
+              : (isGraduatedTf ? 'Lũy tiến 1đ' : `${getQuestionDefaultPoints(firstQ, scCfg)}đ/ý`);
+            const ptsBadgeTitle = isGraduatedTf
+              ? 'Đúng 1 ý: 0.1đ • 2 ý: 0.25đ • 3 ý: 0.5đ • 4 ý: 1.0đ'
+              : 'Điểm mỗi ý đúng';
+            const tblPreviewHtml = (firstQ.table && firstQ.table.length)
+              ? `<div class="overflow-x-auto"><table class="w-full text-[11px] border-collapse border border-slate-300 bg-white">${firstQ.table.map((r, ri) => `<tr>${r.map(c => `<${ri === 0 ? 'th' : 'td'} class="border border-slate-300 px-1.5 py-0.5 text-left ${ri === 0 ? 'bg-slate-100 font-bold' : ''}">${renderMathHtml(c)}</${ri === 0 ? 'th' : 'td'}>`).join('')}</tr>`).join('')}</table></div>`
+              : '';
+            const subRowsHtml = curBlock.items.map((subQ, sIdx) => {
+              const subAns = String(subQ.answer || 'A').trim().toUpperCase();
+              const isD = subAns === 'A' || subAns === 'Đ' || subAns === 'ĐÚNG';
+              const rawTxt = String(subQ.question || '').trim();
+              const hasPref = /^[a-d]\s*[).]/i.test(rawTxt);
+              const dispTxt = hasPref ? rawTxt : `${String.fromCharCode(97 + sIdx)}) ${rawTxt}`;
+              return `
+                <div class="flex items-start justify-between gap-2 py-1.5 px-2 rounded-lg bg-white border border-slate-200">
+                  <div class="min-w-0 flex-1 break-words font-semibold text-slate-800 leading-snug">${renderMathHtml(dispTxt)}</div>
+                  <div class="flex items-center gap-1 shrink-0">
+                    <button type="button" data-tf-toggle-ans="${sIdx}" data-tip="Bấm để đổi nhanh đáp án Đúng hoặc Sai" class="px-2 py-0.5 rounded font-extrabold text-[11px] cursor-pointer transition ${isD ? 'bg-emerald-100 text-emerald-800 hover:bg-emerald-50' : 'bg-rose-100 text-rose-700 hover:bg-rose-200'}">${isD ? 'Đúng' : 'Sai'}</button>
+                    <button type="button" data-tf-edit-sub="${sIdx}" data-tip="Sửa ý này" class="px-1.5 py-0.5 rounded bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 font-bold text-[11px] cursor-pointer">✏️</button>
+                  </div>
+                </div>
+              `;
+            }).join('');
+            row.innerHTML = `
+              <div class="flex items-center justify-between gap-2">
+                <div class="font-extrabold text-slate-900 text-[13px]">${escapeHtml(groupTitle)}</div>
+                <div class="flex items-center gap-1 shrink-0">
+                  <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 font-bold" data-tip="${ptsBadgeTitle}">${ptsBadgeText}</span>
+                  ${typeof firstQ.timeLimit === 'number' && isFinite(firstQ.timeLimit) && firstQ.timeLimit > 0 ? `<span class="px-1.5 py-0.5 rounded bg-sky-100 text-sky-800 font-bold font-mono" data-tip="Thời gian đếm ngược riêng cho câu này (chế độ GV)">⏱ ${firstQ.timeLimit}s</span>` : ''}
+                  <button data-move-q="-1" type="button" ${canMoveUp ? '' : 'disabled'} data-tip="Chuyển cả câu Đ/S lên" aria-label="Di chuyển lên" class="px-1.5 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 font-bold ${canMoveUp ? 'cursor-pointer' : 'opacity-35 cursor-not-allowed'}">▲</button>
+                  <button data-move-q="1" type="button" ${canMoveDown ? '' : 'disabled'} data-tip="Chuyển cả câu Đ/S xuống" aria-label="Di chuyển xuống" class="px-1.5 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 font-bold ${canMoveDown ? 'cursor-pointer' : 'opacity-35 cursor-not-allowed'}">▼</button>
+                  <button data-dup-q="1" type="button" data-tip="Nhân bản cả câu Đ/S xuống dưới" aria-label="Nhân bản câu hỏi" class="px-1.5 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 font-bold cursor-pointer">⧉</button>
+                  <button data-edit-tf-grp="1" type="button" class="px-2 py-0.5 rounded bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 font-bold cursor-pointer">✏️ Sửa</button>
+                  <button data-del-tf-grp="1" type="button" data-tip="Xóa cả câu Đ/S này" class="px-1.5 py-0.5 rounded bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold cursor-pointer">✕</button>
+                </div>
+              </div>
+              ${firstQ.context ? `<div class="text-[11.5px] text-indigo-700 bg-indigo-50/70 rounded-lg px-2.5 py-1.5 break-words leading-relaxed">${renderMathHtml(firstQ.context)}</div>` : ''}
+              ${tblPreviewHtml}
+              <div class="space-y-1">${subRowsHtml}</div>
+            `;
+            row.querySelectorAll('[data-move-q]').forEach(btn => {
+              btn.addEventListener('click', () => {
+                const dir = Number(btn.getAttribute('data-move-q'));
+                if (!moveQuestionBlock(activeSet.questions, curBlock.start, dir)) return;
+                markSetEdited(activeSet);
+                saveState(true);
+                populateSelectors();
+                renderSetsManager();
+                renderTV();
+              });
+            });
+            row.querySelector('[data-dup-q]').addEventListener('click', () => {
+              if (!duplicateQuestionBlock(activeSet.questions, curBlock.start)) return;
+              markSetEdited(activeSet);
+              saveState(true);
+              populateSelectors();
+              renderSetsManager();
+              renderTV();
+              showToast('Đã nhân bản câu Đúng/Sai (4 ý)!', 'success');
+            });
+            row.querySelector('[data-edit-tf-grp]').addEventListener('click', () => renderTfGroupEditView(-1));
+            row.querySelectorAll('[data-tf-edit-sub]').forEach(btn => {
+              btn.addEventListener('click', () => renderTfGroupEditView(Number(btn.getAttribute('data-tf-edit-sub'))));
+            });
+            row.querySelectorAll('[data-tf-toggle-ans]').forEach(btn => {
+              btn.addEventListener('click', () => {
+                const sIdx = Number(btn.getAttribute('data-tf-toggle-ans'));
+                const target = curBlock.items[sIdx];
+                if (!target) return;
+                const cur = String(target.answer || 'A').trim().toUpperCase();
+                target.answer = (cur === 'A' || cur === 'Đ' || cur === 'ĐÚNG') ? 'B' : 'A';
+                markSetEdited(activeSet);
+                saveState(true);
+                renderTfGroupReadView();
+                renderTV();
+              });
+            });
+            row.querySelector('[data-del-tf-grp]').addEventListener('click', () => {
+              if (activeSet.questions.length <= curBlock.items.length) {
+                showToast('Đề cần có ít nhất 1 câu hỏi', 'warn');
+                return;
+              }
+              activeSet.questions.splice(curBlock.start, curBlock.items.length);
+              activeSet.questions.forEach((item, i) => { item.id = i + 1; });
+              markSetEdited(activeSet);
+              saveState();
+              populateSelectors();
+              renderSetsManager();
+            });
+          };
+          renderTfGroupReadView();
+          box.appendChild(row);
+          return;
+        }
+
         const row = document.createElement('div');
         row.className = 'rounded-xl border border-slate-200 p-2.5 bg-slate-50/60 space-y-1.5 text-xs';
         const isShort = q.type === 'short';
@@ -14283,9 +14694,10 @@
           const tblPreviewHtml = (q.table && q.table.length)
             ? `<div class="overflow-x-auto"><table class="w-full text-[11px] border-collapse border border-slate-300 bg-white">${q.table.map((r, ri) => `<tr>${r.map(c => `<${ri === 0 ? 'th' : 'td'} class="border border-slate-300 px-1.5 py-0.5 text-left ${ri === 0 ? 'bg-slate-100 font-bold' : ''}">${renderMathHtml(c)}</${ri === 0 ? 'th' : 'td'}>`).join('')}</tr>`).join('')}</table></div>`
             : '';
+          const hasCtxAbove = !!(q.context && String(q.context).trim());
           row.innerHTML = `
             <div class="flex items-start justify-between gap-2">
-              <div class="min-w-0 flex-1 break-words font-bold text-slate-900">${escapeHtml(lbl)}: ${renderMathHtml(q.question)}</div>
+              <div class="min-w-0 flex-1 break-words font-bold text-slate-900">${hasCtxAbove ? escapeHtml(lbl) : `${escapeHtml(lbl)}: ${renderMathHtml(q.question)}`}</div>
               <div class="flex items-center gap-1 shrink-0">
                 <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 font-bold" data-tip="${ptsBadgeTitle}">${ptsBadgeText}</span>
                 ${typeof q.timeLimit === 'number' && isFinite(q.timeLimit) && q.timeLimit > 0 ? `<span class="px-1.5 py-0.5 rounded bg-sky-100 text-sky-800 font-bold font-mono" data-tip="Thời gian đếm ngược riêng cho câu này (chế độ GV)">⏱ ${q.timeLimit}s</span>` : ''}
@@ -14298,7 +14710,7 @@
                 <button data-del-q="1" type="button" class="px-1.5 py-0.5 rounded bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold cursor-pointer">✕</button>
               </div>
             </div>
-            ${q.context ? `<div class="text-[11px] text-indigo-700 bg-indigo-50/70 rounded-lg px-2 py-1 break-words">${renderMathHtml(q.context)}</div>` : ''}
+            ${hasCtxAbove ? `<div class="text-[11px] text-indigo-700 bg-indigo-50/70 rounded-lg px-2 py-1 break-words">${renderMathHtml(q.context)}</div><div class="break-words font-bold text-slate-900">${renderMathHtml(q.question)}</div>` : ''}
             ${tblPreviewHtml}
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-1 text-slate-600">
               ${letters.map(l => `<div class="${l === q.answer ? 'text-emerald-700 font-bold' : ''}">${l}. ${renderMathHtml((q.options && q.options[l]) || '')}</div>`).join('')}
@@ -15325,7 +15737,14 @@
     function changeQuestion(delta) {
       const list = getFilteredQuestions();
       const prevQ = list[state.currentQIndex];
-      const nextIdx = state.currentQIndex + delta;
+      const curGrpInfo = getTfGroupAt(list, state.currentQIndex);
+      let nextIdx = state.currentQIndex + delta;
+      if (state.quizPaceMode !== 'student' && curGrpInfo.stepIdx >= 0) {
+        const targetStepIdx = curGrpInfo.stepIdx + (delta > 0 ? 1 : -1);
+        if (targetStepIdx < 0) nextIdx = -1;
+        else if (targetStepIdx >= curGrpInfo.steps.length) nextIdx = list.length;
+        else nextIdx = curGrpInfo.steps[targetStepIdx].startIdx;
+      }
       if (nextIdx < 0) {
         showToast('Bạn đang ở câu hỏi đầu tiên.', 'info');
         return;
@@ -15368,9 +15787,18 @@
       if (!q) return;
       const revKey = getRevealKey(q);
       if (state.revealed[revKey]) return;
-      state.revealed[revKey] = true;
-      state.visitedQuestions[q.id] = true;
-      if (state.qRemainingMs) delete state.qRemainingMs[q.id];
+      const revGrpInfo = getTfGroupAt(getFilteredQuestions(), state.currentQIndex);
+      if (state.quizPaceMode !== 'student' && revGrpInfo.step && revGrpInfo.step.isTfGroup) {
+        revGrpInfo.step.items.forEach(it => {
+          state.revealed[getRevealKey(it.q)] = true;
+          state.visitedQuestions[it.q.id] = true;
+          if (state.qRemainingMs) delete state.qRemainingMs[it.q.id];
+        });
+      } else {
+        state.revealed[revKey] = true;
+        state.visitedQuestions[q.id] = true;
+        if (state.qRemainingMs) delete state.qRemainingMs[q.id];
+      }
       stopTimer(false);
       if (!state.scanLocked) setScanLocked(true, 'revealed');
       playRevealSound();
@@ -19812,6 +20240,15 @@
         const hasCtx = !!(ctxEl && !ctxEl.classList.contains('hidden'));
         const hasMedia = !!(mediaEl && !mediaEl.classList.contains('hidden'));
         const hasVisual = hasCtx || hasMedia;
+        const qLbl = document.getElementById('stu-sp-q-label');
+        const qTextEl = document.getElementById('stu-sp-q-text');
+        if (qLbl) {
+          if (hasVisual && mediaCol) {
+            if (qLbl.parentElement !== mediaCol) mediaCol.insertBefore(qLbl, mediaCol.firstChild);
+          } else if (qTextEl && qTextEl.parentElement) {
+            if (qLbl.parentElement !== qTextEl.parentElement) qTextEl.parentElement.insertBefore(qLbl, qTextEl);
+          }
+        }
         if (mediaCol) {
           mediaCol.classList.toggle('hidden', !hasVisual);
           mediaCol.className = hasVisual
@@ -19828,8 +20265,13 @@
             ? 'flex-1 flex flex-col gap-3 min-w-0 md:col-span-6 lg:col-span-6'
             : 'flex-1 flex flex-col gap-3 min-w-0 md:max-w-4xl md:w-full md:mx-auto';
         }
+        if (qTextEl && qTextEl.parentElement) {
+          const isTfGrp = qType === 'tf_group';
+          qTextEl.parentElement.classList.toggle('hidden', isTfGrp && hasVisual);
+          qTextEl.classList.toggle('hidden', isTfGrp);
+        }
         if (optWrap) {
-          const useTwoColOpts = !hasVisual && qType !== 'short';
+          const useTwoColOpts = !hasVisual && qType !== 'short' && qType !== 'tf_group';
           optWrap.className = useTwoColOpts
             ? 'grid grid-cols-1 md:grid-cols-2 gap-2.5'
             : 'grid grid-cols-1 gap-2.5';
@@ -20439,14 +20881,18 @@
           const total = hwState.order.length;
           if (hwState.curIdx < 0) hwState.curIdx = 0;
           if (hwState.curIdx >= total) hwState.curIdx = total - 1;
+          const hwStepInfo = getTfGroupAt(hwState.order, hwState.curIdx);
+          const hwSteps = hwStepInfo.steps;
+          const hwStepIdx = Math.max(0, hwStepInfo.stepIdx);
+          const hwCurStep = hwStepInfo.step || { isTfGroup: false, logicalNum: hwState.curIdx + 1, startIdx: hwState.curIdx, endIdx: hwState.curIdx, items: [{ q: hwState.order[hwState.curIdx], idx: hwState.curIdx }] };
+          hwState.curIdx = hwCurStep.startIdx;
           const q = hwState.order[hwState.curIdx];
+          const isHwTfGroup = !!hwCurStep.isTfGroup;
           const ansCnt = hwState.order.filter(x => hwState.myAnswers[x.id] !== undefined && String(hwState.myAnswers[x.id]).trim() !== '').length;
 
-          const hwNumInfo = getQuestionNumberingInfo(hwState.order);
-          const hwCurInfo = hwNumInfo[hwState.curIdx];
-          const hwHasSub = hwNumInfo.length > 0 && hwNumInfo[0].totalLogical !== total;
+          const hwHasSub = hwSteps.length !== total;
           const badge = document.getElementById('stu-q-badge');
-          if (badge) badge.textContent = hwCurInfo ? hwCurInfo.badgeLabel : `Câu ${hwState.curIdx + 1}/${total}`;
+          if (badge) badge.textContent = `Câu ${hwCurStep.logicalNum} / ${hwSteps.length}`;
           const timerEl = document.getElementById('stu-sp-timer');
           if (timerEl) timerEl.textContent = hw.dueAt ? ('Hạn ' + new Date(hw.dueAt).toLocaleDateString('vi-VN')) : '🏠 Tự luyện';
           const progEl = document.getElementById('stu-sp-progress');
@@ -20454,18 +20900,22 @@
 
           const palGrid = document.getElementById('stu-sp-palette-grid');
           if (palGrid) {
-            palGrid.innerHTML = hwState.order.map((item, i) => {
-              const done = hwState.myAnswers[item.id] !== undefined && String(hwState.myAnswers[item.id]).trim() !== '';
-              const cur = i === hwState.curIdx;
-              const cls = cur ? 'bg-indigo-600 text-white ring-2 ring-indigo-300' : (done ? 'bg-emerald-600 text-white' : 'bg-slate-800 text-slate-300');
-              const pLbl = hwNumInfo[i] ? hwNumInfo[i].compactLabel : String(i + 1);
-              return `<button type="button" data-hw-idx="${i}" class="btn-hw-pal h-8 rounded-lg text-[11px] font-extrabold ${cls}">${pLbl}</button>`;
+            palGrid.innerHTML = hwSteps.map((st, sI) => {
+              const doneSub = st.items.filter(it => hwState.myAnswers[it.q.id] !== undefined && String(hwState.myAnswers[it.q.id]).trim() !== '').length;
+              const allDone = doneSub === st.items.length;
+              const partial = st.isTfGroup && doneSub > 0 && doneSub < st.items.length;
+              const cur = sI === hwStepIdx;
+              const cls = cur
+                ? 'bg-indigo-600 text-white ring-2 ring-indigo-300'
+                : (allDone ? 'bg-emerald-600 text-white' : (partial ? 'bg-sky-700 text-white' : 'bg-slate-800 text-slate-300'));
+              const pLbl = partial ? `${st.logicalNum}·${doneSub}/${st.items.length}` : String(st.logicalNum);
+              return `<button type="button" data-hw-idx="${st.startIdx}" class="btn-hw-pal h-8 rounded-lg text-[11px] font-extrabold ${cls}">${pLbl}</button>`;
             }).join('');
             palGrid.querySelectorAll('.btn-hw-pal').forEach(b => b.addEventListener('click', () => { hwState.curIdx = Number(b.dataset.hwIdx); renderHwQ(); }));
           }
 
           const qLblEl = document.getElementById('stu-sp-q-label');
-          if (qLblEl) qLblEl.textContent = hwCurInfo ? `Câu ${hwCurInfo.logicalNum}` : `Câu ${hwState.curIdx + 1}`;
+          if (qLblEl) qLblEl.textContent = `Câu ${hwCurStep.logicalNum}`;
           const ctxEl = document.getElementById('stu-sp-q-context');
           if (ctxEl) {
             if (q.context) { ctxEl.innerHTML = renderPassageContextHtml(q.context, q.passageBlankNum, true); ctxEl.classList.remove('hidden'); }
@@ -20499,7 +20949,7 @@
                 mediaEl.appendChild(im);
               });
               mediaEl.classList.remove('hidden');
-              syncStuSpResponsiveLayout(q.type);
+              syncStuSpResponsiveLayout(isHwTfGroup ? 'tf_group' : q.type);
             };
             if (q.hasImages) {
               const qKey = String(q.id);
@@ -20519,16 +20969,17 @@
             }
             mediaEl.classList.toggle('hidden', !hasMedia);
           }
-          syncStuSpResponsiveLayout(q.type);
-          if (hwState.curIdx >= Math.max(0, total - 2)) warmUpHwSubmitServer();
+          syncStuSpResponsiveLayout(isHwTfGroup ? 'tf_group' : q.type);
+          if (hwStepIdx >= Math.max(0, hwSteps.length - 2)) warmUpHwSubmitServer();
 
-          const scheduleHwAutoAdvance = (fromIdx, delayMs = 260) => {
+          const nextHwStep = hwStepIdx < hwSteps.length - 1 ? hwSteps[hwStepIdx + 1] : null;
+          const scheduleHwAutoAdvance = (fromStepStartIdx, delayMs = 260) => {
             if (window._hwAutoAdvTimer) { clearTimeout(window._hwAutoAdvTimer); window._hwAutoAdvTimer = null; }
-            if (fromIdx < total - 1) {
+            if (nextHwStep) {
               window._hwAutoAdvTimer = setTimeout(() => {
                 window._hwAutoAdvTimer = null;
-                if (hwState.curIdx === fromIdx && hwState.curIdx < total - 1) {
-                  hwState.curIdx++;
+                if (hwState.curIdx === fromStepStartIdx && nextHwStep) {
+                  hwState.curIdx = nextHwStep.startIdx;
                   renderHwQ();
                 }
               }, delayMs);
@@ -20536,9 +20987,32 @@
           };
           const optWrap = document.getElementById('stu-sp-options');
           const curAns = hwState.myAnswers[q.id] || '';
-          if (q.type === 'short') {
+          if (isHwTfGroup) {
             if (optWrap) {
-              const isLastHwQ = hwState.curIdx >= total - 1;
+              optWrap.classList.remove('hidden');
+              optWrap.innerHTML = hwCurStep.items.map((it, sI) =>
+                buildStuTfSubCardHtml(it.q, sI, hwState.myAnswers[it.q.id], { attrPrefix: 'data-hw-tf' })
+              ).join('');
+              optWrap.querySelectorAll('[data-hw-tf-qid]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                  const subQId = btn.getAttribute('data-hw-tf-qid');
+                  const subVal = btn.getAttribute('data-hw-tf-val');
+                  const wasAllDone = hwCurStep.items.every(it => hwState.myAnswers[it.q.id] !== undefined && String(hwState.myAnswers[it.q.id]).trim() !== '');
+                  playStuSelectSfx();
+                  hwState.myAnswers[subQId] = subVal;
+                  saveHwDraft();
+                  const nowAllDone = hwCurStep.items.every(it => hwState.myAnswers[it.q.id] !== undefined && String(hwState.myAnswers[it.q.id]).trim() !== '');
+                  const snapStart = hwCurStep.startIdx;
+                  renderHwQ();
+                  if (!wasAllDone && nowAllDone && nextHwStep) {
+                    scheduleHwAutoAdvance(snapStart, 420);
+                  }
+                });
+              });
+            }
+          } else if (q.type === 'short') {
+            if (optWrap) {
+              const isLastHwQ = hwStepIdx >= hwSteps.length - 1;
               optWrap.classList.remove('hidden');
               optWrap.innerHTML = `
                 <div class="bg-slate-900 border border-slate-700 rounded-2xl p-4 space-y-2.5">
@@ -20609,10 +21083,10 @@
             const prevB = document.getElementById('btn-stu-sp-prev');
             const nextB = document.getElementById('btn-stu-sp-next');
             const topSubB = document.getElementById('btn-stu-sp-submit');
-            const isLast = hwState.curIdx >= total - 1;
-            const curVal = hwState.myAnswers[q.id];
-            const isLastDone = isLast && curVal !== undefined && String(curVal).trim() !== '';
-            if (prevB) prevB.disabled = hwState.curIdx === 0;
+            const isLast = hwStepIdx >= hwSteps.length - 1;
+            const isStepDone = hwCurStep.items.every(it => hwState.myAnswers[it.q.id] !== undefined && String(hwState.myAnswers[it.q.id]).trim() !== '');
+            const isLastDone = isLast && isStepDone;
+            if (prevB) prevB.disabled = hwStepIdx <= 0;
             if (topSubB) topSubB.disabled = isLastDone;
             if (nextB) {
               nextB.dataset.isFinalSubmit = isLastDone ? '1' : '0';
@@ -20945,11 +21419,16 @@
         const subBtn = document.getElementById('btn-stu-sp-submit');
         const palBtn = document.getElementById('btn-stu-sp-palette');
         const palWrap = document.getElementById('stu-sp-palette');
-        if (prevBtn) prevBtn.onclick = () => { if (window._hwAutoAdvTimer) { clearTimeout(window._hwAutoAdvTimer); window._hwAutoAdvTimer = null; } if (hwState.curIdx > 0) { hwState.curIdx--; renderHwQ(); } };
+        if (prevBtn) prevBtn.onclick = () => {
+          if (window._hwAutoAdvTimer) { clearTimeout(window._hwAutoAdvTimer); window._hwAutoAdvTimer = null; }
+          const info = getTfGroupAt(hwState.order, hwState.curIdx);
+          if (info.stepIdx > 0) { hwState.curIdx = info.steps[info.stepIdx - 1].startIdx; renderHwQ(); }
+        };
         if (nextBtn) nextBtn.onclick = () => {
           if (window._hwAutoAdvTimer) { clearTimeout(window._hwAutoAdvTimer); window._hwAutoAdvTimer = null; }
           if (nextBtn.dataset.isFinalSubmit === '1') { submitHomework(); return; }
-          if (hwState.curIdx < hwState.order.length - 1) { hwState.curIdx++; renderHwQ(); }
+          const info = getTfGroupAt(hwState.order, hwState.curIdx);
+          if (info.stepIdx >= 0 && info.stepIdx < info.steps.length - 1) { hwState.curIdx = info.steps[info.stepIdx + 1].startIdx; renderHwQ(); }
         };
         if (subBtn) subBtn.onclick = () => { if (window._hwAutoAdvTimer) { clearTimeout(window._hwAutoAdvTimer); window._hwAutoAdvTimer = null; } submitHomework(); };
         if (palBtn && palWrap) palBtn.onclick = () => palWrap.classList.toggle('hidden');
@@ -21384,14 +21863,15 @@
           }
         });
 
-        const publishStudentAnswer = (ansVal, tv) => {
+        const publishStudentAnswer = (ansVal, tv, overrideQId = null) => {
           const clean = String(ansVal || '').trim();
-          if (!clean || !tv || tv.qId === null || tv.qId === undefined) return;
+          const targetQId = (overrideQId !== null && overrideQId !== undefined) ? overrideQId : (tv ? tv.qId : null);
+          if (!clean || !tv || targetQId === null || targetQId === undefined) return;
           playStuSelectSfx();
           const seq = ++stuState.answerSeq;
-          stuState.myAnswer = clean;
-          stuState.myAnswers[tv.qId] = clean;
-          delete stuState.ackedQIds[tv.qId];
+          if (overrideQId === null || overrideQId === undefined) stuState.myAnswer = clean;
+          stuState.myAnswers[targetQId] = clean;
+          delete stuState.ackedQIds[targetQId];
           saveStuSession();
           const elapsedMs = Math.max(100, Date.now() - (stuState.qShownAt || Date.now()));
           if (stuState.client) {
@@ -21401,7 +21881,7 @@
                 stt: stuState.stt,
                 name: stuState.name,
                 answer: clean,
-                qId: tv.qId,
+                qId: targetQId,
                 seq,
                 elapsedMs,
                 ts: Date.now()
@@ -21733,22 +22213,32 @@
           const spCurInfo = spNumInfo[stuState.spCurrentIdx];
           const spHasSub = spNumInfo.length > 0 && spNumInfo[0].totalLogical !== total;
           const badge = document.getElementById('stu-q-badge');
-          if (badge) badge.textContent = spCurInfo ? spCurInfo.badgeLabel : `Câu ${stuState.spCurrentIdx + 1} / ${total}`;
+          const spStepInfo = getTfGroupAt(stuState.spOrder, stuState.spCurrentIdx);
+          const spSteps = spStepInfo.steps;
+          const spStepIdx = Math.max(0, spStepInfo.stepIdx);
+          const spCurStep = spStepInfo.step || { isTfGroup: false, logicalNum: stuState.spCurrentIdx + 1, startIdx: stuState.spCurrentIdx, endIdx: stuState.spCurrentIdx, items: [{ q, idx: stuState.spCurrentIdx }] };
+          stuState.spCurrentIdx = spCurStep.startIdx;
+          const isSpTfGroup = !!spCurStep.isTfGroup;
+          const nextSpStep = spStepIdx < spSteps.length - 1 ? spSteps[spStepIdx + 1] : null;
+          if (badge) badge.textContent = `Câu ${spCurStep.logicalNum} / ${spSteps.length}`;
           const prog = document.getElementById('stu-sp-progress');
-          if (prog) prog.textContent = `Đã làm ${answeredCnt}/${total}${spHasSub ? ' ý' : ''}`;
+          if (prog) prog.textContent = `Đã làm ${answeredCnt}/${total}${spSteps.length !== total ? ' ý' : ''}`;
 
           const palGrid = document.getElementById('stu-sp-palette-grid');
           if (palGrid) {
             palGrid.innerHTML = '';
-            stuState.spOrder.forEach((item, idx) => {
-              const isDone = stuState.myAnswers[item.id] !== undefined && String(stuState.myAnswers[item.id]).trim() !== '';
-              const isCur = idx === stuState.spCurrentIdx;
+            spSteps.forEach((st, sI) => {
+              const doneSub = st.items.filter(it => stuState.myAnswers[it.q.id] !== undefined && String(stuState.myAnswers[it.q.id]).trim() !== '').length;
+              const allDone = doneSub === st.items.length;
+              const partial = st.isTfGroup && doneSub > 0 && doneSub < st.items.length;
+              const isCur = sI === spStepIdx;
               const b = document.createElement('button');
               b.type = 'button';
-              b.className = `h-8 rounded-lg text-[11px] font-extrabold transition ${isDone ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-slate-300'} ${isCur ? 'ring-2 ring-white scale-105' : ''}`;
-              b.textContent = spNumInfo[idx] ? spNumInfo[idx].compactLabel : String(idx + 1);
+              const tone = allDone ? 'bg-emerald-500 text-slate-950' : (partial ? 'bg-sky-600 text-white' : 'bg-slate-800 text-slate-300');
+              b.className = `h-8 rounded-lg text-[11px] font-extrabold transition ${tone} ${isCur ? 'ring-2 ring-white scale-105' : ''}`;
+              b.textContent = partial ? `${st.logicalNum}·${doneSub}/${st.items.length}` : String(st.logicalNum);
               b.addEventListener('click', () => {
-                stuState.spCurrentIdx = idx;
+                stuState.spCurrentIdx = st.startIdx;
                 saveStuSession();
                 renderStudentSelfPaced();
               });
@@ -21757,8 +22247,7 @@
           }
 
           const lblEl = document.getElementById('stu-sp-q-label');
-          const spBaseLbl = spCurInfo ? `Câu ${spCurInfo.logicalNum}` : `Câu ${stuState.spCurrentIdx + 1}`;
-          if (lblEl) lblEl.textContent = spBaseLbl;
+          if (lblEl) lblEl.textContent = `Câu ${spCurStep.logicalNum}`;
 
           const ctxEl = document.getElementById('stu-sp-q-context');
           if (ctxEl) {
@@ -21816,29 +22305,30 @@
             }
             mediaEl.classList.toggle('hidden', !hasM);
           }
-          syncStuSpResponsiveLayout(q.type);
+          syncStuSpResponsiveLayout(isSpTfGroup ? 'tf_group' : q.type);
 
           const optBox = document.getElementById('stu-sp-options');
           if (optBox) {
             optBox.innerHTML = '';
             const curAns = stuState.myAnswers[q.id] || '';
-            const scheduleSpAutoAdvance = (fromIdx, delayMs = 260) => {
+            const scheduleSpAutoAdvance = (fromStartIdx, delayMs = 260) => {
               if (window._spAutoAdvTimer) { clearTimeout(window._spAutoAdvTimer); window._spAutoAdvTimer = null; }
-              if (fromIdx < stuState.spOrder.length - 1) {
+              if (nextSpStep) {
                 window._spAutoAdvTimer = setTimeout(() => {
                   window._spAutoAdvTimer = null;
-                  if (!stuState.spSubmitted && !stuState.sessionEnded && stuState.spCurrentIdx === fromIdx && stuState.spCurrentIdx < stuState.spOrder.length - 1) {
-                    stuState.spCurrentIdx++;
+                  if (!stuState.spSubmitted && !stuState.sessionEnded && stuState.spCurrentIdx === fromStartIdx && nextSpStep) {
+                    stuState.spCurrentIdx = nextSpStep.startIdx;
                     saveStuSession();
                     renderStudentSelfPaced();
                   }
                 }, delayMs);
               }
             };
-            const sendSpAns = (canonicalVal, autoAdvance = true) => {
+            const sendSpAns = (canonicalVal, autoAdvance = true, targetQId = null) => {
+              const qid = targetQId !== null ? targetQId : q.id;
               playStuSelectSfx();
               const curIdxSnap = stuState.spCurrentIdx;
-              stuState.myAnswers[q.id] = canonicalVal;
+              stuState.myAnswers[qid] = canonicalVal;
               stuState.answerSeq = (stuState.answerSeq || 0) + 1;
               saveStuSession();
               if (stuState.client && stuState.connected) {
@@ -21847,7 +22337,7 @@
                     type: 'student_answer',
                     stt: stuState.stt,
                     name: stuState.name,
-                    qId: q.id,
+                    qId: qid,
                     answer: canonicalVal,
                     seq: stuState.answerSeq,
                     elapsedMs: Math.max(500, Math.min(300000, Date.now() - (stuState.spQShownAt || Date.now()))),
@@ -21859,8 +22349,25 @@
               if (autoAdvance) scheduleSpAutoAdvance(curIdxSnap, 260);
             };
 
-            if (q.type === 'short') {
-              const isLastSpQ = stuState.spCurrentIdx >= total - 1;
+            if (isSpTfGroup) {
+              optBox.innerHTML = spCurStep.items.map((it, sI) =>
+                buildStuTfSubCardHtml(it.q, sI, stuState.myAnswers[it.q.id], { attrPrefix: 'data-sp-tf' })
+              ).join('');
+              optBox.querySelectorAll('[data-sp-tf-qid]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                  const subQId = btn.getAttribute('data-sp-tf-qid');
+                  const subVal = btn.getAttribute('data-sp-tf-val');
+                  const wasAllDone = spCurStep.items.every(it => stuState.myAnswers[it.q.id] !== undefined && String(stuState.myAnswers[it.q.id]).trim() !== '');
+                  const snapStart = spCurStep.startIdx;
+                  sendSpAns(subVal, false, subQId);
+                  const nowAllDone = spCurStep.items.every(it => stuState.myAnswers[it.q.id] !== undefined && String(stuState.myAnswers[it.q.id]).trim() !== '');
+                  if (!wasAllDone && nowAllDone && nextSpStep) {
+                    scheduleSpAutoAdvance(snapStart, 420);
+                  }
+                });
+              });
+            } else if (q.type === 'short') {
+              const isLastSpQ = spStepIdx >= spSteps.length - 1;
               const wrap = document.createElement('div');
               wrap.className = 'bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-2.5';
               wrap.innerHTML = `
@@ -21934,10 +22441,12 @@
             const btnPrev = document.getElementById('btn-stu-sp-prev');
             const btnNext = document.getElementById('btn-stu-sp-next');
             const topSubB = document.getElementById('btn-stu-sp-submit');
-            const isLast = stuState.spCurrentIdx >= total - 1;
-            const curVal = (liveVal !== undefined) ? liveVal : stuState.myAnswers[q.id];
-            const isLastDone = isLast && curVal !== undefined && String(curVal).trim() !== '';
-            if (btnPrev) btnPrev.disabled = stuState.spCurrentIdx <= 0;
+            const isLast = spStepIdx >= spSteps.length - 1;
+            const isStepDone = isSpTfGroup
+              ? spCurStep.items.every(it => stuState.myAnswers[it.q.id] !== undefined && String(stuState.myAnswers[it.q.id]).trim() !== '')
+              : (((liveVal !== undefined) ? liveVal : stuState.myAnswers[q.id]) !== undefined && String((liveVal !== undefined) ? liveVal : stuState.myAnswers[q.id]).trim() !== '');
+            const isLastDone = isLast && isStepDone;
+            if (btnPrev) btnPrev.disabled = spStepIdx <= 0;
             if (topSubB) topSubB.disabled = isLastDone;
             if (btnNext) {
               btnNext.dataset.isFinalSubmit = isLastDone ? '1' : '0';
@@ -21968,14 +22477,16 @@
         if (btnStuSpPrev) btnStuSpPrev.addEventListener('click', () => {
           flushActiveSpShort();
           if (window._spAutoAdvTimer) { clearTimeout(window._spAutoAdvTimer); window._spAutoAdvTimer = null; }
-          if (stuState.spCurrentIdx > 0) { stuState.spCurrentIdx--; saveStuSession(); renderStudentSelfPaced(); }
+          const info = getTfGroupAt(stuState.spOrder, stuState.spCurrentIdx);
+          if (info.stepIdx > 0) { stuState.spCurrentIdx = info.steps[info.stepIdx - 1].startIdx; saveStuSession(); renderStudentSelfPaced(); }
         });
         const btnStuSpNext = document.getElementById('btn-stu-sp-next');
         if (btnStuSpNext) btnStuSpNext.addEventListener('click', () => {
           flushActiveSpShort();
           if (window._spAutoAdvTimer) { clearTimeout(window._spAutoAdvTimer); window._spAutoAdvTimer = null; }
           if (btnStuSpNext.dataset.isFinalSubmit === '1') { submitStudentSelfPaced(false); return; }
-          if (stuState.spCurrentIdx < stuState.spOrder.length - 1) { stuState.spCurrentIdx++; saveStuSession(); renderStudentSelfPaced(); }
+          const info = getTfGroupAt(stuState.spOrder, stuState.spCurrentIdx);
+          if (info.stepIdx >= 0 && info.stepIdx < info.steps.length - 1) { stuState.spCurrentIdx = info.steps[info.stepIdx + 1].startIdx; saveStuSession(); renderStudentSelfPaced(); }
         });
         const btnStuSpSubmit = document.getElementById('btn-stu-sp-submit');
         if (btnStuSpSubmit) btnStuSpSubmit.addEventListener('click', () => {
@@ -22194,11 +22705,48 @@
             }
           }
 
+          const liveTfItems = (tv.qType === 'tf' && Array.isArray(tv.tfGroupItems) && tv.tfGroupItems.length > 1) ? tv.tfGroupItems : null;
           const fakeQ = { type: tv.qType || 'mcq', answer: tv.correctAnswer };
           const isAcked = !!stuState.ackedQIds[tv.qId];
 
           // Feedback banner on reveal or lock
-          if (tv.revealed && tv.correctAnswer) {
+          if (liveTfItems) {
+            const doneCnt = liveTfItems.filter(it => stuState.myAnswers[it.id] !== undefined && String(stuState.myAnswers[it.id]).trim() !== '').length;
+            const ackCnt = liveTfItems.filter(it => !!stuState.ackedQIds[it.id]).length;
+            if (tv.revealed) {
+              if (tv.tvLiveScores && stuState.stt && tv.tvLiveScores[stuState.stt] !== undefined) {
+                stuState.score = Number(tv.tvLiveScores[stuState.stt]) || 0;
+                stuState.scoredQIds[tv.qId] = true;
+                saveStuSession();
+                const sb = document.getElementById('stu-score-badge');
+                sb.textContent = `${stuState.score.toFixed(1)} điểm`;
+                sb.classList.remove('hidden');
+              }
+              const okCnt = liveTfItems.filter(it => {
+                const u = stuState.myAnswers[it.id];
+                return u && it.answer && isAnswerCorrect(u, { type: 'tf', answer: it.answer });
+              }).length;
+              fb.classList.remove('hidden');
+              fb.className = okCnt === liveTfItems.length
+                ? 'rounded-2xl px-4 py-3 text-center font-extrabold text-base bg-emerald-500 text-slate-950'
+                : (okCnt > 0 ? 'rounded-2xl px-4 py-3 text-center font-extrabold text-base bg-sky-500 text-slate-950' : 'rounded-2xl px-4 py-3 text-center font-extrabold text-base bg-rose-500 text-white');
+              fb.textContent = okCnt === liveTfItems.length
+                ? `🎉 Xuất sắc! Đúng cả ${okCnt}/${liveTfItems.length} ý`
+                : `Kết quả: Đúng ${okCnt}/${liveTfItems.length} ý`;
+            } else if (tv.locked) {
+              fb.classList.remove('hidden');
+              fb.className = 'rounded-2xl px-4 py-2.5 text-center font-extrabold text-sm bg-amber-500/20 border border-amber-400/40 text-amber-200';
+              fb.textContent = doneCnt > 0 ? `🔒 Đã khóa — Bạn đã chọn ${doneCnt}/${liveTfItems.length} ý` : '⏰ Hết giờ trả lời!';
+            } else if (doneCnt > 0) {
+              fb.classList.remove('hidden');
+              fb.className = 'rounded-2xl px-4 py-2.5 text-center font-bold text-sm bg-sky-500/20 border border-sky-400/40 text-sky-200';
+              fb.textContent = ackCnt >= doneCnt
+                ? `✓ Máy GV đã ghi nhận ${doneCnt}/${liveTfItems.length} ý`
+                : `⏳ Đang gửi đáp án (${doneCnt}/${liveTfItems.length} ý)...`;
+            } else {
+              fb.classList.add('hidden');
+            }
+          } else if (tv.revealed && tv.correctAnswer) {
             const isCorrect = stuState.myAnswer && isAnswerCorrect(stuState.myAnswer, fakeQ);
             const qPts = (typeof tv.qPoints === 'number' && isFinite(tv.qPoints) && tv.qPoints >= 0) ? tv.qPoints : 0.25;
             if (tv.tvLiveScores && stuState.stt && tv.tvLiveScores[stuState.stt] !== undefined) {
@@ -22245,7 +22793,26 @@
           const disabled = !!(tv.locked || tv.revealed || stuState.cheatLocked);
           const isShort = tv.qType === 'short';
 
-          if (isShort) {
+          if (liveTfItems) {
+            grid.className = 'flex flex-col gap-2.5 flex-1';
+            grid.innerHTML = liveTfItems.map((sub, sI) =>
+              buildStuTfSubCardHtml(sub, sI, stuState.myAnswers[sub.id], {
+                disabled,
+                revealed: !!tv.revealed,
+                correctAnswer: sub.answer || '',
+                attrPrefix: 'data-live-tf'
+              })
+            ).join('');
+            grid.querySelectorAll('[data-live-tf-qid]').forEach(btn => {
+              btn.addEventListener('click', () => {
+                if (disabled) return;
+                if (!stuState.lastTvState || String(stuState.lastTvState.qId) !== String(tv.qId)) return;
+                const subQId = btn.getAttribute('data-live-tf-qid');
+                const subVal = btn.getAttribute('data-live-tf-val');
+                publishStudentAnswer(subVal, stuState.lastTvState, subQId);
+              });
+            });
+          } else if (isShort) {
             grid.className = 'flex flex-col gap-3';
             grid.innerHTML = '';
             const wrap = document.createElement('div');

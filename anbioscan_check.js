@@ -725,6 +725,17 @@ check('Chuông thông báo mở khóa HS, nhật ký đã duyệt & chống kẹ
   return 'Đủ cảnh báo mở khóa trên chuông thông báo GV + nhật ký đã mở khóa + rút gọn chữ & chống kẹt race-condition mở khóa HS';
 });
 
+// 59. Giao diện soạn đề Đúng/Sai gộp kiểu Word & màn hình HS gộp 4 ý với nút Đ/S phối màu kiểu 2 (v10.9.0)
+check('Soạn đề Đ/S gộp kiểu Word & màn hình HS gộp 4 ý nút Đ/S kiểu 2 (v10.9.0)', () => {
+  assert(html.includes('function buildLogicalQuestionSteps(') && html.includes('function getTfGroupAt('), 'Thiếu helper gộp nhóm câu hỏi Đúng/Sai buildLogicalQuestionSteps / getTfGroupAt');
+  assert(html.includes('function buildStuTfSubCardHtml('), 'Thiếu helper buildStuTfSubCardHtml hiển thị 4 ý với nút Đ/S góc dưới phải');
+  assert(html.includes('bg-sky-500 border-sky-300 text-slate-950') && html.includes('bg-amber-500 border-amber-300 text-slate-950'), 'Chưa dùng phối màu kiểu 2 (Đ = xanh dương, S = cam hổ phách) cho nút Đ/S');
+  assert(html.includes('const renderTfGroupReadView =') && html.includes('const renderTfGroupEditView ='), 'Giao diện soạn đề GV chưa gộp câu Đúng/Sai thành 1 thẻ kiểu Word');
+  assert(html.includes('tfGroupItems:') && html.includes('const liveTfItems ='), 'Chế độ Trực tiếp chưa đồng bộ nhóm 4 ý Đúng/Sai từ TV xuống điện thoại HS');
+  assert(html.includes('data-hw-tf-qid') && html.includes('data-sp-tf-qid') && html.includes('data-live-tf-qid'), 'Chưa đủ nút Đ/S gộp 4 ý ở cả 3 chế độ (Giao bài, Tự luyện, Trực tiếp)');
+  return 'Đủ thẻ Đ/S gộp kiểu Word ở tab Đề + màn hình HS gộp 4 ý với cặp nút Đ/S kiểu 2 ở cả 3 chế độ (Giao bài, Tự luyện, Trực tiếp)';
+});
+
   console.log(`\n=== KẾT QUẢ: ${passed} ĐẠT / ${failed} LỖI ===`);
 
 process.exit(failed > 0 ? 1 : 0);
