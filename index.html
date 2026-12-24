@@ -3446,7 +3446,7 @@
         <span class="font-extrabold text-base tracking-tight">Anbioscan</span>
       </div>
       <div class="flex items-center gap-1.5 text-xs">
-        <button id="btn-stu-sync" type="button" class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-bold transition" data-tip="Đồng bộ lại kết nối khi mạng lag">🔄 Đồng bộ</button>
+        <button id="btn-stu-sync" type="button" class="hidden px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold transition" data-tip="Kết nối lại phòng thi khi bị mất mạng">🔄 Kết nối lại</button>
         <span id="stu-room-badge" class="px-2 py-1 rounded-lg bg-slate-800 text-sky-300 font-mono font-bold">------</span>
         <span id="stu-score-badge" class="hidden px-2 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 font-bold">0 điểm</span>
       </div>
@@ -4300,20 +4300,22 @@
     (function attachAudioGestureUnlocker() {
       const unlock = () => {
         try {
-          const ctx = getSharedAudioCtx();
-          if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {});
+          let ctx = getSharedAudioCtx();
+          if (ctx && ctx.state === 'closed') { _sharedAudioCtx = null; ctx = getSharedAudioCtx(); }
+          if (ctx && ctx.state !== 'running') ctx.resume().catch(() => {});
         } catch (e) {}
       };
-      ['pointerdown', 'touchstart', 'keydown'].forEach(ev => {
+      ['pointerdown', 'touchstart', 'click', 'keydown'].forEach(ev => {
         document.addEventListener(ev, unlock, { passive: true });
       });
     })();
 
     function runWithReadyAudioCtx(fn) {
       try {
-        const ctx = getSharedAudioCtx();
+        let ctx = getSharedAudioCtx();
+        if (ctx && ctx.state === 'closed') { _sharedAudioCtx = null; ctx = getSharedAudioCtx(); }
         if (!ctx) return;
-        if (ctx.state === 'suspended') {
+        if (ctx.state !== 'running') {
           ctx.resume().then(() => { try { fn(ctx); } catch (e) {} }).catch(() => {});
         } else {
           fn(ctx);
@@ -4324,24 +4326,24 @@
     function playStuSelectSfx() {
       if (!isStuSfxEnabled()) return;
       runWithReadyAudioCtx((ctx) => {
-        const now = ctx.currentTime;
+        const now = ctx.currentTime + 0.02;
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
         osc.type = 'sine';
         osc.frequency.setValueAtTime(660, now);
         osc.frequency.exponentialRampToValueAtTime(880, now + 0.065);
         gain.gain.setValueAtTime(0.001, now);
-        gain.gain.linearRampToValueAtTime(0.12, now + 0.012);
-        gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.11);
+        gain.gain.linearRampToValueAtTime(0.14, now + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.12);
         osc.connect(gain); gain.connect(ctx.destination);
-        osc.start(now); osc.stop(now + 0.12);
+        osc.start(now); osc.stop(now + 0.135);
       });
     }
     function playStuSubmitSfx() {
       if (!isStuSfxEnabled()) return;
       runWithReadyAudioCtx((ctx) => {
         const notes = [523.25, 659.25, 783.99];
-        const now = ctx.currentTime;
+        const now = ctx.currentTime + 0.02;
         notes.forEach((freq, idx) => {
           const t = now + idx * 0.085;
           const osc = ctx.createOscillator();
@@ -5124,8 +5126,8 @@
         cardCls += 'bg-slate-900/90 border-slate-700/80';
       }
       // Style 2 colors: Unselected neutral slate; Selected Đ = Sky blue, S = Amber orange; Revealed = Emerald/Rose
-      let btnDCls = 'min-w-[44px] h-[34px] px-3 rounded-lg text-xs sm:text-sm font-black border transition active:scale-95 ';
-      let btnSCls = 'min-w-[44px] h-[34px] px-3 rounded-lg text-xs sm:text-sm font-black border transition active:scale-95 ';
+      let btnDCls = 'min-w-[48px] h-[38px] px-3 rounded-lg text-xs sm:text-sm font-black border transition active:scale-95 select-none touch-manipulation ';
+      let btnSCls = 'min-w-[48px] h-[38px] px-3 rounded-lg text-xs sm:text-sm font-black border transition active:scale-95 select-none touch-manipulation ';
       if (revealed) {
         if (corIsD) btnDCls += 'bg-emerald-500 border-emerald-300 text-slate-950 ring-2 ring-emerald-300/70';
         else if (isD) btnDCls += 'bg-rose-500 border-rose-300 text-white';
@@ -10667,7 +10669,25 @@
         urlEl.href = targetUrl;
       }
       modal.classList.remove('hidden');
+      state._autoPausedByQr = false;
+      if (state.quizStarted && state.quizPaceMode !== 'student' && state.timerRunning && !state.timerPaused) {
+        const curQ = getCurrentQuestion();
+        if (curQ && !(state.revealed && state.revealed[getRevealKey(curQ)])) {
+          state._autoPausedByQr = true;
+          if (typeof toggleTimerPause === 'function') toggleTimerPause();
+        }
+      }
       if (typeof broadcastTVState === 'function') broadcastTVState(true);
+    }
+
+    function closeQRZoomModal() {
+      const modal = document.getElementById('modal-qr-zoom');
+      if (modal) modal.classList.add('hidden');
+      const shouldResume = !!state._autoPausedByQr;
+      state._autoPausedByQr = false;
+      if (shouldResume && state.quizStarted && state.quizPaceMode !== 'student' && state.timerPaused) {
+        if (typeof toggleTimerPause === 'function') toggleTimerPause();
+      }
     }
 
     // Smart MQTT broadcast: compress images once per question & send tiny delta packets on lock/reveal!
@@ -15165,15 +15185,19 @@
           const idxByQId = {};
           qs.forEach((q, idx) => { idxByQId[q.id] = idx; });
           const isTeacherPaceEnd = state.quizPaceMode !== 'student';
+          const isTouchedInSession = (q) => !!(
+            (state.visitedQuestions && state.visitedQuestions[q.id]) ||
+            (state.doneQuestions && state.doneQuestions[q.id]) ||
+            (state.revealed && (state.revealed[q.id] || state.revealed[getRevealKey(q)]))
+          );
           const ranTfGroups = new Set();
           if (isTeacherPaceEnd) {
             qs.forEach(q => {
-              const touched = (state.visitedQuestions && state.visitedQuestions[q.id]) || (state.revealed && state.revealed[q.id]) || (clsResp[q.id] && Object.keys(clsResp[q.id]).length > 0);
-              if (touched && q.type === 'tf' && q.tfGroupId) ranTfGroups.add(String(q.tfGroupId));
+              if (isTouchedInSession(q) && q.type === 'tf' && q.tfGroupId) ranTfGroups.add(String(q.tfGroupId));
             });
           }
           const ranQs = isTeacherPaceEnd
-            ? qs.filter(q => (state.visitedQuestions && state.visitedQuestions[q.id]) || (state.revealed && state.revealed[q.id]) || (clsResp[q.id] && Object.keys(clsResp[q.id]).length > 0) || (q.type === 'tf' && q.tfGroupId && ranTfGroups.has(String(q.tfGroupId))))
+            ? qs.filter(q => isTouchedInSession(q) || (q.type === 'tf' && q.tfGroupId && ranTfGroups.has(String(q.tfGroupId))))
             : qs;
           const finalQsEnd = (isTeacherPaceEnd && ranQs.length > 0) ? ranQs : qs;
           const answerKey = finalQsEnd.map((q, kIdx) => {
@@ -18476,8 +18500,11 @@
       const btnCloseQrZoom = document.getElementById('btn-close-qr-zoom');
       const modalQrZoom = document.getElementById('modal-qr-zoom');
       if (btnCloseQrZoom && modalQrZoom) {
-        btnCloseQrZoom.addEventListener('click', () => modalQrZoom.classList.add('hidden'));
-        modalQrZoom.addEventListener('click', (e) => { if (e.target === modalQrZoom) modalQrZoom.classList.add('hidden'); });
+        btnCloseQrZoom.addEventListener('click', closeQRZoomModal);
+        modalQrZoom.addEventListener('click', (e) => { if (e.target === modalQrZoom) closeQRZoomModal(); });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && !modalQrZoom.classList.contains('hidden')) closeQRZoomModal();
+        });
       }
 
       document.getElementById('btn-copy-scan-url').addEventListener('click', () => {
@@ -22651,50 +22678,58 @@
           const qTextEl = document.getElementById('stu-sp-q-text');
           if (qTextEl) qTextEl.innerHTML = renderMathHtml(q.question || '');
 
-          const mediaEl = document.getElementById('stu-sp-q-media');
-          if (mediaEl) {
-            mediaEl.innerHTML = '';
-            let hasM = false;
-            const imgs = stuState.spImagesByQId[String(q.id)] || stuState.spImagesByQId[q.id] || [];
-            if (imgs.length) {
-              hasM = true;
-              imgs.forEach(src => {
-                const im = document.createElement('img');
-                im.src = src;
-                im.className = 'w-full max-h-60 md:max-h-[56vh] object-contain rounded-xl bg-white p-1';
-                mediaEl.appendChild(im);
-              });
-            } else if (q.hasImages) {
-              hasM = true;
-              const ph = document.createElement('div');
-              ph.className = 'w-full py-5 px-3 rounded-xl bg-slate-800/80 border border-slate-700 text-center text-xs font-semibold text-slate-300 animate-pulse';
-              ph.textContent = '🖼️ Đang tải hình ảnh câu hỏi...';
-              mediaEl.appendChild(ph);
-              if (typeof requestStudentExamImg === 'function') requestStudentExamImg(q.id);
-            }
-            if (q.table && q.table.length) {
-              hasM = true;
-              const tw = document.createElement('div');
-              tw.className = 'overflow-x-auto rounded-xl border border-slate-700 bg-slate-950/60';
-              const tbl = document.createElement('table');
-              tbl.className = 'w-full text-xs text-left text-slate-200 border-collapse';
-              q.table.forEach((row, rIdx) => {
-                const tr = document.createElement('tr');
-                if (rIdx === 0) tr.className = 'bg-slate-800 font-bold';
-                row.forEach(cell => {
-                  const td = document.createElement(rIdx === 0 ? 'th' : 'td');
-                  td.className = 'px-2.5 py-1.5 border border-slate-700';
-                  td.innerHTML = renderMathHtml(cell);
-                  tr.appendChild(td);
+          const renderSpMediaBox = (targetQ, targetLayoutType) => {
+            const mediaEl = document.getElementById('stu-sp-q-media');
+            if (mediaEl) {
+              mediaEl.innerHTML = '';
+              let hasM = false;
+              const imgs = stuState.spImagesByQId[String(targetQ.id)] || stuState.spImagesByQId[targetQ.id] || [];
+              if (imgs.length) {
+                hasM = true;
+                imgs.forEach(src => {
+                  const im = document.createElement('img');
+                  im.src = src;
+                  im.className = 'w-full max-h-60 md:max-h-[56vh] object-contain rounded-xl bg-white p-1';
+                  mediaEl.appendChild(im);
                 });
-                tbl.appendChild(tr);
-              });
-              tw.appendChild(tbl);
-              mediaEl.appendChild(tw);
+              } else if (targetQ.hasImages) {
+                hasM = true;
+                const ph = document.createElement('div');
+                ph.className = 'w-full py-5 px-3 rounded-xl bg-slate-800/80 border border-slate-700 text-center text-xs font-semibold text-slate-300 animate-pulse';
+                ph.textContent = '🖼️ Đang tải hình ảnh câu hỏi...';
+                mediaEl.appendChild(ph);
+                if (typeof requestStudentExamImg === 'function') requestStudentExamImg(targetQ.id);
+              }
+              if (targetQ.table && targetQ.table.length) {
+                hasM = true;
+                const tw = document.createElement('div');
+                tw.className = 'overflow-x-auto rounded-xl border border-slate-700 bg-slate-950/60';
+                const tbl = document.createElement('table');
+                tbl.className = 'w-full text-xs text-left text-slate-200 border-collapse';
+                targetQ.table.forEach((row, rIdx) => {
+                  const tr = document.createElement('tr');
+                  if (rIdx === 0) tr.className = 'bg-slate-800 font-bold';
+                  row.forEach(cell => {
+                    const td = document.createElement(rIdx === 0 ? 'th' : 'td');
+                    td.className = 'px-2.5 py-1.5 border border-slate-700';
+                    td.innerHTML = renderMathHtml(cell);
+                    tr.appendChild(td);
+                  });
+                  tbl.appendChild(tr);
+                });
+                tw.appendChild(tbl);
+                mediaEl.appendChild(tw);
+              }
+              mediaEl.classList.toggle('hidden', !hasM);
             }
-            mediaEl.classList.toggle('hidden', !hasM);
-          }
-          syncStuSpResponsiveLayout(isSpTfGroup ? 'tf_group' : q.type);
+            syncStuSpResponsiveLayout(targetLayoutType);
+          };
+          stuState._refreshActiveSpMedia = () => {
+            const activeQ = stuState.spOrder && stuState.spOrder[stuState.spCurrentIdx];
+            if (!activeQ || String(activeQ.id) !== String(q.id)) return;
+            renderSpMediaBox(q, isSpTfGroup ? 'tf_group' : q.type);
+          };
+          renderSpMediaBox(q, isSpTfGroup ? 'tf_group' : q.type);
 
           const optBox = document.getElementById('stu-sp-options');
           if (optBox) {
@@ -22734,7 +22769,59 @@
                   }, { qos: 1 });
                 } catch (e) {}
               }
-              renderStudentSelfPaced();
+              // Update progress, palette & option styles in-place without wiping media/DOM mid-tap
+              const doneStepCntNow = spSteps.filter(st => st.items.every(it => stuState.myAnswers[it.q.id] !== undefined && String(stuState.myAnswers[it.q.id]).trim() !== '')).length;
+              const progNowEl = document.getElementById('stu-sp-progress');
+              if (progNowEl) progNowEl.textContent = `Đã làm ${doneStepCntNow}/${spSteps.length}`;
+              const palBtnsNow = document.querySelectorAll('#stu-sp-palette-grid button');
+              if (palBtnsNow && palBtnsNow[spStepIdx]) {
+                const stNow = spSteps[spStepIdx];
+                const doneSubNow = stNow.items.filter(it => stuState.myAnswers[it.q.id] !== undefined && String(stuState.myAnswers[it.q.id]).trim() !== '').length;
+                const allDoneNow = doneSubNow === stNow.items.length;
+                const partialNow = stNow.isTfGroup && doneSubNow > 0 && doneSubNow < stNow.items.length;
+                const toneNow = allDoneNow ? 'bg-emerald-500 text-slate-950' : (partialNow ? 'bg-sky-600 text-white' : 'bg-slate-800 text-slate-300');
+                palBtnsNow[spStepIdx].className = `h-8 rounded-lg text-[11px] font-extrabold transition ${toneNow} ring-2 ring-white scale-105`;
+                palBtnsNow[spStepIdx].textContent = partialNow ? `${stNow.logicalNum}·${doneSubNow}/${stNow.items.length}` : String(stNow.logicalNum);
+              }
+              if (isSpTfGroup) {
+                const ob = document.getElementById('stu-sp-options');
+                if (ob) {
+                  ob.querySelectorAll('[data-sp-tf-qid]').forEach(b => {
+                    if (String(b.getAttribute('data-sp-tf-qid')) !== String(qid)) return;
+                    const v = String(b.getAttribute('data-sp-tf-val') || '').toUpperCase();
+                    const picked = String(canonicalVal || '').toUpperCase();
+                    const isPicked = v === picked;
+                    const isDBtn = v === 'A';
+                    b.className = 'min-w-[48px] h-[38px] px-3 rounded-lg text-xs sm:text-sm font-black border transition active:scale-95 select-none touch-manipulation cursor-pointer ' + (
+                      isPicked
+                        ? (isDBtn ? 'bg-sky-500 border-sky-300 text-slate-950 shadow-md ring-2 ring-sky-300/60' : 'bg-amber-500 border-amber-300 text-slate-950 shadow-md ring-2 ring-amber-300/60')
+                        : 'bg-slate-800/90 hover:bg-slate-700 border-slate-600/80 text-slate-300'
+                    );
+                    const card = b.closest('.rounded-2xl');
+                    if (card) {
+                      card.className = 'rounded-2xl border px-3.5 pt-3 pb-2.5 flex flex-col gap-2 transition ' + (picked === 'A' ? 'bg-slate-900/95 border-sky-500/60' : 'bg-slate-900/95 border-amber-500/60');
+                      const stWrap = card.querySelector('.flex.items-center.justify-between > div:first-child');
+                      if (stWrap) {
+                        stWrap.innerHTML = picked === 'A'
+                          ? '<span class="text-[11px] font-bold text-sky-300">Đã chọn: Đúng</span>'
+                          : '<span class="text-[11px] font-bold text-amber-300">Đã chọn: Sai</span>';
+                      }
+                    }
+                  });
+                }
+              } else if (q.type !== 'short') {
+                const ob = document.getElementById('stu-sp-options');
+                if (ob) {
+                  ob.querySelectorAll('button[data-sp-orig-key]').forEach(b => {
+                    const isSel = String(b.dataset.spOrigKey || '').toUpperCase() === String(canonicalVal || '').toUpperCase();
+                    b.classList.toggle('ring-4', isSel);
+                    b.classList.toggle('ring-white', isSel);
+                    b.classList.toggle('shadow-xl', isSel);
+                    b.classList.toggle('opacity-85', !isSel);
+                  });
+                }
+              }
+              if (typeof syncSpLastQSubmitButtons === 'function') syncSpLastQSubmitButtons();
               if (autoAdvance) scheduleSpAutoAdvance(curIdxSnap, 260);
             };
 
@@ -22814,8 +22901,9 @@
                 const btn = document.createElement('button');
                 btn.type = 'button';
                 const pal = isTF ? (origKey === 'A' ? styles.D : styles.A) : (styles[dispLetter] || styles.B);
-                btn.className = `rounded-2xl p-3.5 border-2 text-left flex items-center gap-3 font-extrabold text-sm sm:text-base transition active:scale-[0.99] ${pal} ${selected ? 'ring-4 ring-white shadow-xl' : 'opacity-85'}`;
-                btn.innerHTML = `<span class="w-9 h-9 rounded-xl bg-black/25 flex items-center justify-center text-lg font-black shrink-0">${dispLetter}</span><span class="leading-snug break-words">${renderMathHtml(optTxt)}</span>`;
+                btn.dataset.spOrigKey = origKey;
+                btn.className = `rounded-2xl p-3.5 border-2 text-left flex items-center gap-3 font-extrabold text-sm sm:text-base transition active:scale-[0.99] select-none touch-manipulation cursor-pointer ${pal} ${selected ? 'ring-4 ring-white shadow-xl' : 'opacity-85'}`;
+                btn.innerHTML = `<span class="w-9 h-9 rounded-xl bg-black/25 flex items-center justify-center text-lg font-black shrink-0 pointer-events-none">${dispLetter}</span><span class="leading-snug break-words pointer-events-none">${renderMathHtml(optTxt)}</span>`;
                 btn.addEventListener('click', () => sendSpAns(origKey));
                 optBox.appendChild(btn);
               });
@@ -23763,6 +23851,10 @@
               ? 'text-xs text-emerald-400 font-bold'
               : (isErr ? 'text-xs text-rose-400 font-bold' : 'text-xs text-amber-300 font-semibold');
           }
+          if (typeof setStuReconnectBtnVisible === 'function') {
+            if (ok) setStuReconnectBtnVisible(false);
+            else if (isErr) setStuReconnectBtnVisible(true, 0);
+          }
         };
         const showStuRetryBox = (msgHtml) => {
           const loadEl = document.getElementById('stu-join-loading');
@@ -23783,33 +23875,72 @@
             });
           }
         };
+        let _stuSyncRevealTimer = null;
+        const setStuReconnectBtnVisible = (show, delayMs = 0) => {
+          if (_stuSyncRevealTimer) { clearTimeout(_stuSyncRevealTimer); _stuSyncRevealTimer = null; }
+          const el = document.getElementById('btn-stu-sync');
+          if (!el) return;
+          if (!show) {
+            el.classList.add('hidden');
+            el.textContent = '🔄 Kết nối lại';
+            return;
+          }
+          if (delayMs > 0) {
+            _stuSyncRevealTimer = setTimeout(() => {
+              _stuSyncRevealTimer = null;
+              if (!stuState.connected && !stuState.sessionEnded) {
+                el.classList.remove('hidden');
+              }
+            }, delayMs);
+          } else if (!stuState.connected && !stuState.sessionEnded) {
+            el.classList.remove('hidden');
+          }
+        };
+        const silentStuResync = () => {
+          if (stuState.sessionEnded) return;
+          if (stuState.client && stuState.connected) {
+            try {
+              stuState.client.subscribe(`${TOPIC_PREFIX}${roomCode}/to_phone`, { qos: 1 });
+              if (!stuState.joined || stuState.paceMode !== 'student') {
+                publishToTv(roomCode, {
+                  type: 'student_hello', stt: stuState.stt, name: stuState.name, ts: Date.now()
+                }, { qos: 1 });
+              }
+            } catch (e) {}
+          } else if (stuState.client) {
+            try { stuState.client.reconnect(); } catch (e) {}
+          }
+        };
         const handleNetworkDropAnomaly = () => {
           stuState.connected = false;
           setConnBadge(false, '🟡 Mất kết nối mạng, đang kết nối lại...');
+          setStuReconnectBtnVisible(true, 4500);
         };
         window.addEventListener('offline', handleNetworkDropAnomaly);
         window.addEventListener('online', () => {
           stuState.lastReconnectTs = Date.now();
-          if (!stuState.connected && stuState.client) {
-            try { stuState.client.reconnect(); } catch (e) {}
+          silentStuResync();
+        });
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'visible') {
+            setTimeout(silentStuResync, 250);
           }
         });
 
         const btnSync = document.getElementById('btn-stu-sync');
         if (btnSync) {
           btnSync.addEventListener('click', () => {
-            btnSync.textContent = '⏳ Đang đồng bộ...';
+            btnSync.textContent = '⏳ Đang nối...';
             if (stuState.client && stuState.connected) {
-              try {
-                stuState.client.subscribe(`${TOPIC_PREFIX}${roomCode}/to_phone`, { qos: 1 });
-                publishToTv(roomCode, {
-                  type: 'student_hello', stt: stuState.stt, name: stuState.name, ts: Date.now()
-                }, { qos: 1 });
-              } catch (e) {}
+              silentStuResync();
+              setStuReconnectBtnVisible(false);
             } else {
               startStudentMqtt(true);
             }
-            setTimeout(() => { btnSync.textContent = '🔄 Đồng bộ'; }, 1200);
+            setTimeout(() => {
+              if (stuState.connected) setStuReconnectBtnVisible(false);
+              else btnSync.textContent = '🔄 Kết nối lại';
+            }, 1500);
           });
         }
 
@@ -23941,7 +24072,8 @@
                   stuState.spImagesByQId[String(msg.qId)] = msg.images;
                   const activeSpQ = stuState.spOrder && stuState.spOrder[stuState.spCurrentIdx];
                   if (activeSpQ && String(activeSpQ.id) === String(msg.qId) && stuState.paceMode === 'student' && stuState.joined && !stuState.spSubmitted && !stuState.sessionEnded) {
-                    renderStudentSelfPaced();
+                    if (typeof stuState._refreshActiveSpMedia === 'function') stuState._refreshActiveSpMedia();
+                    else renderStudentSelfPaced();
                   }
                 }
                 return;
