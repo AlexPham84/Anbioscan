@@ -932,6 +932,7 @@ check('Gói v10.9.12 (GV gộp Đ/S, tiêu đề sẵn sàng, STT 01-99, bỏ Re
   assert(exportJs.includes('BẢNG ĐÁP ÁN TỔNG HỢP') && exportJs.includes('const shuffle = !withKey && !!opts.shuffle') && exportJs.includes('Math.min(48'), 'abs-export.js chưa hỗ trợ xáo tối đa 48 mã đề gộp 1 file kèm bảng đáp án tổng hợp');
   assert(!staticIds.has('stats-select-set') && !staticIds.has('stats-select-class') && staticIds.has('btn-stats-buckets-toggle') && staticIds.has('stats-saved-buckets-panel') && staticIds.has('inp-stats-buckets-search') && staticIds.has('stats-buckets-class-filters'), 'Tab Thống kê chưa gộp gọn thành 1 thanh chọn phiên duy nhất có tìm nhanh & lọc lớp');
   assert(!html.includes('Lớp trực tuyến') && html.includes('Lớp tự do') && html.includes('>1. Tên lớp</label>'), 'Chưa đồng bộ đổi Lớp trực tuyến -> Lớp tự do hoặc nhãn 1. Tên lớp');
+  assert(mainJs.includes('const renderStuEndedJoinPanel =') && staticIds.has('sel-stats-buckets-class') && !staticIds.has('stats-class-name'), 'Chưa đồng bộ rời phòng sau session_end hoặc bộ lọc lớp thích ứng/tiêu đề Thống kê gọn');
   return 'Đủ cụm v10.9.12: tổng kết GV khớp HS + tên đề lên trên + STT 01-99 + gỡ Reload + xáo 1-48 mã đề + thanh Thống kê 1 dòng + đồng bộ Lớp tự do & 1. Tên lớp';
 });
 

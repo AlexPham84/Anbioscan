@@ -2090,10 +2090,7 @@
     <section id="view-stats" class="hidden space-y-4">
       <div class="max-w-5xl mx-auto bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 class="font-bold text-slate-900 text-base sm:text-lg">Thống kê kết quả<span id="stats-class-name"></span></h2>
-            <p class="text-xs text-slate-500">Tổng hợp điểm số, bảng xếp hạng và câu hỏi học sinh hay sai nhất trong phiên hiện tại.</p>
-          </div>
+          <h2 class="font-bold text-slate-900 text-base sm:text-lg">Thống kê kết quả</h2>
           <div class="flex flex-wrap items-center gap-2">
             <button id="btn-open-awards" type="button" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs sm:text-sm font-extrabold shadow-sm transition">
               🏆 Bảng vinh danh
@@ -2109,7 +2106,7 @@
 
         <div id="stats-saved-buckets-bar" class="relative">
           <div class="stats-session-bar rounded-xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-3">
-            <div id="stats-session-summary" class="flex-1 min-w-[200px] space-y-0.5 cursor-pointer">
+            <div id="stats-session-summary" class="flex-1 min-w-[200px] space-y-0.5">
               <div id="stats-saved-buckets-current" class="stats-session-title text-sm font-extrabold leading-snug break-words">Chưa có phiên thi nào được lưu</div>
               <div id="stats-saved-buckets-meta" class="stats-session-meta text-xs font-semibold">Khi lớp bắt đầu trả lời câu hỏi, kết quả sẽ tự động lưu tại đây.</div>
             </div>
@@ -2123,8 +2120,9 @@
           </div>
           <div id="stats-saved-buckets-panel" class="hidden stats-session-panel mt-2 rounded-xl overflow-hidden">
             <div class="stats-session-panel-head p-2.5 space-y-2">
-              <div class="flex items-center gap-2">
-                <input id="inp-stats-buckets-search" type="text" placeholder="Tìm nhanh theo tên đề hoặc tên lớp..." class="flex-1 min-w-0 px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-400" />
+              <div class="flex flex-wrap items-center gap-2">
+                <input id="inp-stats-buckets-search" type="text" placeholder="Tìm nhanh theo tên đề hoặc tên lớp..." class="flex-1 min-w-[160px] px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-400" />
+                <select id="sel-stats-buckets-class" class="hidden shrink-0 max-w-[190px] px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-400 cursor-pointer"></select>
                 <span id="stats-buckets-match-count" class="shrink-0 text-xs font-bold stats-session-meta"></span>
               </div>
               <div id="stats-buckets-class-filters" class="hidden flex flex-wrap items-center gap-1.5"></div>
@@ -6526,6 +6524,7 @@
       const toggleBtn = document.getElementById('btn-stats-buckets-toggle');
       const chevEl = document.getElementById('stats-buckets-chevron');
       const searchInp = document.getElementById('inp-stats-buckets-search');
+      const clsSelectEl = document.getElementById('sel-stats-buckets-class');
       const clsFilterEl = document.getElementById('stats-buckets-class-filters');
       const matchEl = document.getElementById('stats-buckets-match-count');
       const purgeBtn = document.getElementById('btn-stats-purge-orphans');
@@ -6545,13 +6544,20 @@
       if (!_statsBucketsWired) {
         _statsBucketsWired = true;
         if (toggleBtn) toggleBtn.addEventListener('click', togglePanel);
-        if (summaryEl) summaryEl.addEventListener('click', togglePanel);
         if (searchInp) {
           searchInp.addEventListener('input', () => {
             _statsBucketsSearchQuery = searchInp.value || '';
             renderStatsSavedBucketsBar();
           });
           searchInp.addEventListener('click', (e) => e.stopPropagation());
+        }
+        if (clsSelectEl) {
+          clsSelectEl.addEventListener('change', (e) => {
+            e.stopPropagation();
+            _statsBucketsClassFilter = clsSelectEl.value || 'ALL';
+            renderStatsSavedBucketsBar();
+          });
+          clsSelectEl.addEventListener('click', (e) => e.stopPropagation());
         }
         document.addEventListener('click', (e) => {
           if (_statsBucketsPanelOpen && bar && !bar.contains(e.target)) {
@@ -6617,11 +6623,9 @@
         if (toggleBtn) { toggleBtn.classList.add('hidden'); toggleBtn.classList.remove('inline-flex'); }
         if (purgeBtn) purgeBtn.classList.add('hidden');
         if (panelEl) panelEl.classList.add('hidden');
-        if (summaryEl) summaryEl.classList.remove('cursor-pointer');
         return;
       }
 
-      if (summaryEl) summaryEl.classList.add('cursor-pointer');
       if (toggleBtn) { toggleBtn.classList.remove('hidden'); toggleBtn.classList.add('inline-flex'); }
       if (titleEl) titleEl.textContent = `Đổi phiên (${totalSessions})`;
 
@@ -6670,8 +6674,19 @@
       if (_statsBucketsClassFilter !== 'ALL' && !distinctClasses.includes(_statsBucketsClassFilter)) {
         _statsBucketsClassFilter = 'ALL';
       }
-      if (clsFilterEl) {
-        if (distinctClasses.length >= 2) {
+      if (clsFilterEl && clsSelectEl) {
+        if (distinctClasses.length >= 6) {
+          clsFilterEl.classList.add('hidden');
+          clsFilterEl.innerHTML = '';
+          clsSelectEl.classList.remove('hidden');
+          clsSelectEl.innerHTML = `<option value="ALL">Tất cả lớp (${validItems.length})</option>` +
+            distinctClasses.map(cName => {
+              const cnt = validItems.filter(it => it.cls === cName).length;
+              return `<option value="${escapeHtml(cName)}">${escapeHtml(cName)} (${cnt})</option>`;
+            }).join('');
+          clsSelectEl.value = _statsBucketsClassFilter;
+        } else if (distinctClasses.length >= 2) {
+          clsSelectEl.classList.add('hidden');
           clsFilterEl.classList.remove('hidden');
           clsFilterEl.innerHTML = '';
           const allChip = document.createElement('button');
@@ -6698,6 +6713,7 @@
             clsFilterEl.appendChild(chip);
           });
         } else {
+          clsSelectEl.classList.add('hidden');
           clsFilterEl.classList.add('hidden');
           clsFilterEl.innerHTML = '';
         }
@@ -6918,7 +6934,6 @@
       const bk = tgt.bucketKey;
       const clsResp = state.responses[bk] || {};
       const clsTimes = state.responseTimes[bk] || {};
-      document.getElementById('stats-class-name').textContent = cls ? (' — ' + cls) : '';
 
       // Aggregate per student & per question (including response times!)
       const stuStats = {};
@@ -23422,13 +23437,78 @@
           if (window._spAutoAdvTimer) { clearTimeout(window._spAutoAdvTimer); window._spAutoAdvTimer = null; }
           submitStudentSelfPaced(false);
         });
+        const renderStuEndedJoinPanel = (endMsg) => {
+          stuState.sessionEnded = true;
+          if (stuState._helloRetryTimer) { clearInterval(stuState._helloRetryTimer); stuState._helloRetryTimer = null; }
+          let leftProf = stuState.lastLeftProfile || null;
+          if (!leftProf) {
+            try {
+              const rawLeft = sessionStorage.getItem(`anbioscan_left_prof_${roomCode}`);
+              if (rawLeft) leftProf = JSON.parse(rawLeft);
+            } catch (e) {}
+          }
+          const validLeftProf = !!(
+            leftProf && leftProf.stt && leftProf.name &&
+            (!leftProf.sessionNonce || !stuState.sessionNonce || leftProf.sessionNonce === stuState.sessionNonce) &&
+            Object.keys(leftProf.myAnswers || {}).some(k => String(leftProf.myAnswers[k] || '').trim() !== '')
+          );
+          const loadEl = document.getElementById('stu-join-loading');
+          if (loadEl) {
+            loadEl.classList.remove('hidden', 'animate-pulse');
+            loadEl.className = 'rounded-xl border border-amber-500/40 bg-amber-950/50 px-4 py-3 text-center space-y-1.5';
+            loadEl.innerHTML = '<div class="text-sm font-extrabold text-amber-300">🏁 Phiên thi này đã kết thúc! Đường link và Mã phòng cũ không còn hiệu lực.</div>';
+          }
+          const rWrapEnd = document.getElementById('stu-roster-wrap');
+          const orEnd = document.getElementById('stu-or-divider');
+          const nameEnd = document.getElementById('stu-input-name');
+          const classEnd = document.getElementById('stu-input-class');
+          const acEnd = document.getElementById('hw-anti-cheat-notice');
+          const joinBtnEnd = document.getElementById('btn-stu-join');
+          if (rWrapEnd) rWrapEnd.classList.add('hidden');
+          if (orEnd) orEnd.classList.add('hidden');
+          if (nameEnd) nameEnd.classList.add('hidden');
+          if (classEnd) classEnd.classList.add('hidden');
+          if (acEnd) acEnd.classList.add('hidden');
+          if (joinBtnEnd) {
+            if (validLeftProf && endMsg && typeof stuState._showEndReviewFn === 'function') {
+              joinBtnEnd.disabled = false;
+              joinBtnEnd.textContent = `📊 Xem kết quả của ${leftProf.name}`;
+              joinBtnEnd.onclick = (ev) => {
+                ev.preventDefault();
+                ev.stopImmediatePropagation();
+                stuState.stt = leftProf.stt;
+                stuState.name = leftProf.name;
+                stuState.score = leftProf.score || 0;
+                stuState.myAnswers = Object.assign({}, leftProf.myAnswers || {});
+                stuState.joined = true;
+                stuState._showEndReviewFn(endMsg);
+              };
+            } else {
+              joinBtnEnd.disabled = true;
+              joinBtnEnd.textContent = '🏁 Phiên thi đã kết thúc';
+              joinBtnEnd.onclick = null;
+            }
+          }
+        };
+
         const btnStuLeave = document.getElementById('btn-stu-leave');
         if (btnStuLeave) {
           btnStuLeave.addEventListener('click', async () => {
             if (!stuState.joined) return;
-            const ok = await showStuConfirmModal('Bạn muốn rời phòng để chọn lại tên khác?', { title: 'Rời phòng thi', confirmText: 'Rời phòng', cancelText: 'Ở lại', tone: 'amber' });
+            const isAlreadyEnded = !!stuState.sessionEnded;
+            const ok = await showStuConfirmModal(
+              isAlreadyEnded
+                ? 'Phiên thi đã kết thúc. Bạn muốn thoát khỏi màn hình xem kết quả?'
+                : 'Bạn muốn rời phòng để chọn lại tên khác?',
+              {
+                title: isAlreadyEnded ? 'Thoát phòng thi' : 'Rời phòng thi',
+                confirmText: isAlreadyEnded ? 'Thoát' : 'Rời phòng',
+                cancelText: 'Ở lại',
+                tone: 'amber'
+              }
+            );
             if (!ok || !stuState.joined) return;
-            if (stuState.client && stuState.connected && roomCode) {
+            if (!isAlreadyEnded && stuState.client && stuState.connected && roomCode) {
               try {
                 publishToTv(roomCode, {
                   type: 'student_leave',
@@ -23470,6 +23550,9 @@
             if (sb) sb.classList.add('hidden');
             document.getElementById('stu-play-panel').classList.add('hidden');
             document.getElementById('stu-join-panel').classList.remove('hidden');
+            if (isAlreadyEnded || stuState.sessionEnded) {
+              renderStuEndedJoinPanel(stuState.lastSessionEndMsg || null);
+            }
           });
         }
 
@@ -24758,59 +24841,12 @@
                   }
                   renderStuMedalBanner(endMsg.top3);
                 };
+                stuState.lastSessionEndMsg = msg;
+                stuState._showEndReviewFn = showStuEndReview;
                 if (stuState.joined) {
                   showStuEndReview(msg);
                 } else {
-                  stuState.sessionEnded = true;
-                  if (stuState._helloRetryTimer) { clearInterval(stuState._helloRetryTimer); stuState._helloRetryTimer = null; }
-                  let leftProf = stuState.lastLeftProfile || null;
-                  if (!leftProf) {
-                    try {
-                      const rawLeft = sessionStorage.getItem(`anbioscan_left_prof_${roomCode}`);
-                      if (rawLeft) leftProf = JSON.parse(rawLeft);
-                    } catch (e) {}
-                  }
-                  const validLeftProf = !!(
-                    leftProf && leftProf.stt && leftProf.name &&
-                    (!leftProf.sessionNonce || !stuState.sessionNonce || leftProf.sessionNonce === stuState.sessionNonce) &&
-                    Object.keys(leftProf.myAnswers || {}).some(k => String(leftProf.myAnswers[k] || '').trim() !== '')
-                  );
-                  const loadEl = document.getElementById('stu-join-loading');
-                  if (loadEl) {
-                    loadEl.classList.remove('hidden', 'animate-pulse');
-                    loadEl.className = 'rounded-xl border border-amber-500/40 bg-amber-950/50 px-4 py-3 text-center space-y-1.5';
-                    loadEl.innerHTML = '<div class="text-sm font-extrabold text-amber-300">🏁 Phiên thi này đã kết thúc! Đường link và Mã phòng cũ không còn hiệu lực.</div>';
-                  }
-                  const rWrapEnd = document.getElementById('stu-roster-wrap');
-                  const orEnd = document.getElementById('stu-or-divider');
-                  const nameEnd = document.getElementById('stu-input-name');
-                  const classEnd = document.getElementById('stu-input-class');
-                  const acEnd = document.getElementById('hw-anti-cheat-notice');
-                  const joinBtnEnd = document.getElementById('btn-stu-join');
-                  if (rWrapEnd) rWrapEnd.classList.add('hidden');
-                  if (orEnd) orEnd.classList.add('hidden');
-                  if (nameEnd) nameEnd.classList.add('hidden');
-                  if (classEnd) classEnd.classList.add('hidden');
-                  if (acEnd) acEnd.classList.add('hidden');
-                  if (joinBtnEnd) {
-                    if (validLeftProf) {
-                      joinBtnEnd.disabled = false;
-                      joinBtnEnd.textContent = `📊 Xem kết quả của ${leftProf.name}`;
-                      joinBtnEnd.onclick = (ev) => {
-                        ev.preventDefault();
-                        ev.stopImmediatePropagation();
-                        stuState.stt = leftProf.stt;
-                        stuState.name = leftProf.name;
-                        stuState.score = leftProf.score || 0;
-                        stuState.myAnswers = Object.assign({}, leftProf.myAnswers || {});
-                        stuState.joined = true;
-                        showStuEndReview(msg);
-                      };
-                    } else {
-                      joinBtnEnd.disabled = true;
-                      joinBtnEnd.textContent = '🏁 Phiên thi đã kết thúc';
-                    }
-                  }
+                  renderStuEndedJoinPanel(msg);
                 }
               } else if (msg.type === 'awards_top3') {
                 if (stuState.joined && Array.isArray(msg.top3)) {
