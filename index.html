@@ -1130,7 +1130,7 @@
 
     <!-- Bottom-Center Footer: Year + Version + Legal Links -->
     <div id="login-bottom-footer" class="absolute bottom-3 sm:bottom-4 inset-x-4 z-20 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs font-semibold select-none" style="color:#1e293b !important;">
-      <span>© <span id="login-footer-year">2026</span> Anbioscan <span id="login-footer-version">v10.9.0</span></span>
+      <span>© <span id="login-footer-year">2026</span> Anbioscan <span id="login-footer-version">v10.9.2</span></span>
       <span aria-hidden="true" style="color:#64748b !important;">•</span>
       <a href="https://anbioscan.com/privacy.html" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 hover:opacity-75 transition" style="color:#0f172a !important;">Chính sách bảo mật</a>
       <span aria-hidden="true" style="color:#64748b !important;">•</span>
@@ -1387,7 +1387,7 @@
           </div>
           <div class="px-3.5 py-2 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
             <div class="inline-flex items-center gap-1.5">
-              <span class="font-bold text-slate-600">Anbioscan <span id="account-menu-version">v10.9.0</span></span>
+              <span class="font-bold text-slate-600">Anbioscan <span id="account-menu-version">v10.9.2</span></span>
               <button id="btn-account-about" type="button" class="inline-flex items-center justify-center w-5 h-5 rounded-full text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 transition cursor-pointer" data-tip="Về Anbioscan" aria-label="Về Anbioscan">
                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
               </button>
@@ -1406,7 +1406,7 @@
   </button>
 
   <!-- Toast Container -->
-  <div id="toast-box" class="no-print fixed bottom-4 right-4 z-[200] flex flex-col gap-2 pointer-events-none"></div>
+  <div id="toast-box" class="no-print fixed top-16 right-4 z-[200] flex flex-col gap-2 pointer-events-none max-w-md"></div>
 
 
   <!-- Main Content -->
@@ -1826,7 +1826,7 @@
                   </div>
                 </div>
                 <div id="sp-countdown-text" class="px-3.5 py-2 rounded-xl bg-slate-900 text-emerald-400 font-mono text-xl sm:text-2xl font-black tracking-wider shadow-inner">15:00</div>
-                <button id="btn-sp-add5" type="button" class="px-2.5 py-2 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-800 text-xs font-extrabold transition" data-tip="Cộng thêm 5 phút">+5p</button>
+                <button id="btn-sp-add5" type="button" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white border border-emerald-400/60 text-xs font-extrabold shadow-xs transition cursor-pointer" data-tip="Cộng thêm 5 phút">+5p</button>
                 <button id="btn-sp-finish" type="button" class="px-3 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition whitespace-nowrap" data-tip="Thu bài tất cả học sinh và kết thúc">🏁 Thu bài</button>
               </div>
             </div>
@@ -1853,11 +1853,22 @@
           </div>
 
           <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
-            <div class="flex flex-wrap items-center gap-2">
+            <div class="relative flex flex-wrap items-center gap-2">
               <span id="q-index-badge" class="px-3 py-1.5 rounded-xl abs-btn-primary text-white text-xs sm:text-sm font-extrabold shadow-xs">Câu 1 / 48</span>
+              <button id="btn-tv-q-palette" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200 text-xs font-extrabold transition shadow-xs cursor-pointer" data-tip="Mở bảng danh sách câu để chọn nhanh câu bất kỳ">📋 Bảng câu</button>
               <button id="btn-fit-left-text" type="button" class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200 transition shadow-xs" data-tip="Thu nhỏ chữ cho vừa khung màn hình" aria-label="Vừa khung màn hình">
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
               </button>
+              <div id="tv-q-palette-popover" class="hidden absolute left-0 top-full mt-2 w-80 sm:w-96 max-h-[60vh] overflow-y-auto bg-white rounded-2xl border border-slate-200 shadow-2xl p-3 z-50 space-y-2">
+                <div class="flex items-center justify-between gap-2 pb-1.5 border-b border-slate-100">
+                  <span class="text-xs font-extrabold text-slate-800">📋 Chọn nhanh câu hỏi</span>
+                  <div class="flex items-center gap-2 text-[10px] font-bold text-slate-500">
+                    <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-indigo-600 inline-block"></span>Đang chiếu</span>
+                    <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-emerald-500 inline-block"></span>Đã mở ĐA</span>
+                  </div>
+                </div>
+                <div id="tv-q-palette-grid" class="grid grid-cols-6 sm:grid-cols-8 gap-1.5"></div>
+              </div>
             </div>
             <div class="relative flex items-center gap-1.5">
               <div class="relative">
@@ -1913,9 +1924,6 @@
               <button id="btn-toggle-passage-split" type="button" class="hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-extrabold transition shadow-xs cursor-pointer" data-tip="Chuyển bố cục đoạn văn đọc hiểu (2 cột trái-phải / 1 cột trên-dưới)">
                 <span id="passage-split-label">◫ 2 cột</span>
               </button>
-              <button id="btn-end-early" type="button" class="inline-flex items-center justify-center px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 hover:text-rose-700 border border-rose-200 text-sm transition shadow-xs" data-tip="Kết thúc bài thi" aria-label="Kết thúc bài thi">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg>
-              </button>
               <div class="inline-flex items-center rounded-xl overflow-hidden shadow-xs border border-slate-200 bg-slate-100 select-none">
                 <div id="btn-timer" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-100 text-slate-700 text-sm font-extrabold cursor-default select-none" data-tip="Thời gian đếm ngược">
                   <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5"/><path d="M9 2h6"/><path d="M12 2v3"/></svg>
@@ -1924,6 +1932,7 @@
                 <button id="btn-timer-pause" type="button" class="hidden px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 border-l border-slate-200 text-xs font-extrabold transition cursor-pointer" data-tip="Tạm dừng / Tiếp tục đồng hồ" aria-label="Tạm dừng đồng hồ">⏸</button>
                 <button id="btn-timer-add15" type="button" class="px-2.5 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border-l border-slate-200 text-xs font-extrabold font-mono transition cursor-pointer" data-tip="Cộng thêm 15 giây cho câu hiện tại (dùng được cả khi vừa hết giờ)">+15s</button>
               </div>
+              <button id="btn-end-early" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold shadow-xs transition whitespace-nowrap cursor-pointer" data-tip="Kết thúc phiên thi và xem bảng tổng kết" aria-label="Kết thúc bài thi">🏁 Kết thúc</button>
             </div>
           </div>
 
@@ -2203,9 +2212,10 @@
               <table class="w-full text-left text-xs sm:text-sm border-collapse">
                 <thead class="bg-slate-100 sticky top-0 text-slate-700 z-10">
                   <tr>
-                    <th class="py-2 px-3 font-bold w-20">STT</th>
+                    <th class="py-2 px-3 font-bold w-16">STT</th>
                     <th class="py-2 px-3 font-bold">Họ và tên</th>
-                    <th class="py-2 px-3 font-bold text-right w-24">Thao tác</th>
+                    <th class="py-2 px-3 font-bold">Email <span class="font-normal text-slate-400">(không bắt buộc)</span></th>
+                    <th class="py-2 px-3 font-bold text-right w-20">Thao tác</th>
                   </tr>
                 </thead>
                 <tbody id="roster-table-tbody" class="divide-y divide-slate-100"></tbody>
@@ -2213,7 +2223,7 @@
             </div>
 
             <div>
-              <input id="input-search-roster" type="text" placeholder="🔍 Tìm nhanh theo tên hoặc STT 001..." class="w-full px-3 py-1.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              <input id="input-search-roster" type="text" placeholder="🔍 Tìm nhanh theo tên, email hoặc STT 001..." class="w-full px-3 py-1.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
             </div>
 
             <div class="flex items-center justify-between gap-2 pt-1">
@@ -2648,7 +2658,7 @@
         <div class="grid grid-cols-2 gap-2">
           <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
             <div class="text-[11px] text-slate-500">Phiên bản</div>
-            <div id="about-app-version" class="font-extrabold text-emerald-700 text-sm">v10.9.0</div>
+            <div id="about-app-version" class="font-extrabold text-emerald-700 text-sm">v10.9.2</div>
           </div>
           <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
             <div class="text-[11px] text-slate-500">Năm phát hành</div>
@@ -2679,7 +2689,7 @@
           <span class="w-9 h-9 rounded-xl bg-white/20 border border-white/30 flex items-center justify-center font-black text-xs shrink-0">ABS</span>
           <div class="min-w-0">
             <h3 class="font-extrabold text-sm sm:text-base leading-tight truncate">Hướng dẫn sử dụng Anbioscan</h3>
-            <p class="text-[11px] text-emerald-100 truncate">Dành cho Giáo viên mọi môn học • Phiên bản <span class="guide-ver-sync font-bold">v10.9.0</span></p>
+            <p class="text-[11px] text-emerald-100 truncate">Dành cho Giáo viên mọi môn học • Phiên bản <span class="guide-ver-sync font-bold">v10.9.2</span></p>
           </div>
         </div>
         <div class="flex items-center gap-2 shrink-0">
@@ -2854,7 +2864,7 @@
           </ul>
           <div class="pt-3 border-t border-slate-200 flex flex-wrap justify-between gap-2 text-[11px] text-slate-500">
             <span><strong>Tác giả:</strong> ThS. Phạm Ngọc Trung Dương — Trường THPT Trần Hưng Đạo, TP. HCM</span>
-            <span><strong>Anbioscan</strong> <span class="guide-ver-sync font-bold">v10.9.0</span> • phamduong84@gmail.com • anbioscan.com</span>
+            <span><strong>Anbioscan</strong> <span class="guide-ver-sync font-bold">v10.9.2</span> • phamduong84@gmail.com • anbioscan.com</span>
           </div>
         </section>
       </div>
@@ -3393,6 +3403,7 @@
           <div id="hw-res-synced" class="hidden text-[11px] font-semibold text-emerald-700 mt-0.5"></div>
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
+          <button id="btn-hw-res-merge-emails" type="button" class="hidden px-2.5 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition cursor-pointer" data-tip="Tự động lưu Email Google từ bài đã nộp vào cột Email của Danh sách lớp">📧 Ghép Email vào DS lớp</button>
           <button id="btn-hw-res-export" type="button" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">📥 Xuất Excel</button>
           <button id="btn-close-hw-results" type="button" class="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-500 font-bold">✕</button>
         </div>
@@ -3460,9 +3471,10 @@
         </div>
         <div id="stu-roster-wrap" class="hidden space-y-1.5">
           <label class="text-xs font-semibold text-slate-300">Chọn đúng tên của bạn trong danh sách lớp:</label>
-          <select id="stu-select-roster" class="w-full px-3 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500">
+          <select id="stu-select-roster" class="w-full px-3 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500 disabled:opacity-80">
             <option value="">-- Chọn họ tên / STT --</option>
           </select>
+          <div id="hw-email-matched-badge" class="hidden text-[11px] font-bold text-emerald-300 bg-emerald-950/60 border border-emerald-500/40 rounded-lg px-2.5 py-1.5"></div>
           <div id="stu-or-divider" class="hidden text-[11px] text-slate-400 text-center">hoặc tự nhập tên nếu chưa có trong danh sách:</div>
         </div>
         <div id="hw-google-auth-box" class="hidden space-y-2.5 pb-2 border-b border-slate-800">
@@ -3513,8 +3525,7 @@
         <div class="rounded-xl bg-slate-800/80 border border-slate-700 px-3 py-2.5 text-xs text-amber-200 font-semibold animate-pulse">
           ⏳ Đang chờ giáo viên phê duyệt để tiếp tục làm bài...
         </div>
-        <button id="btn-hw-lock-recheck" type="button" class="w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-extrabold transition cursor-pointer">🔄 Kiểm tra trạng thái mở khóa</button>
-        <p class="text-[11px] text-slate-400">Hãy báo giáo viên biết. Màn hình sẽ tự động mở lại ngay khi giáo viên bấm phê duyệt.</p>
+<p class="text-[11px] text-slate-400">Hãy báo giáo viên biết. Màn hình sẽ tự động mở lại ngay khi giáo viên bấm phê duyệt.</p>
       </div>
     </div>
 
@@ -3585,12 +3596,12 @@
         </div>
         <div id="stu-sp-workspace" class="flex-1 flex flex-col gap-3">
           <div id="stu-sp-media-col" class="hidden bg-slate-900 border border-slate-800 rounded-2xl p-3.5 sm:p-4 space-y-2.5">
-            <div id="stu-sp-q-context" class="hidden text-sm sm:text-base text-slate-200 bg-slate-800/80 border border-slate-700/80 rounded-xl p-3 leading-relaxed whitespace-pre-line max-h-[38vh] md:max-h-[60vh] overflow-y-auto"></div>
+            <div id="stu-sp-q-context" class="hidden text-base sm:text-lg font-bold text-white bg-slate-800/80 border border-slate-700/80 rounded-xl p-3 leading-snug whitespace-pre-line max-h-[38vh] md:max-h-[60vh] overflow-y-auto"></div>
             <div id="stu-sp-q-media" class="hidden space-y-2"></div>
           </div>
           <div id="stu-sp-qa-col" class="flex-1 flex flex-col gap-3 min-w-0">
             <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-2">
-              <div id="stu-sp-q-label" class="text-xs font-extrabold tracking-wider text-sky-400">Câu 1</div>
+              <div id="stu-sp-q-label" class="text-base sm:text-lg font-black tracking-wide text-sky-400">Câu 1</div>
               <div id="stu-sp-q-text" class="text-base sm:text-lg font-bold leading-snug text-white whitespace-pre-line break-words"></div>
             </div>
             <div id="stu-sp-options" class="grid grid-cols-1 gap-2.5"></div>
@@ -3620,7 +3631,7 @@
         </div>
         <div id="stu-review-wrap" class="hidden w-full bg-slate-900 border border-slate-800 rounded-2xl p-3 text-left space-y-2">
           <div class="text-xs font-extrabold uppercase tracking-wider text-sky-300">📋 Đối chiếu bài làm của bạn</div>
-          <div id="stu-review-list" class="space-y-2 max-h-[55vh] overflow-y-auto pr-1"></div>
+          <div id="stu-review-list" class="space-y-2 pr-0.5"></div>
         </div>
       </div>
     </div>
@@ -4990,7 +5001,7 @@
       const dispTxt = hasPrefix ? rawTxt : `${String.fromCharCode(97 + subIdx)}) ${rawTxt}`;
       return `
         <div class="${cardCls}">
-          <div class="text-sm sm:text-base font-semibold text-white leading-snug break-words">${renderMathHtml(dispTxt)}</div>
+          <div class="text-sm sm:text-[15px] font-medium text-slate-100 leading-snug break-words">${renderMathHtml(dispTxt)}</div>
           <div class="flex items-center justify-between gap-2 pt-0.5">
             <div>${statusHtml}</div>
             <div class="flex items-center gap-1.5 shrink-0">
@@ -5631,7 +5642,7 @@
           const card = document.createElement('div');
           card.className = `rounded-2xl border-2 px-4 py-3 flex items-center justify-between gap-4 transition ${subRev ? (corIsD ? 'border-emerald-400 bg-emerald-50' : 'border-rose-300 bg-rose-50') : 'border-slate-200 bg-white'}`;
           card.innerHTML = `
-            <div class="font-semibold text-slate-900 leading-snug break-words flex-1" style="font-size:${Math.max(20, Math.min(26, optPt - 6))}pt">${renderMathHtml(dispTxt)}</div>
+            <div class="opt-text-span font-medium text-slate-900 leading-snug break-words flex-1" style="font-size:${Math.max(20, Math.min(26, optPt - 6))}pt">${renderMathHtml(dispTxt)}</div>
             <div class="flex items-center gap-2 shrink-0">
               ${subRev
                 ? `<span class="px-3 py-1 rounded-xl font-black text-base ${corIsD ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white'}">${corIsD ? 'ĐÚNG' : 'SAI'}</span><span class="text-sm font-bold text-slate-600 font-mono">${pctOk}% (${subStats.correctCount}/${subStats.totalScanned})</span>`
@@ -6020,9 +6031,9 @@
         return;
       }
 
-      // User clicked "Thu vừa khung": smoothly shrink left column font just enough to fit without scrolling (main > sub)
-      for (let mPt = 33; mPt >= 16; mPt--) {
-        const sPt = Math.max(14, mPt - 2);
+      // User clicked "Thu vừa khung": smoothly shrink entire question (context + stem + all options/TF items) to fit without scrolling (main > sub)
+      for (let mPt = 33; mPt >= 11; mPt--) {
+        const sPt = Math.max(10, mPt - 2);
         applyScalePt(mPt, sPt, true);
         if (measureTextHeight() <= targetH) break;
       }
@@ -7133,7 +7144,11 @@
       }
       const arr = state.rosters[targetCls];
       const pos = (typeof insertIdx === 'number' && insertIdx >= 0 && insertIdx <= arr.length) ? insertIdx : arr.length;
-      const newObjs = namesArr.map(nm => ({ stt: 0, name: nm }));
+      const newObjs = namesArr.map(item => {
+        const nm = (item && typeof item === 'object') ? String(item.name || '').trim() : String(item || '').trim();
+        const em = (item && typeof item === 'object' && item.email) ? String(item.email).trim().toLowerCase() : '';
+        return em ? { stt: 0, name: nm, email: em } : { stt: 0, name: nm };
+      }).filter(o => o.name);
       arr.splice(pos, 0, ...newObjs);
       arr.forEach((item, i) => { item.stt = i + 1; });
       saveState();
@@ -7154,7 +7169,7 @@
         const previewNum = String(atIdx + 1).padStart(3, '0');
         trIns.innerHTML = `
           <td class="py-1.5 px-3 font-mono font-extrabold text-emerald-600">${previewNum}</td>
-          <td class="py-1.5 px-3" colspan="2">
+          <td class="py-1.5 px-3" colspan="3">
             <input type="text" class="w-full px-2.5 py-1 rounded-lg bg-white border border-emerald-400 text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500" placeholder="Nhập họ tên rồi nhấn Enter (hoặc dán từ Excel/Word rồi nhấn Enter)" />
           </td>
         `;
@@ -7182,7 +7197,7 @@
             const parsed = parseRosterNamesFromText(text);
             if (parsed.length) {
               handled = true;
-              insertNamesAtPosition(parsed.map(p => p.name), atIdx);
+              insertNamesAtPosition(parsed, atIdx);
               showToast(`Đã dán ${parsed.length} người vào danh sách!`, 'success');
             }
           }
@@ -7201,23 +7216,49 @@
       (Array.isArray(roster) ? roster : []).forEach((st, idx) => {
         if (!st || typeof st !== 'object') return;
         const safeName = String(st.name || '');
+        const safeEmail = String(st.email || '').trim().toLowerCase();
         const safeStt = Number(st.stt) || (idx + 1);
         const sttStr = String(safeStt).padStart(3, '0');
-        if (rSearch && !safeName.toLowerCase().includes(rSearch) && !sttStr.includes(rSearch)) return;
+        if (rSearch && !safeName.toLowerCase().includes(rSearch) && !safeEmail.includes(rSearch) && !sttStr.includes(rSearch)) return;
         matchedRosterRows++;
         const tr = document.createElement('tr');
         tr.className = 'hover:bg-slate-50 group';
         tr.innerHTML = `
           <td class="py-1.5 px-3 font-mono font-extrabold text-emerald-700">${sttStr}</td>
           <td class="py-1.5 px-3">
-            <input type="text" value="${escapeHtml(st.name)}" class="w-full bg-transparent px-1.5 py-0.5 rounded-md font-medium text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-400" data-tip="Bấm để sửa tên • Nhấn Enter để chèn thêm người ngay bên dưới" />
+            <input type="text" data-roster-name="${idx}" value="${escapeHtml(st.name)}" class="w-full min-w-[130px] bg-transparent px-1.5 py-0.5 rounded-md font-medium text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-400" data-tip="Bấm để sửa tên" />
+          </td>
+          <td class="py-1.5 px-3">
+            <input type="email" data-roster-email="${idx}" value="${escapeHtml(safeEmail)}" placeholder="email@gmail.com" class="w-full min-w-[150px] bg-transparent px-1.5 py-0.5 rounded-md text-xs text-slate-600 placeholder:text-slate-300 focus:bg-white focus:text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-400" data-tip="Không bắt buộc — nhập Email Google của HS để tự khớp tên khi Giao bài" />
           </td>
           <td class="py-1.5 px-3 text-right whitespace-nowrap">
             <button data-ins-below="${idx}" type="button" class="px-2 py-0.5 rounded-md bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-extrabold mr-1" data-tip="Chèn thêm người ngay dưới dòng này">+</button>
             <button data-rm-stu="${idx}" type="button" class="px-2 py-0.5 rounded-md bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold" data-tip="Xóa dòng này">✕</button>
           </td>
         `;
-        const nameInp = tr.querySelector('input');
+        const nameInp = tr.querySelector('[data-roster-name]');
+        const emailInp = tr.querySelector('[data-roster-email]');
+        const commitEmailVal = () => {
+          const raw = emailInp.value.trim().toLowerCase();
+          const mClsE = getManagedRosterClass();
+          if (!mClsE || !state.rosters[mClsE]?.[idx]) return;
+          if (!raw) {
+            delete state.rosters[mClsE][idx].email;
+            emailInp.value = '';
+            saveState();
+          } else if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(raw)) {
+            state.rosters[mClsE][idx].email = raw;
+            emailInp.value = raw;
+            saveState();
+          } else {
+            showToast('Email chưa đúng định dạng (ví dụ: ten@gmail.com)', 'warn');
+            emailInp.value = String(state.rosters[mClsE][idx].email || '');
+          }
+        };
+        emailInp.addEventListener('change', commitEmailVal);
+        emailInp.addEventListener('keydown', e => {
+          if (e.key === 'Enter') { e.preventDefault(); commitEmailVal(); emailInp.blur(); }
+        });
         nameInp.addEventListener('change', () => {
           const val = nameInp.value.trim();
           const mCls1 = getManagedRosterClass();
@@ -7271,7 +7312,7 @@
       } else if (roster.length === 0 && !rSearch) {
         const emptyTr = document.createElement('tr');
         emptyTr.innerHTML = `
-          <td colspan="3" class="py-6 px-4 text-center text-xs text-slate-500 space-y-2">
+          <td colspan="4" class="py-6 px-4 text-center text-xs text-slate-500 space-y-2">
             <div>Chưa có tên nào trong danh sách. Nhấn <strong>Ctrl+V</strong> vào bảng để dán từ Excel/Word, hoặc bấm dấu <strong>+</strong> để nhập từng người:</div>
             <div><button id="btn-empty-add-first" type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition">+ Thêm người</button></div>
           </td>
@@ -7282,7 +7323,7 @@
         rtBody.appendChild(emptyTr);
       } else if (rSearch && matchedRosterRows === 0) {
         const noMatchTr = document.createElement('tr');
-        noMatchTr.innerHTML = `<td colspan="3" class="py-5 px-4 text-center text-xs text-slate-500">Không tìm thấy học sinh phù hợp với từ khóa "<strong>${escapeHtml(rSearch)}</strong>".</td>`;
+        noMatchTr.innerHTML = `<td colspan="4" class="py-5 px-4 text-center text-xs text-slate-500">Không tìm thấy học sinh phù hợp với từ khóa "<strong>${escapeHtml(rSearch)}</strong>".</td>`;
         rtBody.appendChild(noMatchTr);
       }
     }
@@ -7986,7 +8027,7 @@
 
     /* ==================== APP VERSION & COPYRIGHT METADATA ==================== */
     const APP_START_YEAR = 2026;
-    const APP_VERSION = 'v10.9.0';
+    const APP_VERSION = 'v10.9.2';
     (function syncAppVersionAndYearUI() {
       const y = String(new Date().getFullYear());
       ['login-footer-year', 'about-app-year', 'about-copyright-years'].forEach(id => {
@@ -9753,6 +9794,45 @@
         renderNotifPopoverUI();
         setTimeout(() => { _firstHwLockSeed = false; }, 1500);
       }, () => {});
+
+      window.refreshTeacherPendingHwLocks = async () => {
+        if (!fbDb || !currentAuthUser || !currentAuthUser.uid) return;
+        try {
+          const hwSnap = await fbDb.collection(HW_COLLECTION).where('ownerUid', '==', currentAuthUser.uid).get({ source: 'server' }).catch(() => fbDb.collection(HW_COLLECTION).where('ownerUid', '==', currentAuthUser.uid).get());
+          const openList = [];
+          hwSnap.forEach(d => {
+            const hwData = d.data() || {};
+            if (!hwData.closed && hwData.trackTabSwitch) openList.push({ hid: d.id, hwTitle: hwData.title || hwData.setName || d.id });
+          });
+          await Promise.all(openList.map(async ({ hid, hwTitle }) => {
+            try {
+              const lSnap = await fbDb.collection(HW_COLLECTION).doc(hid).collection('locks').where('locked', '==', true).get({ source: 'server' }).catch(() => fbDb.collection(HW_COLLECTION).doc(hid).collection('locks').where('locked', '==', true).get());
+              const list = [];
+              lSnap.forEach(ld => {
+                const data = ld.data() || {};
+                list.push({ id: ld.id, hwId: hid, hwTitle, ...data });
+              });
+              _teacherPendingHwLocksByHw[hid] = list;
+            } catch (e) {}
+          }));
+          renderNotifPopoverUI();
+        } catch (e) {}
+      };
+      if (window._teacherHwLockRefreshTimer) clearInterval(window._teacherHwLockRefreshTimer);
+      window._teacherHwLockRefreshTimer = setInterval(() => {
+        if (!document.hidden && currentAuthUser && typeof window.refreshTeacherPendingHwLocks === 'function') {
+          window.refreshTeacherPendingHwLocks();
+        }
+      }, 12000);
+      if (!window._teacherHwLockFocusBound) {
+        window._teacherHwLockFocusBound = true;
+        window.addEventListener('focus', () => {
+          if (currentAuthUser && typeof window.refreshTeacherPendingHwLocks === 'function') window.refreshTeacherPendingHwLocks();
+        });
+        document.addEventListener('visibilitychange', () => {
+          if (!document.hidden && currentAuthUser && typeof window.refreshTeacherPendingHwLocks === 'function') window.refreshTeacherPendingHwLocks();
+        });
+      }
     }
 
     function wireV107NotifAndQuotaUI() {
@@ -9769,7 +9849,10 @@
           const willOpen = notifPop.classList.contains('hidden');
           notifPop.classList.toggle('hidden', !willOpen);
           bellBtn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
-          if (willOpen) renderNotifPopoverUI();
+          if (willOpen) {
+            renderNotifPopoverUI();
+            if (typeof window.refreshTeacherPendingHwLocks === 'function') window.refreshTeacherPendingHwLocks();
+          }
         });
         notifPop.addEventListener('click', (e) => e.stopPropagation());
         document.addEventListener('click', () => closeNotifPopover());
@@ -11420,7 +11503,13 @@
         }
         if (typeof updateLobbyAttendanceUI === 'function') updateLobbyAttendanceUI();
         if (!state.quizStarted && typeof renderLobbyRosterGrid === 'function') renderLobbyRosterGrid();
-        if (addedNew && state.quizStarted) updateLiveVotesUI();
+        if (state.quizStarted && state.quizPaceMode === 'student' && typeof renderSelfPacedBoard === 'function') {
+          renderSelfPacedBoard();
+        } else if (addedNew && state.quizStarted) {
+          renderTV();
+        } else if (state.quizStarted) {
+          updateLiveVotesUI();
+        }
         scheduleBroadcastTVState(true, 450);
         if (state.quizStarted && state.quizPaceMode === 'student' && stt && state.selfPacedSubmitted && state.selfPacedSubmitted[stt]) {
           setTimeout(() => sendAlreadySubmittedAck(stt, sName), 300);
@@ -13121,16 +13210,18 @@
       const norm = s => String(s === null || s === undefined ? '' : s).replace(/\s+/g, ' ').trim();
       const skipRe = /^(stt|tt|số\s*tt|họ và tên|họ tên|họ đệm|họ lót|tên|danh sách|lớp|trường|năm học|học kỳ|học kì|tổng|cộng|ghi chú|giáo viên|sở giáo dục|phòng giáo dục|bộ giáo dục|người lập|hiệu trưởng|chữ ký|ký tên)/i;
 
-      // 1. Scan up to 30 rows to find header row (STT / Họ và tên / Họ đệm + Tên)
-      let headerIdx = -1, sttCol = -1, nameCol = -1, firstNameCol = -1;
+      // 1. Scan up to 30 rows to find header row (STT / Họ và tên / Họ đệm + Tên / Email)
+      const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      let headerIdx = -1, sttCol = -1, nameCol = -1, firstNameCol = -1, emailCol = -1;
       const scanLimit = Math.min(30, matrix.length);
       for (let r = 0; r < scanLimit; r++) {
         const row = matrix[r] || [];
-        let rStt = -1, rName = -1, rFirst = -1;
+        let rStt = -1, rName = -1, rFirst = -1, rEmail = -1;
         for (let c = 0; c < row.length; c++) {
           const v = norm(row[c]).toLowerCase();
           if (!v) continue;
           if (/^(stt|tt|số\s*tt|st\s*t)\.?$/.test(v)) rStt = c;
+          if (v.includes('email') || v.includes('e-mail') || v.includes('gmail') || v === 'mail') rEmail = c;
           if ((v.includes('họ') && v.includes('tên')) || v === 'học sinh' || v === 'tên học sinh' || v === 'họ và tên hs') {
             rName = c;
           } else if ((v === 'họ' || v.includes('họ đệm') || v.includes('họ lót') || v.includes('họ và chữ lót')) && rName < 0) {
@@ -13144,6 +13235,7 @@
           sttCol = rStt;
           nameCol = rName;
           firstNameCol = rFirst;
+          emailCol = rEmail;
           break;
         }
       }
@@ -13159,7 +13251,7 @@
             const v = norm(row[c]);
             if (!v || v.length < 3 || v.length > 60) continue;
             if (/^\d+([.,\/-]\d+)*$/.test(v) || skipRe.test(v)) continue;
-            if (/^(nam|nữ|nu|x|có|không|đạt|chưa đạt)$/i.test(v)) continue;
+            if (/^(nam|nữ|nu|x|có|không|đạt|chưa đạt)$/i.test(v) || emailRe.test(v)) continue;
             if (v.includes(' ')) colScores[c] = (colScores[c] || 0) + 1;
           }
         }
@@ -13208,7 +13300,15 @@
           const sttVal = norm(row[sttCol]);
           if (!/^\d+(\.0+)?\.?$/.test(sttVal)) continue;
         }
-        students.push({ stt: students.length + 1, name: nm });
+        let em = '';
+        if (emailCol >= 0) {
+          const ev = norm(row[emailCol]).toLowerCase();
+          if (emailRe.test(ev)) em = ev;
+        } else {
+          const foundEm = row.find(v => emailRe.test(norm(v)));
+          if (foundEm) em = norm(foundEm).toLowerCase();
+        }
+        students.push(em ? { stt: students.length + 1, name: nm, email: em } : { stt: students.length + 1, name: nm });
       }
       return students;
     }
@@ -13219,6 +13319,9 @@
       for (let i = 0; i < lines.length; i++) {
         let ln = lines[i].trim();
         if (!ln) continue;
+        const emMatch = ln.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/);
+        const extractedEmail = emMatch ? emMatch[0].toLowerCase() : '';
+        if (extractedEmail) ln = ln.replace(emMatch[0], ' ').trim();
         // Strip leading STT numbers like "1.", "001)", "12 - ", "12\t"
         ln = ln.replace(/^\d{1,3}\s*[.):\-–\t]\s*/, '').trim();
         // If tab-separated row (e.g. from Word table), take the name column (longest multi-word text)
@@ -13231,7 +13334,8 @@
         ln = ln.split(/\s{2,}/)[0].trim();
         if (!ln || ln.length < 3 || /^\d+$/.test(ln)) continue;
         if (/^(stt|họ và tên|họ tên|danh sách|lớp|trường|năm học|tổng|cộng|ghi chú|giáo viên|sở giáo dục)/i.test(ln)) continue;
-        students.push({ stt: students.length + 1, name: ln.replace(/\s+/g, ' ') });
+        const cleanNm = ln.replace(/\s+/g, ' ');
+        students.push(extractedEmail ? { stt: students.length + 1, name: cleanNm, email: extractedEmail } : { stt: students.length + 1, name: cleanNm });
       }
       return students;
     }
@@ -14598,7 +14702,6 @@
                   <div class="min-w-0 flex-1 break-words font-semibold text-slate-800 leading-snug">${renderMathHtml(dispTxt)}</div>
                   <div class="flex items-center gap-1 shrink-0">
                     <button type="button" data-tf-toggle-ans="${sIdx}" data-tip="Bấm để đổi nhanh đáp án Đúng hoặc Sai" class="px-2 py-0.5 rounded font-extrabold text-[11px] cursor-pointer transition ${isD ? 'bg-emerald-100 text-emerald-800 hover:bg-emerald-50' : 'bg-rose-100 text-rose-700 hover:bg-rose-200'}">${isD ? 'Đúng' : 'Sai'}</button>
-                    <button type="button" data-tf-edit-sub="${sIdx}" data-tip="Sửa ý này" class="px-1.5 py-0.5 rounded bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 font-bold text-[11px] cursor-pointer">✏️</button>
                   </div>
                 </div>
               `;
@@ -15359,7 +15462,13 @@
       if (!grid) return;
       const list = getFilteredQuestions();
       const totalQ = list.length || 1;
-      const roster = getCurrentRoster();
+      let roster = getCurrentRoster();
+      if ((!roster || !roster.length) && state.joinedStudents && Object.keys(state.joinedStudents).length) {
+        roster = Object.entries(state.joinedStudents)
+          .map(([k, v]) => ({ stt: parseInt(k, 10) || 0, name: (v && v.name) ? v.name : `HS ${k}` }))
+          .filter(s => s.stt > 0)
+          .sort((a, b) => a.stt - b.stt);
+      }
       const activeSet = getActiveSet();
       const bk = getRespBucketKey();
       const clsResp = (bk && state.responses && state.responses[bk]) ? state.responses[bk] : {};
@@ -17645,6 +17754,49 @@
       document.getElementById('btn-prev-q').addEventListener('click', () => changeQuestion(-1));
       document.getElementById('btn-next-q').addEventListener('click', () => changeQuestion(1));
       document.getElementById('btn-reveal').addEventListener('click', toggleReveal);
+      const btnTvPal = document.getElementById('btn-tv-q-palette');
+      const popTvPal = document.getElementById('tv-q-palette-popover');
+      const gridTvPal = document.getElementById('tv-q-palette-grid');
+      const renderTvQPalette = () => {
+        if (!gridTvPal) return;
+        const list = getFilteredQuestions();
+        const info = getTfGroupAt(list, state.currentQIndex);
+        gridTvPal.innerHTML = '';
+        info.steps.forEach((st, sI) => {
+          const isCur = sI === info.stepIdx;
+          const isRev = st.items.every(it => !!state.revealed[getRevealKey(it.q)]);
+          const b = document.createElement('button');
+          b.type = 'button';
+          const cls = isCur
+            ? 'bg-indigo-600 text-white ring-2 ring-indigo-300'
+            : (isRev ? 'bg-emerald-500 text-white hover:bg-emerald-600' : 'bg-slate-100 hover:bg-slate-200 text-slate-700');
+          b.className = `h-8 rounded-lg text-xs font-extrabold transition cursor-pointer ${cls}`;
+          b.textContent = String(st.logicalNum);
+          b.addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            if (popTvPal) popTvPal.classList.add('hidden');
+            if (st.startIdx === state.currentQIndex) return;
+            const prevQ = list[state.currentQIndex];
+            saveCurrentQuestionProgress(prevQ);
+            state.currentQIndex = st.startIdx;
+            state.textFitMode = false;
+            state.questionStartTime = Date.now();
+            stopTimer(true);
+            enterQuestionAfterSwitch(list[st.startIdx]);
+          });
+          gridTvPal.appendChild(b);
+        });
+      };
+      if (btnTvPal && popTvPal) {
+        btnTvPal.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const willOpen = popTvPal.classList.contains('hidden');
+          popTvPal.classList.toggle('hidden', !willOpen);
+          if (willOpen) renderTvQPalette();
+        });
+        popTvPal.addEventListener('click', (e) => e.stopPropagation());
+        document.addEventListener('click', () => popTvPal.classList.add('hidden'));
+      }
       const btnFitLeft = document.getElementById('btn-fit-left-text');
       if (btnFitLeft) {
         btnFitLeft.addEventListener('click', () => {
@@ -18323,7 +18475,7 @@
           if (parsed.length) {
             e.preventDefault();
             const curArr = getCurrentRoster();
-            insertNamesAtPosition(parsed.map(p => p.name), curArr.length);
+            insertNamesAtPosition(parsed, curArr.length);
             showToast(`Đã dán ${parsed.length} người vào bảng danh sách!`, 'success');
           }
         });
@@ -18831,7 +18983,10 @@
           className: openMode ? 'Mở tự do' : (state.selectedClass || ''),
           openMode,
           requireGoogleAuth: !openMode,
-          roster: openMode ? [] : getCurrentRoster().map(s => ({ stt: s.stt, name: s.name })),
+          roster: openMode ? [] : getCurrentRoster().map(s => {
+            const em = String(s.email || '').trim().toLowerCase();
+            return em ? { stt: s.stt, name: s.name, email: em } : { stt: s.stt, name: s.name };
+          }),
           scoring: state.scoring || { mcqPoints: 0.25, shortPoints: 0.25, tfMode: 'luy_tien_1d', tfItemPoints: 0.25 },
           shuffle,
           allowRetake,
@@ -19327,6 +19482,11 @@
           snap.forEach(d => subs.push(d.data()));
           subs.sort((a, b) => (Number(b.score || 0) - Number(a.score || 0)) || ((a.elapsedMs || 0) - (b.elapsedMs || 0)));
           _hwCurrentResultsCache = { hw, subs };
+          const btnSyncEm = document.getElementById('btn-hw-res-merge-emails');
+          if (btnSyncEm) {
+            const canSyncEmail = !!(hw && !hw.openMode && hw.className && state.rosters && Array.isArray(state.rosters[hw.className]));
+            btnSyncEm.classList.toggle('hidden', !canSyncEmail);
+          }
           const totalRoster = (hw.roster && hw.roster.length) ? hw.roster.length : subs.length;
           const avg = subs.length ? (subs.reduce((s, x) => s + Number(x.score || 0), 0) / subs.length).toFixed(2) : '—';
           const maxSc = subs.length ? Number(subs[0].score || 0).toFixed(2) : '—';
@@ -20074,6 +20234,54 @@
       }
       const btnCloseHwRes = document.getElementById('btn-close-hw-results');
       if (btnCloseHwRes) btnCloseHwRes.addEventListener('click', () => { stopHwLocksWatch(); document.getElementById('modal-hw-results').classList.add('hidden'); });
+      const btnSyncHwEmails = document.getElementById('btn-hw-res-merge-emails');
+      if (btnSyncHwEmails) {
+        btnSyncHwEmails.addEventListener('click', () => {
+          const { hw, subs } = _hwCurrentResultsCache || {};
+          if (!hw || hw.openMode || !hw.className || !state.rosters || !Array.isArray(state.rosters[hw.className])) {
+            showToast('Chỉ ghép Email được cho bài giao có gắn Danh sách lớp hiện có.', 'warn');
+            return;
+          }
+          if (!subs || !subs.length) {
+            showToast('Chưa có học sinh nào nộp bài để ghép Email!', 'warn');
+            return;
+          }
+          const rosterArr = state.rosters[hw.className];
+          const normNm = s => String(s || '').trim().toLowerCase().replace(/\s+/g, ' ');
+          const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+          const usedEmails = new Set(rosterArr.map(r => String(r.email || '').trim().toLowerCase()).filter(Boolean));
+          let addedCount = 0;
+          let alreadyCount = 0;
+          subs.forEach(sub => {
+            const em = String((sub && sub.email) || '').trim().toLowerCase();
+            if (!em || !emailRe.test(em)) return;
+            const subStt = Number(sub.stt || 0);
+            const subNm = normNm(sub.name);
+            let target = rosterArr.find(r => subStt > 0 && Number(r.stt) === subStt && normNm(r.name) === subNm);
+            if (!target && subNm) target = rosterArr.find(r => normNm(r.name) === subNm);
+            if (!target && subStt > 0) target = rosterArr.find(r => Number(r.stt) === subStt);
+            if (!target) return;
+            const curEm = String(target.email || '').trim().toLowerCase();
+            if (curEm) {
+              alreadyCount++;
+              return;
+            }
+            if (usedEmails.has(em)) return;
+            target.email = em;
+            usedEmails.add(em);
+            addedCount++;
+          });
+          if (addedCount > 0) {
+            saveState();
+            renderStats();
+            showToast(`Đã ghép tự động ${addedCount} Email vào danh sách lớp "${hw.className}"!`, 'success');
+          } else if (alreadyCount > 0) {
+            showToast(`Các học sinh đã nộp đều đã có sẵn Email trong danh sách lớp "${hw.className}" rồi!`, 'info');
+          } else {
+            showToast('Không có bài nộp nào kèm Email Google mới phù hợp để ghép.', 'warn');
+          }
+        });
+      }
       const btnExportHwRes = document.getElementById('btn-hw-res-export');
       if (btnExportHwRes) {
         btnExportHwRes.addEventListener('click', () => {
@@ -20723,21 +20931,44 @@
             }
           }
           const ready = !requireAuth || !!user;
+          const matchBadge = document.getElementById('hw-email-matched-badge');
           if (hasRoster && sel && rWrap) {
             rWrap.classList.toggle('hidden', !ready);
             if (orDiv) orDiv.classList.add('hidden');
             if (nameInp) { nameInp.classList.add('hidden'); nameInp.disabled = true; }
             if (classInp) { classInp.classList.add('hidden'); classInp.disabled = true; }
-            if (sel.options.length <= 1) {
-              sel.innerHTML = '<option value="">-- Chọn tên của bạn --</option>';
-              hw.roster.forEach(s => {
-                const opt = document.createElement('option');
-                opt.value = String(s.stt);
-                opt.textContent = `${String(s.stt).padStart(2, '0')}. ${s.name}`;
-                sel.appendChild(opt);
-              });
+            const userEmailNorm = (requireAuth && user && user.email) ? String(user.email).trim().toLowerCase() : '';
+            const matchedByEmail = userEmailNorm
+              ? hw.roster.find(s => s && s.email && String(s.email).trim().toLowerCase() === userEmailNorm)
+              : null;
+            const prevSelected = sel.value;
+            sel.innerHTML = '<option value="">-- Chọn tên của bạn --</option>';
+            hw.roster.forEach(s => {
+              const opt = document.createElement('option');
+              opt.value = String(s.stt);
+              const sEmail = String(s.email || '').trim().toLowerCase();
+              const lockedToOther = !!(requireAuth && sEmail && (!userEmailNorm || sEmail !== userEmailNorm));
+              opt.disabled = lockedToOther;
+              opt.textContent = lockedToOther
+                ? `${String(s.stt).padStart(2, '0')}. ${s.name} (đã gắn email riêng)`
+                : `${String(s.stt).padStart(2, '0')}. ${s.name}`;
+              sel.appendChild(opt);
+            });
+            if (matchedByEmail) {
+              sel.value = String(matchedByEmail.stt);
+              sel.disabled = true;
+              if (matchBadge) {
+                matchBadge.textContent = `✓ Đã xác thực tự động theo Email: ${matchedByEmail.name}`;
+                matchBadge.classList.remove('hidden');
+              }
+            } else {
+              sel.disabled = false;
+              const prevOpt = prevSelected ? Array.from(sel.options).find(o => o.value === prevSelected && !o.disabled) : null;
+              sel.value = prevOpt ? prevSelected : '';
+              if (matchBadge) matchBadge.classList.add('hidden');
             }
           } else {
+            if (matchBadge) matchBadge.classList.add('hidden');
             if (rWrap) rWrap.classList.add('hidden');
             if (orDiv) orDiv.classList.add('hidden');
             if (nameInp) { nameInp.classList.toggle('hidden', !ready); nameInp.disabled = !ready; }
@@ -21440,6 +21671,12 @@
               stt = parseInt(sel.value, 10) || 0;
               const found = hw.roster.find(s => s.stt === stt);
               if (!found) { showStuAlertModal('Vui lòng chọn tên của bạn trong danh sách lớp!', { tone: 'amber' }); return; }
+              const boundEmail = String(found.email || '').trim().toLowerCase();
+              const curUserEmail = String((hwStuUser && hwStuUser.email) || '').trim().toLowerCase();
+              if (requireAuth && boundEmail && boundEmail !== curUserEmail) {
+                showStuAlertModal('Tên này đã được giáo viên gắn với một tài khoản Google khác. Vui lòng chọn đúng tên của bạn hoặc đăng nhập đúng tài khoản Google!', { title: 'Email không khớp', tone: 'amber' });
+                return;
+              }
               name = found.name;
             } else if (nameInp) {
               name = nameInp.value.trim();
@@ -22737,12 +22974,6 @@
               fb.classList.remove('hidden');
               fb.className = 'rounded-2xl px-4 py-2.5 text-center font-extrabold text-sm bg-amber-500/20 border border-amber-400/40 text-amber-200';
               fb.textContent = doneCnt > 0 ? `🔒 Đã khóa — Bạn đã chọn ${doneCnt}/${liveTfItems.length} ý` : '⏰ Hết giờ trả lời!';
-            } else if (doneCnt > 0) {
-              fb.classList.remove('hidden');
-              fb.className = 'rounded-2xl px-4 py-2.5 text-center font-bold text-sm bg-sky-500/20 border border-sky-400/40 text-sky-200';
-              fb.textContent = ackCnt >= doneCnt
-                ? `✓ Máy GV đã ghi nhận ${doneCnt}/${liveTfItems.length} ý`
-                : `⏳ Đang gửi đáp án (${doneCnt}/${liveTfItems.length} ý)...`;
             } else {
               fb.classList.add('hidden');
             }
@@ -22779,12 +23010,6 @@
             fb.classList.remove('hidden');
             fb.className = 'rounded-2xl px-4 py-2.5 text-center font-extrabold text-sm bg-amber-500/20 border border-amber-400/40 text-amber-200';
             fb.textContent = stuState.myAnswer ? `🔒 Đã khóa — Bạn đã chọn ${stuState.myAnswer}` : '⏰ Hết giờ trả lời!';
-          } else if (stuState.myAnswer) {
-            fb.classList.remove('hidden');
-            fb.className = 'rounded-2xl px-4 py-2.5 text-center font-bold text-sm bg-sky-500/20 border border-sky-400/40 text-sky-200';
-            fb.textContent = isAcked
-              ? `✓ Máy GV đã ghi nhận: ${stuState.myAnswer}`
-              : `⏳ Đang gửi đáp án ${stuState.myAnswer}...`;
           } else {
             fb.classList.add('hidden');
           }

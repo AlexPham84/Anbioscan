@@ -706,7 +706,6 @@ check('Vá lỗi 23g 60p, giữ data-tip nút khóa, sạch mã thừa & gom MQT
 
 // 57. Mở khóa hành vi bất thường chống treo (poll 3s + focus/visibility + nút kiểm tra), bố cục 2 cột màn hình lớn & làm ấm nộp bài (v10.8.8)
 check('Chống treo mở khóa HS, bố cục 2 cột màn hình lớn & làm ấm nộp bài (v10.8.8)', () => {
-  assert(html.includes('id="btn-hw-lock-recheck"'), 'Thiếu nút kiểm tra trạng thái mở khóa trên màn hình tạm khóa');
   assert(html.includes('const recheckHwStuLockNow =') && html.includes('const startHwLockPoll ='), 'Thiếu cơ chế kiểm tra máy chủ và polling 3 giây chống treo mở khóa');
   assert(html.includes("source: 'server'"), 'Thiếu đọc trực tiếp từ máy chủ khi kiểm tra trạng thái mở khóa');
   assert(html.includes('md:max-w-4xl lg:max-w-6xl'), 'Khung #stu-play-panel chưa mở rộng cho máy tính bảng/máy tính');
@@ -719,7 +718,6 @@ check('Chống treo mở khóa HS, bố cục 2 cột màn hình lớn & làm �
 check('Chuông thông báo mở khóa HS, nhật ký đã duyệt & chống kẹt mở khóa (v10.8.9)', () => {
   assert(html.includes('id="notif-hw-locks-wrap"') && html.includes('id="notif-hw-approved-wrap"'), 'Thiếu mục Học sinh chờ mở khóa hoặc Đã mở khóa gần đây trong chuông thông báo');
   assert(html.includes('function recordTeacherApprovedLocks(') && html.includes('window.approveHwLocksGlobal = approveHwLocks'), 'Thiếu hàm ghi nhật ký đã mở khóa và liên kết duyệt từ chuông thông báo');
-  assert(html.includes("btn.textContent = 'Giáo viên chưa mở khóa';"), 'Chưa rút gọn thông báo nút kiểm tra thành "Giáo viên chưa mở khóa"');
   assert(html.includes('const isApprovedForCurLock =') && html.includes('const flushHwLockToServer ='), 'Thiếu kiểm tra approvedCount >= curCnt và hàm flushHwLockToServer chống mất khóa khi tắt màn hình');
   assert(html.includes('approvedCount: Math.max(1, appCnt)'), 'approveHwLocks chưa ghi approvedCount để đối khớp chính xác từng lần khóa');
   return 'Đủ cảnh báo mở khóa trên chuông thông báo GV + nhật ký đã mở khóa + rút gọn chữ & chống kẹt race-condition mở khóa HS';
@@ -734,6 +732,29 @@ check('Soạn đề Đ/S gộp kiểu Word & màn hình HS gộp 4 ý nút Đ/S 
   assert(html.includes('tfGroupItems:') && html.includes('const liveTfItems ='), 'Chế độ Trực tiếp chưa đồng bộ nhóm 4 ý Đúng/Sai từ TV xuống điện thoại HS');
   assert(html.includes('data-hw-tf-qid') && html.includes('data-sp-tf-qid') && html.includes('data-live-tf-qid'), 'Chưa đủ nút Đ/S gộp 4 ý ở cả 3 chế độ (Giao bài, Tự luyện, Trực tiếp)');
   return 'Đủ thẻ Đ/S gộp kiểu Word ở tab Đề + màn hình HS gộp 4 ý với cặp nút Đ/S kiểu 2 ở cả 3 chế độ (Giao bài, Tự luyện, Trực tiếp)';
+});
+
+// 60. Hoàn thiện UX v10.9.1 (Bảng câu TV, bỏ nút kiểm tra thừa, toast góc trên, thu gọn toàn câu, HS tự do, nút +5p sáng)
+check('Hoàn thiện UX v10.9.1 (Bảng câu TV, toast trên, thu vừa khung, HS tự do, nút +5p)', () => {
+  assert(!html.includes('id="btn-hw-lock-recheck"'), 'Vẫn còn nút kiểm tra trạng thái mở khóa thừa trên màn hình khóa HS');
+  assert(!html.includes('data-tf-edit-sub='), 'Vẫn còn nút sửa riêng từng ý thừa trong thẻ Đ/S soạn đề');
+  assert(html.includes('id="btn-tv-q-palette"') && html.includes('id="tv-q-palette-popover"'), 'Thiếu nút Bảng câu cho giáo viên ở chế độ trình chiếu');
+  assert(html.includes('id="toast-box" class="no-print fixed top-16 right-4'), 'Toast chưa chuyển lên góc trên tránh che nút Câu trước/Câu tiếp');
+  assert(html.includes('window.refreshTeacherPendingHwLocks = async'), 'Thiếu cơ chế tự làm mới chuông thông báo mở khóa GV không cần F5');
+  assert(html.includes('for (let mPt = 33; mPt >= 11; mPt--)'), 'Nút thu gọn chữ TV chưa hỗ trợ thu nhỏ sâu cho vừa trọn câu hỏi');
+  assert(!html.includes('⏳ Đang gửi đáp án'), 'Vẫn còn thông báo Đang gửi đáp án gây hiểu nhầm ở chế độ GV');
+  assert(html.includes('id="btn-sp-add5" type="button" class="px-3 py-2 rounded-xl bg-emerald-600'), 'Nút +5p chưa đổi sang màu sáng nổi bật');
+  return 'Đủ Bảng câu TV, toast góc trên, bỏ nút kiểm tra & sửa thừa, tự làm mới chuông GV, thu vừa trọn câu, sửa HS tự do & nút +5p sáng rõ';
+});
+
+// 61. Cột Email không bắt buộc trong Danh sách lớp, tự khớp & khóa tên khi Giao bài, nút Ghép Email 1 bấm (v10.9.2)
+check('Cột Email không bắt buộc trong DS lớp, tự khớp tên Giao bài & Ghép Email 1 bấm (v10.9.2)', () => {
+  assert(html.includes('Email <span class="font-normal text-slate-400">(không bắt buộc)</span>'), 'Thiếu tiêu đề cột Email (không bắt buộc) trong bảng Danh sách lớp');
+  assert(html.includes('data-roster-email=') && html.includes('commitEmailVal'), 'Thiếu ô nhập và lưu trực tiếp Email trên từng dòng Danh sách lớp');
+  assert(html.includes('id="hw-email-matched-badge"') && html.includes('const matchedByEmail ='), 'Thiếu cơ chế tự khớp & khóa đúng tên học sinh theo Email Google khi Giao bài');
+  assert(html.includes('(đã gắn email riêng)'), 'Chưa khóa lựa chọn tên của học sinh đã gắn email riêng để tránh chọn nhầm');
+  assert(html.includes('id="btn-hw-res-merge-emails"') && html.includes('Đã ghép tự động'), 'Thiếu nút Ghép Email vào DS lớp trong cửa sổ Kết quả Giao bài');
+  return 'Đủ cột Email tùy chọn trong DS lớp, trích xuất khi dán/nhập file, tự khớp & khóa tên Giao bài + nút Ghép Email 1 bấm';
 });
 
   console.log(`\n=== KẾT QUẢ: ${passed} ĐẠT / ${failed} LỖI ===`);
