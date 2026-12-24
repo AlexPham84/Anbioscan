@@ -1869,8 +1869,8 @@
             <div class="relative flex flex-wrap items-center gap-2">
               <span id="q-index-badge" class="px-3 py-1.5 rounded-xl abs-btn-primary text-white text-xs sm:text-sm font-extrabold shadow-xs">Câu 1 / 48</span>
               <button id="btn-tv-q-palette" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200 text-xs font-extrabold transition shadow-xs cursor-pointer" data-tip="Mở bảng danh sách câu để chọn nhanh câu bất kỳ">📋 Bảng câu</button>
-              <button id="btn-fit-left-text" type="button" class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200 transition shadow-xs" data-tip="Thu nhỏ chữ cho vừa khung màn hình" aria-label="Vừa khung màn hình">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+              <button id="btn-fit-left-text" type="button" class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200 transition shadow-xs" data-tip="Thu nhỏ chữ cho vừa khung màn hình" aria-label="Thu nhỏ cỡ chữ vừa khung">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18L7.5 6L12 18"/><line x1="4.7" y1="14" x2="10.3" y2="14"/><line x1="18" y1="7" x2="18" y2="18"/><polyline points="14.5 14.5 18 18 21.5 14.5"/></svg>
               </button>
               <div id="tv-q-palette-popover" class="hidden absolute left-0 top-full mt-2 w-80 sm:w-96 max-h-[60vh] overflow-y-auto bg-white rounded-2xl border border-slate-200 shadow-2xl p-3 z-50 space-y-2">
                 <div class="flex items-center justify-between gap-2 pb-1.5 border-b border-slate-100">
@@ -3800,6 +3800,7 @@
       timerDurations: { mcq: 30, tf: 30, short: 60 },
       completedBuckets: {},
       visitedQuestions: {},
+      doneQuestions: {},
       qRemainingMs: {},
       cheatHistory: {},
       cheatLogs: {},
@@ -6158,8 +6159,8 @@
       };
 
       const fitBtn = document.getElementById('btn-fit-left-text');
-      const FIT_ICON_EXPAND = '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>';
-      const FIT_ICON_RESTORE = '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/></svg>';
+      const FIT_ICON_EXPAND = '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18L7.5 6L12 18"/><line x1="4.7" y1="14" x2="10.3" y2="14"/><line x1="18" y1="7" x2="18" y2="18"/><polyline points="14.5 14.5 18 18 21.5 14.5"/></svg>';
+      const FIT_ICON_RESTORE = '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18L7.5 6L12 18"/><line x1="4.7" y1="14" x2="10.3" y2="14"/><line x1="18" y1="18" x2="18" y2="7"/><polyline points="14.5 10.5 18 7 21.5 10.5"/></svg>';
       const syncFitBtn = () => {
         if (!fitBtn) return;
         if (state.textFitMode) {
@@ -6429,34 +6430,8 @@
     }
 
 
-    // ==================== EXPORT EXAM SET (.DOCX & PRINT/PDF A4) ====================
-    let _exportTargetSet = null;
 
-    function openExportSetModal(setObj) {
-      if (!setObj) {
-        showToast('Vui lòng chọn một đề trước khi xuất file!', 'warn');
-        return;
-      }
-      if (!Array.isArray(setObj.questions) || !setObj.questions.length) {
-        showToast('Đề này chưa có câu hỏi nào để xuất!', 'warn');
-        return;
-      }
-      _exportTargetSet = setObj;
-      const modal = document.getElementById('modal-export-set');
-      const sub = document.getElementById('export-set-subtitle');
-      if (sub) sub.textContent = `${setObj.name || 'Đề kiểm tra'} • ${formatQuestionCountLabel(setObj.questions)}`;
-      if (modal) modal.classList.remove('hidden');
-    }
-
-    function escapeXmlDocx(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&apos;');
-    }
-
+    // Export Word/PDF đã tách sang assets/js/abs-export.js
     function renderPassageContextHtml(rawText, blankNum, isDarkSurface) {
       const html = renderMathHtml(String(rawText || ''));
       const n = Number(blankNum);
@@ -6468,515 +6443,6 @@
         return part.replace(blankRe, `<span class="${cls}">$1</span>`);
       }).join('');
     }
-
-    function buildExportQuestionItems(setObj, shuffle) {
-      const qs = Array.isArray(setObj.questions) ? setObj.questions : [];
-      const groups = [];
-      const tfMap = new Map();
-      const psgMap = new Map();
-      qs.forEach((q, idx) => {
-        if (q.type === 'tf' && q.tfGroupId) {
-          if (!tfMap.has(q.tfGroupId)) {
-            const g = { kind: 'tf_group', tfGroupId: q.tfGroupId, context: q.context || '', images: Array.isArray(q.images) ? [...q.images] : [], table: q.table || null, items: [] };
-            tfMap.set(q.tfGroupId, g);
-            groups.push(g);
-          }
-          tfMap.get(q.tfGroupId).items.push({ ...q });
-        } else if (q.passageGroupId && q.context) {
-          if (!psgMap.has(q.passageGroupId)) {
-            const g = { kind: 'passage_group', passageGroupId: q.passageGroupId, context: q.context || '', images: Array.isArray(q.images) ? [...q.images] : [], table: q.table || null, items: [] };
-            psgMap.set(q.passageGroupId, g);
-            groups.push(g);
-          }
-          psgMap.get(q.passageGroupId).items.push({ ...q, options: q.options ? { ...q.options } : {}, origIdx: idx });
-        } else {
-          groups.push({ kind: q.type === 'short' ? 'short' : 'mcq', q: { ...q, options: q.options ? { ...q.options } : {} }, origIdx: idx });
-        }
-      });
-      const out = (shuffle && typeof window.spShuffleArr === 'function' && typeof window.spMakeRng === 'function')
-        ? window.spShuffleArr(groups, window.spMakeRng(Date.now() & 0x7fffffff))
-        : groups;
-      if (shuffle && typeof window.spShuffleArr === 'function' && typeof window.spMakeRng === 'function') {
-        const rng = window.spMakeRng((Date.now() ^ 0x5a5a5a) & 0x7fffffff);
-        const shuffleMcqOpts = (qObj) => {
-          if (!qObj || !qObj.options) return;
-          const keys = ['A', 'B', 'C', 'D'].filter(k => qObj.options[k]);
-          if (keys.length === 4) {
-            const perm = window.spShuffleArr(keys, rng);
-            const newOpts = {};
-            let newAns = qObj.answer;
-            ['A', 'B', 'C', 'D'].forEach((slot, i) => {
-              newOpts[slot] = qObj.options[perm[i]];
-              if (perm[i] === String(qObj.answer || 'A').toUpperCase()) newAns = slot;
-            });
-            qObj.options = newOpts;
-            qObj.answer = newAns;
-          }
-        };
-        out.forEach(item => {
-          if (item.kind === 'mcq') shuffleMcqOpts(item.q);
-          else if (item.kind === 'passage_group') {
-            item.items.forEach(sub => { if ((sub.type || 'mcq') === 'mcq') shuffleMcqOpts(sub); });
-          }
-        });
-      }
-      return out;
-    }
-
-    async function dataUrlToPngBytes(dataUrl) {
-      return new Promise((resolve) => {
-        const img = new Image();
-        img.crossOrigin = 'anonymous';
-        img.onload = () => {
-          try {
-            const maxW = 1000;
-            const scale = img.naturalWidth > maxW ? (maxW / img.naturalWidth) : 1;
-            const w = Math.max(1, Math.round(img.naturalWidth * scale));
-            const h = Math.max(1, Math.round(img.naturalHeight * scale));
-            const cv = document.createElement('canvas');
-            cv.width = w; cv.height = h;
-            const ctx = cv.getContext('2d');
-            ctx.fillStyle = '#FFFFFF';
-            ctx.fillRect(0, 0, w, h);
-            ctx.drawImage(img, 0, 0, w, h);
-            const pngUrl = cv.toDataURL('image/png');
-            const b64 = pngUrl.split(',')[1] || '';
-            const bin = atob(b64);
-            const bytes = new Uint8Array(bin.length);
-            for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-            resolve({ bytes, w, h });
-          } catch (e) { resolve(null); }
-        };
-        img.onerror = () => resolve(null);
-        img.src = dataUrl;
-      });
-    }
-
-    async function exportSetToDocx(setObj, opts = {}) {
-      if (typeof JSZip === 'undefined') {
-        showToast('Chưa tải được thư viện xuất Word (.docx). Hãy kiểm tra kết nối mạng.', 'error');
-        return;
-      }
-      const withKey = !!opts.withKey;
-      const shuffle = !!opts.shuffle;
-      const items = buildExportQuestionItems(setObj, shuffle);
-      const zip = new JSZip();
-      const mediaRels = [];
-      let imgSeq = 0;
-
-      const makeRun = (text, { bold = false, italic = false, underline = false, color = '', bg = '', vert = '', size = 26 } = {}) => {
-        if (text === '' || text == null) return '';
-        const rPrParts = [
-          '<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>',
-          `<w:sz w:val="${size}"/><w:szCs w:val="${size}"/>`
-        ];
-        if (bold) rPrParts.push('<w:b/>');
-        if (italic) rPrParts.push('<w:i/>');
-        if (underline) rPrParts.push('<w:u w:val="single"/>');
-        if (color) rPrParts.push(`<w:color w:val="${String(color).replace(/^#/, '').toUpperCase()}"/>`);
-        if (bg) rPrParts.push(`<w:shd w:val="clear" w:color="auto" w:fill="${String(bg).replace(/^#/, '').toUpperCase()}"/>`);
-        if (vert === 'sup') rPrParts.push('<w:vertAlign w:val="superscript"/>');
-        else if (vert === 'sub') rPrParts.push('<w:vertAlign w:val="subscript"/>');
-        return `<w:r><w:rPr>${rPrParts.join('')}</w:rPr><w:t xml:space="preserve">${escapeXmlDocx(text)}</w:t></w:r>`;
-      };
-      const makeMathRun = (txt, st) => {
-        const rPrParts = [
-          '<w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" w:cs="Cambria Math"/>',
-          `<w:sz w:val="${st.size || 26}"/><w:szCs w:val="${st.size || 26}"/>`
-        ];
-        if (st.bold) rPrParts.push('<w:b/>');
-        if (st.color) rPrParts.push(`<w:color w:val="${String(st.color).replace(/^#/, '').toUpperCase()}"/>`);
-        return `<m:r><w:rPr>${rPrParts.join('')}</w:rPr><m:t xml:space="preserve">${escapeXmlDocx(txt)}</m:t></m:r>`;
-      };
-      const cleanLatexPlain = (s) => String(s || '')
-        .replace(/\\(?:text|mathrm|mathbf|mathit|operatorname)\{([^{}]*)\}/g, '$1')
-        .replace(/\\times\b/g, '×').replace(/\\cdot\b/g, '·')
-        .replace(/\\rightleftharpoons\b/g, '⇌').replace(/\\(?:rightarrow|to)\b/g, '→')
-        .replace(/\\leftarrow\b/g, '←').replace(/\\leftrightarrow\b/g, '↔')
-        .replace(/\\le(?:q)?\b/g, '≤').replace(/\\ge(?:q)?\b/g, '≥').replace(/\\neq\b/g, '≠')
-        .replace(/\\pm\b/g, '±').replace(/\\approx\b/g, '≈').replace(/\\infty\b/g, '∞')
-        .replace(/\^\s*\{\\circ\}|\^\\circ|\\degree\b/g, '°')
-        .replace(/\\alpha\b/g, 'α').replace(/\\beta\b/g, 'β').replace(/\\gamma\b/g, 'γ')
-        .replace(/\\Delta\b/g, 'Δ').replace(/\\pi\b/g, 'π').replace(/\\mu\b/g, 'μ')
-        .replace(/\\sqrt\{([^{}]*)\}/g, '√($1)')
-        .replace(/\\[,;! ]/g, ' ');
-      const emitLatexToDocx = (expr, st) => {
-        let out = '';
-        let s = cleanLatexPlain(expr);
-        const fracRe = /\\(?:d|t)?frac\{([^{}]*)\}\{([^{}]*)\}/g;
-        let last = 0, fm;
-        const emitFlat = (part) => {
-          let r = '', idx = 0;
-          const scRe = /([_^])(?:\{([^{}]+)\}|([A-Za-z0-9+\-]))/g;
-          let sm;
-          while ((sm = scRe.exec(part)) !== null) {
-            if (sm.index > idx) r += makeRun(part.slice(idx, sm.index).replace(/[{}]/g, ''), st);
-            r += makeRun(sm[2] || sm[3], { ...st, vert: sm[1] === '^' ? 'sup' : 'sub' });
-            idx = sm.index + sm[0].length;
-          }
-          if (idx < part.length) r += makeRun(part.slice(idx).replace(/[{}]/g, ''), st);
-          return r;
-        };
-        while ((fm = fracRe.exec(s)) !== null) {
-          if (fm.index > last) out += emitFlat(s.slice(last, fm.index));
-          out += `<m:oMath><m:f><m:num>${makeMathRun(fm[1], st)}</m:num><m:den>${makeMathRun(fm[2], st)}</m:den></m:f></m:oMath>`;
-          last = fm.index + fm[0].length;
-        }
-        if (last < s.length) out += emitFlat(s.slice(last));
-        return out;
-      };
-      const makeRichRuns = (raw, baseStyle = {}) => {
-        const str = String(raw || '');
-        if (!str) return '';
-        const tokRe = /\[(b|i|u|sup|sub|\/b|\/i|\/u|\/sup|\/sub|\/c|\/bg|\/sz|\/f|\/align|c:#[0-9a-fA-F]{6}|bg:#[0-9a-fA-F]{6}|sz:(?:sm|lg)|f:(?:serif|sans|mono)|align:(?:center|right|justify))\]|\$\$([^$]+)\$\$|\$([^$]+)\$/g;
-        const cur = {
-          bold: !!baseStyle.bold, italic: !!baseStyle.italic, underline: !!baseStyle.underline,
-          color: baseStyle.color || '', bg: baseStyle.bg || '', vert: baseStyle.vert || '', size: baseStyle.size || 26
-        };
-        const stack = { b: 0, i: 0, u: 0, sup: 0, sub: 0, c: [], bg: [] };
-        const syncStyle = () => ({
-          bold: cur.bold || stack.b > 0,
-          italic: cur.italic || stack.i > 0,
-          underline: cur.underline || stack.u > 0,
-          color: cur.color || (stack.c.length ? stack.c[stack.c.length - 1] : ''),
-          bg: stack.bg.length ? stack.bg[stack.bg.length - 1] : cur.bg,
-          vert: stack.sup > 0 ? 'sup' : (stack.sub > 0 ? 'sub' : cur.vert),
-          size: cur.size
-        });
-        let out = '', last = 0, m;
-        while ((m = tokRe.exec(str)) !== null) {
-          if (m.index > last) out += makeRun(str.slice(last, m.index), syncStyle());
-          if (m[1]) {
-            const t = m[1];
-            if (t === 'b') stack.b++;
-            else if (t === '/b') stack.b = Math.max(0, stack.b - 1);
-            else if (t === 'i') stack.i++;
-            else if (t === '/i') stack.i = Math.max(0, stack.i - 1);
-            else if (t === 'u') stack.u++;
-            else if (t === '/u') stack.u = Math.max(0, stack.u - 1);
-            else if (t === 'sup') stack.sup++;
-            else if (t === '/sup') stack.sup = Math.max(0, stack.sup - 1);
-            else if (t === 'sub') stack.sub++;
-            else if (t === '/sub') stack.sub = Math.max(0, stack.sub - 1);
-            else if (t.startsWith('c:')) stack.c.push(t.slice(2));
-            else if (t === '/c') stack.c.pop();
-            else if (t.startsWith('bg:')) stack.bg.push(t.slice(3));
-            else if (t === '/bg') stack.bg.pop();
-          } else {
-            out += emitLatexToDocx(m[2] || m[3] || '', syncStyle());
-          }
-          last = m.index + m[0].length;
-        }
-        if (last < str.length) out += makeRun(str.slice(last), syncStyle());
-        return out;
-      };
-      const makePara = (runsXml, { align = '', spaceAfter = 100, spaceBefore = 0, leftIndent = 0 } = {}) => {
-        const pPr = [];
-        if (align) pPr.push(`<w:jc w:val="${align}"/>`);
-        pPr.push(`<w:spacing w:before="${spaceBefore}" w:after="${spaceAfter}" w:line="276" w:lineRule="auto"/>`);
-        if (leftIndent) pPr.push(`<w:ind w:left="${leftIndent}"/>`);
-        return `<w:p><w:pPr>${pPr.join('')}</w:pPr>${runsXml}</w:p>`;
-      };
-      const makeTableXml = (rows) => {
-        if (!Array.isArray(rows) || !rows.length) return '';
-        const trs = rows.map((row, rIdx) => {
-          const cells = (Array.isArray(row) ? row : []).map(cell => {
-            const shd = rIdx === 0 ? '<w:shd w:val="clear" w:color="auto" w:fill="F1F5F9"/>' : '';
-            return `<w:tc><w:tcPr>${shd}<w:tcMar><w:top w:w="60" w:type="dxa"/><w:bottom w:w="60" w:type="dxa"/><w:left w:w="100" w:type="dxa"/><w:right w:w="100" w:type="dxa"/></w:tcMar></w:tcPr>${makePara(makeRichRuns(cell, { bold: rIdx === 0, size: 26 }), { spaceAfter: 40 })}</w:tc>`;
-          }).join('');
-          return `<w:tr>${cells}</w:tr>`;
-        }).join('');
-        return `<w:tbl><w:tblPr><w:tblW w:w="9000" w:type="dxa"/><w:tblBorders><w:top w:val="single" w:sz="4" w:space="0" w:color="94A3B8"/><w:left w:val="single" w:sz="4" w:space="0" w:color="94A3B8"/><w:bottom w:val="single" w:sz="4" w:space="0" w:color="94A3B8"/><w:right w:val="single" w:sz="4" w:space="0" w:color="94A3B8"/><w:insideH w:val="single" w:sz="4" w:space="0" w:color="CBD5E1"/><w:insideV w:val="single" w:sz="4" w:space="0" w:color="CBD5E1"/></w:tblBorders></w:tblPr>${trs}</w:tbl>`;
-      };
-      const appendImagesXml = async (imgs, bodyArr) => {
-        if (!Array.isArray(imgs) || !imgs.length) return;
-        for (const src of imgs) {
-          const png = await dataUrlToPngBytes(src);
-          if (!png) continue;
-          imgSeq++;
-          const rId = `rIdImg${imgSeq}`;
-          const fname = `media/img_${imgSeq}.png`;
-          zip.file(`word/${fname}`, png.bytes);
-          mediaRels.push({ rId, target: fname });
-          const maxEmuW = 5200000;
-          const maxEmuH = 3200000;
-          let cx = png.w * 9525;
-          let cy = png.h * 9525;
-          if (cx > maxEmuW) { const r = maxEmuW / cx; cx = maxEmuW; cy = Math.round(cy * r); }
-          if (cy > maxEmuH) { const r = maxEmuH / cy; cy = maxEmuH; cx = Math.round(cx * r); }
-          const drawing = `<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${cx}" cy="${cy}"/><wp:docPr id="${imgSeq}" name="Img${imgSeq}"/><a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="${imgSeq}" name="Img${imgSeq}.png"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="${rId}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>`;
-          bodyArr.push(makePara(drawing, { align: 'center', spaceAfter: 100 }));
-        }
-      };
-
-      const bodyParts = [];
-      bodyParts.push(makePara(makeRun((setObj.name || 'ĐỀ KIỂM TRA').toUpperCase(), { bold: true, size: 26, color: '0F172A' }), { align: 'center', spaceAfter: 60 }));
-      bodyParts.push(makePara(makeRun(`${formatQuestionCountLabel(setObj.questions)}${withKey ? ' • BẢN KÈM ĐÁP ÁN' : ''}${shuffle ? ' • ĐÃ TRỘN ĐỀ' : ''}`, { italic: true, size: 26, color: '475569' }), { align: 'center', spaceAfter: 180 }));
-
-      const answerKeySummary = [];
-      let qNum = 0;
-      for (const item of items) {
-        if (item.kind === 'passage_group') {
-          const ctxLines = String(item.context || '').split(/\n+/).map(s => s.trim()).filter(Boolean);
-          ctxLines.forEach((line, lIdx) => {
-            bodyParts.push(makePara(makeRichRuns(line, { italic: lIdx === 0 }), { spaceBefore: lIdx === 0 ? 140 : 40, spaceAfter: 60 }));
-          });
-          await appendImagesXml(item.images, bodyParts);
-          if (item.table) bodyParts.push(makeTableXml(item.table));
-          for (const sub of item.items) {
-            qNum++;
-            if (sub.type === 'short') {
-              bodyParts.push(makePara(makeRun(`Câu ${qNum}. `, { bold: true }) + makeRichRuns(sub.question || ''), { spaceBefore: 60, spaceAfter: 50 }));
-              if (withKey) bodyParts.push(makePara(makeRun(`Đáp án: ${sub.answer || ''}`, { bold: true, color: 'DC2626' }), { leftIndent: 360, spaceAfter: 70 }));
-              else bodyParts.push(makePara(makeRun('Trả lời: ......................................................', { italic: true, color: '64748B' }), { leftIndent: 360, spaceAfter: 70 }));
-              answerKeySummary.push(`Câu ${qNum}: ${sub.answer || ''}`);
-            } else {
-              const correctLetter = String(sub.answer || 'A').toUpperCase();
-              bodyParts.push(makePara(makeRun(`Câu ${qNum}. `, { bold: true }) + makeRichRuns(sub.question || ''), { spaceBefore: 60, spaceAfter: 50 }));
-              ['A', 'B', 'C', 'D'].forEach(k => {
-                const optVal = String((sub.options && sub.options[k]) || '').trim();
-                if (!optVal) return;
-                const isRight = withKey && k === correctLetter;
-                bodyParts.push(makePara(
-                  makeRun(`${k}. `, { bold: true, color: isRight ? 'DC2626' : '' }) +
-                  makeRichRuns(optVal, { bold: isRight, color: isRight ? 'DC2626' : '' }),
-                  { leftIndent: 360, spaceAfter: 40 }
-                ));
-              });
-              answerKeySummary.push(`Câu ${qNum}: ${correctLetter}`);
-            }
-          }
-          continue;
-        }
-        qNum++;
-        if (item.kind === 'tf_group') {
-          const ctxText = String(item.context || 'Cho các nhận định sau:');
-          bodyParts.push(makePara(makeRun(`Câu ${qNum}. `, { bold: true }) + makeRichRuns(ctxText), { spaceBefore: 80, spaceAfter: 60 }));
-          await appendImagesXml(item.images, bodyParts);
-          if (item.table) bodyParts.push(makeTableXml(item.table));
-          const tfAnsParts = [];
-          item.items.forEach((sub, sIdx) => {
-            const lbl = (sub.tfLabel || ['a', 'b', 'c', 'd'][sIdx] || 'a').toLowerCase();
-            const isTrue = String(sub.answer || '').toUpperCase() === 'A';
-            const rawStmt = String(sub.question || '').replace(/^[a-d]\s*[.)]\s*/i, '');
-            const redKey = withKey && isTrue;
-            bodyParts.push(makePara(
-              makeRun(`${lbl}) `, { bold: true, color: redKey ? 'DC2626' : '' }) +
-              makeRichRuns(rawStmt, { bold: redKey, color: redKey ? 'DC2626' : '' }) +
-              (withKey ? makeRun(isTrue ? ' (Đúng)' : ' (Sai)', { bold: true, color: isTrue ? 'DC2626' : '64748B', size: 26 }) : ''),
-              { leftIndent: 360, spaceAfter: 50 }
-            ));
-            tfAnsParts.push(`${lbl}-${isTrue ? 'Đ' : 'S'}`);
-          });
-          answerKeySummary.push(`Câu ${qNum}: ${tfAnsParts.join(', ')}`);
-        } else if (item.kind === 'short') {
-          const q = item.q;
-          bodyParts.push(makePara(makeRun(`Câu ${qNum}. `, { bold: true }) + makeRichRuns(q.question || ''), { spaceBefore: 80, spaceAfter: 60 }));
-          await appendImagesXml(q.images, bodyParts);
-          if (q.table) bodyParts.push(makeTableXml(q.table));
-          if (withKey) {
-            bodyParts.push(makePara(makeRun(`Đáp án: ${q.answer || ''}`, { bold: true, color: 'DC2626' }), { leftIndent: 360, spaceAfter: 80 }));
-          } else {
-            bodyParts.push(makePara(makeRun('Trả lời: ......................................................', { italic: true, color: '64748B' }), { leftIndent: 360, spaceAfter: 80 }));
-          }
-          answerKeySummary.push(`Câu ${qNum}: ${q.answer || ''}`);
-        } else {
-          const q = item.q;
-          const correctLetter = String(q.answer || 'A').toUpperCase();
-          bodyParts.push(makePara(makeRun(`Câu ${qNum}. `, { bold: true }) + makeRichRuns(q.question || ''), { spaceBefore: 80, spaceAfter: 60 }));
-          await appendImagesXml(q.images, bodyParts);
-          if (q.table) bodyParts.push(makeTableXml(q.table));
-          ['A', 'B', 'C', 'D'].forEach(k => {
-            const optVal = String((q.options && q.options[k]) || '').trim();
-            if (!optVal) return;
-            const isRight = withKey && k === correctLetter;
-            bodyParts.push(makePara(
-              makeRun(`${k}. `, { bold: true, color: isRight ? 'DC2626' : '' }) +
-              makeRichRuns(optVal, { bold: isRight, color: isRight ? 'DC2626' : '' }),
-              { leftIndent: 360, spaceAfter: 45 }
-            ));
-          });
-          answerKeySummary.push(`Câu ${qNum}: ${correctLetter}`);
-        }
-      }
-
-      if (withKey && answerKeySummary.length) {
-        bodyParts.push(makePara(makeRun('BẢNG ĐÁP ÁN', { bold: true, size: 26, color: 'DC2626' }), { align: 'center', spaceBefore: 240, spaceAfter: 100 }));
-        const chunkSize = 4;
-        for (let i = 0; i < answerKeySummary.length; i += chunkSize) {
-          bodyParts.push(makePara(makeRun(answerKeySummary.slice(i, i + chunkSize).join('     |     '), { size: 26 }), { spaceAfter: 50 }));
-        }
-      }
-
-      const contentTypesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
-  <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
-  <Default Extension="xml" ContentType="application/xml"/>
-  <Default Extension="png" ContentType="image/png"/>
-  <Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>
-  <Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>
-</Types>`;
-      const rootRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
-  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>
-</Relationships>`;
-      const docRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
-  <Relationship Id="rIdStyles" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
-  ${mediaRels.map(m => `<Relationship Id="${m.rId}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="${m.target}"/>`).join('\n  ')}
-</Relationships>`;
-      const stylesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
-  <w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/><w:sz w:val="26"/><w:szCs w:val="26"/></w:rPr></w:rPrDefault></w:docDefaults>
-  <w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/><w:sz w:val="26"/><w:szCs w:val="26"/></w:rPr></w:style>
-</w:styles>`;
-      const documentXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math">
-  <w:body>
-    ${bodyParts.join('\n    ')}
-    <w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1417"/></w:sectPr>
-  </w:body>
-</w:document>`;
-
-      zip.file('[Content_Types].xml', contentTypesXml);
-      zip.file('_rels/.rels', rootRelsXml);
-      zip.file('word/_rels/document.xml.rels', docRelsXml);
-      zip.file('word/styles.xml', stylesXml);
-      zip.file('word/document.xml', documentXml);
-
-      const blob = await zip.generateAsync({ type: 'blob', mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
-      const safeName = String(setObj.name || 'De_thi').replace(/[\\/:*?"<>|]+/g, '_').trim();
-      const suffix = (withKey ? '_DapAn' : '_DeHS') + (shuffle ? '_Tron' : '');
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = `${safeName}${suffix}.docx`;
-      document.body.appendChild(a);
-      a.click();
-      setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
-      showToast(`✅ Đã xuất file Word (.docx): ${a.download}`, 'success');
-    }
-
-    function exportSetToPrintPdf(setObj, opts = {}) {
-      const withKey = !!opts.withKey;
-      const shuffle = !!opts.shuffle;
-      const items = buildExportQuestionItems(setObj, shuffle);
-      const ansSummary = [];
-      let qNum = 0;
-      const blocks = items.map(item => {
-        if (item.kind === 'passage_group') {
-          const imgsHtml = (item.images || []).map(s => `<img src="${s}" class="q-img"/>`).join('');
-          const tblHtml = item.table ? buildRichTableHtml(item.table, false) : '';
-          const passageHtml = `<div class="q-block" style="background:#f8fafc;border-left:4px solid #059669;padding:10px 14px;border-radius:6px;margin-bottom:10px;white-space:pre-line;line-height:1.5">${renderMathHtml(item.context || '')}${imgsHtml}${tblHtml}</div>`;
-          const subBlocks = item.items.map(sub => {
-            qNum++;
-            if (sub.type === 'short') {
-              ansSummary.push(`<strong>Câu ${qNum}:</strong> ${escapeHtml(sub.answer || '')}`);
-              return `<div class="q-block"><div class="q-stem"><strong>Câu ${qNum}.</strong> ${renderMathHtml(sub.question || '')}</div>${withKey ? `<div class="opt ans-red"><strong>Đáp án:</strong> ${escapeHtml(sub.answer || '')}</div>` : '<div class="opt muted">Trả lời: ......................................................</div>'}</div>`;
-            }
-            const correctLetter = String(sub.answer || 'A').toUpperCase();
-            const optsHtml = ['A', 'B', 'C', 'D'].filter(k => sub.options && sub.options[k]).map(k => {
-              const isRight = withKey && k === correctLetter;
-              return `<div class="opt ${isRight ? 'ans-red' : ''}"><strong>${k}.</strong> ${renderMathHtml(sub.options[k])}</div>`;
-            }).join('');
-            ansSummary.push(`<strong>Câu ${qNum}:</strong> ${correctLetter}`);
-            return `<div class="q-block"><div class="q-stem"><strong>Câu ${qNum}.</strong> ${renderMathHtml(sub.question || '')}</div><div class="opts">${optsHtml}</div></div>`;
-          }).join('');
-          return passageHtml + subBlocks;
-        }
-        qNum++;
-        if (item.kind === 'tf_group') {
-          const imgsHtml = (item.images || []).map(s => `<img src="${s}" class="q-img"/>`).join('');
-          const tblHtml = item.table ? buildRichTableHtml(item.table, false) : '';
-          const tfAns = [];
-          const subHtml = item.items.map((sub, sIdx) => {
-            const lbl = (sub.tfLabel || ['a', 'b', 'c', 'd'][sIdx] || 'a').toLowerCase();
-            const isTrue = String(sub.answer || '').toUpperCase() === 'A';
-            const cleanQ = String(sub.question || '').replace(/^[a-d]\s*[.)]\s*/i, '');
-            tfAns.push(`${lbl}-${isTrue ? 'Đ' : 'S'}`);
-            return `<div class="opt ${withKey && isTrue ? 'ans-red' : ''}"><strong>${lbl})</strong> ${renderMathHtml(cleanQ)}${withKey ? ` <span class="tag">${isTrue ? '(Đúng)' : '(Sai)'}</span>` : ''}</div>`;
-          }).join('');
-          ansSummary.push(`<strong>Câu ${qNum}:</strong> ${tfAns.join(', ')}`);
-          return `<div class="q-block"><div class="q-stem"><strong>Câu ${qNum}.</strong> ${renderMathHtml(item.context || 'Cho các nhận định sau:')}</div>${imgsHtml}${tblHtml}<div class="opts">${subHtml}</div></div>`;
-        } else if (item.kind === 'short') {
-          const q = item.q;
-          const imgsHtml = (q.images || []).map(s => `<img src="${s}" class="q-img"/>`).join('');
-          const tblHtml = q.table ? buildRichTableHtml(q.table, false) : '';
-          ansSummary.push(`<strong>Câu ${qNum}:</strong> ${escapeHtml(q.answer || '')}`);
-          return `<div class="q-block"><div class="q-stem"><strong>Câu ${qNum}.</strong> ${renderMathHtml(q.question || '')}</div>${imgsHtml}${tblHtml}${withKey ? `<div class="opt ans-red"><strong>Đáp án:</strong> ${escapeHtml(q.answer || '')}</div>` : '<div class="opt muted">Trả lời: ......................................................</div>'}</div>`;
-        } else {
-          const q = item.q;
-          const correctLetter = String(q.answer || 'A').toUpperCase();
-          const imgsHtml = (q.images || []).map(s => `<img src="${s}" class="q-img"/>`).join('');
-          const tblHtml = q.table ? buildRichTableHtml(q.table, false) : '';
-          const optsHtml = ['A', 'B', 'C', 'D'].filter(k => q.options && q.options[k]).map(k => {
-            const isRight = withKey && k === correctLetter;
-            return `<div class="opt ${isRight ? 'ans-red' : ''}"><strong>${k}.</strong> ${renderMathHtml(q.options[k])}</div>`;
-          }).join('');
-          ansSummary.push(`<strong>Câu ${qNum}:</strong> ${correctLetter}`);
-          return `<div class="q-block"><div class="q-stem"><strong>Câu ${qNum}.</strong> ${renderMathHtml(q.question || '')}</div>${imgsHtml}${tblHtml}<div class="opts">${optsHtml}</div></div>`;
-        }
-      }).join('');
-
-      const keyHtml = withKey ? `<div class="key-box"><h3>BẢNG ĐÁP ÁN</h3><div class="key-grid">${ansSummary.map(x => `<div>${x}</div>`).join('')}</div></div>` : '';
-      const katexCss = Array.from(document.querySelectorAll('link[rel="stylesheet"]')).map(l => l.href).filter(h => h.includes('katex')).map(h => `<link rel="stylesheet" href="${h}">`).join('');
-      const win = window.open('', '_blank', 'width=900,height=780');
-      if (!win) { showToast('Trình duyệt đang chặn cửa sổ in. Hãy cho phép bật popup rồi thử lại!', 'warn'); return; }
-      win.document.write(`<!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8"><title>${escapeHtml(setObj.name || 'Đề kiểm tra')}</title>${katexCss}<style>
-        @page { size: A4; margin: 16mm 16mm 16mm 20mm; }
-        body { font-family: "Times New Roman", Times, serif; font-size: 13pt; line-height: 1.45; color: #0f172a; margin: 0; padding: 18px 24px; }
-        h1 { text-align: center; font-size: 13pt; margin: 0 0 4px; text-transform: uppercase; }
-        .sub { text-align: center; font-size: 13pt; color: #475569; font-style: italic; margin-bottom: 16px; }
-        .q-block { margin-bottom: 12px; page-break-inside: avoid; }
-        .q-stem { margin-bottom: 4px; }
-        .opts { padding-left: 18px; }
-        .opt { margin: 2px 0; }
-        .ans-red { color: #dc2626; font-weight: bold; }
-        .muted { color: #64748b; font-style: italic; }
-        .tag { font-size: 13pt; }
-        .q-img { display: block; max-width: 85%; max-height: 240px; margin: 6px auto; object-fit: contain; }
-        table { border-collapse: collapse; margin: 6px 0; font-size: 13pt; width: 100%; }
-        th, td { border: 1px solid #94a3b8; padding: 4px 8px; }
-        .key-box { margin-top: 22px; padding-top: 12px; border-top: 2px solid #0f172a; page-break-inside: avoid; }
-        .key-box h3 { text-align: center; color: #dc2626; margin: 0 0 10px; font-size: 13pt; }
-        .key-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px 12px; font-size: 13pt; }
-      </style></head><body>
-        <h1>${escapeHtml(setObj.name || 'ĐỀ KIỂM TRA')}</h1>
-        <div class="sub">${escapeHtml(formatQuestionCountLabel(setObj.questions))}${withKey ? ' • BẢN KÈM ĐÁP ÁN' : ''}${shuffle ? ' • ĐÃ TRỘN ĐỀ' : ''}</div>
-        ${blocks}${keyHtml}
-        <script>window.onload = function(){ setTimeout(function(){ window.print(); }, 250); };<\/script>
-      </body></html>`);
-      win.document.close();
-    }
-
-    (function wireExportSetModal() {
-      const modal = document.getElementById('modal-export-set');
-      const closeModal = () => { if (modal) modal.classList.add('hidden'); };
-      document.getElementById('btn-close-export-set')?.addEventListener('click', closeModal);
-      document.getElementById('btn-cancel-export-set')?.addEventListener('click', closeModal);
-      modal?.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
-      document.getElementById('btn-export-current-set')?.addEventListener('click', () => {
-        const setObj = state.questionSets.find(s => s.id === state.editingSetId) || getActiveSet();
-        openExportSetModal(setObj);
-      });
-      document.getElementById('btn-confirm-export-set')?.addEventListener('click', async () => {
-        if (!_exportTargetSet) return;
-        const fmt = document.querySelector('input[name="export-set-fmt"]:checked')?.value || 'docx';
-        const mode = document.querySelector('input[name="export-set-mode"]:checked')?.value || 'student';
-        const shuffle = !!(document.getElementById('chk-export-set-shuffle')?.checked);
-        const btn = document.getElementById('btn-confirm-export-set');
-        if (btn) { btn.disabled = true; btn.textContent = '⏳ Đang xuất...'; }
-        try {
-          if (fmt === 'pdf') exportSetToPrintPdf(_exportTargetSet, { withKey: mode === 'key', shuffle });
-          else await exportSetToDocx(_exportTargetSet, { withKey: mode === 'key', shuffle });
-          closeModal();
-        } catch (err) {
-          console.error('Export set error:', err);
-          showToast('Lỗi xuất file đề: ' + (err.message || err), 'error');
-        } finally {
-          if (btn) { btn.disabled = false; btn.textContent = '📥 Xuất file ngay'; }
-        }
-      });
-    })();
 
     async function deleteRosterByName(name) {
       if (!name || !state.rosters[name]) return false;
@@ -11247,22 +10713,22 @@
       }, delayMs);
     }
 
-    function computeTVBucketSummary() {
+    function computeTVBucketSummary(overrideQs = null) {
       const bk = getRespBucketKey();
       const clsResp = (bk && state.responses && state.responses[bk]) || {};
       const clsTimes = (bk && state.responseTimes && state.responseTimes[bk]) || {};
       const clsCheats = (bk && state.cheatHistory && state.cheatHistory[bk]) || {};
-      const activeQs = getActiveQuestions();
+      const activeQs = (Array.isArray(overrideQs) && overrideQs.length > 0) ? overrideQs : getActiveQuestions();
+      const logicalSteps = activeQs.length > 0 ? getTfGroupAt(activeQs, 0).steps : [];
       const answeredQsList = activeQs.filter(q => clsResp[q.id] && Object.keys(clsResp[q.id]).length > 0);
       const roster = getCurrentRoster();
       const byStt = {};
       roster.forEach(st => {
-        let answered = 0, correct = 0, totalTimeMs = 0, timedCount = 0;
+        let answered = 0, totalTimeMs = 0, timedCount = 0;
         answeredQsList.forEach(q => {
           const ans = (clsResp[q.id] || {})[st.stt];
           if (ans) {
             answered++;
-            if (isAnswerCorrect(ans, q)) correct++;
             const ms = Number((clsTimes[q.id] || {})[st.stt]);
             if (isFinite(ms) && ms > 0) {
               totalTimeMs += ms;
@@ -11270,14 +10736,24 @@
             }
           }
         });
+        let correctLogical = 0;
+        logicalSteps.forEach(step => {
+          const items = step.items || [];
+          if (items.length > 0 && items.every(it => {
+            const ans = (clsResp[it.q.id] || {})[st.stt];
+            return ans && isAnswerCorrect(ans, it.q);
+          })) {
+            correctLogical++;
+          }
+        });
         const scRes = activeQs.length > 0
           ? computeStudentScore(activeQs, q => (clsResp[q.id] || {})[st.stt] || '')
           : { score: 0, maxScore: 0 };
         byStt[st.stt] = {
           score: answered > 0 ? scRes.score : 0,
-          correct,
+          correct: correctLogical,
           answered,
-          totalQs: activeQs.length,
+          totalQs: logicalSteps.length,
           totalTimeMs,
           avgTimeSec: timedCount > 0 ? (totalTimeMs / timedCount / 1000) : null,
           cheatCount: Number(clsCheats[st.stt]) || 0
@@ -11438,19 +10914,29 @@
       const grid = document.getElementById('roster-grid');
       if (!grid) return;
       renderBannedDevicesBar();
-      const roster = getCurrentRoster();
+      let roster = getCurrentRoster();
       const joinedMap = state.joinedStudents || {};
+      if ((!roster || !roster.length) && Object.keys(joinedMap).length) {
+        roster = Object.entries(joinedMap)
+          .map(([k, v]) => ({ stt: parseInt(k, 10) || 0, name: (v && v.name) ? v.name : `HS ${k}` }))
+          .filter(s => s.stt > 0)
+          .sort((a, b) => a.stt - b.stt);
+      }
       if (!roster.length) {
         grid.innerHTML = '';
         renderEmptyRosterGridCta(grid);
+        const kpiElEmpty = document.getElementById('kpi-scanned');
+        if (kpiElEmpty && (!state.quizStarted || state.quizPaceMode === 'student')) kpiElEmpty.textContent = '0 / 0';
         return;
       }
       grid.innerHTML = '';
       const joinedCnt = roster.filter(st => !!joinedMap[st.stt]).length;
       const kpiEl = document.getElementById('kpi-scanned');
-      if (kpiEl && !state.quizStarted) kpiEl.textContent = `${joinedCnt} / ${roster.length}`;
+      if (kpiEl && (!state.quizStarted || state.quizPaceMode === 'student')) kpiEl.textContent = `${joinedCnt} / ${roster.length}`;
+      const edgeMiniEl = document.getElementById('edge-scanned-mini');
+      if (edgeMiniEl && state.quizStarted && state.quizPaceMode === 'student') edgeMiniEl.textContent = `${joinedCnt}/${roster.length}`;
       const dHint = document.getElementById('dist-hint');
-      if (dHint && !state.quizStarted) dHint.textContent = `Đã vào phòng: ${joinedCnt}/${roster.length} HS`;
+      if (dHint && (!state.quizStarted || state.quizPaceMode === 'student')) dHint.textContent = `Đã vào phòng: ${joinedCnt}/${roster.length} HS`;
       roster.forEach(st => {
         const isJoined = !!joinedMap[st.stt];
         const tile = document.createElement('div');
@@ -11755,6 +11241,7 @@
         if (!state.quizStarted && typeof renderLobbyRosterGrid === 'function') renderLobbyRosterGrid();
         if (state.quizStarted && state.quizPaceMode === 'student' && typeof renderSelfPacedBoard === 'function') {
           renderSelfPacedBoard();
+          if (typeof renderLobbyRosterGrid === 'function') renderLobbyRosterGrid();
         } else if (addedNew && state.quizStarted) {
           renderTV();
         } else if (state.quizStarted) {
@@ -12051,13 +11538,24 @@
       showToast('🔓 Đã cho phép tất cả học sinh tiếp tục làm bài!', 'success');
     }
 
+    function ensureSpBgmPlaying() {
+      if (!state.quizStarted || state.quizPaceMode !== 'student') return;
+      if (!(state.selfPacedEndTs > Date.now())) return;
+      if (state.spBgmEnabled === false || state.bgmMuted || state.soundEnabled === false) return;
+      try { const ctx = getSharedAudioCtx(); if (ctx && ctx.state === 'suspended') ctx.resume(); } catch (e) {}
+      try { if (bgmAudioCtx && bgmAudioCtx.state === 'suspended') bgmAudioCtx.resume(); } catch (e) {}
+      if (bgmCustomAudioEl && bgmCustomAudioEl.paused) {
+        bgmCustomAudioEl.play().catch(() => {});
+      } else if (!_lyriaBgmSource && !bgmCustomAudioEl) {
+        startBgm('lyria_focus');
+      }
+    }
+
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'visible') {
-        if (state.quizStarted && state.quizPaceMode === 'student' && state.spBgmEnabled !== false && !state.bgmMuted && state.soundEnabled !== false) {
-          try { const ctx = getSharedAudioCtx(); if (ctx && ctx.state === 'suspended') ctx.resume(); } catch (e) {}
-          try { if (bgmAudioCtx && bgmAudioCtx.state === 'suspended') bgmAudioCtx.resume(); } catch (e) {}
-          if (!_lyriaBgmSource && !bgmCustomAudioEl) startBgm('lyria_focus');
-        }
+        const mf = document.getElementById('modal-finish');
+        const finishModalOpen = !!(mf && !mf.classList.contains('hidden'));
+        if (!finishModalOpen) ensureSpBgmPlaying();
       }
     });
 
@@ -15693,7 +15191,7 @@
               answer: String(q.answer || '').trim()
             };
           });
-          const tvSummaryByStt = computeTVBucketSummary();
+          const tvSummaryByStt = computeTVBucketSummary(finalQsEnd);
           const rosterEnd = getCurrentRoster();
           const nameBySttEnd = {};
           rosterEnd.forEach(s => { nameBySttEnd[s.stt] = s.name; });
@@ -15752,7 +15250,10 @@
       state._lastAnsSeq = {};
       state.revealed = {};
       state.visitedQuestions = {};
+      state.doneQuestions = {};
       state.qRemainingMs = {};
+      state._resumeTimerAfterFinishX = false;
+      state._resumeSpBgmAfterFinishX = false;
       state.cheatingStudents = {};
       renderCheatAlertsUI();
     }
@@ -15985,6 +15486,7 @@
       if (setNameEl) setNameEl.textContent = activeSet ? activeSet.name : 'Đề thi';
       const shufBadge = document.getElementById('sp-board-shuffle-badge');
       if (shufBadge) shufBadge.classList.toggle('hidden', !state.selfPacedShuffle);
+      if (typeof renderLobbyRosterGrid === 'function') renderLobbyRosterGrid();
 
       const spBoardSteps = getTfGroupAt(list, 0).steps || [];
       const totalLogicalQ = spBoardSteps.length || totalQ;
@@ -16260,7 +15762,10 @@
       state.currentQIndex = 0;
       state.revealed = {};
       state.visitedQuestions = {};
+      state.doneQuestions = {};
       state.qRemainingMs = {};
+      state._resumeTimerAfterFinishX = false;
+      state._resumeSpBgmAfterFinishX = false;
       state.joinedStudents = {};
       state.bannedDevices = {};
       _lastBroadcastQId = null;
@@ -16287,8 +15792,21 @@
     }
 
     function openFinishModal(isEndOfSet = false) {
+      const isSpRunningWithTime = (
+        state.quizPaceMode === 'student' &&
+        state.quizStarted &&
+        state.selfPacedEndTs > Date.now()
+      );
       state._resumeTimerAfterFinishX = !isEndOfSet && !!(state.timerRunning && state.timerSeconds > 0);
-      stopTimer(false);
+      state._resumeSpBgmAfterFinishX = (
+        isSpRunningWithTime &&
+        state.spBgmEnabled !== false &&
+        !state.bgmMuted &&
+        state.soundEnabled !== false
+      );
+      if (!isSpRunningWithTime) {
+        stopTimer(false);
+      }
       const list = getFilteredQuestions();
       const q = getCurrentQuestion();
       const isLastQ = list.length > 0 && state.currentQIndex >= list.length - 1;
@@ -16312,12 +15830,28 @@
       document.getElementById('modal-finish').classList.remove('hidden');
     }
 
+    function markQuestionDone(q) {
+      if (!q) return;
+      if (!state.doneQuestions) state.doneQuestions = {};
+      if (!state.visitedQuestions) state.visitedQuestions = {};
+      state.doneQuestions[q.id] = true;
+      state.visitedQuestions[q.id] = true;
+      if (q.type === 'tf' && q.tfGroupId) {
+        const list = getFilteredQuestions();
+        list.forEach(sub => {
+          if (sub && sub.tfGroupId && String(sub.tfGroupId) === String(q.tfGroupId)) {
+            state.doneQuestions[sub.id] = true;
+            state.visitedQuestions[sub.id] = true;
+          }
+        });
+      }
+    }
+
     function isQuestionVisitedOrDone(q) {
       if (!q) return false;
-      if (state.revealed[getRevealKey(q)]) return true;
-      if (state.visitedQuestions && state.visitedQuestions[q.id]) return true;
       if (state.qRemainingMs && state.qRemainingMs[q.id] > 0) return false;
-      return Object.keys(getQResponses(q.id)).length > 0;
+      if (state.revealed[getRevealKey(q)]) return true;
+      return !!(state.doneQuestions && state.doneQuestions[q.id]);
     }
 
     function saveCurrentQuestionProgress(prevQ) {
@@ -16333,25 +15867,44 @@
         }
       }
       delete state.qRemainingMs[prevQ.id];
-      state.visitedQuestions[prevQ.id] = true;
+      markQuestionDone(prevQ);
     }
 
     function enterQuestionAfterSwitch(nextQ) {
       const savedRemMs = (nextQ && state.qRemainingMs && state.qRemainingMs[nextQ.id] > 0)
         ? state.qRemainingMs[nextQ.id]
         : 0;
+      const prevSup = !!state._suppressBroadcast;
+      state._suppressBroadcast = true;
       if (isQuestionVisitedOrDone(nextQ)) {
         if (nextQ) {
-          state.visitedQuestions[nextQ.id] = true;
+          markQuestionDone(nextQ);
           if (state.qRemainingMs) delete state.qRemainingMs[nextQ.id];
         }
         setScanLocked(true, 'prev');
         renderTV();
       } else {
         if (nextQ && state.qRemainingMs) delete state.qRemainingMs[nextQ.id];
+        setScanLocked(false);
         renderTV();
         maybeStartAutoTimer(savedRemMs);
       }
+      state._suppressBroadcast = prevSup;
+      if (!state._suppressBroadcast) broadcastTVState(true);
+    }
+
+    function switchToQuestionIndex(targetIdx) {
+      const list = getFilteredQuestions();
+      const prevQ = list[state.currentQIndex];
+      if (state.quizStarted) saveCurrentQuestionProgress(prevQ);
+      state.currentQIndex = targetIdx;
+      state.textFitMode = false;
+      state.questionStartTime = Date.now();
+      const prevSup = !!state._suppressBroadcast;
+      state._suppressBroadcast = true;
+      stopTimer(true);
+      state._suppressBroadcast = prevSup;
+      enterQuestionAfterSwitch(list[targetIdx]);
     }
 
     let _nextQConfirmTs = 0;
@@ -16399,12 +15952,7 @@
         openFinishModal(true);
         return;
       }
-      saveCurrentQuestionProgress(prevQ);
-      state.currentQIndex = nextIdx;
-      state.textFitMode = false;
-      state.questionStartTime = Date.now();
-      stopTimer(true);
-      enterQuestionAfterSwitch(list[nextIdx]);
+      switchToQuestionIndex(nextIdx);
     }
 
     function toggleReveal() {
@@ -16416,12 +15964,12 @@
       if (state.quizPaceMode !== 'student' && revGrpInfo.step && revGrpInfo.step.isTfGroup) {
         revGrpInfo.step.items.forEach(it => {
           state.revealed[getRevealKey(it.q)] = true;
-          state.visitedQuestions[it.q.id] = true;
+          markQuestionDone(it.q);
           if (state.qRemainingMs) delete state.qRemainingMs[it.q.id];
         });
       } else {
         state.revealed[revKey] = true;
-        state.visitedQuestions[q.id] = true;
+        markQuestionDone(q);
         if (state.qRemainingMs) delete state.qRemainingMs[q.id];
       }
       stopTimer(false);
@@ -16509,7 +16057,7 @@
         updateTimerBar();
         showToast(`⏱ Đã cộng thêm +${addSec} giây (đồng hồ đang tạm dừng)!`, 'success');
       } else {
-        if (state.visitedQuestions) delete state.visitedQuestions[q.id];
+        if (state.doneQuestions) delete state.doneQuestions[q.id];
         if (state.qRemainingMs) delete state.qRemainingMs[q.id];
         const nextSec = (state.timerSeconds > 0 && !state.scanLocked) ? (state.timerSeconds + addSec) : addSec;
         state.activeTimerTotal = Math.max(state.activeTimerTotal || getConfiguredTimerSeconds(q), nextSec);
@@ -16678,7 +16226,7 @@
           stopTimer(false);
           const doneQ = getCurrentQuestion();
           if (doneQ) {
-            state.visitedQuestions[doneQ.id] = true;
+            markQuestionDone(doneQ);
             if (state.qRemainingMs) delete state.qRemainingMs[doneQ.id];
           }
           setScanLocked(true);
@@ -18170,15 +17718,12 @@
         });
       }
       document.getElementById('select-question').addEventListener('change', e => {
-        const prevQ = getCurrentQuestion();
-        if (state.quizStarted) saveCurrentQuestionProgress(prevQ);
-        state.currentQIndex = parseInt(e.target.value, 10) || 0;
-        state.textFitMode = false;
+        const nextIdx = parseInt(e.target.value, 10) || 0;
         if (state.quizStarted) {
-          state.questionStartTime = Date.now();
-          stopTimer(true);
-          enterQuestionAfterSwitch(getCurrentQuestion());
+          switchToQuestionIndex(nextIdx);
         } else {
+          state.currentQIndex = nextIdx;
+          state.textFitMode = false;
           // Stay on ready screen until teacher presses BẮT ĐẦU!
           const nInfoPick = getQuestionNumberingInfo(getFilteredQuestions());
           const pickLbl = nInfoPick[state.currentQIndex] ? nInfoPick[state.currentQIndex].shortLabel : `Câu ${state.currentQIndex + 1}`;
@@ -18208,9 +17753,35 @@
           clearBucketResults(state.activeSetId, state.selectedClass);
           saveState();
           renderStats();
+        } else if (bk && state.responses && state.responses[bk]) {
+          const existingQIds = Object.keys(state.responses[bk]).filter(
+            qid => state.responses[bk][qid] && Object.keys(state.responses[bk][qid]).length > 0
+          );
+          if (existingQIds.length > 0) {
+            const clsLabel = state.selectedClass ? `Lớp ${state.selectedClass}` : 'Lớp hiện tại';
+            const choice = await showAppConfirm(
+              `${clsLabel} hiện đang có dữ liệu làm bài cũ (${existingQIds.length} mục đã ghi nhận) của đề này.\n\nBạn muốn xóa kết quả cũ để thi phiên mới hoàn toàn hay giữ lại để thi tiếp?`,
+              {
+                title: 'Phát hiện kết quả cũ',
+                okText: 'Xóa cũ & Thi mới',
+                altText: 'Giữ lại & Thi tiếp',
+                cancelText: 'Hủy',
+                tone: 'warn'
+              }
+            );
+            if (choice === false) return;
+            if (choice === true) {
+              clearBucketResults(state.activeSetId, state.selectedClass);
+              saveState();
+              renderStats();
+            }
+          }
         }
         state.quizStarted = true;
         state.tvWideMode = true;
+        state.visitedQuestions = {};
+        state.doneQuestions = {};
+        state.qRemainingMs = {};
         state.sessionNonce = 's_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 5);
         state.questionStartTime = Date.now();
         _lastBroadcastQId = null;
@@ -18269,13 +17840,7 @@
             ev.stopPropagation();
             if (popTvPal) popTvPal.classList.add('hidden');
             if (st.startIdx === state.currentQIndex) return;
-            const prevQ = list[state.currentQIndex];
-            saveCurrentQuestionProgress(prevQ);
-            state.currentQIndex = st.startIdx;
-            state.textFitMode = false;
-            state.questionStartTime = Date.now();
-            stopTimer(true);
-            enterQuestionAfterSwitch(list[st.startIdx]);
+            switchToQuestionIndex(st.startIdx);
           });
           gridTvPal.appendChild(b);
         });
@@ -18997,7 +18562,9 @@
         btnSpAdd5.addEventListener('click', () => {
           if (!state.quizStarted || state.quizPaceMode !== 'student') return;
           state.selfPacedEndTs = Math.max(Date.now(), state.selfPacedEndTs) + 5 * 60 * 1000;
-          updateSelfPacedCountdownUI();
+          if (!state.selfPacedTimerId) startSelfPacedTimer();
+          else updateSelfPacedCountdownUI();
+          ensureSpBgmPlaying();
           broadcastTVState(true);
           showToast('⏱ Đã cộng thêm 5 phút cho cả lớp!', 'success');
         });
@@ -19040,9 +18607,13 @@
         btnFinishX.addEventListener('click', () => {
           document.getElementById('modal-finish').classList.add('hidden');
           const shouldResume = !!state._resumeTimerAfterFinishX;
+          const shouldResumeSpBgm = !!state._resumeSpBgmAfterFinishX;
           state._resumeTimerAfterFinishX = false;
+          state._resumeSpBgmAfterFinishX = false;
           if (shouldResume && state.quizStarted && !state.scanLocked && state.timerSeconds > 0 && !state.timerRunning) {
             toggleTimer();
+          } else if (state.quizStarted && state.quizPaceMode === 'student') {
+            ensureSpBgmPlaying();
           }
         });
       }
@@ -19050,10 +18621,11 @@
       if (btnFinishSingleQ) {
         btnFinishSingleQ.addEventListener('click', () => {
           state._resumeTimerAfterFinishX = false;
+        state._resumeSpBgmAfterFinishX = false;
           document.getElementById('modal-finish').classList.add('hidden');
           const q = getCurrentQuestion();
           if (q && state.quizStarted) {
-            state.visitedQuestions[q.id] = true;
+            markQuestionDone(q);
             if (state.qRemainingMs) delete state.qRemainingMs[q.id];
             stopTimer(false);
             setScanLocked(true, 'timeup');
@@ -19064,11 +18636,13 @@
       }
       document.getElementById('btn-finish-close').addEventListener('click', () => {
         state._resumeTimerAfterFinishX = false;
+        state._resumeSpBgmAfterFinishX = false;
         document.getElementById('modal-finish').classList.add('hidden');
         endWholeQuizSession({ clearHome: true });
       });
       document.getElementById('btn-finish-stats').addEventListener('click', () => {
         state._resumeTimerAfterFinishX = false;
+        state._resumeSpBgmAfterFinishX = false;
         document.getElementById('modal-finish').classList.add('hidden');
         endWholeQuizSession({ clearHome: false });
         if (state.cleanFullscreen) {
@@ -19079,6 +18653,7 @@
       });
       document.getElementById('btn-finish-awards').addEventListener('click', () => {
         state._resumeTimerAfterFinishX = false;
+        state._resumeSpBgmAfterFinishX = false;
         document.getElementById('modal-finish').classList.add('hidden');
         endWholeQuizSession({ clearHome: false });
         openAwardsCeremony();
@@ -23726,6 +23301,7 @@
           if (!revWrap || !revList || !Array.isArray(answerKey) || !answerKey.length) return;
           revList.innerHTML = '';
           let okCnt = 0;
+          let okLogicalCnt = 0;
           const fmtReviewAns = (val, qType) => {
             if (!val) return '—';
             if (qType === 'tf') {
@@ -23780,6 +23356,7 @@
               }).join('');
               const firstLbl = String(unit.items[0].qDisplayLabel || ('Câu ' + unit.items[0].qNum)).replace(/\s*[·•-]\s*ý\s*[a-d]\b/i, '').trim();
               const allOk = grpOk === unit.items.length;
+              if (allOk) okLogicalCnt++;
               const grpCls = allOk
                 ? 'bg-emerald-950/50 border-emerald-700/60'
                 : (grpAnswered > 0 ? 'bg-sky-950/40 border-sky-700/60' : 'bg-slate-800/60 border-slate-700');
@@ -23804,7 +23381,7 @@
               ? tvMap[stuState.stt]
               : (stuState.myAnswers[item.qId] || '');
             const isOk = recorded ? isAnswerCorrect(recorded, { type: item.qType, answer: item.answer }) : false;
-            if (isOk) okCnt++;
+            if (isOk) { okCnt++; okLogicalCnt++; }
             const row = document.createElement('div');
             row.className = `rounded-xl p-2.5 border text-xs space-y-1 ${isOk ? 'bg-emerald-950/50 border-emerald-700/60' : (recorded ? 'bg-rose-950/50 border-rose-700/60' : 'bg-slate-800/60 border-slate-700')}`;
             row.innerHTML = `
@@ -23830,8 +23407,8 @@
                   ? tvMap[stuState.stt]
                   : (stuState.myAnswers[item.qId] || '');
               }, scoringCfg || getScoringConfig());
-          const finalOk = mySum ? mySum.correct : okCnt;
-          const finalTot = (mySum && mySum.totalQs > 0) ? mySum.totalQs : answerKey.length;
+          const finalOk = okLogicalCnt;
+          const finalTot = reviewUnits.length;
           const finalScoreStr = (typeof scSummary.score === 'number' && isFinite(scSummary.score)) ? scSummary.score.toFixed(1) : '0.0';
           stuState.score = Number(finalScoreStr) || 0;
           const sbEl = document.getElementById('stu-score-badge');
@@ -24617,5 +24194,6 @@
       ta.remove();
     }
   </script>
+  <script defer src="assets/js/abs-export.js?v=10.9.11"></script>
 </body>
 </html>

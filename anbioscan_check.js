@@ -18,6 +18,13 @@ if (!fs.existsSync(targetFile)) {
 }
 
 const html = fs.readFileSync(targetFile, 'utf8');
+const baseDir = path.dirname(targetFile);
+const exportCandidates = [
+  path.join(baseDir, 'assets', 'js', 'abs-export.js'),
+  path.join(baseDir, 'abs-export.js')
+];
+const exportFilePath = exportCandidates.find(p => fs.existsSync(p)) || '';
+const exportJs = exportFilePath ? fs.readFileSync(exportFilePath, 'utf8') : '';
 let passed = 0;
 let failed = 0;
 
@@ -258,7 +265,7 @@ check('Gói tính năng v10.6.0 (SFX HS, Đ/S tô đỏ, xếp đầu, Giao bài
   assert(mainJs.includes('function putRosterAtTop(') && mainJs.includes('state.questionSets.unshift({ id: setId'), 'Chưa đẩy danh sách lớp và đề mới lên đầu hàng');
   assert(staticIds.has('chk-hw-has-limit') && staticIds.has('sel-hw-reveal-mode') && html.includes('promptSyncMatchingHomeworksForSet'), 'Thiếu cấu hình thời gian làm bài, hẹn giờ mở điểm hoặc nút Đồng bộ ĐA');
   assert(mainJs.includes('async function syncHomeworkWithSet(') && mainJs.includes('startHwCountdownTimer'), 'Thiếu hàm đồng bộ đáp án chấm lại hoặc đếm ngược Giao bài');
-  assert(staticIds.has('modal-export-set') && staticIds.has('btn-export-current-set') && mainJs.includes('async function exportSetToDocx('), 'Thiếu hộp thoại hoặc trình xuất file Word (.docx)');
+  assert(staticIds.has('modal-export-set') && staticIds.has('btn-export-current-set') && (mainJs.includes('async function exportSetToDocx(') || exportJs.includes('async function exportSetToDocx(')), 'Thiếu hộp thoại hoặc trình xuất file Word (.docx)');
   assert(mainJs.includes('data-act="export"') && mainJs.includes('onExport: () => openExportSetModal(s)'), 'Thiếu nút icon xuất đề trên thẻ đề cột trái');
   assert(mainJs.includes("querySelectorAll('.guide-ver-sync')"), 'syncAppVersionAndYearUI chưa đồng bộ .guide-ver-sync');
   assert(htmlOnly.includes('🏠 Giao bài'), 'Nút chế độ thứ 3 chưa đổi tên sang Giao bài');
@@ -366,7 +373,8 @@ check('Tương phản màu chế độ tối/sáng & nút tô nền gọn nhẹ 
 
 // 25. Bản vá v10.7.5 (xuất Word giữ định dạng + OMML phân số, tách nhạc nền 313KB, gộp Escape)
 check('Bản vá v10.7.5 (Word OMML/định dạng, tách nhạc nền MP3, gộp Escape)', () => {
-  const hasRichDocx = html.includes('const makeRichRuns =') && html.includes('xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math"') && html.includes('<m:oMath><m:f>');
+  const allExportDoc = html + '\n' + exportJs;
+  const hasRichDocx = allExportDoc.includes('const makeRichRuns =') && allExportDoc.includes('xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math"') && allExportDoc.includes('<m:oMath><m:f>');
   const noBase64Audio = !html.includes('data:audio/mpeg;base64,');
   const hasExtBgm = html.includes("const LYRIA_FOCUS_BGM_URL = 'assets/audio/bgm-focus.mp3'");
   const noDeadStrip = !html.includes('stripQuizMarkupForWord');
@@ -462,7 +470,7 @@ check('Hỗ trợ bài Đọc hiểu & Đục lỗ, highlight chỗ trống & gi
   assert(mainJs.includes('function renderPassageContextHtml('), 'Thiếu hàm renderPassageContextHtml');
   assert(mainJs.includes('const passageHeaderRe =') && mainJs.includes('function extractClozeBlanks('), 'Thiếu bộ nhận diện đoạn đọc hiểu & chỗ trống đục lỗ trong parseQuestionsFromText');
   assert(mainJs.includes('const hasPassageContext =') && mainJs.includes("ctxBox.dataset.isPassage = '1'"), 'Màn hình TV chưa hỗ trợ hiển thị ngữ cảnh đọc hiểu cho câu NLC/TLN');
-  assert(mainJs.includes("kind: 'passage_group'") && mainJs.includes('passageGroupId'), 'Xuất Word/PDF hoặc trộn đề chưa gom cụm passageGroupId');
+  assert((mainJs + '\n' + exportJs).includes("kind: 'passage_group'") && (mainJs + '\n' + exportJs).includes('passageGroupId'), 'Xuất Word/PDF hoặc trộn đề chưa gom cụm passageGroupId');
   assert(html.includes('.cloze-blank-active') && html.includes('body.dark-tv .cloze-blank-active'), 'Thiếu CSS highlight chỗ trống đục lỗ cho Light/Dark mode');
   return 'Đủ parser đọc hiểu/đục lỗ + highlight (N) TV/HS + giữ cụm khi trộn + in 1 lần khi xuất Word/PDF';
 });
@@ -556,7 +564,7 @@ check('Đồng bộ thang điểm + mốc giờ trong Excel + chặn xuất file
   assert(mainJs.includes('KetQua_GiaoBai') && mainJs.includes('GiaoBai_${hw.hwId}.xlsx'), 'Tên sheet/file Excel Giao bài chưa chuẩn hóa sang GiaoBai');
   assert(mainJs.includes('Vui lòng chọn một đề trước khi xuất file thống kê!'), 'exportExcelXLSX chưa chặn khi chưa chọn đề');
   assert(mainJs.includes('Chưa có dữ liệu kết quả để xuất thống kê!'), 'exportExcelXLSX chưa chặn khi chưa có bài làm');
-  assert(mainJs.includes('Vui lòng chọn một đề trước khi xuất file!'), 'openExportSetModal chưa tách thông báo khi chưa chọn đề');
+  assert((mainJs + '\n' + exportJs).includes('Vui lòng chọn một đề trước khi xuất file!'), 'openExportSetModal chưa tách thông báo khi chưa chọn đề');
   return 'Đủ đồng bộ thang điểm từng phần + cột Cập nhật đề & đáp án lúc trong Excel GiaoBai + chặn xuất file khi chưa chọn bài/chưa có dữ liệu';
 });
 
@@ -805,9 +813,10 @@ check('Đồng bộ thẻ Đ/S, thẻ HS, bỏ hộp sửa tay cũ, vá 1/4 & b�
 
 // 66. Chuẩn hóa xuất file mặc định Times New Roman cỡ 13pt & câu thông báo hết phiên thi (v10.9.7)
 check('Xuất file mặc định Times New Roman size 13 & câu báo hết phiên thi chuẩn (v10.9.7)', () => {
-  assert(html.includes('w:styleId="Normal"') && html.includes('w:eastAsia="Times New Roman"') && html.includes('<w:sz w:val="26"/>'), 'Xuất Word (.docx) chưa đặt kiểu Normal mặc định Times New Roman cỡ 13pt');
-  assert(!html.includes('makeRichRuns(cell, { bold: rIdx === 0, size: 22 })') && !html.includes("join('     |     '), { size: 22 })"), 'Xuất Word (.docx) vẫn còn vùng bị thu nhỏ 11pt thay vì đồng bộ 13pt');
-  assert(html.includes('font-family: "Times New Roman", Times, serif; font-size: 13pt;'), 'Xuất PDF chưa đặt mặc định Times New Roman cỡ 13pt');
+  const allExportSrc = html + '\n' + exportJs;
+  assert(allExportSrc.includes('w:styleId="Normal"') && allExportSrc.includes('w:eastAsia="Times New Roman"') && allExportSrc.includes('<w:sz w:val="26"/>'), 'Xuất Word (.docx) chưa đặt kiểu Normal mặc định Times New Roman cỡ 13pt');
+  assert(!allExportSrc.includes('makeRichRuns(cell, { bold: rIdx === 0, size: 22 })') && !allExportSrc.includes("join('     |     '), { size: 22 })"), 'Xuất Word (.docx) vẫn còn vùng bị thu nhỏ 11pt thay vì đồng bộ 13pt');
+  assert(allExportSrc.includes('font-family: "Times New Roman", Times, serif; font-size: 13pt;'), 'Xuất PDF chưa đặt mặc định Times New Roman cỡ 13pt');
   assert(html.includes('🏁 Phiên thi này đã kết thúc! Đường link và Mã phòng cũ không còn hiệu lực.'), 'Câu thông báo phiên thi đã kết thúc chưa khớp yêu cầu');
   return 'Đồng bộ xuất Word (.docx) & PDF mặc định Times New Roman size 13 + chuẩn câu thông báo hết phiên thi';
 });
@@ -892,6 +901,30 @@ check('Gói đồng bộ GV/HS toàn màn hình, nút Zoom, QR icon, TLN Trả l
     'Kết thúc sớm chế độ GV chưa lọc chỉ hiện những câu đã cho làm'
   );
   return 'Đủ 7 cụm nâng cấp v10.9.11: TLN Trả lời/Đã trả lời, HS làm tiếp giữ bài, đồng bộ toàn màn hình + QR icon + Zoom GV/HS, chặn đổi đề/ẩn Reload khi đang thi, cảnh báo trống 3 nút Thống kê, vá SFX Giao bài & kết thúc sớm GV chỉ hiện câu đã làm';
+});
+
+// 71. Vá khóa lan 3-4 câu, tách mô-đun abs-export.js, nhắc kết quả cũ & gom gọn mã lặp (v10.9.11)
+check('Tách abs-export.js, vá khóa câu mới (doneQuestions), nhắc kết quả cũ & gom mã lặp (v10.9.11)', () => {
+  assert(
+    html.includes('src="assets/js/abs-export.js?v=10.9.11"') &&
+    exportFilePath && exportJs.includes('async function exportSetToDocx(') && exportJs.includes('function exportSetToPrintPdf('),
+    'Chưa tách sạch mô-đun assets/js/abs-export.js hoặc chưa nạp trong index.html'
+  );
+  execFileSync(process.execPath, ['--check', exportFilePath], { stdio: 'pipe' });
+  assert(
+    html.includes('doneQuestions: {}') &&
+    html.includes('function markQuestionDone(q)') &&
+    html.includes('function switchToQuestionIndex(targetIdx)') &&
+    html.includes('function ensureSpBgmPlaying()'),
+    'Thiếu tách trạng thái doneQuestions hoặc hàm gom gọn switchToQuestionIndex / ensureSpBgmPlaying'
+  );
+  assert(
+    html.includes("title: 'Phát hiện kết quả cũ'") &&
+    html.includes("okText: 'Xóa cũ & Thi mới'") &&
+    html.includes("altText: 'Giữ lại & Thi tiếp'"),
+    'Thiếu hộp thoại nhắc xóa hoặc giữ kết quả cũ khi bấm Bắt đầu'
+  );
+  return 'Sạch cú pháp abs-export.js + tách doneQuestions chống khóa lan + nhắc kết quả cũ + gom mã lặp';
 });
 
 console.log(`\n=== KẾT QUẢ: ${passed} ĐẠT / ${failed} LỖI ===`);
