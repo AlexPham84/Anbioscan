@@ -704,6 +704,17 @@ check('Vá lỗi 23g 60p, giữ data-tip nút khóa, sạch mã thừa & gom MQT
   return 'Sạch lỗi 23g 60p, giữ đủ data-tip nút khóa, hết sót BTVN/Firebase/mã thừa và đã gom 30 lệnh publish MQTT';
 });
 
+// 57. Mở khóa hành vi bất thường chống treo (poll 3s + focus/visibility + nút kiểm tra), bố cục 2 cột màn hình lớn & làm ấm nộp bài (v10.8.8)
+check('Chống treo mở khóa HS, bố cục 2 cột màn hình lớn & làm ấm nộp bài (v10.8.8)', () => {
+  assert(html.includes('id="btn-hw-lock-recheck"'), 'Thiếu nút kiểm tra trạng thái mở khóa trên màn hình tạm khóa');
+  assert(html.includes('const recheckHwStuLockNow =') && html.includes('const startHwLockPoll ='), 'Thiếu cơ chế kiểm tra máy chủ và polling 3 giây chống treo mở khóa');
+  assert(html.includes("source: 'server'"), 'Thiếu đọc trực tiếp từ máy chủ khi kiểm tra trạng thái mở khóa');
+  assert(html.includes('md:max-w-4xl lg:max-w-6xl'), 'Khung #stu-play-panel chưa mở rộng cho máy tính bảng/máy tính');
+  assert(html.includes('function syncStuSpResponsiveLayout(') && html.includes('function syncStuLiveResponsiveLayout('), 'Thiếu hàm tự chia 2 cột thông minh cho màn hình học sinh');
+  assert(html.includes('const warmUpHwSubmitServer ='), 'Thiếu hàm đánh thức ngầm Cloud Function trước khi nộp bài');
+  return 'Đủ chốt chống treo mở khóa (onSnapshot + poll 3s + focus/visibility + nút kiểm tra), bố cục 2 cột PC/tablet & làm ấm nộp bài';
+});
+
   console.log(`\n=== KẾT QUẢ: ${passed} ĐẠT / ${failed} LỖI ===`);
 
 process.exit(failed > 0 ? 1 : 0);

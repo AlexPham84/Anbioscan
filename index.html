@@ -1121,7 +1121,7 @@
 
     <!-- Bottom-Center Footer: Year + Version + Legal Links -->
     <div id="login-bottom-footer" class="absolute bottom-3 sm:bottom-4 inset-x-4 z-20 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs font-semibold select-none" style="color:#1e293b !important;">
-      <span>© <span id="login-footer-year">2026</span> Anbioscan <span id="login-footer-version">v10.8.7</span></span>
+      <span>© <span id="login-footer-year">2026</span> Anbioscan <span id="login-footer-version">v10.8.8</span></span>
       <span aria-hidden="true" style="color:#64748b !important;">•</span>
       <a href="https://anbioscan.com/privacy.html" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 hover:opacity-75 transition" style="color:#0f172a !important;">Chính sách bảo mật</a>
       <span aria-hidden="true" style="color:#64748b !important;">•</span>
@@ -1361,7 +1361,7 @@
           </div>
           <div class="px-3.5 py-2 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
             <div class="inline-flex items-center gap-1.5">
-              <span class="font-bold text-slate-600">Anbioscan <span id="account-menu-version">v10.8.7</span></span>
+              <span class="font-bold text-slate-600">Anbioscan <span id="account-menu-version">v10.8.8</span></span>
               <button id="btn-account-about" type="button" class="inline-flex items-center justify-center w-5 h-5 rounded-full text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 transition cursor-pointer" data-tip="Về Anbioscan" aria-label="Về Anbioscan">
                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
               </button>
@@ -2622,7 +2622,7 @@
         <div class="grid grid-cols-2 gap-2">
           <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
             <div class="text-[11px] text-slate-500">Phiên bản</div>
-            <div id="about-app-version" class="font-extrabold text-emerald-700 text-sm">v10.8.7</div>
+            <div id="about-app-version" class="font-extrabold text-emerald-700 text-sm">v10.8.8</div>
           </div>
           <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
             <div class="text-[11px] text-slate-500">Năm phát hành</div>
@@ -2653,7 +2653,7 @@
           <span class="w-9 h-9 rounded-xl bg-white/20 border border-white/30 flex items-center justify-center font-black text-xs shrink-0">ABS</span>
           <div class="min-w-0">
             <h3 class="font-extrabold text-sm sm:text-base leading-tight truncate">Hướng dẫn sử dụng Anbioscan</h3>
-            <p class="text-[11px] text-emerald-100 truncate">Dành cho Giáo viên mọi môn học • Phiên bản <span class="guide-ver-sync font-bold">v10.8.7</span></p>
+            <p class="text-[11px] text-emerald-100 truncate">Dành cho Giáo viên mọi môn học • Phiên bản <span class="guide-ver-sync font-bold">v10.8.8</span></p>
           </div>
         </div>
         <div class="flex items-center gap-2 shrink-0">
@@ -2828,7 +2828,7 @@
           </ul>
           <div class="pt-3 border-t border-slate-200 flex flex-wrap justify-between gap-2 text-[11px] text-slate-500">
             <span><strong>Tác giả:</strong> ThS. Phạm Ngọc Trung Dương — Trường THPT Trần Hưng Đạo, TP. HCM</span>
-            <span><strong>Anbioscan</strong> <span class="guide-ver-sync font-bold">v10.8.7</span> • phamduong84@gmail.com • anbioscan.com</span>
+            <span><strong>Anbioscan</strong> <span class="guide-ver-sync font-bold">v10.8.8</span> • phamduong84@gmail.com • anbioscan.com</span>
           </div>
         </section>
       </div>
@@ -3487,6 +3487,7 @@
         <div class="rounded-xl bg-slate-800/80 border border-slate-700 px-3 py-2.5 text-xs text-amber-200 font-semibold animate-pulse">
           ⏳ Đang chờ giáo viên phê duyệt để tiếp tục làm bài...
         </div>
+        <button id="btn-hw-lock-recheck" type="button" class="w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-extrabold transition cursor-pointer">🔄 Kiểm tra trạng thái mở khóa</button>
         <p class="text-[11px] text-slate-400">Hãy báo giáo viên biết. Màn hình sẽ tự động mở lại ngay khi giáo viên bấm phê duyệt.</p>
       </div>
     </div>
@@ -3506,7 +3507,7 @@
     </div>
 
     <!-- Step 2: Live Quiz Play Area -->
-    <div id="stu-play-panel" class="hidden flex-1 flex flex-col p-4 max-w-xl w-full mx-auto gap-4">
+    <div id="stu-play-panel" class="hidden flex-1 flex flex-col p-3 sm:p-4 max-w-xl md:max-w-4xl lg:max-w-6xl w-full mx-auto gap-3.5">
       <div class="flex items-center justify-between gap-2 text-xs text-slate-300">
         <span id="stu-player-label" class="font-bold text-white truncate"></span>
         <div class="flex items-center gap-1.5 shrink-0">
@@ -3527,10 +3528,16 @@
 
       <!-- Active Question + Kahoot Tiles -->
       <div id="stu-question-box" class="hidden flex-1 flex flex-col gap-3">
-        <div id="stu-q-text" class="bg-slate-900 border border-slate-800 rounded-2xl p-4 text-base sm:text-lg font-bold leading-snug text-white whitespace-pre-line"></div>
-        <div id="stu-q-media" class="hidden space-y-2"></div>
-        <div id="stu-feedback-banner" class="hidden rounded-2xl px-4 py-3 text-center font-extrabold text-base"></div>
-        <div id="stu-options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 flex-1"></div>
+        <div id="stu-q-workspace" class="flex-1 flex flex-col gap-3">
+          <div id="stu-q-prompt-col" class="flex flex-col gap-3">
+            <div id="stu-q-text" class="bg-slate-900 border border-slate-800 rounded-2xl p-4 text-base sm:text-lg font-bold leading-snug text-white whitespace-pre-line"></div>
+            <div id="stu-q-media" class="hidden space-y-2"></div>
+          </div>
+          <div id="stu-q-ans-col" class="flex-1 flex flex-col gap-3">
+            <div id="stu-feedback-banner" class="hidden rounded-2xl px-4 py-3 text-center font-extrabold text-base"></div>
+            <div id="stu-options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 flex-1"></div>
+          </div>
+        </div>
       </div>
 
       <!-- Self-Paced Student Exam View -->
@@ -3548,18 +3555,24 @@
         </div>
         <div id="stu-sp-palette" class="hidden bg-slate-900 border border-slate-800 rounded-2xl p-3">
           <div class="text-[11px] font-bold text-slate-400 mb-2">Chọn nhanh câu hỏi (xanh: đã làm • xám: chưa làm):</div>
-          <div id="stu-sp-palette-grid" class="grid grid-cols-6 sm:grid-cols-8 gap-1.5 max-h-44 overflow-y-auto"></div>
+          <div id="stu-sp-palette-grid" class="grid grid-cols-6 sm:grid-cols-8 md:grid-cols-10 lg:grid-cols-12 gap-1.5 max-h-44 overflow-y-auto"></div>
         </div>
-        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-2.5">
-          <div id="stu-sp-q-label" class="text-xs font-extrabold tracking-wider text-sky-400">Câu 1</div>
-          <div id="stu-sp-q-context" class="hidden text-sm sm:text-base text-slate-200 bg-slate-800/80 border border-slate-700/80 rounded-xl p-3 leading-relaxed whitespace-pre-line max-h-[38vh] overflow-y-auto"></div>
-          <div id="stu-sp-q-text" class="text-base sm:text-lg font-bold leading-snug text-white whitespace-pre-line break-words"></div>
-          <div id="stu-sp-q-media" class="hidden space-y-2 pt-1"></div>
-        </div>
-        <div id="stu-sp-options" class="grid grid-cols-1 gap-2.5"></div>
-        <div class="flex items-center justify-between gap-3 pt-2 mt-auto">
-          <button id="btn-stu-sp-prev" type="button" class="flex-1 py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-40 text-white font-bold text-sm transition">◀ Trước</button>
-          <button id="btn-stu-sp-next" type="button" class="flex-1 py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-40 text-white font-bold text-sm transition">Sau ▶</button>
+        <div id="stu-sp-workspace" class="flex-1 flex flex-col gap-3">
+          <div id="stu-sp-media-col" class="hidden bg-slate-900 border border-slate-800 rounded-2xl p-3.5 sm:p-4 space-y-2.5">
+            <div id="stu-sp-q-context" class="hidden text-sm sm:text-base text-slate-200 bg-slate-800/80 border border-slate-700/80 rounded-xl p-3 leading-relaxed whitespace-pre-line max-h-[38vh] md:max-h-[60vh] overflow-y-auto"></div>
+            <div id="stu-sp-q-media" class="hidden space-y-2"></div>
+          </div>
+          <div id="stu-sp-qa-col" class="flex-1 flex flex-col gap-3 min-w-0">
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-2">
+              <div id="stu-sp-q-label" class="text-xs font-extrabold tracking-wider text-sky-400">Câu 1</div>
+              <div id="stu-sp-q-text" class="text-base sm:text-lg font-bold leading-snug text-white whitespace-pre-line break-words"></div>
+            </div>
+            <div id="stu-sp-options" class="grid grid-cols-1 gap-2.5"></div>
+            <div class="flex items-center justify-between gap-3 pt-1 mt-auto">
+              <button id="btn-stu-sp-prev" type="button" class="flex-1 py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-40 text-white font-bold text-sm transition cursor-pointer">◀ Trước</button>
+              <button id="btn-stu-sp-next" type="button" class="flex-1 py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-40 text-white font-bold text-sm transition cursor-pointer">Sau ▶</button>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -7787,7 +7800,7 @@
 
     /* ==================== APP VERSION & COPYRIGHT METADATA ==================== */
     const APP_START_YEAR = 2026;
-    const APP_VERSION = 'v10.8.7';
+    const APP_VERSION = 'v10.8.8';
     (function syncAppVersionAndYearUI() {
       const y = String(new Date().getFullYear());
       ['login-footer-year', 'about-app-year', 'about-copyright-years'].forEach(id => {
@@ -19587,6 +19600,52 @@
       }
 
       // ==================== STUDENT HOMEWORK MODE (?hw=HW-XXXXXX) ====================
+      function syncStuSpResponsiveLayout(qType) {
+        const ws = document.getElementById('stu-sp-workspace');
+        const mediaCol = document.getElementById('stu-sp-media-col');
+        const qaCol = document.getElementById('stu-sp-qa-col');
+        const ctxEl = document.getElementById('stu-sp-q-context');
+        const mediaEl = document.getElementById('stu-sp-q-media');
+        const optWrap = document.getElementById('stu-sp-options');
+        const hasCtx = !!(ctxEl && !ctxEl.classList.contains('hidden'));
+        const hasMedia = !!(mediaEl && !mediaEl.classList.contains('hidden'));
+        const hasVisual = hasCtx || hasMedia;
+        if (mediaCol) {
+          mediaCol.classList.toggle('hidden', !hasVisual);
+          mediaCol.className = hasVisual
+            ? 'bg-slate-900 border border-slate-800 rounded-2xl p-3.5 sm:p-4 space-y-2.5 md:col-span-6 lg:col-span-6 md:sticky md:top-3 md:max-h-[calc(100vh-145px)] md:overflow-y-auto'
+            : 'hidden bg-slate-900 border border-slate-800 rounded-2xl p-3.5 sm:p-4 space-y-2.5';
+        }
+        if (ws) {
+          ws.className = hasVisual
+            ? 'flex-1 flex flex-col md:grid md:grid-cols-12 md:gap-4 md:items-start gap-3'
+            : 'flex-1 flex flex-col gap-3';
+        }
+        if (qaCol) {
+          qaCol.className = hasVisual
+            ? 'flex-1 flex flex-col gap-3 min-w-0 md:col-span-6 lg:col-span-6'
+            : 'flex-1 flex flex-col gap-3 min-w-0 md:max-w-4xl md:w-full md:mx-auto';
+        }
+        if (optWrap) {
+          const useTwoColOpts = !hasVisual && qType !== 'short';
+          optWrap.className = useTwoColOpts
+            ? 'grid grid-cols-1 md:grid-cols-2 gap-2.5'
+            : 'grid grid-cols-1 gap-2.5';
+        }
+      }
+
+      function syncStuLiveResponsiveLayout(hasMedia) {
+        const ws = document.getElementById('stu-q-workspace');
+        const pCol = document.getElementById('stu-q-prompt-col');
+        const aCol = document.getElementById('stu-q-ans-col');
+        if (!ws || !pCol || !aCol) return;
+        ws.className = hasMedia
+          ? 'flex-1 flex flex-col md:grid md:grid-cols-12 md:gap-4 md:items-stretch gap-3'
+          : 'flex-1 flex flex-col gap-3 md:max-w-4xl md:w-full md:mx-auto';
+        pCol.className = hasMedia ? 'flex flex-col gap-3 md:col-span-6' : 'flex flex-col gap-3';
+        aCol.className = hasMedia ? 'flex-1 flex flex-col gap-3 md:col-span-6' : 'flex-1 flex flex-col gap-3';
+      }
+
       async function initStudentHomeworkMode(hwId) {
         initStuJoinEnterKey();
         document.documentElement.classList.remove('abs-auth-pending');
@@ -19697,6 +19756,8 @@
         };
         let _lastHwFlagAt = 0;
         let hwLockUnsub = null;
+        let hwLockPollTimer = null;
+        let _hwLockRechecking = false;
         const getHwDocKey = () => hwState.uid ? `uid_${hwState.uid}` : (hwState.stt ? `stt_${hwState.stt}` : `dev_${stuDevId}`);
         const applyServerAnswerKey = (answerKey) => {
           if (!Array.isArray(answerKey) || !answerKey.length) return false;
@@ -19708,35 +19769,105 @@
           (hwState.order || []).forEach(q => { if (keyMap[String(q.id)] !== undefined) q.answer = keyMap[String(q.id)]; });
           return true;
         };
+        const stopHwLockPoll = () => {
+          if (hwLockPollTimer) { clearInterval(hwLockPollTimer); hwLockPollTimer = null; }
+        };
         const setHwLockUI = (isLocked) => {
           const ov = document.getElementById('hw-lock-overlay');
           const rsn = document.getElementById('hw-lock-reason');
           if (rsn) rsn.textContent = `Hệ thống phát hiện hành vi bất thường (rời khỏi màn hình làm bài — lần ${hwState.tabSwitchCount || 1}).`;
           if (ov) ov.classList.toggle('hidden', !isLocked);
+          if (!isLocked) stopHwLockPoll();
         };
         const stopHwStuLockWatch = () => {
+          stopHwLockPoll();
           try { if (hwLockUnsub) { hwLockUnsub(); hwLockUnsub = null; } } catch (e) {}
         };
-        const watchHwStuLock = (docKey) => {
-          if (hwLockUnsub || !db || !docKey) return;
-          hwLockUnsub = db.collection(HW_COLLECTION).doc(hwId).collection('locks').doc(docKey).onSnapshot((lSnap) => {
-            if (!lSnap.exists) return;
-            const ld = lSnap.data() || {};
-            if (ld.locked === false && hwState.locked) {
+        const applyHwLockSnapshot = (lSnap) => {
+          if (!lSnap) return false;
+          const hasPending = !!(lSnap.metadata && lSnap.metadata.hasPendingWrites);
+          if (!lSnap.exists) {
+            if (hwState.locked && !hasPending) {
               hwState.locked = false;
-              _lastHwFlagAt = Date.now() + 1500;
+              _lastHwFlagAt = Date.now() + 2000;
               setHwLockUI(false);
               saveHwDraft();
               if (hwQuizActive && !hwState.submitted) acquireHwWakeLock();
-            } else if (ld.locked === true && !hwState.locked && hwQuizActive && !hwState.submitted) {
-              hwState.locked = true;
-              if (Number(ld.tabSwitchCount || 0) > (hwState.tabSwitchCount || 0)) hwState.tabSwitchCount = Number(ld.tabSwitchCount);
-              releaseHwWakeLock();
-              setHwLockUI(true);
-              saveHwDraft();
+              return true;
             }
-          }, () => {});
+            return false;
+          }
+          const ld = lSnap.data() || {};
+          if (ld.locked === false && hwState.locked) {
+            hwState.locked = false;
+            _lastHwFlagAt = Date.now() + 2000;
+            setHwLockUI(false);
+            saveHwDraft();
+            if (hwQuizActive && !hwState.submitted) acquireHwWakeLock();
+            return true;
+          } else if (ld.locked === true && !hwState.locked && hwQuizActive && !hwState.submitted) {
+            hwState.locked = true;
+            if (Number(ld.tabSwitchCount || 0) > (hwState.tabSwitchCount || 0)) hwState.tabSwitchCount = Number(ld.tabSwitchCount);
+            releaseHwWakeLock();
+            setHwLockUI(true);
+            saveHwDraft();
+            startHwLockPoll(getHwDocKey());
+          }
+          return false;
         };
+        const recheckHwStuLockNow = async (manual = false) => {
+          if (!db || !hwState.locked || !hwQuizActive || hwState.submitted || _hwLockRechecking) return;
+          const docKey = getHwDocKey();
+          if (!docKey) return;
+          _hwLockRechecking = true;
+          const btn = document.getElementById('btn-hw-lock-recheck');
+          if (manual && btn) { btn.disabled = true; btn.textContent = '⏳ Đang kiểm tra...'; }
+          try {
+            const ref = db.collection(HW_COLLECTION).doc(hwId).collection('locks').doc(docKey);
+            let snap = null;
+            try { snap = await ref.get({ source: 'server' }); } catch (e) { snap = await ref.get(); }
+            const unlocked = applyHwLockSnapshot(snap);
+            if (!unlocked && manual && btn) {
+              btn.textContent = '⏳ Giáo viên chưa duyệt — bấm để kiểm tra lại';
+              setTimeout(() => {
+                if (btn && hwState.locked) { btn.disabled = false; btn.textContent = '🔄 Kiểm tra trạng thái mở khóa'; }
+              }, 1600);
+            } else if (btn) {
+              btn.disabled = false;
+              btn.textContent = '🔄 Kiểm tra trạng thái mở khóa';
+            }
+          } catch (e) {
+            if (btn) { btn.disabled = false; btn.textContent = '🔄 Kiểm tra trạng thái mở khóa'; }
+          } finally {
+            _hwLockRechecking = false;
+          }
+        };
+        const startHwLockPoll = (docKey) => {
+          if (!docKey || hwLockPollTimer) return;
+          hwLockPollTimer = setInterval(() => {
+            if (!hwState.locked || !hwQuizActive || hwState.submitted) { stopHwLockPoll(); return; }
+            if (!document.hidden) recheckHwStuLockNow(false);
+          }, 3000);
+        };
+        const watchHwStuLock = (docKey) => {
+          if (!db || !docKey) return;
+          if (hwState.locked) startHwLockPoll(docKey);
+          if (hwLockUnsub) return;
+          hwLockUnsub = db.collection(HW_COLLECTION).doc(hwId).collection('locks').doc(docKey).onSnapshot((lSnap) => {
+            applyHwLockSnapshot(lSnap);
+          }, () => {
+            try { if (hwLockUnsub) hwLockUnsub(); } catch (e) {}
+            hwLockUnsub = null;
+          });
+        };
+        const recheckLockBtn = document.getElementById('btn-hw-lock-recheck');
+        if (recheckLockBtn && !recheckLockBtn.dataset.boundLockRecheck) {
+          recheckLockBtn.dataset.boundLockRecheck = '1';
+          recheckLockBtn.addEventListener('click', () => {
+            watchHwStuLock(getHwDocKey());
+            recheckHwStuLockNow(true);
+          });
+        }
         const recordHwTabSwitch = () => {
           if (!hw.trackTabSwitch || !hwQuizActive || hwState.submitted || hwState.locked) return;
           const now = Date.now();
@@ -19783,7 +19914,10 @@
         if (window.visualViewport) window.visualViewport.addEventListener('resize', markHwViewportResize);
         window.addEventListener('focus', () => {
           clearHwBlurTimer();
-          if (hwQuizActive && !hwState.submitted) acquireHwWakeLock();
+          if (hwQuizActive && !hwState.submitted) {
+            acquireHwWakeLock();
+            if (hwState.locked) { watchHwStuLock(getHwDocKey()); recheckHwStuLockNow(false); }
+          }
         });
         document.addEventListener('visibilitychange', () => {
           if (document.hidden) {
@@ -19791,6 +19925,7 @@
             recordHwTabSwitch();
           } else if (hwQuizActive) {
             acquireHwWakeLock();
+            if (hwState.locked) { watchHwStuLock(getHwDocKey()); recheckHwStuLockNow(false); }
           }
         });
         window.addEventListener('blur', () => {
@@ -20135,10 +20270,11 @@
                 const im = document.createElement('img');
                 im.src = src;
                 im.alt = 'Hình minh họa';
-                im.className = 'w-full max-h-72 object-contain rounded-xl bg-white/95 p-1 border border-slate-700';
+                im.className = 'w-full max-h-72 md:max-h-[56vh] object-contain rounded-xl bg-white/95 p-1 border border-slate-700';
                 mediaEl.appendChild(im);
               });
               mediaEl.classList.remove('hidden');
+              syncStuSpResponsiveLayout(q.type);
             };
             if (q.hasImages) {
               const qKey = String(q.id);
@@ -20158,6 +20294,8 @@
             }
             mediaEl.classList.toggle('hidden', !hasMedia);
           }
+          syncStuSpResponsiveLayout(q.type);
+          if (hwState.curIdx >= Math.max(0, total - 2)) warmUpHwSubmitServer();
 
           const scheduleHwAutoAdvance = (fromIdx, delayMs = 260) => {
             if (window._hwAutoAdvTimer) { clearTimeout(window._hwAutoAdvTimer); window._hwAutoAdvTimer = null; }
@@ -20449,6 +20587,17 @@
           if (retakeBtn) retakeBtn.classList.toggle('hidden', !hw.allowRetake);
         };
 
+        let _hwLastWarmUpAt = 0;
+        const warmUpHwSubmitServer = () => {
+          if (!hw.secureGrading || hwState.submitted) return;
+          const now = Date.now();
+          if (now - _hwLastWarmUpAt < 90000) return;
+          if (typeof firebase === 'undefined' || !firebase.app || typeof firebase.app().functions !== 'function') return;
+          _hwLastWarmUpAt = now;
+          try {
+            firebase.app().functions(HW_FUNCTIONS_REGION).httpsCallable('submitHomeworkSecure')({ ping: true }).catch(() => {});
+          } catch (e) {}
+        };
         let _hwSubmitting = false;
         let _hwConfirmOpen = false;
         const submitHomework = async (autoByTimer = false) => {
@@ -20456,6 +20605,7 @@
           if (!autoByTimer && (_hwConfirmOpen || hwState.locked)) return;
           const total = hwState.order.length;
           if (!autoByTimer) {
+            warmUpHwSubmitServer();
             const unanswered = hwState.order.filter(q => !hwState.myAnswers[q.id] || !String(hwState.myAnswers[q.id]).trim()).length;
             const msg = unanswered > 0 ? `Bạn còn ${unanswered} câu chưa trả lời. Vẫn nộp bài chứ?` : 'Xác nhận nộp bài ngay?';
             _hwConfirmOpen = true;
@@ -20473,8 +20623,8 @@
           const nextSubEl = document.getElementById('btn-stu-sp-next');
           const prevSubText = subBtnEl ? subBtnEl.textContent : '✅ Nộp bài';
           const prevNextText = (nextSubEl && nextSubEl.dataset.isFinalSubmit === '1') ? nextSubEl.textContent : null;
-          if (subBtnEl) { subBtnEl.disabled = true; subBtnEl.textContent = '⏳ Đang gửi bài...'; }
-          if (prevNextText !== null) { nextSubEl.disabled = true; nextSubEl.textContent = '⏳ Đang gửi bài...'; }
+          if (subBtnEl) { subBtnEl.disabled = true; subBtnEl.textContent = '⏳ Đang chấm bài...'; }
+          if (prevNextText !== null) { nextSubEl.disabled = true; nextSubEl.textContent = '⏳ Đang chấm bài...'; }
 
           let payload = null;
           let nextAttempts = (hwState.attempts || 0) + 1;
@@ -21407,7 +21557,7 @@
               imgs.forEach(src => {
                 const im = document.createElement('img');
                 im.src = src;
-                im.className = 'w-full max-h-60 object-contain rounded-xl bg-white p-1';
+                im.className = 'w-full max-h-60 md:max-h-[56vh] object-contain rounded-xl bg-white p-1';
                 mediaEl.appendChild(im);
               });
             } else if (q.hasImages) {
@@ -21440,6 +21590,7 @@
             }
             mediaEl.classList.toggle('hidden', !hasM);
           }
+          syncStuSpResponsiveLayout(q.type);
 
           const optBox = document.getElementById('stu-sp-options');
           if (optBox) {
@@ -21787,7 +21938,7 @@
                   const im = document.createElement('img');
                   im.src = src;
                   im.alt = 'Hình minh họa';
-                  im.className = 'max-w-full max-h-64 w-auto h-auto mx-auto rounded-xl bg-white p-1.5 border border-slate-700 object-contain';
+                  im.className = 'max-w-full max-h-64 md:max-h-[52vh] w-auto h-auto mx-auto rounded-xl bg-white p-1.5 border border-slate-700 object-contain';
                   stuMedia.appendChild(im);
                 });
               }
@@ -21812,6 +21963,7 @@
                 stuMedia.appendChild(tw);
               }
                 stuMedia.classList.toggle('hidden', !hasStuMedia);
+                syncStuLiveResponsiveLayout(hasStuMedia);
               }
             }
           }
