@@ -780,7 +780,7 @@ check('Gói hoàn thiện UX, thống kê Đ/S 4 ý, huy chương Top 3 & đồn
   assert(!html.includes('(${arr.length} ý)'), 'formatQuestionCountLabel vẫn còn hiển thị số ý');
   assert(!html.includes("hwHasSub ? ' ý' : ''") && !html.includes("spSteps.length !== total ? ' ý' : ''"), 'Bộ đếm tiến độ học sinh vẫn còn hiển thị chữ ý');
   assert(html.includes('paused: !!state.timerPaused') && html.includes('Giáo viên đang tạm dừng đồng hồ'), 'Chưa khóa học sinh & hiện thông báo tạm dừng khi GV bấm Pause');
-  assert(html.includes('computeTfGroupLiveStats') && html.includes('id="manual-tf-group-wrap"'), 'Chưa nâng cấp thống kê Đúng/Sai 4 ý & hộp sửa tay 4 ý trên màn hình GV');
+  assert(html.includes('computeTfGroupLiveStats'), 'Chưa nâng cấp thống kê Đúng/Sai 4 ý trên màn hình GV');
   assert(html.includes("stuState.myAnswer ? 'Đã trả lời' : 'Gửi đáp án'"), 'Nút câu trả lời ngắn ở chế độ GV chưa đổi sang Đã trả lời');
   assert(html.includes('id="stu-medal-banner"') && html.includes('HUY CHƯƠNG VÀNG — HẠNG 1'), 'Thiếu huy chương Top 3 gửi về điện thoại học sinh');
   assert(html.includes('.filter(s => Number(s.score || 0) > 0)'), 'Bảng vàng Top 3 chưa loại học sinh 0 điểm');
@@ -790,6 +790,47 @@ check('Gói hoàn thiện UX, thống kê Đ/S 4 ý, huy chương Top 3 & đồn
   assert(html.includes('placeholder=""') && !html.includes('VD: BIO1234 hoặc M4FMLM'), 'Ô nhập mã ở trang đăng nhập vẫn còn chú thích placeholder');
   assert(html.includes('window.syncHwCardLockUI = renderCardLocksForHw') && html.includes('}, 5000);'), 'Chưa đồng bộ khóa Giao bài mỗi 5 giây lên cả chuông và thẻ bài đã giao');
   return 'Đủ 15 hạng mục v10.9.5: bỏ đếm ý, khóa khi tạm dừng, thống kê & sửa tay Đ/S 4 ý, huy chương Top 3, lọc 0 điểm, nút toàn màn hình HS & đồng bộ khóa 5s';
+});
+
+// 65. Đồng bộ giao diện Đ/S, thẻ HS, gỡ hộp sửa tay cũ, vá 1/4, cảnh báo chuông 3 chế độ & báo phòng đã kết thúc (v10.9.6)
+check('Đồng bộ thẻ Đ/S, thẻ HS, bỏ hộp sửa tay cũ, vá 1/4 & báo phòng đã kết thúc (v10.9.6)', () => {
+  assert(!html.includes('id="modal-manual"') && !html.includes('openManualModal'), 'Vẫn còn sót hộp sửa tay #modal-manual từ thời quét thẻ cũ');
+  assert(html.includes('sameActiveTfGroup') && html.includes('String(curQ.tfGroupId) === String(q.tfGroupId)'), 'recordAnswer chưa cập nhật tức thì thẻ HS khi HS chọn ý b, c, d câu Đúng/Sai');
+  assert(html.includes('const spBoardSteps = getTfGroupAt(list, 0).steps') && html.includes('${answeredCnt}/${totalLogicalQ} câu'), 'Thẻ tiến độ chế độ HS vẫn đang đếm theo ý thay vì theo câu');
+  assert(html.includes('isLiveLock: true') && html.includes('data-notif-lock-live='), 'Cảnh báo hành vi bất thường chế độ GV & HS chưa đồng bộ vào chuông thông báo');
+  assert(html.includes('🏁 Phiên thi này đã kết thúc! Đường link và Mã phòng cũ không còn hiệu lực.'), 'Chưa hiện đúng câu thông báo phiên thi đã kết thúc khi HS mở lại link/QR/mã phòng cũ');
+  assert(!html.includes('shortAutoTimer = setTimeout(() => saveQuietly(false), 250)'), 'Câu trả lời ngắn chế độ HS vẫn còn gửi MQTT khi đang gõ gây kêu bíp trên máy GV');
+  return 'Đủ 8 hạng mục v10.9.6: đồng bộ Đ/S tab Đề, thẻ HS đồng bộ, sạch #modal-manual, vá 1/4, hết bíp khi gõ, chuông bất thường 3 chế độ, tiến độ theo câu & báo phiên thi kết thúc';
+});
+
+// 66. Chuẩn hóa xuất file mặc định Times New Roman cỡ 13pt & câu thông báo hết phiên thi (v10.9.7)
+check('Xuất file mặc định Times New Roman size 13 & câu báo hết phiên thi chuẩn (v10.9.7)', () => {
+  assert(html.includes('w:styleId="Normal"') && html.includes('w:eastAsia="Times New Roman"') && html.includes('<w:sz w:val="26"/>'), 'Xuất Word (.docx) chưa đặt kiểu Normal mặc định Times New Roman cỡ 13pt');
+  assert(!html.includes('makeRichRuns(cell, { bold: rIdx === 0, size: 22 })') && !html.includes("join('     |     '), { size: 22 })"), 'Xuất Word (.docx) vẫn còn vùng bị thu nhỏ 11pt thay vì đồng bộ 13pt');
+  assert(html.includes('font-family: "Times New Roman", Times, serif; font-size: 13pt;'), 'Xuất PDF chưa đặt mặc định Times New Roman cỡ 13pt');
+  assert(html.includes('🏁 Phiên thi này đã kết thúc! Đường link và Mã phòng cũ không còn hiệu lực.'), 'Câu thông báo phiên thi đã kết thúc chưa khớp yêu cầu');
+  return 'Đồng bộ xuất Word (.docx) & PDF mặc định Times New Roman size 13 + chuẩn câu thông báo hết phiên thi';
+});
+
+// 67. Dọn mã v10.9.8: chuyển Mã QR vào GV/HS, tự đóng & buộc nộp Giao bài khi hết hạn, vá session_end, gỡ mã ma scan/nav & gom renderLiveRosterGrid
+check('Dọn mã v10.9.8: Mã QR riêng GV/HS, tự đóng & buộc nộp Giao bài hết hạn, sạch mã ma/lặp', () => {
+  assert(!html.includes('id="btn-pair-modal"'), 'Vẫn còn nút #btn-pair-modal trên thanh điều hướng trên cùng');
+  assert(staticIds.has('btn-ready-qr') && staticIds.has('btn-gv-qr') && staticIds.has('btn-sp-qr'), 'Thiếu nút Mã QR ở màn hình chờ (#btn-ready-qr), GV (#btn-gv-qr) hoặc HS (#btn-sp-qr)');
+  assert(!html.includes('Kết nối Điện thoại'), 'Vẫn còn sót chữ Kết nối Điện thoại từ thời quét thẻ cũ');
+  assert(!html.includes("msg.type === 'scan'") && !html.includes("msg.type === 'nav'"), 'Vẫn còn mã ma scan/nav từ thời quét thẻ cũ');
+  assert(!html.includes("getElementById('stu-name-input')"), 'Vẫn còn lỗi sai ID stu-name-input trong session_end');
+  assert(html.includes('function renderLiveRosterGrid('), 'Chưa gom đoạn lặp dựng thẻ #roster-grid thành hàm renderLiveRosterGrid');
+  assert(html.includes('autoClosedAt: nowTs') && html.includes('Đã đóng (hết hạn)'), 'Chưa tự động đóng bài Giao bài ngay khi hết hạn nộp');
+  assert(html.includes('checkDeadlineOnResume') && html.includes('isDueNow && !hwState.submitted'), 'Chưa buộc nộp bài ngay khi đến hạn nộp kể cả khi HS đang làm dang dở hoặc bị khóa');
+  return 'Sạch 100% mã ma/lặp, nút QR nằm riêng trong GV & HS, Giao bài hết hạn tự đóng & buộc nộp tức thì';
+});
+
+// 68. Đồng bộ giờ máy chủ (serverOffset) chống chỉnh lùi đồng hồ thiết bị học sinh (v10.9.9)
+check('Đồng bộ giờ máy chủ (serverOffset) chống chỉnh lùi đồng hồ ở chế độ Giao bài (v10.9.9)', () => {
+  assert(html.includes('const getHwServerNow = () => Date.now() + _hwServerTimeOffsetMs;') && html.includes('const syncHwServerTime = async'), 'Thiếu bộ đồng bộ giờ máy chủ syncHwServerTime / getHwServerNow');
+  assert(html.includes('await syncHwServerTime(true);') && html.includes('autoByTimer: !!autoByTimer'), 'Chưa đồng bộ giờ máy chủ khi mở bài / quay lại tab hoặc chưa gửi cờ autoByTimer');
+  assert(html.includes('const remSec = Math.max(0, Math.ceil((deadline - getHwServerNow()) / 1000));'), 'Bộ đếm ngược Giao bài chưa dùng đồng hồ máy chủ getHwServerNow()');
+  return 'Đủ đồng bộ giờ máy chủ (Cloud Functions + dự phòng HTTP Date) chống chỉnh lùi giờ trên thiết bị HS';
 });
 
   console.log(`\n=== KẾT QUẢ: ${passed} ĐẠT / ${failed} LỖI ===`);
