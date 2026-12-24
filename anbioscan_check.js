@@ -757,6 +757,24 @@ check('Cột Email không bắt buộc trong DS lớp, tự khớp tên Giao bà
   return 'Đủ cột Email tùy chọn trong DS lớp, trích xuất khi dán/nhập file, tự khớp & khóa tên Giao bài + nút Ghép Email 1 bấm';
 });
 
+// 62. Vá triệt để lỗi publishToTv mất phạm vi stuState khiến HS (và HS tự do) không gửi được tin về máy GV (v10.9.3)
+check('Vá phạm vi publishToTv (window._activeStuState) & đồng bộ STT thí sinh tự do join_ack (v10.9.3)', () => {
+  assert(html.includes('window._activeStuState && window._activeStuState.client'), 'publishToTv chưa lấy client từ window._activeStuState (sẽ bị null do stuState nằm trong hàm con)');
+  assert(html.includes('const stuState = window._activeStuState = {'), 'initStudentMode chưa gắn stuState vào window._activeStuState');
+  assert(html.includes("type: 'join_ack'") && html.includes("msg.type === 'join_ack'"), 'Thiếu phản hồi join_ack đồng bộ STT tự động cho thí sinh tự do ở cả chế độ GV và HS');
+  return 'Đã vá dứt điểm phạm vi publishToTv qua window._activeStuState + gửi join_ack đồng bộ STT thí sinh tự do';
+});
+
+// 63. Dọn sạch mã thừa v10.9.4 (0 btn-hw-lock-recheck, 0 .title= JS, 0 window.confirm, chuẩn cảnh báo chuyển câu Đ/S)
+check('Dọn sạch mã thừa & chuẩn hóa tooltip JS (v10.9.4)', () => {
+  assert(!html.includes('btn-hw-lock-recheck'), 'Vẫn còn mã thừa btn-hw-lock-recheck trong JS');
+  assert(!html.includes('window.confirm('), 'Vẫn còn window.confirm dự phòng');
+  const jsTitleCount = (html.match(/(?<!document)\.title\s*=/g) || []).length;
+  assert(jsTitleCount === 0, `Vẫn còn ${jsTitleCount} chỗ gán .title = trực tiếp trong JS`);
+  assert(html.includes('curGrpInfo.step.items.every(it => Object.keys(getQResponses(it.q.id)).length === 0)'), 'changeQuestion chưa kiểm tra đủ cả 4 ý câu Đúng/Sai trước khi cảnh báo chưa có HS gửi bài');
+  return 'Sạch 100% mã thừa btn-hw-lock-recheck, 0 window.confirm, 0 .title= trong JS & chuẩn hóa chuyển câu Đ/S';
+});
+
   console.log(`\n=== KẾT QUẢ: ${passed} ĐẠT / ${failed} LỖI ===`);
 
 process.exit(failed > 0 ? 1 : 0);

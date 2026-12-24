@@ -1130,7 +1130,7 @@
 
     <!-- Bottom-Center Footer: Year + Version + Legal Links -->
     <div id="login-bottom-footer" class="absolute bottom-3 sm:bottom-4 inset-x-4 z-20 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs font-semibold select-none" style="color:#1e293b !important;">
-      <span>© <span id="login-footer-year">2026</span> Anbioscan <span id="login-footer-version">v10.9.2</span></span>
+      <span>© <span id="login-footer-year">2026</span> Anbioscan <span id="login-footer-version">v10.9.4</span></span>
       <span aria-hidden="true" style="color:#64748b !important;">•</span>
       <a href="https://anbioscan.com/privacy.html" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 hover:opacity-75 transition" style="color:#0f172a !important;">Chính sách bảo mật</a>
       <span aria-hidden="true" style="color:#64748b !important;">•</span>
@@ -1387,7 +1387,7 @@
           </div>
           <div class="px-3.5 py-2 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
             <div class="inline-flex items-center gap-1.5">
-              <span class="font-bold text-slate-600">Anbioscan <span id="account-menu-version">v10.9.2</span></span>
+              <span class="font-bold text-slate-600">Anbioscan <span id="account-menu-version">v10.9.4</span></span>
               <button id="btn-account-about" type="button" class="inline-flex items-center justify-center w-5 h-5 rounded-full text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 transition cursor-pointer" data-tip="Về Anbioscan" aria-label="Về Anbioscan">
                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
               </button>
@@ -2658,7 +2658,7 @@
         <div class="grid grid-cols-2 gap-2">
           <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
             <div class="text-[11px] text-slate-500">Phiên bản</div>
-            <div id="about-app-version" class="font-extrabold text-emerald-700 text-sm">v10.9.2</div>
+            <div id="about-app-version" class="font-extrabold text-emerald-700 text-sm">v10.9.4</div>
           </div>
           <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
             <div class="text-[11px] text-slate-500">Năm phát hành</div>
@@ -2689,7 +2689,7 @@
           <span class="w-9 h-9 rounded-xl bg-white/20 border border-white/30 flex items-center justify-center font-black text-xs shrink-0">ABS</span>
           <div class="min-w-0">
             <h3 class="font-extrabold text-sm sm:text-base leading-tight truncate">Hướng dẫn sử dụng Anbioscan</h3>
-            <p class="text-[11px] text-emerald-100 truncate">Dành cho Giáo viên mọi môn học • Phiên bản <span class="guide-ver-sync font-bold">v10.9.2</span></p>
+            <p class="text-[11px] text-emerald-100 truncate">Dành cho Giáo viên mọi môn học • Phiên bản <span class="guide-ver-sync font-bold">v10.9.4</span></p>
           </div>
         </div>
         <div class="flex items-center gap-2 shrink-0">
@@ -2864,7 +2864,7 @@
           </ul>
           <div class="pt-3 border-t border-slate-200 flex flex-wrap justify-between gap-2 text-[11px] text-slate-500">
             <span><strong>Tác giả:</strong> ThS. Phạm Ngọc Trung Dương — Trường THPT Trần Hưng Đạo, TP. HCM</span>
-            <span><strong>Anbioscan</strong> <span class="guide-ver-sync font-bold">v10.9.2</span> • phamduong84@gmail.com • anbioscan.com</span>
+            <span><strong>Anbioscan</strong> <span class="guide-ver-sync font-bold">v10.9.4</span> • phamduong84@gmail.com • anbioscan.com</span>
           </div>
         </section>
       </div>
@@ -4820,7 +4820,7 @@
             const btn = document.createElement('button');
             btn.type = 'button';
             btn.dataset.stt = String(st.stt);
-            btn.title = `STT ${String(st.stt).padStart(2, '0')} — ${st.name}`;
+            btn.dataset.tip = `STT ${String(st.stt).padStart(2, '0')} — ${st.name}`;
             btn.setAttribute('aria-label', `STT ${st.stt} ${st.name}`);
             btn.addEventListener('click', () => openManualModal(st));
             grid.appendChild(btn);
@@ -5062,7 +5062,7 @@
           if (isAct) curSetLabel = it.label;
           const b = document.createElement('button');
           b.type = 'button';
-          b.title = it.label;
+          b.dataset.tip = it.label;
           b.className = isAct
             ? 'w-full px-3 py-1.5 text-center text-xs sm:text-sm font-bold truncate bg-emerald-600 text-white transition cursor-pointer'
             : 'w-full px-3 py-1.5 text-center text-xs sm:text-sm font-semibold truncate hover:bg-slate-100 transition cursor-pointer';
@@ -5078,7 +5078,7 @@
           setMenu.appendChild(b);
         });
         if (setLbl) setLbl.textContent = curSetLabel;
-        if (setBtn) setBtn.title = curSetLabel;
+        if (setBtn) setBtn.dataset.tip = curSetLabel;
       }
 
       const clsSel = document.getElementById('select-class');
@@ -5097,7 +5097,7 @@
           if (isAct) curClsLabel = it.label;
           const b = document.createElement('button');
           b.type = 'button';
-          b.title = it.label;
+          b.dataset.tip = it.label;
           b.className = isAct
             ? 'w-full px-3 py-1.5 text-center text-xs sm:text-sm font-bold truncate bg-emerald-600 text-white transition cursor-pointer'
             : 'w-full px-3 py-1.5 text-center text-xs sm:text-sm font-semibold truncate hover:bg-slate-100 transition cursor-pointer';
@@ -5113,7 +5113,7 @@
           clsMenu.appendChild(b);
         });
         if (clsLbl) clsLbl.textContent = curClsLabel;
-        if (clsBtn) clsBtn.title = curClsLabel;
+        if (clsBtn) clsBtn.dataset.tip = curClsLabel;
       }
 
       const qSel = document.getElementById('select-question');
@@ -5386,7 +5386,7 @@
             tableBox.innerHTML = '';
             const tblWrap = document.createElement('div');
             tblWrap.className = 'overflow-x-auto border border-slate-200 rounded-xl cursor-zoom-in';
-            tblWrap.title = 'Bấm vào bảng để phóng to và thu phóng tùy ý';
+            tblWrap.dataset.tip = 'Bấm vào bảng để phóng to và thu phóng tùy ý';
             const tbl = document.createElement('table');
             tbl.className = 'w-full border-collapse';
             const tblPx = 24;
@@ -5469,7 +5469,7 @@
 
           const viewport = document.createElement('div');
           viewport.className = 'flex-1 w-full overflow-auto p-3 flex flex-col items-center justify-center gap-3 cursor-grab active:cursor-grabbing';
-          viewport.title = 'Lăn chuột hoặc bấm +/- để phóng to/thu nhỏ hình trong khung này; kéo chuột để di chuyển hình';
+          viewport.dataset.tip = 'Lăn chuột hoặc bấm +/- để phóng to/thu nhỏ hình trong khung này; kéo chuột để di chuyển hình';
           mediaBox.appendChild(viewport);
 
           const imgEls = [];
@@ -5545,7 +5545,7 @@
             const img = document.createElement('img');
             img.src = imgSrc;
             img.alt = 'Hình minh họa câu hỏi';
-            img.title = 'Bấm vào hình để phóng to và thu phóng tùy ý';
+            img.dataset.tip = 'Bấm vào hình để phóng to và thu phóng tùy ý';
             img.className = 'max-w-full max-h-64 h-auto mx-auto rounded-xl border border-slate-200 bg-white p-1 cursor-zoom-in transition hover:shadow-md';
             img.addEventListener('click', () => {
               const big = document.createElement('img');
@@ -5830,7 +5830,7 @@
         btn.type = 'button';
         btn.dataset.stt = String(st.stt);
         btn.className = `student-tile rounded-lg border p-1.5 text-left flex flex-col justify-between min-h-[46px] ${tileCls}`;
-        btn.title = `Thẻ ${String(st.stt).padStart(3, '0')} — ${st.name}`;
+        btn.dataset.tip = `STT ${String(st.stt).padStart(3, '0')} — ${st.name}`;
         btn.innerHTML = `
           <div class="flex items-center justify-between w-full">
             <span class="text-[11px] font-extrabold font-mono">${String(st.stt).padStart(3, '0')}</span>
@@ -5985,15 +5985,15 @@
         if (!fitBtn) return;
         if (state.textFitMode) {
           fitBtn.innerHTML = FIT_ICON_RESTORE;
-          fitBtn.title = 'Trả về cỡ chữ chuẩn 34pt';
+          fitBtn.dataset.tip = 'Trả về cỡ chữ chuẩn 34pt';
           fitBtn.className = 'inline-flex items-center justify-center w-8 h-8 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white border border-indigo-600 transition shadow-xs';
         } else if (overflows) {
           fitBtn.innerHTML = FIT_ICON_EXPAND;
-          fitBtn.title = 'Thu nhỏ chữ cho vừa khung màn hình';
+          fitBtn.dataset.tip = 'Thu nhỏ chữ cho vừa khung màn hình';
           fitBtn.className = 'inline-flex items-center justify-center w-8 h-8 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 transition shadow-xs';
         } else {
           fitBtn.innerHTML = FIT_ICON_EXPAND;
-          fitBtn.title = 'Thu nhỏ chữ cho vừa khung màn hình';
+          fitBtn.dataset.tip = 'Thu nhỏ chữ cho vừa khung màn hình';
           fitBtn.className = 'inline-flex items-center justify-center w-8 h-8 rounded-xl bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200 transition shadow-xs';
         }
       };
@@ -8027,7 +8027,7 @@
 
     /* ==================== APP VERSION & COPYRIGHT METADATA ==================== */
     const APP_START_YEAR = 2026;
-    const APP_VERSION = 'v10.9.2';
+    const APP_VERSION = 'v10.9.4';
     (function syncAppVersionAndYearUI() {
       const y = String(new Date().getFullYear());
       ['login-footer-year', 'about-app-year', 'about-copyright-years'].forEach(id => {
@@ -8213,7 +8213,7 @@
         const shortSt = String(statusText || '')
           .replace(/^Đã tắt tự động đồng bộ.*$/i, 'Đang tắt — chỉ lưu trên máy');
         menuStEl.textContent = shortSt;
-        menuStEl.title = statusText;
+        menuStEl.dataset.tip = statusText;
       }
       if (iconEl) {
         iconEl.classList.remove('text-emerald-600', 'text-amber-500', 'text-rose-500', 'text-slate-400', 'animate-pulse');
@@ -8224,7 +8224,7 @@
       }
       if (dotEl && currentAuthUser) {
         dotEl.classList.remove('hidden', 'bg-emerald-500', 'bg-amber-400', 'bg-rose-500', 'bg-slate-400', 'animate-pulse');
-        dotEl.title = statusText;
+        dotEl.dataset.tip = statusText;
         if (tone === 'syncing') dotEl.classList.add('bg-amber-400', 'animate-pulse');
         else if (tone === 'error') dotEl.classList.add('bg-rose-500');
         else if (tone === 'paused') dotEl.classList.add('bg-slate-400');
@@ -8948,7 +8948,7 @@
       const okBtn = document.getElementById('app-confirm-ok');
       const altBtn = document.getElementById('app-confirm-alt');
       const cancelBtn = document.getElementById('app-confirm-cancel');
-      if (!modal || !okBtn || !cancelBtn) return Promise.resolve(window.confirm(message));
+      if (!modal || !okBtn || !cancelBtn) return Promise.resolve(false);
       if (_appConfirmResolver) {
         try { _appConfirmResolver(false); } catch (e) {}
         _appConfirmResolver = null;
@@ -10227,7 +10227,7 @@
           if (mEmail) mEmail.textContent = 'Chưa đăng nhập';
           if (mAdmin) mAdmin.classList.add('hidden');
           if (dotEl) dotEl.classList.add('hidden');
-          if (btnMenu) btnMenu.title = 'Tài khoản Google';
+          if (btnMenu) btnMenu.dataset.tip = 'Tài khoản Google';
           return;
         }
         const name = (user.displayName || '').trim() || (user.email ? user.email.split('@')[0] : 'Giáo viên');
@@ -10236,7 +10236,7 @@
         if (mName) mName.textContent = name;
         if (mEmail) mEmail.textContent = email;
         if (mAdmin) mAdmin.classList.toggle('hidden', !isAdminUser(user));
-        if (btnMenu) btnMenu.title = email ? (name + ' (' + email + ')') : name;
+        if (btnMenu) btnMenu.dataset.tip = email ? (name + ' (' + email + ')') : name;
         const bindAvatar = (imgEl, fbEl) => {
           if (!imgEl || !fbEl) return;
           fbEl.textContent = initials;
@@ -10757,7 +10757,7 @@
       else state.tvClient.publish(`${TOPIC_PREFIX}${state.roomCode}/to_phone`, body);
     }
     function publishToTv(roomCode, payload, opts, clientOverride) {
-      const cli = clientOverride || (typeof stuState !== 'undefined' ? stuState.client : null);
+      const cli = clientOverride || (window._activeStuState && window._activeStuState.client) || (typeof stuState !== 'undefined' ? stuState.client : null);
       if (!cli || !roomCode) return;
       const body = typeof payload === 'string' ? payload : JSON.stringify(payload);
       if (opts) cli.publish(`${TOPIC_PREFIX}${roomCode}/to_tv`, body, opts);
@@ -11097,7 +11097,7 @@
           btnRel.type = 'button';
           btnRel.className = 'shrink-0 w-6 h-6 inline-flex items-center justify-center text-xs text-amber-700 hover:text-amber-900 bg-amber-100 hover:bg-amber-200 rounded-md transition cursor-pointer';
           btnRel.textContent = '🔄';
-          btnRel.title = 'Cho HS chọn lại tên';
+          btnRel.dataset.tip = 'Cho HS chọn lại tên';
           btnRel.setAttribute('aria-label', 'Cho HS chọn lại tên');
           btnRel.addEventListener('click', () => resetStudentDeviceLock(s.stt, s.name));
           d.appendChild(lbl);
@@ -11233,7 +11233,7 @@
           btnKick.type = 'button';
           btnKick.className = 'w-4 h-4 rounded bg-slate-500/20 hover:bg-amber-500 text-slate-600 hover:text-white text-[9px] font-bold inline-flex items-center justify-center transition cursor-pointer';
           btnKick.textContent = '✕';
-          btnKick.title = 'Buộc HS rời phòng để chọn lại tên';
+          btnKick.dataset.tip = 'Buộc HS rời phòng để chọn lại tên';
           btnKick.setAttribute('aria-label', 'Buộc HS rời phòng');
           btnKick.addEventListener('click', (e) => {
             e.stopPropagation();
@@ -11243,7 +11243,7 @@
           btnBan.type = 'button';
           btnBan.className = 'w-4 h-4 rounded bg-slate-500/20 hover:bg-rose-600 text-slate-600 hover:text-white text-[9px] font-bold inline-flex items-center justify-center transition cursor-pointer';
           btnBan.textContent = '🚫';
-          btnBan.title = 'Chặn hoàn toàn thiết bị này vào phòng';
+          btnBan.dataset.tip = 'Chặn hoàn toàn thiết bị này vào phòng';
           btnBan.setAttribute('aria-label', 'Chặn thiết bị');
           btnBan.addEventListener('click', (e) => {
             e.stopPropagation();
@@ -11251,7 +11251,7 @@
           });
           const okDot = document.createElement('span');
           okDot.className = 'w-2 h-2 rounded-full bg-emerald-500 inline-block shrink-0 shadow-[0_0_6px_rgba(16,185,129,0.75)]';
-          okDot.title = 'Đã vào phòng thành công';
+          okDot.dataset.tip = 'Đã vào phòng thành công';
           rightIcons.appendChild(btnKick);
           rightIcons.appendChild(btnBan);
           rightIcons.appendChild(okDot);
@@ -11495,6 +11495,17 @@
         }
         state.joinedStudents[stt] = { deviceId: devId || (prevOwner ? prevOwner.deviceId : ''), name: sName || `HS ${stt}`, ts: Date.now() };
         state.phoneCount = Math.max(Object.keys(state.joinedStudents).length, state.phoneCount);
+        if (state.tvClient && state.tvConnected && state.roomCode && stt) {
+          try {
+            publishToPhones({
+              type: 'join_ack',
+              deviceId: devId || (prevOwner ? prevOwner.deviceId : ''),
+              stt,
+              name: sName || `HS ${stt}`,
+              ts: Date.now()
+            }, { qos: 1 });
+          } catch (e) {}
+        }
         updateTVPeerUI();
         if (state.selectedClass === 'Lớp trực tuyến') {
           const rBadge = document.getElementById('ready-class-badge');
@@ -15866,7 +15877,9 @@
         !state.scanLocked &&
         prevQ &&
         !state.revealed[getRevealKey(prevQ)] &&
-        Object.keys(getQResponses(prevQ.id)).length === 0
+        (curGrpInfo.step && curGrpInfo.step.isTfGroup
+          ? curGrpInfo.step.items.every(it => Object.keys(getQResponses(it.q.id)).length === 0)
+          : Object.keys(getQResponses(prevQ.id)).length === 0)
       ) {
         const nowTs = Date.now();
         if (_nextQConfirmQId !== prevQ.id || (nowTs - _nextQConfirmTs) > 3500) {
@@ -17890,7 +17903,7 @@
         if (!active) setCleanFsBarOpen(false);
         const fsBtn = document.getElementById('btn-fullscreen');
         if (fsBtn) {
-          fsBtn.title = active ? 'Thoát toàn màn hình' : 'Toàn màn hình';
+          fsBtn.dataset.tip = active ? 'Thoát toàn màn hình' : 'Toàn màn hình';
           fsBtn.setAttribute('aria-label', active ? 'Thoát toàn màn hình' : 'Toàn màn hình');
           fsBtn.innerHTML = active
             ? '<svg class="w-4 h-4 sm:w-[18px] sm:h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14h6v6"/><path d="M20 10h-6V4"/><path d="M14 10l7-7"/><path d="M3 21l7-7"/></svg>'
@@ -19715,7 +19728,7 @@
               const b = document.createElement('button');
               b.type = 'button';
               b.textContent = String(d);
-              if (isToday) b.title = 'Hôm nay';
+              if (isToday) b.dataset.tip = 'Hôm nay';
               b.className = isSel
                 ? 'hw-cal-day-sel h-7 w-7 mx-auto rounded-full bg-blue-600 text-white text-xs font-extrabold transition cursor-pointer'
                 : (isToday
@@ -20350,7 +20363,7 @@
         const msgEl = document.getElementById('stu-confirm-msg');
         const okBtn = document.getElementById('btn-stu-confirm-ok');
         const cancelBtn = document.getElementById('btn-stu-confirm-cancel');
-        if (!modal || !okBtn || !cancelBtn) return Promise.resolve(window.confirm(message));
+        if (!modal || !okBtn || !cancelBtn) return Promise.resolve(false);
         if (typeof window._stuConfirmResolver === 'function') {
           const prev = window._stuConfirmResolver;
           window._stuConfirmResolver = null;
@@ -20682,31 +20695,11 @@
           const docKey = getHwDocKey();
           if (!docKey) return;
           _hwLockRechecking = true;
-          const btn = document.getElementById('btn-hw-lock-recheck');
-          if (manual && btn) { btn.disabled = true; btn.textContent = '⏳ Đang kiểm tra...'; }
           try {
             const ref = db.collection(HW_COLLECTION).doc(hwId).collection('locks').doc(docKey);
             const snap = await ref.get({ source: 'server' });
-            const unlocked = applyHwLockSnapshot(snap);
-            if (!unlocked && manual && btn) {
-              btn.textContent = 'Giáo viên chưa mở khóa';
-              setTimeout(() => {
-                if (btn && hwState.locked) { btn.disabled = false; btn.textContent = '🔄 Kiểm tra trạng thái mở khóa'; }
-              }, 1600);
-            } else if (btn) {
-              btn.disabled = false;
-              btn.textContent = '🔄 Kiểm tra trạng thái mở khóa';
-            }
+            applyHwLockSnapshot(snap);
           } catch (e) {
-            if (manual && btn) {
-              btn.textContent = 'Lỗi mạng — thử lại';
-              setTimeout(() => {
-                if (btn && hwState.locked) { btn.disabled = false; btn.textContent = '🔄 Kiểm tra trạng thái mở khóa'; }
-              }, 1600);
-            } else if (btn) {
-              btn.disabled = false;
-              btn.textContent = '🔄 Kiểm tra trạng thái mở khóa';
-            }
           } finally {
             _hwLockRechecking = false;
           }
@@ -20729,14 +20722,6 @@
             hwLockUnsub = null;
           });
         };
-        const recheckLockBtn = document.getElementById('btn-hw-lock-recheck');
-        if (recheckLockBtn && !recheckLockBtn.dataset.boundLockRecheck) {
-          recheckLockBtn.dataset.boundLockRecheck = '1';
-          recheckLockBtn.addEventListener('click', () => {
-            watchHwStuLock(getHwDocKey());
-            recheckHwStuLockNow(true);
-          });
-        }
         const flushHwLockToServer = () => {
           const docKey = getHwDocKey();
           if (!db || !docKey || !hwState.locked || hwState.submitted) return Promise.resolve(false);
@@ -21784,7 +21769,7 @@
             localStorage.setItem(DEV_KEY, stuDeviceId);
           }
         } catch (e) { stuDeviceId = 'dev_' + Math.random().toString(36).slice(2, 10); }
-        const stuState = {
+        const stuState = window._activeStuState = {
           room: roomCode,
           joined: false,
           stt: 0,
@@ -23739,6 +23724,15 @@
               }
               if (msg.type === 'exam_pack') {
                 handleReceivedExamPack(msg);
+                return;
+              }
+              if (msg.type === 'join_ack') {
+                const sameDev = !!(msg.deviceId && msg.deviceId === stuDeviceId);
+                const sameNm = !!(stuState.name && msg.name && String(msg.name).trim().toLowerCase() === stuState.name.trim().toLowerCase());
+                if ((sameDev || sameNm) && Number(msg.stt) > 0 && stuState.stt !== Number(msg.stt)) {
+                  stuState.stt = Number(msg.stt);
+                  saveStuSession();
+                }
                 return;
               }
               const isMsgForMe = (m) => (stuState.stt && Number(m.stt) === stuState.stt) || (stuState.name && m.name === stuState.name);
