@@ -715,6 +715,16 @@ check('Chống treo mở khóa HS, bố cục 2 cột màn hình lớn & làm �
   return 'Đủ chốt chống treo mở khóa (onSnapshot + poll 3s + focus/visibility + nút kiểm tra), bố cục 2 cột PC/tablet & làm ấm nộp bài';
 });
 
+// 58. Chuông thông báo học sinh chờ mở khóa + nhật ký đã mở khóa & chống kẹt mở khóa HS (v10.8.9)
+check('Chuông thông báo mở khóa HS, nhật ký đã duyệt & chống kẹt mở khóa (v10.8.9)', () => {
+  assert(html.includes('id="notif-hw-locks-wrap"') && html.includes('id="notif-hw-approved-wrap"'), 'Thiếu mục Học sinh chờ mở khóa hoặc Đã mở khóa gần đây trong chuông thông báo');
+  assert(html.includes('function recordTeacherApprovedLocks(') && html.includes('window.approveHwLocksGlobal = approveHwLocks'), 'Thiếu hàm ghi nhật ký đã mở khóa và liên kết duyệt từ chuông thông báo');
+  assert(html.includes("btn.textContent = 'Giáo viên chưa mở khóa';"), 'Chưa rút gọn thông báo nút kiểm tra thành "Giáo viên chưa mở khóa"');
+  assert(html.includes('const isApprovedForCurLock =') && html.includes('const flushHwLockToServer ='), 'Thiếu kiểm tra approvedCount >= curCnt và hàm flushHwLockToServer chống mất khóa khi tắt màn hình');
+  assert(html.includes('approvedCount: Math.max(1, appCnt)'), 'approveHwLocks chưa ghi approvedCount để đối khớp chính xác từng lần khóa');
+  return 'Đủ cảnh báo mở khóa trên chuông thông báo GV + nhật ký đã mở khóa + rút gọn chữ & chống kẹt race-condition mở khóa HS';
+});
+
   console.log(`\n=== KẾT QUẢ: ${passed} ĐẠT / ${failed} LỖI ===`);
 
 process.exit(failed > 0 ? 1 : 0);
