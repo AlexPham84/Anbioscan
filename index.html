@@ -2041,6 +2041,14 @@
           </div>
         </div>
 
+        <div id="stats-saved-buckets-bar" class="hidden rounded-xl bg-slate-50 border border-slate-200 px-3 py-2 space-y-1.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span id="stats-saved-buckets-title" class="text-[11px] font-extrabold text-slate-600">Các phiên đã lưu</span>
+            <button id="btn-stats-purge-orphans" type="button" class="hidden px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 text-[11px] font-bold transition cursor-pointer">Dọn thống kê cũ</button>
+          </div>
+          <div id="stats-saved-buckets-list" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
         <div id="stats-cheat-unlock-bar" class="hidden rounded-xl border-2 border-rose-300 bg-rose-50 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2">
           <div class="text-xs font-bold text-rose-800 flex items-center gap-1.5">
             <span>⚠️ Hiện có <strong id="stats-cheat-count">0</strong> học sinh đang tạm khóa do hành vi bất thường.</span>
@@ -2762,9 +2770,9 @@
             </div>
           </figure>
           <ol class="list-decimal pl-5 space-y-1.5">
-            <li><strong>Quản lý danh sách lớp:</strong> Mở tab <strong>Danh sách</strong>, bấm <strong>+ Thêm lớp mới</strong> để dán danh sách học sinh theo <strong>STT</strong> (hoặc tải nhanh từ Excel). Bấm vào thẻ lớp để sửa hoặc bấm <strong>Sử dụng</strong> để nạp ra Trang chủ.</li>
-            <li><strong>Thông báo &amp; Mở rộng dung lượng:</strong> Bấm biểu tượng <strong>chuông thông báo</strong> cạnh ảnh đại diện để xem tin mới từ quản trị viên. Bấm ảnh đại diện để mở <strong>Cài đặt</strong>, theo dõi thanh dung lượng đám mây và bấm <strong>Mở rộng dung lượng</strong> khi gần chạm hạn mức.</li>
-            <li><strong>Làm mới phiên dạy:</strong> Bấm nút <strong>Tải lại</strong> ở Trang chủ để đưa hệ thống về mặc định sạch sẽ, tự động bỏ chọn trạng thái đang sửa ở cả tab Đề và tab Danh sách.</li>
+            <li><strong>Quản lý danh sách lớp:</strong> Mở tab <strong>Danh sách</strong>, bấm <strong>+ Thêm lớp mới</strong> để dán danh sách học sinh theo <strong>STT</strong> (hoặc tải nhanh từ Excel; hỗ trợ cột <strong>Email</strong> không bắt buộc để tự khớp tên khi Giao bài và nút <strong>Ghép Email</strong> 1 bấm). Bấm vào thẻ lớp để sửa hoặc bấm <strong>Sử dụng</strong> để nạp ra Trang chủ.</li>
+            <li><strong>Thông báo &amp; Mở rộng dung lượng:</strong> Bấm biểu tượng <strong>chuông thông báo</strong> cạnh ảnh đại diện để xem tin từ quản trị viên và duyệt nhanh yêu cầu <strong>mở khóa học sinh</strong> bị cảnh báo hành vi bất thường. Bấm ảnh đại diện để mở <strong>Cài đặt</strong>, theo dõi dung lượng đám mây và bấm <strong>Mở rộng dung lượng</strong> khi cần.</li>
+            <li><strong>Làm mới phiên dạy:</strong> Bấm nút <strong>Tải lại</strong> ở Trang chủ để đưa hệ thống về mặc định sạch sẽ (tự động ẩn nút Tải lại và khóa đổi đề khi phiên thi đang diễn ra để tránh bấm nhầm).</li>
           </ol>
         </section>
 
@@ -2836,13 +2844,13 @@
             </div>
           </figure>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
-            <div class="guide-surface rounded-xl border border-slate-200 bg-slate-50 p-3">
-              <div class="font-extrabold text-emerald-700 mb-1">Chế độ GV (Trình chiếu đồng loạt)</div>
-              <p>Giáo viên chiếu từng câu lên TV/máy chiếu; bấm <strong>Bắt đầu</strong> tự động mở rộng khung câu hỏi, góc phải có nút <strong>Mã QR</strong> và <strong>Toàn màn hình</strong>, mép trái có nút <strong>»</strong> mở cột danh sách &amp; thống kê. Bấm <strong>Đáp án</strong> (hoặc <code>Enter</code>) để mở đáp án, dùng <code>←</code>/<code>→</code> để chuyển câu; khi kết thúc sớm chỉ hiển thị những câu đã cho làm.</p>
+            <div class="guide-surface rounded-xl border border-slate-200 bg-slate-50 p-3 space-y-1.5">
+              <div class="font-extrabold text-emerald-700">Chế độ GV (Trình chiếu đồng loạt)</div>
+              <p>Chiếu từng câu lên TV/máy chiếu; bấm <strong>Bắt đầu</strong> (tự hỏi <em>Xóa cũ &amp; Thi mới</em> hoặc <em>Giữ lại &amp; Thi tiếp</em> nếu lớp còn kết quả cũ). Có nút <strong>A↓ / A↑</strong> thu vừa trọn câu hỏi trong khung, nút <strong>⏸ / ▶</strong> tạm dừng, <strong>+15s</strong> gia hạn, <strong>Mã QR</strong> (tự tạm dừng đồng hồ câu hiện tại khi mở QR và tự chạy tiếp khi đóng) và <strong>Toàn màn hình</strong> (tự thoát khi kết thúc về trang chủ). Khi kết thúc sớm, máy học sinh chỉ hiện đúng các câu đã chạy trong phiên; học sinh lỡ rời phòng giữa chừng sau khi đã trả lời ít nhất 1 câu vẫn có nút <strong>Xem kết quả</strong> của riêng mình.</p>
             </div>
-            <div class="guide-surface rounded-xl border border-slate-200 bg-slate-50 p-3">
-              <div class="font-extrabold text-sky-700 mb-1">Chế độ HS (Tự làm theo tốc độ riêng)</div>
-              <p>Dùng chung <strong>Mã QR</strong> với chế độ GV. Toàn bộ đề hiển thị trên máy học sinh kèm đồng hồ đếm ngược, <strong>Bảng câu</strong> và <strong>Nộp bài</strong> (có thể trộn câu hỏi &amp; đáp án). Góc phải có nút <strong>Mã QR</strong> và <strong>Toàn màn hình</strong>, mép trái có nút <strong>»</strong> mở cột danh sách đồng bộ với chế độ GV. Khi giáo viên duyệt cho học sinh làm tiếp, các đáp án cũ vẫn được giữ nguyên.</p>
+            <div class="guide-surface rounded-xl border border-slate-200 bg-slate-50 p-3 space-y-1.5">
+              <div class="font-extrabold text-sky-700">Chế độ HS (Tự làm theo tốc độ riêng)</div>
+              <p>Dùng chung <strong>Mã QR</strong> với chế độ GV. Toàn bộ đề hiển thị trên máy học sinh (câu Đúng/Sai gộp 4 ý kèm cặp nút <strong>Đ / S</strong>) cùng đồng hồ đếm ngược, <strong>Bảng câu</strong> và <strong>Nộp bài</strong>. Giáo viên có nút <strong>+5p</strong> cộng giờ tức thì, đồng bộ cột danh sách bên trái (kể cả thí sinh tự do) và duyệt cho học sinh làm tiếp vẫn giữ nguyên các đáp án cũ. Màn hình học sinh tự đồng bộ kết nối ngầm gọn sạch và chỉ hiện nút <em>Kết nối lại</em> khi thật sự mất mạng.</p>
             </div>
           </div>
         </section>
@@ -2875,7 +2883,7 @@
         <!-- Section 5 -->
         <section id="guide-sec-5" class="space-y-3">
           <h4 class="text-base font-extrabold text-emerald-700 pb-1.5 border-b-2 border-emerald-500">5. Xem điểm, Bảng vinh danh và Mẹo sử dụng</h4>
-          <p>Màn hình <strong>Xem điểm / Thống kê</strong> tự động chấm theo thang <strong>0,25đ/ý</strong> hoặc <strong>Lũy tiến 1đ</strong> cho Đúng/Sai (1 ý: 0,1đ • 2 ý: 0,25đ • 3 ý: 0,5đ • 4 ý: 1,0đ), có nút lọc nhanh <strong>Đã nộp</strong> / <strong>Chưa nộp</strong> / <strong>Bất thường</strong>, chiếu <strong>Bảng vinh danh Top 3</strong> và xuất bảng điểm <strong>Excel (.xlsx)</strong>.</p>
+          <p>Màn hình <strong>Xem điểm / Thống kê</strong> tự động chấm theo thang <strong>0,25đ/ý</strong> hoặc <strong>Lũy tiến 1đ</strong> cho Đúng/Sai (1 ý: 0,1đ • 2 ý: 0,25đ • 3 ý: 0,5đ • 4 ý: 1,0đ), có nút lọc nhanh <strong>Đã nộp</strong> / <strong>Chưa nộp</strong> / <strong>Bất thường</strong>, chiếu <strong>Bảng vinh danh Top 3</strong> (đồng bộ huy chương Vàng/Bạc/Đồng sang màn hình học sinh) và xuất bảng điểm <strong>Excel (.xlsx)</strong>.</p>
           <ul class="list-disc pl-5 space-y-1.5 text-xs">
             <li><strong>Gửi link qua Zalo/Messenger:</strong> Nếu học sinh mở trong trình duyệt tích hợp của Zalo bị chặn đăng nhập Google, hướng dẫn bấm <strong>⋯ / ⋮</strong> → <strong>Mở bằng trình duyệt</strong> (Chrome/Safari).</li>
             <li><strong>Chế độ Sáng/Tối (Dark Mode):</strong> Đổi giao diện trong menu <strong>Ảnh đại diện → Cài đặt</strong> để chiếu TV rõ nét, đỡ chói mắt cho học sinh cuối lớp.</li>
@@ -5331,6 +5339,10 @@
         const hasHomeSelection = !state.quizStarted && !!(state.selectedClass || state.activeSetId);
         resetBtn0.classList.toggle('hidden', !hasHomeSelection);
       }
+      if (!state.quizStarted && state.cleanFullscreen) {
+        if (typeof window.exitCleanFullscreenIfActive === 'function') window.exitCleanFullscreenIfActive();
+        else { state.cleanFullscreen = false; document.body.classList.remove('clean-fs', 'clean-fs-bar-open'); }
+      }
       const stripEl0 = document.getElementById('tv-control-strip');
       if (stripEl0) {
         stripEl0.style.display = (state.cleanFullscreen || (state.quizStarted && state.tvWideMode)) ? 'none' : '';
@@ -6380,6 +6392,153 @@
       }
     }
 
+    function cleanupEmptyResponseBuckets() {
+      if (!state.responses || typeof state.responses !== 'object') return false;
+      let removed = false;
+      Object.keys(state.responses).forEach(k => {
+        const obj = state.responses[k];
+        const hasAny = !!(obj && typeof obj === 'object' && Object.values(obj).some(qMap => qMap && typeof qMap === 'object' && Object.keys(qMap).length > 0));
+        if (!hasAny) {
+          delete state.responses[k];
+          if (state.responseTimes && state.responseTimes[k]) delete state.responseTimes[k];
+          removed = true;
+        }
+      });
+      return removed;
+    }
+
+    function renderStatsSavedBucketsBar() {
+      const bar = document.getElementById('stats-saved-buckets-bar');
+      const listEl = document.getElementById('stats-saved-buckets-list');
+      const titleEl = document.getElementById('stats-saved-buckets-title');
+      const purgeBtn = document.getElementById('btn-stats-purge-orphans');
+      if (!bar || !listEl) return;
+      if (cleanupEmptyResponseBuckets()) {
+        saveState();
+      }
+      const sets = state.questionSets || [];
+      const tgt = getStatsTarget();
+      const keys = Object.keys(state.responses || {});
+      if (!keys.length) {
+        bar.classList.add('hidden');
+        return;
+      }
+      const validItems = [];
+      const orphanKeys = [];
+      keys.forEach(k => {
+        const obj = state.responses[k] || {};
+        const kSetId = k.includes('::') ? k.split('::')[0] : BUILTIN_SET_ID;
+        const kCls = k.includes('::') ? k.split('::').slice(1).join('::') : k;
+        const matchedSet = sets.find(s => s.id === kSetId) || null;
+        const sttSet = new Set();
+        let qWithAns = 0;
+        Object.values(obj).forEach(qMap => {
+          if (qMap && typeof qMap === 'object') {
+            const ks = Object.keys(qMap);
+            if (ks.length > 0) {
+              qWithAns++;
+              ks.forEach(s => sttSet.add(s));
+            }
+          }
+        });
+        if (!matchedSet || !kCls) {
+          orphanKeys.push({ key: k, cls: kCls || 'Không rõ lớp', sttCount: sttSet.size, qCount: qWithAns });
+        } else {
+          validItems.push({ key: k, setId: matchedSet.id, setName: matchedSet.name, cls: kCls, sttCount: sttSet.size, qCount: qWithAns });
+        }
+      });
+      bar.classList.remove('hidden');
+      if (titleEl) {
+        titleEl.textContent = `Các phiên đã lưu (${validItems.length + orphanKeys.length}):`;
+      }
+      if (purgeBtn) {
+        if (orphanKeys.length > 0) {
+          purgeBtn.classList.remove('hidden');
+          purgeBtn.textContent = `Dọn ${orphanKeys.length} thống kê của đề/lớp cũ`;
+          purgeBtn.onclick = async () => {
+            const ok = await showAppConfirm(`Xóa ${orphanKeys.length} dữ liệu thống kê cũ thuộc đề hoặc lớp đã xóa khỏi tài khoản?`, { title: 'Dọn thống kê cũ', okText: 'Dọn sạch', tone: 'amber' });
+            if (!ok) return;
+            orphanKeys.forEach(it => {
+              delete state.responses[it.key];
+              if (state.responseTimes && state.responseTimes[it.key]) delete state.responseTimes[it.key];
+              if (state.spTotalTimes && state.spTotalTimes[it.key]) delete state.spTotalTimes[it.key];
+            });
+            saveState();
+            renderStats();
+            showToast(`Đã dọn ${orphanKeys.length} thống kê cũ và đồng bộ tài khoản!`, 'success');
+          };
+        } else {
+          purgeBtn.classList.add('hidden');
+          purgeBtn.onclick = null;
+        }
+      }
+      listEl.innerHTML = '';
+      validItems.forEach(it => {
+        const isActive = (tgt.bucketKey === it.key);
+        const wrap = document.createElement('div');
+        wrap.className = `inline-flex items-center gap-1 rounded-lg border text-[11px] font-bold transition ${
+          isActive
+            ? 'bg-indigo-600 text-white border-indigo-600 shadow-xs'
+            : 'bg-white text-slate-700 border-slate-200 hover:border-indigo-400'
+        }`;
+        const openBtn = document.createElement('button');
+        openBtn.type = 'button';
+        openBtn.className = 'px-2.5 py-1 text-left cursor-pointer truncate max-w-[260px]';
+        openBtn.textContent = `${it.cls} • ${it.setName} (${it.sttCount} HS)`;
+        openBtn.setAttribute('data-tip', `Mở thống kê: ${it.cls} - ${it.setName}`);
+        openBtn.addEventListener('click', () => {
+          state._statsExplicitBlank = false;
+          state.statsSetId = it.setId;
+          state.statsClass = it.cls;
+          renderStats();
+        });
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = `px-1.5 py-1 rounded-r-lg cursor-pointer ${isActive ? 'hover:bg-indigo-700 text-indigo-100' : 'hover:bg-rose-50 text-slate-400 hover:text-rose-600'}`;
+        delBtn.textContent = '✕';
+        delBtn.setAttribute('data-tip', 'Xóa phiên thống kê này');
+        delBtn.addEventListener('click', async (e) => {
+          e.stopPropagation();
+          const ok = await showAppConfirm(`Xóa dữ liệu thống kê của lớp "${it.cls}" với đề "${it.setName}"?`, { title: 'Xóa phiên thống kê', okText: 'Xóa', tone: 'danger' });
+          if (!ok) return;
+          delete state.responses[it.key];
+          if (state.responseTimes && state.responseTimes[it.key]) delete state.responseTimes[it.key];
+              if (state.spTotalTimes && state.spTotalTimes[it.key]) delete state.spTotalTimes[it.key];
+          saveState();
+          renderStats();
+          showToast('Đã xóa phiên thống kê!', 'success');
+        });
+        wrap.appendChild(openBtn);
+        wrap.appendChild(delBtn);
+        listEl.appendChild(wrap);
+      });
+      orphanKeys.forEach(it => {
+        const wrap = document.createElement('div');
+        wrap.className = 'inline-flex items-center gap-1 rounded-lg border border-amber-300 bg-amber-50 text-amber-900 text-[11px] font-bold';
+        const lbl = document.createElement('span');
+        lbl.className = 'px-2.5 py-1 truncate max-w-[240px]';
+        lbl.textContent = `Đề đã xóa • ${it.cls} (${it.sttCount} HS)`;
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'px-1.5 py-1 rounded-r-lg hover:bg-amber-200 text-amber-800 cursor-pointer';
+        delBtn.textContent = '✕';
+        delBtn.setAttribute('data-tip', 'Xóa thống kê cũ này');
+        delBtn.addEventListener('click', async () => {
+          const ok = await showAppConfirm(`Xóa dữ liệu thống kê cũ của "${it.cls}" (đề gốc đã bị xóa)?`, { title: 'Xóa thống kê cũ', okText: 'Xóa', tone: 'danger' });
+          if (!ok) return;
+          delete state.responses[it.key];
+          if (state.responseTimes && state.responseTimes[it.key]) delete state.responseTimes[it.key];
+              if (state.spTotalTimes && state.spTotalTimes[it.key]) delete state.spTotalTimes[it.key];
+          saveState();
+          renderStats();
+          showToast('Đã xóa thống kê cũ!', 'success');
+        });
+        wrap.appendChild(lbl);
+        wrap.appendChild(delBtn);
+        listEl.appendChild(wrap);
+      });
+    }
+
     // Shared clickable library card for both Tab Danh sách lớp and Tab Nhập đề (no redundant Edit button, right-aligned Delete & Use)
     function createLibraryCard({ title, subtitle, isEditing, isActive, onSelect, onDelete, onUse, onExport }) {
       const card = document.createElement('div');
@@ -6470,6 +6629,7 @@
 
     function renderStats() {
       populateStatsSelectors();
+      renderStatsSavedBucketsBar();
       const tgt = getStatsTarget();
       const cls = tgt.className;
       const roster = tgt.roster;
@@ -8366,7 +8526,7 @@
         setLocalSyncSavedAt(payload.savedAt);
         reportUserStorageToProfile(usage);
         const tStr = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
-        const statsCnt = state.responses ? Object.keys(state.responses).length : 0;
+        cleanupEmptyResponseBuckets(); const statsCnt = state.responses ? Object.keys(state.responses).length : 0;
         updateDriveStatusUI(`Đã đồng bộ (${state.questionSets.length} đề, ${Object.keys(state.rosters).length} lớp, ${statsCnt} thống kê) lúc ${tStr}`, 'idle');
         if (!silent) showToast(`☁️ Đã đồng bộ ${state.questionSets.length} đề, ${Object.keys(state.rosters).length} lớp và ${statsCnt} phiên thống kê!`, 'success');
         return true;
@@ -8458,7 +8618,7 @@
             setLocalSyncSavedAt(cloudSavedAt || Date.now());
             updateStorageQuotaUI();
             const tStr = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
-            const statsCnt = state.responses ? Object.keys(state.responses).length : 0;
+            cleanupEmptyResponseBuckets(); const statsCnt = state.responses ? Object.keys(state.responses).length : 0;
             updateDriveStatusUI(`Đã đồng bộ (${state.questionSets.length} đề, ${Object.keys(state.rosters).length} lớp, ${statsCnt} thống kê) lúc ${tStr}`, 'idle');
             showToast(`☁️ Đã đồng bộ dữ liệu (${state.questionSets.length} đề, ${Object.keys(state.rosters).length} lớp, ${statsCnt} thống kê)!`, 'success');
           } else {
@@ -8468,7 +8628,7 @@
           await pushToGoogleDrive(false, true);
         } else {
           const tStr = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
-          const statsCnt2 = state.responses ? Object.keys(state.responses).length : 0;
+          cleanupEmptyResponseBuckets(); const statsCnt2 = state.responses ? Object.keys(state.responses).length : 0;
           updateDriveStatusUI(`Đã đồng bộ (${state.questionSets.length} đề, ${Object.keys(state.rosters).length} lớp, ${statsCnt2} thống kê) lúc ${tStr}`, 'idle');
         }
         return true;
@@ -17989,12 +18149,19 @@
         }
       }
 
+      function exitCleanFullscreenIfActive() {
+        if (state.cleanFullscreen) {
+          applyCleanFullscreenUI(false);
+        }
+        if (document.fullscreenElement) {
+          try { document.exitFullscreen().catch(() => {}); } catch (e) {}
+        }
+      }
+      window.exitCleanFullscreenIfActive = exitCleanFullscreenIfActive;
+
       function toggleDeviceFullscreen() {
         if (state.cleanFullscreen || document.fullscreenElement) {
-          applyCleanFullscreenUI(false);
-          if (document.fullscreenElement) {
-            try { document.exitFullscreen(); } catch (e) {}
-          }
+          exitCleanFullscreenIfActive();
           return;
         }
         state.tvWideMode = true;
@@ -18628,6 +18795,9 @@
         if (state._clearHomeOnReturn && state.activeTab === 'tv') {
           clearHomeSelection();
         }
+        if (!state.quizStarted) {
+          exitCleanFullscreenIfActive();
+        }
       });
       const btnFinishX = document.getElementById('btn-finish-x');
       if (btnFinishX) {
@@ -18666,16 +18836,14 @@
         state._resumeSpBgmAfterFinishX = false;
         document.getElementById('modal-finish').classList.add('hidden');
         endWholeQuizSession({ clearHome: true });
+        exitCleanFullscreenIfActive();
       });
       document.getElementById('btn-finish-stats').addEventListener('click', () => {
         state._resumeTimerAfterFinishX = false;
         state._resumeSpBgmAfterFinishX = false;
         document.getElementById('modal-finish').classList.add('hidden');
         endWholeQuizSession({ clearHome: false });
-        if (state.cleanFullscreen) {
-          applyCleanFullscreenUI(false);
-          if (document.fullscreenElement) { try { document.exitFullscreen(); } catch (e) {} }
-        }
+        exitCleanFullscreenIfActive();
         switchTab('stats');
       });
       document.getElementById('btn-finish-awards').addEventListener('click', () => {
@@ -22985,6 +23153,21 @@
                 }, { qos: 1 });
               } catch (e) {}
             }
+            const hasAnsweredBeforeLeave = Object.keys(stuState.myAnswers || {}).some(k => String(stuState.myAnswers[k] || '').trim() !== '');
+            const LEFT_PROF_KEY = `anbioscan_left_prof_${roomCode}`;
+            if (hasAnsweredBeforeLeave && stuState.stt && stuState.name) {
+              stuState.lastLeftProfile = {
+                stt: stuState.stt,
+                name: stuState.name,
+                score: stuState.score || 0,
+                myAnswers: Object.assign({}, stuState.myAnswers || {}),
+                sessionNonce: stuState.sessionNonce || ''
+              };
+              try { sessionStorage.setItem(LEFT_PROF_KEY, JSON.stringify(stuState.lastLeftProfile)); } catch (e) {}
+            } else {
+              stuState.lastLeftProfile = null;
+              try { sessionStorage.removeItem(LEFT_PROF_KEY); } catch (e) {}
+            }
             stuState.joined = false;
             stuState.stt = 0;
             stuState.name = '';
@@ -23791,6 +23974,7 @@
         const restored = restoredFinished ? false : loadStuSession();
 
         document.getElementById('btn-stu-join').addEventListener('click', () => {
+          if (stuState.sessionEnded) return;
           if (!stuState.lastTvState) {
             showStuAlertModal('Đang đồng bộ danh sách từ máy giáo viên, bạn vui lòng chờ 1 giây rồi bấm lại!', { tone: 'amber' });
             return;
@@ -24252,16 +24436,23 @@
                   else if (stuState.lastTvState) renderStudentQuestion(stuState.lastTvState);
                 }
               } else if (msg.type === 'session_end') {
-                if (stuState.joined) {
+                const showStuEndReview = (endMsg) => {
                   stuState.sessionEnded = true;
                   releaseStuWakeLock();
                   try { localStorage.removeItem(SESS_KEY); } catch (e) {}
+                  try { sessionStorage.removeItem(`anbioscan_left_prof_${roomCode}`); } catch (e) {}
                   stuState.cheatLocked = false;
                   const ov = document.getElementById('stu-cheat-overlay');
                   if (ov) ov.classList.add('hidden');
                   stopStudentSpTimer();
                   if (stuState._packReqTimer) { clearInterval(stuState._packReqTimer); stuState._packReqTimer = null; }
                   if (stuState._helloRetryTimer) { clearInterval(stuState._helloRetryTimer); stuState._helloRetryTimer = null; }
+                  const jpEnd = document.getElementById('stu-join-panel');
+                  const ppEnd = document.getElementById('stu-play-panel');
+                  if (jpEnd) jpEnd.classList.add('hidden');
+                  if (ppEnd) ppEnd.classList.remove('hidden');
+                  const nameDispEnd = document.getElementById('stu-display-name');
+                  if (nameDispEnd && stuState.name) nameDispEnd.textContent = stuState.name;
                   document.getElementById('stu-waiting-box').classList.add('hidden');
                   document.getElementById('stu-question-box').classList.add('hidden');
                   const spBoxEnd = document.getElementById('stu-self-paced-box');
@@ -24276,13 +24467,28 @@
                   const badgeEl = document.getElementById('stu-q-badge');
                   if (badgeEl) badgeEl.textContent = 'Đã kết thúc bài thi';
                   document.getElementById('stu-final-score').textContent = `Tổng điểm của ${stuState.name}: ${Number(stuState.score || 0).toFixed(1)} điểm`;
-                  if (Array.isArray(msg.answerKey) && msg.answerKey.length) {
-                    renderPostQuizReview(msg.answerKey, msg.tvResponses || null, msg.scoring || null, msg.tvSummaryByStt || null);
+                  if (Array.isArray(endMsg.answerKey) && endMsg.answerKey.length) {
+                    renderPostQuizReview(endMsg.answerKey, endMsg.tvResponses || null, endMsg.scoring || null, endMsg.tvSummaryByStt || null);
                   }
-                  renderStuMedalBanner(msg.top3);
+                  renderStuMedalBanner(endMsg.top3);
+                };
+                if (stuState.joined) {
+                  showStuEndReview(msg);
                 } else {
                   stuState.sessionEnded = true;
                   if (stuState._helloRetryTimer) { clearInterval(stuState._helloRetryTimer); stuState._helloRetryTimer = null; }
+                  let leftProf = stuState.lastLeftProfile || null;
+                  if (!leftProf) {
+                    try {
+                      const rawLeft = sessionStorage.getItem(`anbioscan_left_prof_${roomCode}`);
+                      if (rawLeft) leftProf = JSON.parse(rawLeft);
+                    } catch (e) {}
+                  }
+                  const validLeftProf = !!(
+                    leftProf && leftProf.stt && leftProf.name &&
+                    (!leftProf.sessionNonce || !stuState.sessionNonce || leftProf.sessionNonce === stuState.sessionNonce) &&
+                    Object.keys(leftProf.myAnswers || {}).some(k => String(leftProf.myAnswers[k] || '').trim() !== '')
+                  );
                   const loadEl = document.getElementById('stu-join-loading');
                   if (loadEl) {
                     loadEl.classList.remove('hidden', 'animate-pulse');
@@ -24301,8 +24507,23 @@
                   if (classEnd) classEnd.classList.add('hidden');
                   if (acEnd) acEnd.classList.add('hidden');
                   if (joinBtnEnd) {
-                    joinBtnEnd.disabled = true;
-                    joinBtnEnd.textContent = '🏁 Phiên thi đã kết thúc';
+                    if (validLeftProf) {
+                      joinBtnEnd.disabled = false;
+                      joinBtnEnd.textContent = `📊 Xem kết quả của ${leftProf.name}`;
+                      joinBtnEnd.onclick = (ev) => {
+                        ev.preventDefault();
+                        ev.stopImmediatePropagation();
+                        stuState.stt = leftProf.stt;
+                        stuState.name = leftProf.name;
+                        stuState.score = leftProf.score || 0;
+                        stuState.myAnswers = Object.assign({}, leftProf.myAnswers || {});
+                        stuState.joined = true;
+                        showStuEndReview(msg);
+                      };
+                    } else {
+                      joinBtnEnd.disabled = true;
+                      joinBtnEnd.textContent = '🏁 Phiên thi đã kết thúc';
+                    }
                   }
                 }
               } else if (msg.type === 'awards_top3') {
