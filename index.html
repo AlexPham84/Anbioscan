@@ -2294,7 +2294,7 @@
             <!-- Method 2: Manual / Paste (form-backed so Enter/Done works on Samsung/mobile keyboards) -->
             <form id="form-create-roster" class="hidden space-y-3" novalidate>
               <div>
-                <label for="input-new-class" class="block text-xs font-bold text-slate-700 mb-1">1. Tên lớp / nhóm</label>
+                <label for="input-new-class" class="block text-xs font-bold text-slate-700 mb-1">1. Tên lớp</label>
                 <input id="input-new-class" type="text" enterkeyhint="done" placeholder="VD: 11A5, Nhóm Ôn thi..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
               </div>
               <div>
@@ -4238,7 +4238,7 @@
     }
 
     function getEarliestRosterClass() {
-      const keys = Object.keys(state.rosters || {}).filter(k => k !== 'Lớp trực tuyến');
+      const keys = Object.keys(state.rosters || {}).filter(k => k !== 'Lớp tự do');
       return keys[0] || '';
     }
 
@@ -5356,7 +5356,7 @@
       if (clsSel) clsSel.value = state.selectedClass || '';
       if (clsMenu) {
         clsMenu.innerHTML = '';
-        const clsKeys = Object.keys(state.rosters).filter(c => c !== 'Lớp trực tuyến' || (state.selectedClass === 'Lớp trực tuyến' && (state.rosters[c] || []).length > 0));
+        const clsKeys = Object.keys(state.rosters).filter(c => c !== 'Lớp tự do' || (state.selectedClass === 'Lớp tự do' && (state.rosters[c] || []).length > 0));
         const items = [{ value: '', label: '-- Chọn lớp --' }];
         clsKeys.forEach(cls => items.push({ value: cls, label: `${cls} (${state.rosters[cls].length} HS)` }));
         let curClsLabel = '-- Chọn lớp --';
@@ -6460,7 +6460,7 @@
       const questions = (setObj && Array.isArray(setObj.questions)) ? setObj.questions : [];
       const bk = !setId ? cls : (setId === BUILTIN_SET_ID ? cls : `${setId}::${cls}`);
       let roster = (cls && state.rosters && Array.isArray(state.rosters[cls])) ? state.rosters[cls] : [];
-      if ((!roster || !roster.length) && cls === 'Lớp trực tuyến' && state.lastCompletedSession && Array.isArray(state.lastCompletedSession.rosterSnapshot)) {
+      if ((!roster || !roster.length) && cls === 'Lớp tự do' && state.lastCompletedSession && Array.isArray(state.lastCompletedSession.rosterSnapshot)) {
         roster = state.lastCompletedSession.rosterSnapshot;
       }
       return { setId, setObj, questions, className: cls, roster, bucketKey: bk };
@@ -6469,6 +6469,35 @@
     function cleanupEmptyResponseBuckets() {
       if (!state.responses || typeof state.responses !== 'object') return false;
       let removed = false;
+      const OLD_FREE_CLS = 'L\u1edbp tr\u1ef1c tuy\u1ebfn';
+      const NEW_FREE_CLS = 'Lớp tự do';
+      const migrateMapKey = (mapObj) => {
+        if (!mapObj || typeof mapObj !== 'object') return;
+        Object.keys(mapObj).forEach(k => {
+          if (k === OLD_FREE_CLS || k.endsWith('::' + OLD_FREE_CLS)) {
+            const newK = k === OLD_FREE_CLS ? NEW_FREE_CLS : (k.slice(0, -OLD_FREE_CLS.length) + NEW_FREE_CLS);
+            if (!mapObj[newK]) mapObj[newK] = mapObj[k];
+            delete mapObj[k];
+            removed = true;
+          }
+        });
+      };
+      migrateMapKey(state.responses);
+      migrateMapKey(state.responseTimes);
+      migrateMapKey(state.spTotalTimes);
+      if (state.rosters && state.rosters[OLD_FREE_CLS]) {
+        if (!state.rosters[NEW_FREE_CLS] || !state.rosters[NEW_FREE_CLS].length) {
+          state.rosters[NEW_FREE_CLS] = state.rosters[OLD_FREE_CLS];
+        }
+        delete state.rosters[OLD_FREE_CLS];
+        removed = true;
+      }
+      if (state.selectedClass === OLD_FREE_CLS) { state.selectedClass = NEW_FREE_CLS; removed = true; }
+      if (state.statsClass === OLD_FREE_CLS) { state.statsClass = NEW_FREE_CLS; removed = true; }
+      if (state.lastCompletedSession && state.lastCompletedSession.className === OLD_FREE_CLS) {
+        state.lastCompletedSession.className = NEW_FREE_CLS;
+        removed = true;
+      }
       Object.keys(state.responses).forEach(k => {
         const obj = state.responses[k];
         const hasAny = !!(obj && typeof obj === 'object' && Object.values(obj).some(qMap => qMap && typeof qMap === 'object' && Object.keys(qMap).length > 0));
@@ -7101,7 +7130,7 @@
       }
 
       // Roster Manager (2-column, 2-state architecture mirroring Question Sets)
-      const allClsKeys = Object.keys(state.rosters || {}).filter(k => k !== 'Lớp trực tuyến');
+      const allClsKeys = Object.keys(state.rosters || {}).filter(k => k !== 'Lớp tự do');
       const countBadgeCls = document.getElementById('rosters-count-badge');
       const searchClsEl = document.getElementById('input-search-classes');
       if (countBadgeCls) countBadgeCls.textContent = `${allClsKeys.length} lớp`;
@@ -11297,10 +11326,10 @@
       const oldDevId = prev ? prev.deviceId : '';
       const displayName = stuName || (prev ? prev.name : `HS #${stt}`);
       if (state.joinedStudents) delete state.joinedStudents[stt];
-      if (state.selectedClass === 'Lớp trực tuyến' && !state.quizStarted && Array.isArray(state.rosters['Lớp trực tuyến'])) {
-        state.rosters['Lớp trực tuyến'] = state.rosters['Lớp trực tuyến'].filter(s => Number(s.stt) !== Number(stt));
+      if (state.selectedClass === 'Lớp tự do' && !state.quizStarted && Array.isArray(state.rosters['Lớp tự do'])) {
+        state.rosters['Lớp tự do'] = state.rosters['Lớp tự do'].filter(s => Number(s.stt) !== Number(stt));
         const rBadge = document.getElementById('ready-class-badge');
-        if (rBadge) rBadge.textContent = `Lớp trực tuyến (${state.rosters['Lớp trực tuyến'].length} HS)`;
+        if (rBadge) rBadge.textContent = `Lớp tự do (${state.rosters['Lớp tự do'].length} HS)`;
         populateSelectors();
       }
       if (state.tvClient && state.tvConnected && state.roomCode) {
@@ -11335,10 +11364,10 @@
       if (!state.bannedDevices) state.bannedDevices = {};
       state.bannedDevices[oldDevId] = { stt: Number(stt), name: displayName, ts: Date.now() };
       if (state.joinedStudents) delete state.joinedStudents[stt];
-      if (state.selectedClass === 'Lớp trực tuyến' && !state.quizStarted && Array.isArray(state.rosters['Lớp trực tuyến'])) {
-        state.rosters['Lớp trực tuyến'] = state.rosters['Lớp trực tuyến'].filter(s => Number(s.stt) !== Number(stt));
+      if (state.selectedClass === 'Lớp tự do' && !state.quizStarted && Array.isArray(state.rosters['Lớp tự do'])) {
+        state.rosters['Lớp tự do'] = state.rosters['Lớp tự do'].filter(s => Number(s.stt) !== Number(stt));
         const rBadge = document.getElementById('ready-class-badge');
-        if (rBadge) rBadge.textContent = `Lớp trực tuyến (${state.rosters['Lớp trực tuyến'].length} HS)`;
+        if (rBadge) rBadge.textContent = `Lớp tự do (${state.rosters['Lớp tự do'].length} HS)`;
         populateSelectors();
       }
       if (state.tvClient && state.tvConnected && state.roomCode) {
@@ -11469,7 +11498,7 @@
       const qId = q ? q.id : null;
       const isRev = q ? !!state.revealed[getRevealKey(q)] : false;
       const sameQ = !forceFull && !!state.quizStarted && qId !== null && qId === _lastBroadcastQId;
-      const isFreeJoin = !state.selectedClass || state.selectedClass === 'Lớp trực tuyến' || !!state.isFreeJoinRoster;
+      const isFreeJoin = !state.selectedClass || state.selectedClass === 'Lớp tự do' || !!state.isFreeJoinRoster;
       const roster = isFreeJoin ? [] : getCurrentRoster().map(s => ({ stt: s.stt, name: s.name }));
       const hasRoster = !isFreeJoin && roster.length > 0;
       const liveScores = {};
@@ -11629,7 +11658,7 @@
         if (state.quizStarted && state.quizPaceMode === 'student') scheduleRepublishExamPack(450);
         if (!state.selectedClass) {
           state.isFreeJoinRoster = true;
-          state.selectedClass = 'Lớp trực tuyến';
+          state.selectedClass = 'Lớp tự do';
           if (!Object.keys(state.joinedStudents || {}).length) {
             state.rosters[state.selectedClass] = [];
           } else {
@@ -11703,9 +11732,9 @@
           } catch (e) {}
         }
         updateTVPeerUI();
-        if (state.selectedClass === 'Lớp trực tuyến') {
+        if (state.selectedClass === 'Lớp tự do') {
           const rBadge = document.getElementById('ready-class-badge');
-          if (rBadge) rBadge.textContent = `Lớp trực tuyến (${(state.rosters['Lớp trực tuyến'] || []).length} HS)`;
+          if (rBadge) rBadge.textContent = `Lớp tự do (${(state.rosters['Lớp tự do'] || []).length} HS)`;
           if (addedNew) populateSelectors();
         }
         if (typeof updateLobbyAttendanceUI === 'function') updateLobbyAttendanceUI();
@@ -11741,10 +11770,10 @@
           const curOwner = state.joinedStudents[lStt];
           if (!curOwner.deviceId || !lDev || curOwner.deviceId === lDev) {
             delete state.joinedStudents[lStt];
-            if (state.selectedClass === 'Lớp trực tuyến' && !state.quizStarted && Array.isArray(state.rosters['Lớp trực tuyến'])) {
-              state.rosters['Lớp trực tuyến'] = state.rosters['Lớp trực tuyến'].filter(s => Number(s.stt) !== lStt);
+            if (state.selectedClass === 'Lớp tự do' && !state.quizStarted && Array.isArray(state.rosters['Lớp tự do'])) {
+              state.rosters['Lớp tự do'] = state.rosters['Lớp tự do'].filter(s => Number(s.stt) !== lStt);
               const rBadge = document.getElementById('ready-class-badge');
-              if (rBadge) rBadge.textContent = `Lớp trực tuyến (${state.rosters['Lớp trực tuyến'].length} HS)`;
+              if (rBadge) rBadge.textContent = `Lớp tự do (${state.rosters['Lớp tự do'].length} HS)`;
               populateSelectors();
             }
             if (typeof updateLobbyAttendanceUI === 'function') updateLobbyAttendanceUI();
@@ -11765,7 +11794,7 @@
         let stt = parseInt(msg.stt, 10);
         const sName = String(msg.name || '').trim();
         if (!state.selectedClass) {
-          state.selectedClass = 'Lớp trực tuyến';
+          state.selectedClass = 'Lớp tự do';
           state.rosters[state.selectedClass] = [];
           populateSelectors();
         }
@@ -16168,8 +16197,8 @@
       state.joinedStudents = {};
       state.bannedDevices = {};
       _lastBroadcastQId = null;
-      if (state.rosters && state.rosters['Lớp trực tuyến']) {
-        state.rosters['Lớp trực tuyến'] = [];
+      if (state.rosters && state.rosters['Lớp tự do']) {
+        state.rosters['Lớp tự do'] = [];
       }
       switchSetsEditorSubtab('paste');
       if (typeof switchRosterEditorMode === 'function') switchRosterEditorMode('create');
@@ -16185,8 +16214,8 @@
       const bk = getRespBucketKey();
       if (bk) state.completedBuckets[bk] = true;
       if (state.activeSetId || state.selectedClass) {
-        const snapRoster = state.selectedClass === 'Lớp trực tuyến'
-          ? [...(state.rosters['Lớp trực tuyến'] || [])]
+        const snapRoster = state.selectedClass === 'Lớp tự do'
+          ? [...(state.rosters['Lớp tự do'] || [])]
           : null;
         state.lastCompletedSession = {
           setId: state.activeSetId || null,
@@ -16224,8 +16253,8 @@
         state.selectedLesson = 'all';
         state.isFreeJoinRoster = false;
         state._clearHomeOnReturn = false;
-        if (state.rosters && state.rosters['Lớp trực tuyến']) {
-          state.rosters['Lớp trực tuyến'] = [];
+        if (state.rosters && state.rosters['Lớp tự do']) {
+          state.rosters['Lớp tự do'] = [];
         }
         saveState();
         populateSelectors();
@@ -18130,9 +18159,9 @@
         }
         state._clearHomeOnReturn = false;
         state.selectedClass = e.target.value;
-        state.isFreeJoinRoster = (!state.selectedClass || state.selectedClass === 'Lớp trực tuyến');
-        if (!state.selectedClass && state.rosters && state.rosters['Lớp trực tuyến']) {
-          state.rosters['Lớp trực tuyến'] = [];
+        state.isFreeJoinRoster = (!state.selectedClass || state.selectedClass === 'Lớp tự do');
+        if (!state.selectedClass && state.rosters && state.rosters['Lớp tự do']) {
+          state.rosters['Lớp tự do'] = [];
         }
         _lastBroadcastQId = null;
         saveState();
@@ -19153,16 +19182,16 @@
         if (state.lastCompletedSession && state.lastCompletedSession.className === delCls && (!state.lastCompletedSession.setId || state.lastCompletedSession.setId === tgt.setId)) {
           state.lastCompletedSession = null;
         }
-        if (delCls === 'Lớp trực tuyến') {
+        if (delCls === 'Lớp tự do') {
           const stillHasOnlineResp = Object.keys(state.responses || {}).some(k => {
             const c = k.includes('::') ? k.split('::').slice(1).join('::') : k;
             const obj = state.responses[k];
-            return c === 'Lớp trực tuyến' && obj && Object.values(obj).some(qMap => qMap && Object.keys(qMap).length > 0);
+            return c === 'Lớp tự do' && obj && Object.values(obj).some(qMap => qMap && Object.keys(qMap).length > 0);
           });
           if (!stillHasOnlineResp) {
-            if (state.rosters) delete state.rosters['Lớp trực tuyến'];
-            if (state.selectedClass === 'Lớp trực tuyến') state.selectedClass = '';
-            if (state.lastCompletedSession && state.lastCompletedSession.className === 'Lớp trực tuyến') state.lastCompletedSession = null;
+            if (state.rosters) delete state.rosters['Lớp tự do'];
+            if (state.selectedClass === 'Lớp tự do') state.selectedClass = '';
+            if (state.lastCompletedSession && state.lastCompletedSession.className === 'Lớp tự do') state.lastCompletedSession = null;
           }
         }
         state.statsSetId = null;
