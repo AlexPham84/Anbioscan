@@ -426,8 +426,16 @@
     body.dark-tv .hw-time-menu button:hover {
       background: #1e293b !important;
     }
-    body.dark-tv input[type="datetime-local"] {
-      color-scheme: dark;
+    body.dark-tv .hw-cal-pop .hw-cal-day-sel,
+    body.dark-tv .hw-cal-pop .hw-cal-day-sel:hover {
+      background: #2563eb !important;
+      color: #ffffff !important;
+    }
+    body.dark-tv .hw-cal-pop .hw-cal-sep {
+      border-color: #334155 !important;
+    }
+    body.dark-tv .hw-cal-pop .hw-cal-today {
+      box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.9) !important;
     }
     body.dark-tv .q-select-btn {
       background-color: #0f172a !important;
@@ -1670,8 +1678,28 @@
                         <div class="w-9 h-5 bg-slate-300 peer-checked:bg-emerald-500 rounded-full transition-colors after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:w-4 after:h-4 after:bg-white after:rounded-full after:shadow-xs after:transition-transform peer-checked:after:translate-x-4"></div>
                       </label>
                     </div>
-                    <div id="hw-open-picker-wrap" class="flex items-center">
-                      <input id="inp-hw-open-at" type="datetime-local" disabled aria-label="Ngày giờ mở bài" class="hw-due-input px-2.5 py-1.5 rounded-lg text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500 transition cursor-pointer" />
+                    <div id="hw-open-picker-wrap" class="flex items-center gap-1.5">
+                      <div class="relative">
+                        <input id="inp-hw-open-date" type="hidden" value="" />
+                        <button id="btn-hw-open-date" type="button" disabled aria-label="Ngày mở bài" class="hw-due-input px-2.5 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center justify-between gap-2 min-w-[118px] focus:outline-none focus:ring-2 focus:ring-emerald-500 transition cursor-pointer">
+                          <span id="lbl-hw-open-date" class="opacity-70">dd/mm/yyyy</span>
+                          <svg class="w-3.5 h-3.5 opacity-80 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                        </button>
+                        <div id="menu-hw-open-date" class="hw-time-menu hw-cal-pop hidden absolute right-0 sm:left-0 sm:right-auto top-full mt-1 w-64 rounded-2xl border border-slate-200 bg-white shadow-2xl z-50 p-3 select-none"></div>
+                      </div>
+                      <div class="relative">
+                        <button id="btn-hw-open-hour" type="button" disabled data-val="07" aria-label="Giờ mở bài" class="hw-due-input w-12 px-2 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center justify-center gap-1 focus:outline-none focus:ring-2 focus:ring-emerald-500 transition cursor-pointer">
+                          <span id="lbl-hw-open-hour">07</span><span class="text-[9px] opacity-60">▾</span>
+                        </button>
+                        <div id="menu-hw-open-hour" class="hw-time-menu hidden absolute right-0 top-full mt-1 w-14 max-h-40 overflow-y-auto rounded-xl border border-slate-200 bg-white shadow-xl z-50 py-1"></div>
+                      </div>
+                      <span class="text-xs font-bold text-slate-400">:</span>
+                      <div class="relative">
+                        <button id="btn-hw-open-min" type="button" disabled data-val="00" aria-label="Phút mở bài" class="hw-due-input w-12 px-2 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center justify-center gap-1 focus:outline-none focus:ring-2 focus:ring-emerald-500 transition cursor-pointer">
+                          <span id="lbl-hw-open-min">00</span><span class="text-[9px] opacity-60">▾</span>
+                        </button>
+                        <div id="menu-hw-open-min" class="hw-time-menu hidden absolute right-0 top-full mt-1 w-14 max-h-40 overflow-y-auto rounded-xl border border-slate-200 bg-white shadow-xl z-50 py-1"></div>
+                      </div>
                     </div>
                   </div>
                   <div class="flex flex-wrap items-center justify-between gap-2">
@@ -1682,8 +1710,28 @@
                         <div class="w-9 h-5 bg-slate-300 peer-checked:bg-amber-500 rounded-full transition-colors after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:w-4 after:h-4 after:bg-white after:rounded-full after:shadow-xs after:transition-transform peer-checked:after:translate-x-4"></div>
                       </label>
                     </div>
-                    <div id="hw-due-picker-wrap" class="flex items-center">
-                      <input id="inp-hw-due-at" type="datetime-local" disabled aria-label="Ngày giờ hạn nộp" class="hw-due-input px-2.5 py-1.5 rounded-lg text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500 transition cursor-pointer" />
+                    <div id="hw-due-picker-wrap" class="flex items-center gap-1.5">
+                      <div class="relative">
+                        <input id="inp-hw-due-date" type="hidden" value="" />
+                        <button id="btn-hw-due-date" type="button" disabled aria-label="Ngày hạn nộp" class="hw-due-input px-2.5 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center justify-between gap-2 min-w-[118px] focus:outline-none focus:ring-2 focus:ring-amber-500 transition cursor-pointer">
+                          <span id="lbl-hw-due-date" class="opacity-70">dd/mm/yyyy</span>
+                          <svg class="w-3.5 h-3.5 opacity-80 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                        </button>
+                        <div id="menu-hw-due-date" class="hw-time-menu hw-cal-pop hidden absolute right-0 sm:left-0 sm:right-auto top-full mt-1 w-64 rounded-2xl border border-slate-200 bg-white shadow-2xl z-50 p-3 select-none"></div>
+                      </div>
+                      <div class="relative">
+                        <button id="btn-hw-due-hour" type="button" disabled data-val="23" aria-label="Giờ hạn nộp" class="hw-due-input w-12 px-2 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center justify-center gap-1 focus:outline-none focus:ring-2 focus:ring-amber-500 transition cursor-pointer">
+                          <span id="lbl-hw-due-hour">23</span><span class="text-[9px] opacity-60">▾</span>
+                        </button>
+                        <div id="menu-hw-due-hour" class="hw-time-menu hidden absolute right-0 top-full mt-1 w-14 max-h-40 overflow-y-auto rounded-xl border border-slate-200 bg-white shadow-xl z-50 py-1"></div>
+                      </div>
+                      <span class="text-xs font-bold text-slate-400">:</span>
+                      <div class="relative">
+                        <button id="btn-hw-due-min" type="button" disabled data-val="59" aria-label="Phút hạn nộp" class="hw-due-input w-12 px-2 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center justify-center gap-1 focus:outline-none focus:ring-2 focus:ring-amber-500 transition cursor-pointer">
+                          <span id="lbl-hw-due-min">59</span><span class="text-[9px] opacity-60">▾</span>
+                        </button>
+                        <div id="menu-hw-due-min" class="hw-time-menu hidden absolute right-0 top-full mt-1 w-14 max-h-40 overflow-y-auto rounded-xl border border-slate-200 bg-white shadow-xl z-50 py-1"></div>
+                      </div>
                     </div>
                   </div>
                   <div class="space-y-1.5 text-xs">
@@ -1721,9 +1769,31 @@
                           <option value="never">Không hiển thị</option>
                         </select>
                       </div>
-                      <div id="hw-reveal-at-wrap" class="hidden flex items-center justify-between gap-2">
+                      <div id="hw-reveal-at-wrap" class="hidden flex items-center justify-between gap-2 flex-wrap">
                         <span class="text-[11px] font-medium text-slate-500">Mở điểm &amp; đáp án lúc:</span>
-                        <input id="inp-hw-reveal-at" type="datetime-local" class="hw-due-input px-2 py-1 rounded-lg text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+                        <div id="hw-reveal-picker-wrap" class="flex items-center gap-1.5">
+                          <div class="relative">
+                        <input id="inp-hw-reveal-date" type="hidden" value="" />
+                        <button id="btn-hw-reveal-date" type="button" aria-label="Ngày mở điểm và đáp án" class="hw-due-input px-2.5 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center justify-between gap-2 min-w-[118px] focus:outline-none focus:ring-2 focus:ring-emerald-500 transition cursor-pointer">
+                          <span id="lbl-hw-reveal-date" class="opacity-70">dd/mm/yyyy</span>
+                          <svg class="w-3.5 h-3.5 opacity-80 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                        </button>
+                        <div id="menu-hw-reveal-date" class="hw-time-menu hw-cal-pop hidden absolute right-0 sm:left-0 sm:right-auto top-full mt-1 w-64 rounded-2xl border border-slate-200 bg-white shadow-2xl z-50 p-3 select-none"></div>
+                      </div>
+                      <div class="relative">
+                        <button id="btn-hw-reveal-hour" type="button" data-val="23" aria-label="Giờ mở điểm và đáp án" class="hw-due-input w-12 px-2 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center justify-center gap-1 focus:outline-none focus:ring-2 focus:ring-emerald-500 transition cursor-pointer">
+                          <span id="lbl-hw-reveal-hour">23</span><span class="text-[9px] opacity-60">▾</span>
+                        </button>
+                        <div id="menu-hw-reveal-hour" class="hw-time-menu hidden absolute right-0 top-full mt-1 w-14 max-h-40 overflow-y-auto rounded-xl border border-slate-200 bg-white shadow-xl z-50 py-1"></div>
+                      </div>
+                      <span class="text-xs font-bold text-slate-400">:</span>
+                      <div class="relative">
+                        <button id="btn-hw-reveal-min" type="button" data-val="59" aria-label="Phút mở điểm và đáp án" class="hw-due-input w-12 px-2 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center justify-center gap-1 focus:outline-none focus:ring-2 focus:ring-emerald-500 transition cursor-pointer">
+                          <span id="lbl-hw-reveal-min">59</span><span class="text-[9px] opacity-60">▾</span>
+                        </button>
+                        <div id="menu-hw-reveal-min" class="hw-time-menu hidden absolute right-0 top-full mt-1 w-14 max-h-40 overflow-y-auto rounded-xl border border-slate-200 bg-white shadow-xl z-50 py-1"></div>
+                      </div>
+                        </div>
                       </div>
                       <input id="chk-hw-review" type="checkbox" checked class="hidden" />
                     </div>
@@ -3309,8 +3379,28 @@
               <div class="w-9 h-5 bg-slate-300 peer-checked:bg-emerald-500 rounded-full transition-colors after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:w-4 after:h-4 after:bg-white after:rounded-full after:shadow-xs after:transition-transform peer-checked:after:translate-x-4"></div>
             </label>
           </div>
-          <div class="flex items-center justify-end">
-            <input id="inp-edit-hw-open-at" type="datetime-local" disabled aria-label="Ngày giờ mở bài mới" class="hw-due-input px-2.5 py-1.5 rounded-lg text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500 transition cursor-pointer" />
+          <div class="flex items-center justify-end gap-1.5">
+            <div class="relative">
+                        <input id="inp-edit-hw-open-date" type="hidden" value="" />
+                        <button id="btn-edit-hw-open-date" type="button" disabled aria-label="Ngày mở bài mới" class="hw-due-input px-2.5 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center justify-between gap-2 min-w-[126px] focus:outline-none focus:ring-2 focus:ring-emerald-500 transition cursor-pointer">
+                          <span id="lbl-edit-hw-open-date" class="opacity-70">dd/mm/yyyy</span>
+                          <svg class="w-3.5 h-3.5 opacity-80 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                        </button>
+                        <div id="menu-edit-hw-open-date" class="hw-time-menu hw-cal-pop hidden absolute left-0 top-full mt-1 w-64 rounded-2xl border border-slate-200 bg-white shadow-2xl z-50 p-3 select-none"></div>
+                      </div>
+                      <div class="relative">
+                        <button id="btn-edit-hw-open-hour" type="button" disabled data-val="07" aria-label="Giờ mở bài mới" class="hw-due-input w-12 px-2 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center justify-center gap-1 focus:outline-none focus:ring-2 focus:ring-emerald-500 transition cursor-pointer">
+                          <span id="lbl-edit-hw-open-hour">07</span><span class="text-[9px] opacity-60">▾</span>
+                        </button>
+                        <div id="menu-edit-hw-open-hour" class="hw-time-menu hidden absolute right-0 top-full mt-1 w-14 max-h-40 overflow-y-auto rounded-xl border border-slate-200 bg-white shadow-xl z-50 py-1"></div>
+                      </div>
+                      <span class="text-xs font-bold text-slate-400">:</span>
+                      <div class="relative">
+                        <button id="btn-edit-hw-open-min" type="button" disabled data-val="00" aria-label="Phút mở bài mới" class="hw-due-input w-12 px-2 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center justify-center gap-1 focus:outline-none focus:ring-2 focus:ring-emerald-500 transition cursor-pointer">
+                          <span id="lbl-edit-hw-open-min">00</span><span class="text-[9px] opacity-60">▾</span>
+                        </button>
+                        <div id="menu-edit-hw-open-min" class="hw-time-menu hidden absolute right-0 top-full mt-1 w-14 max-h-40 overflow-y-auto rounded-xl border border-slate-200 bg-white shadow-xl z-50 py-1"></div>
+                      </div>
           </div>
         </div>
         <div class="flex items-center justify-between gap-2">
@@ -3320,8 +3410,28 @@
             <div class="w-9 h-5 bg-slate-300 peer-checked:bg-amber-500 rounded-full transition-colors after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:w-4 after:h-4 after:bg-white after:rounded-full after:shadow-xs after:transition-transform peer-checked:after:translate-x-4"></div>
           </label>
         </div>
-        <div class="flex items-center justify-end">
-          <input id="inp-edit-hw-due-at" type="datetime-local" disabled aria-label="Ngày giờ hạn nộp mới" class="hw-due-input px-2.5 py-1.5 rounded-lg text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500 transition cursor-pointer" />
+        <div class="flex items-center justify-end gap-1.5">
+          <div class="relative">
+                        <input id="inp-edit-hw-date" type="hidden" value="" />
+                        <button id="btn-edit-hw-date" type="button" disabled aria-label="Ngày hạn nộp mới" class="hw-due-input px-2.5 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center justify-between gap-2 min-w-[126px] focus:outline-none focus:ring-2 focus:ring-amber-500 transition cursor-pointer">
+                          <span id="lbl-edit-hw-date" class="opacity-70">dd/mm/yyyy</span>
+                          <svg class="w-3.5 h-3.5 opacity-80 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                        </button>
+                        <div id="menu-edit-hw-date" class="hw-time-menu hw-cal-pop hidden absolute left-0 top-full mt-1 w-64 rounded-2xl border border-slate-200 bg-white shadow-2xl z-50 p-3 select-none"></div>
+                      </div>
+                      <div class="relative">
+                        <button id="btn-edit-hw-hour" type="button" disabled data-val="23" aria-label="Giờ hạn nộp mới" class="hw-due-input w-12 px-2 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center justify-center gap-1 focus:outline-none focus:ring-2 focus:ring-amber-500 transition cursor-pointer">
+                          <span id="lbl-edit-hw-hour">23</span><span class="text-[9px] opacity-60">▾</span>
+                        </button>
+                        <div id="menu-edit-hw-hour" class="hw-time-menu hidden absolute right-0 top-full mt-1 w-14 max-h-40 overflow-y-auto rounded-xl border border-slate-200 bg-white shadow-xl z-50 py-1"></div>
+                      </div>
+                      <span class="text-xs font-bold text-slate-400">:</span>
+                      <div class="relative">
+                        <button id="btn-edit-hw-min" type="button" disabled data-val="59" aria-label="Phút hạn nộp mới" class="hw-due-input w-12 px-2 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center justify-center gap-1 focus:outline-none focus:ring-2 focus:ring-amber-500 transition cursor-pointer">
+                          <span id="lbl-edit-hw-min">59</span><span class="text-[9px] opacity-60">▾</span>
+                        </button>
+                        <div id="menu-edit-hw-min" class="hw-time-menu hidden absolute right-0 top-full mt-1 w-14 max-h-40 overflow-y-auto rounded-xl border border-slate-200 bg-white shadow-xl z-50 py-1"></div>
+                      </div>
         </div>
         <div class="flex items-center justify-between gap-3 pt-3 border-t border-slate-200/70">
           <div class="flex items-center gap-2">
@@ -3345,9 +3455,31 @@
               <option value="never">Không hiển thị</option>
             </select>
           </div>
-          <div id="edit-hw-reveal-at-wrap" class="hidden flex items-center justify-between gap-2">
+          <div id="edit-hw-reveal-at-wrap" class="hidden flex items-center justify-between gap-2 flex-wrap">
             <span class="text-[11px] font-medium text-slate-500">Mở lúc:</span>
-            <input id="inp-edit-hw-reveal-at" type="datetime-local" class="hw-due-input px-2 py-1 rounded-lg text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            <div class="flex items-center gap-1.5">
+              <div class="relative">
+                        <input id="inp-edit-hw-reveal-date" type="hidden" value="" />
+                        <button id="btn-edit-hw-reveal-date" type="button" aria-label="Ngày mở điểm và đáp án mới" class="hw-due-input px-2.5 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center justify-between gap-2 min-w-[126px] focus:outline-none focus:ring-2 focus:ring-emerald-500 transition cursor-pointer">
+                          <span id="lbl-edit-hw-reveal-date" class="opacity-70">dd/mm/yyyy</span>
+                          <svg class="w-3.5 h-3.5 opacity-80 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                        </button>
+                        <div id="menu-edit-hw-reveal-date" class="hw-time-menu hw-cal-pop hidden absolute left-0 bottom-full mb-1 w-64 rounded-2xl border border-slate-200 bg-white shadow-2xl z-50 p-3 select-none"></div>
+                      </div>
+                      <div class="relative">
+                        <button id="btn-edit-hw-reveal-hour" type="button" data-val="23" aria-label="Giờ mở điểm và đáp án mới" class="hw-due-input w-12 px-2 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center justify-center gap-1 focus:outline-none focus:ring-2 focus:ring-emerald-500 transition cursor-pointer">
+                          <span id="lbl-edit-hw-reveal-hour">23</span><span class="text-[9px] opacity-60">▾</span>
+                        </button>
+                        <div id="menu-edit-hw-reveal-hour" class="hw-time-menu hidden absolute right-0 bottom-full mb-1 w-14 max-h-40 overflow-y-auto rounded-xl border border-slate-200 bg-white shadow-xl z-50 py-1"></div>
+                      </div>
+                      <span class="text-xs font-bold text-slate-400">:</span>
+                      <div class="relative">
+                        <button id="btn-edit-hw-reveal-min" type="button" data-val="59" aria-label="Phút mở điểm và đáp án mới" class="hw-due-input w-12 px-2 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center justify-center gap-1 focus:outline-none focus:ring-2 focus:ring-emerald-500 transition cursor-pointer">
+                          <span id="lbl-edit-hw-reveal-min">59</span><span class="text-[9px] opacity-60">▾</span>
+                        </button>
+                        <div id="menu-edit-hw-reveal-min" class="hw-time-menu hidden absolute right-0 bottom-full mb-1 w-14 max-h-40 overflow-y-auto rounded-xl border border-slate-200 bg-white shadow-xl z-50 py-1"></div>
+                      </div>
+            </div>
           </div>
         </div>
         <div class="flex items-center justify-between gap-3 pt-3 border-t border-slate-200/70">
@@ -9004,7 +9136,7 @@
       }, true);
       document.addEventListener('click', () => hideFloatingTooltip(), true);
       document.addEventListener('scroll', () => hideFloatingTooltip(), true);
-      document.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; if (typeof hideFloatingTooltip === 'function') hideFloatingTooltip(); if (typeof closeNotifPopover === 'function') closeNotifPopover(); if (typeof closeTopSelMenus === 'function') closeTopSelMenus(); });
+      document.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; if (typeof hideFloatingTooltip === 'function') hideFloatingTooltip(); if (typeof closeNotifPopover === 'function') closeNotifPopover(); if (typeof closeTopSelMenus === 'function') closeTopSelMenus(); if (typeof window._closeAllHwPickers === 'function') window._closeAllHwPickers(); });
     }
     initFloatingTooltips();
 
@@ -19345,19 +19477,23 @@
         }
         const activeSet = getActiveSet();
         const hasOpen = !!(document.getElementById('chk-hw-has-open') && document.getElementById('chk-hw-has-open').checked);
-        const openRaw = (document.getElementById('inp-hw-open-at')?.value || '').trim();
-        if (hasOpen && !openRaw) {
+        const openDateVal = (document.getElementById('inp-hw-open-date')?.value || '').trim();
+        const openHourVal = (document.getElementById('btn-hw-open-hour')?.dataset?.val || '07').padStart(2, '0');
+        const openMinVal = (document.getElementById('btn-hw-open-min')?.dataset?.val || '00').padStart(2, '0');
+        if (hasOpen && !openDateVal) {
           showToast('Vui lòng chọn ngày giờ mở bài tự động!', 'warn');
           return;
         }
-        const openAt = (hasOpen && openRaw) ? new Date(openRaw).getTime() : 0;
+        const openAt = (hasOpen && openDateVal) ? new Date(`${openDateVal}T${openHourVal}:${openMinVal}:00`).getTime() : 0;
         const hasDue = !!(document.getElementById('chk-hw-has-due') && document.getElementById('chk-hw-has-due').checked);
-        const dueRaw = (document.getElementById('inp-hw-due-at')?.value || '').trim();
-        if (hasDue && !dueRaw) {
+        const dueDateVal = (document.getElementById('inp-hw-due-date')?.value || '').trim();
+        const dueHourVal = (document.getElementById('btn-hw-due-hour')?.dataset?.val || '23').padStart(2, '0');
+        const dueMinVal = (document.getElementById('btn-hw-due-min')?.dataset?.val || '59').padStart(2, '0');
+        if (hasDue && !dueDateVal) {
           showToast('Vui lòng chọn ngày giờ hạn nộp bài!', 'warn');
           return;
         }
-        const dueAt = (hasDue && dueRaw) ? new Date(dueRaw).getTime() : 0;
+        const dueAt = (hasDue && dueDateVal) ? new Date(`${dueDateVal}T${dueHourVal}:${dueMinVal}:00`).getTime() : 0;
         if (hasDue && (!dueAt || !isFinite(dueAt) || dueAt <= Date.now())) {
           showToast('Hạn nộp phải lớn hơn thời điểm hiện tại!', 'warn');
           return;
@@ -19383,8 +19519,10 @@
         const revealMode = (document.getElementById('sel-hw-reveal-mode')?.value || 'immediate');
         let revealAt = null;
         if (revealMode === 'after_time') {
-          const rvRaw = (document.getElementById('inp-hw-reveal-at')?.value || '').trim();
-          const parsedRv = rvRaw ? new Date(rvRaw).getTime() : NaN;
+          const rvDateVal = (document.getElementById('inp-hw-reveal-date')?.value || '').trim();
+          const rvHourVal = (document.getElementById('btn-hw-reveal-hour')?.dataset?.val || '23').padStart(2, '0');
+          const rvMinVal = (document.getElementById('btn-hw-reveal-min')?.dataset?.val || '59').padStart(2, '0');
+          const parsedRv = rvDateVal ? new Date(`${rvDateVal}T${rvHourVal}:${rvMinVal}:00`).getTime() : NaN;
           if (!Number.isFinite(parsedRv)) {
             showToast('Vui lòng chọn thời điểm mở điểm và đáp án!', 'warn');
             return;
@@ -20035,56 +20173,396 @@
       }
 
       // Wire Teacher Homework UI events (shared Google-style Date + 24h Time Picker factory)
-      const fmtDatetimeLocalVal = (ts) => {
-        if (!ts) return '';
-        const d = new Date(ts);
-        if (isNaN(d.getTime())) return '';
-        const pad = (n) => String(n).padStart(2, '0');
-        return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
-      };
-      const getDefaultOpenLocalVal = () => {
-        const d = new Date(Date.now() + 3600000);
-        d.setSeconds(0, 0);
-        return fmtDatetimeLocalVal(d.getTime());
-      };
-      const getDefaultDueLocalVal = () => {
-        const d = new Date();
-        d.setDate(d.getDate() + 1);
-        d.setHours(23, 59, 0, 0);
-        return fmtDatetimeLocalVal(d.getTime());
+      const _hwPickerClosers = [];
+      const closeAllHwPickers = () => { _hwPickerClosers.forEach(fn => fn()); };
+      const createHwDateTimePicker = ({ inpDate, btnDate, lblDate, menuDate, btnHour, lblHour, menuHour, btnMin, lblMin, menuMin, defaultHour = 23, defaultMin = 59 }) => {
+        const calState = { year: new Date().getFullYear(), month: new Date().getMonth(), view: 'days' };
+        const closeMenus = () => {
+          if (menuDate) menuDate.classList.add('hidden');
+          if (menuHour) menuHour.classList.add('hidden');
+          if (menuMin) menuMin.classList.add('hidden');
+        };
+        const setDate = (isoStr) => {
+          const clean = (isoStr || '').trim();
+          if (inpDate) inpDate.value = clean;
+          if (lblDate) {
+            if (/^\d{4}-\d{2}-\d{2}$/.test(clean)) {
+              const [y, m, d] = clean.split('-');
+              lblDate.textContent = `${d}/${m}/${y}`;
+              lblDate.classList.remove('opacity-70');
+            } else {
+              lblDate.textContent = 'dd/mm/yyyy';
+              lblDate.classList.add('opacity-70');
+            }
+          }
+        };
+        const setHour = (val) => {
+          const nH = Number(val); const clean = String(Math.min(23, Math.max(0, isFinite(nH) ? nH : defaultHour))).padStart(2, '0');
+          if (btnHour) btnHour.dataset.val = clean;
+          if (lblHour) lblHour.textContent = clean;
+          if (menuHour) {
+            menuHour.querySelectorAll('button').forEach(b => {
+              const act = b.dataset.v === clean;
+              b.classList.toggle('bg-amber-500', act);
+              b.classList.toggle('text-white', act);
+              b.classList.toggle('font-extrabold', act);
+            });
+          }
+        };
+        const setMin = (val) => {
+          const n = Math.min(59, Math.max(0, Number(val) || 0));
+          const clean = String(n).padStart(2, '0');
+          if (btnMin) btnMin.dataset.val = clean;
+          if (lblMin) lblMin.textContent = clean;
+          if (menuMin) {
+            menuMin.querySelectorAll('button').forEach(b => {
+              const act = b.dataset.v === clean;
+              b.classList.toggle('bg-amber-500', act);
+              b.classList.toggle('text-white', act);
+              b.classList.toggle('font-extrabold', act);
+            });
+          }
+        };
+        const renderCalendar = () => {
+          if (!menuDate) return;
+          const selectedIso = (inpDate?.value || '').trim();
+          const y = calState.year;
+          const m = calState.month;
+          menuDate.innerHTML = '';
+
+          const hdr = document.createElement('div');
+          hdr.className = 'flex items-center justify-between gap-1 mb-2';
+          const titleBtn = document.createElement('button');
+          titleBtn.type = 'button';
+          titleBtn.className = 'px-2 py-1 rounded-lg text-xs font-extrabold hover:bg-slate-100 inline-flex items-center gap-1 transition cursor-pointer';
+          if (calState.view === 'days') {
+            titleBtn.innerHTML = `<span>Tháng ${m + 1}, ${y}</span><span class="text-[10px] opacity-70">▾</span>`;
+            titleBtn.addEventListener('click', (e) => { e.stopPropagation(); calState.view = 'months'; renderCalendar(); });
+          } else if (calState.view === 'months') {
+            titleBtn.innerHTML = `<span>Năm ${y}</span><span class="text-[10px] opacity-70">▾</span>`;
+            titleBtn.addEventListener('click', (e) => { e.stopPropagation(); calState.view = 'years'; renderCalendar(); });
+          } else {
+            const baseY = Math.floor(y / 12) * 12;
+            titleBtn.innerHTML = `<span>${baseY} – ${baseY + 11}</span><span class="text-[10px] opacity-70">▴</span>`;
+            titleBtn.addEventListener('click', (e) => { e.stopPropagation(); calState.view = 'days'; renderCalendar(); });
+          }
+          hdr.appendChild(titleBtn);
+
+          const navWrap = document.createElement('div');
+          navWrap.className = 'flex items-center gap-0.5';
+          const prevBtn = document.createElement('button');
+          prevBtn.type = 'button';
+          prevBtn.className = 'w-7 h-7 rounded-full hover:bg-slate-100 inline-flex items-center justify-center text-sm font-bold transition cursor-pointer';
+          prevBtn.textContent = '‹';
+          prevBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (calState.view === 'days') {
+              if (calState.month === 0) { calState.month = 11; calState.year--; } else calState.month--;
+            } else if (calState.view === 'months') calState.year--;
+            else calState.year -= 12;
+            renderCalendar();
+          });
+          const nextBtn = document.createElement('button');
+          nextBtn.type = 'button';
+          nextBtn.className = 'w-7 h-7 rounded-full hover:bg-slate-100 inline-flex items-center justify-center text-sm font-bold transition cursor-pointer';
+          nextBtn.textContent = '›';
+          nextBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (calState.view === 'days') {
+              if (calState.month === 11) { calState.month = 0; calState.year++; } else calState.month++;
+            } else if (calState.view === 'months') calState.year++;
+            else calState.year += 12;
+            renderCalendar();
+          });
+          navWrap.appendChild(prevBtn);
+          navWrap.appendChild(nextBtn);
+          hdr.appendChild(navWrap);
+          menuDate.appendChild(hdr);
+
+          if (calState.view === 'days') {
+            const wkRow = document.createElement('div');
+            wkRow.className = 'grid grid-cols-7 text-center text-[10px] font-bold opacity-60 mb-1';
+            ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'].forEach(w => {
+              const sp = document.createElement('div');
+              sp.className = 'py-0.5';
+              sp.textContent = w;
+              wkRow.appendChild(sp);
+            });
+            menuDate.appendChild(wkRow);
+
+            const grid = document.createElement('div');
+            grid.className = 'grid grid-cols-7 gap-0.5 text-center';
+            const firstDay = new Date(y, m, 1).getDay();
+            const startOffset = (firstDay + 6) % 7;
+            const daysInMonth = new Date(y, m + 1, 0).getDate();
+            for (let i = 0; i < startOffset; i++) {
+              const empty = document.createElement('div');
+              empty.className = 'h-7';
+              grid.appendChild(empty);
+            }
+            const nowDt = new Date();
+            const todayIso = `${nowDt.getFullYear()}-${String(nowDt.getMonth() + 1).padStart(2, '0')}-${String(nowDt.getDate()).padStart(2, '0')}`;
+            for (let d = 1; d <= daysInMonth; d++) {
+              const iso = `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+              const isSel = selectedIso === iso;
+              const isToday = iso === todayIso;
+              const b = document.createElement('button');
+              b.type = 'button';
+              b.textContent = String(d);
+              if (isToday) b.setAttribute('data-tip', 'Hôm nay');
+              b.className = isSel
+                ? 'hw-cal-day-sel h-7 w-7 mx-auto rounded-full bg-blue-600 text-white text-xs font-extrabold transition cursor-pointer'
+                : (isToday
+                  ? 'hw-cal-today h-7 w-7 mx-auto rounded-full ring-1 ring-slate-500 font-extrabold hover:bg-slate-100 text-xs transition cursor-pointer'
+                  : 'h-7 w-7 mx-auto rounded-full hover:bg-slate-100 text-xs font-semibold transition cursor-pointer');
+              b.addEventListener('click', (e) => { e.stopPropagation(); setDate(iso); closeMenus(); });
+              grid.appendChild(b);
+            }
+            menuDate.appendChild(grid);
+          } else if (calState.view === 'months') {
+            const grid = document.createElement('div');
+            grid.className = 'grid grid-cols-3 gap-1.5 py-1';
+            for (let mo = 0; mo < 12; mo++) {
+              const b = document.createElement('button');
+              b.type = 'button';
+              b.textContent = `Thg ${mo + 1}`;
+              b.className = mo === m
+                ? 'hw-cal-day-sel py-2 rounded-xl bg-blue-600 text-white text-xs font-extrabold transition cursor-pointer'
+                : 'py-2 rounded-xl hover:bg-slate-100 text-xs font-semibold transition cursor-pointer';
+              b.addEventListener('click', (e) => { e.stopPropagation(); calState.month = mo; calState.view = 'days'; renderCalendar(); });
+              grid.appendChild(b);
+            }
+            menuDate.appendChild(grid);
+          } else {
+            const baseY = Math.floor(y / 12) * 12;
+            const grid = document.createElement('div');
+            grid.className = 'grid grid-cols-3 gap-1.5 py-1';
+            for (let yr = baseY; yr < baseY + 12; yr++) {
+              const b = document.createElement('button');
+              b.type = 'button';
+              b.textContent = String(yr);
+              b.className = yr === y
+                ? 'hw-cal-day-sel py-2 rounded-xl bg-blue-600 text-white text-xs font-extrabold transition cursor-pointer'
+                : 'py-2 rounded-xl hover:bg-slate-100 text-xs font-semibold transition cursor-pointer';
+              b.addEventListener('click', (e) => { e.stopPropagation(); calState.year = yr; calState.view = 'months'; renderCalendar(); });
+              grid.appendChild(b);
+            }
+            menuDate.appendChild(grid);
+          }
+
+          const ftr = document.createElement('div');
+          ftr.className = 'hw-cal-sep flex items-center justify-end pt-2 mt-2 border-t border-slate-200';
+          const clrBtn = document.createElement('button');
+          clrBtn.type = 'button';
+          clrBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-bold text-blue-500 hover:bg-slate-100 transition cursor-pointer';
+          clrBtn.textContent = 'Xóa';
+          clrBtn.addEventListener('click', (e) => { e.stopPropagation(); setDate(''); closeMenus(); });
+          ftr.appendChild(clrBtn);
+          menuDate.appendChild(ftr);
+        };
+
+        if (menuHour && menuHour.children.length === 0) {
+          for (let h = 0; h <= 23; h++) {
+            const b = document.createElement('button');
+            b.type = 'button';
+            const hv = String(h).padStart(2, '0');
+            b.dataset.v = hv;
+            b.className = 'w-full py-1 text-center text-xs font-semibold hover:bg-slate-100 transition cursor-pointer';
+            b.textContent = hv;
+            b.addEventListener('click', (e) => { e.stopPropagation(); setHour(h); closeMenus(); });
+            menuHour.appendChild(b);
+          }
+          setHour(defaultHour);
+        }
+        if (menuMin && menuMin.children.length === 0) {
+          for (let m = 0; m <= 59; m++) {
+            const v = String(m).padStart(2, '0');
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.dataset.v = v;
+            b.className = 'w-full py-1 text-center text-xs font-semibold hover:bg-slate-100 transition cursor-pointer';
+            b.textContent = v;
+            b.addEventListener('click', (e) => { e.stopPropagation(); setMin(m); closeMenus(); });
+            menuMin.appendChild(b);
+          }
+          setMin(defaultMin);
+        }
+        if (menuDate) menuDate.addEventListener('click', (e) => e.stopPropagation());
+        if (btnDate && menuDate) {
+          btnDate.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (btnDate.disabled) return;
+            const opening = menuDate.classList.contains('hidden');
+            closeAllHwPickers();
+            if (opening) {
+              const curIso = (inpDate?.value || '').trim();
+              if (/^\d{4}-\d{2}-\d{2}$/.test(curIso)) {
+                const [y, m] = curIso.split('-').map(Number);
+                calState.year = y; calState.month = m - 1;
+              } else {
+                const now = new Date();
+                calState.year = now.getFullYear(); calState.month = now.getMonth();
+              }
+              calState.view = 'days';
+              renderCalendar();
+              menuDate.classList.remove('hidden');
+            }
+          });
+        }
+        if (btnHour && menuHour) {
+          btnHour.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (btnHour.disabled) return;
+            const opening = menuHour.classList.contains('hidden');
+            closeAllHwPickers();
+            if (opening) {
+              menuHour.classList.remove('hidden');
+              const act = menuHour.querySelector(`button[data-v="${btnHour.dataset.val}"]`);
+              if (act) act.scrollIntoView({ block: 'nearest' });
+            }
+          });
+        }
+        if (btnMin && menuMin) {
+          btnMin.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (btnMin.disabled) return;
+            const opening = menuMin.classList.contains('hidden');
+            closeAllHwPickers();
+            if (opening) {
+              menuMin.classList.remove('hidden');
+              const act = menuMin.querySelector(`button[data-v="${btnMin.dataset.val}"]`);
+              if (act) act.scrollIntoView({ block: 'nearest' });
+            }
+          });
+        }
+        const setDisabled = (disabled) => {
+          if (btnDate) btnDate.disabled = disabled;
+          if (btnHour) btnHour.disabled = disabled;
+          if (btnMin) btnMin.disabled = disabled;
+          if (disabled) { closeMenus(); setDate(''); setHour(defaultHour); setMin(defaultMin); }
+        };
+        const setFromTimestamp = (ts) => {
+          const d = new Date(Number(ts));
+          if (!ts || isNaN(d.getTime())) { setDate(''); setHour(defaultHour); setMin(defaultMin); return; }
+          const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+          setDate(iso);
+          setHour(d.getHours());
+          setMin(d.getMinutes());
+        };
+        const getTimestamp = () => {
+          const dateVal = (inpDate?.value || '').trim();
+          if (!dateVal) return 0;
+          const hVal = String(btnHour?.dataset?.val ?? defaultHour).padStart(2, '0');
+          const mVal = String(btnMin?.dataset?.val ?? defaultMin).padStart(2, '0');
+          const ts = new Date(`${dateVal}T${hVal}:${mVal}:00`).getTime();
+          return isFinite(ts) ? ts : 0;
+        };
+        _hwPickerClosers.push(closeMenus);
+        return { closeMenus, setDate, setHour, setMin, setDisabled, setFromTimestamp, getTimestamp };
       };
 
       const chkHwHasOpen = document.getElementById('chk-hw-has-open');
-      const inpHwOpenAt = document.getElementById('inp-hw-open-at');
+      const hwOpenPicker = createHwDateTimePicker({
+        inpDate: document.getElementById('inp-hw-open-date'),
+        btnDate: document.getElementById('btn-hw-open-date'),
+        lblDate: document.getElementById('lbl-hw-open-date'),
+        menuDate: document.getElementById('menu-hw-open-date'),
+        btnHour: document.getElementById('btn-hw-open-hour'),
+        lblHour: document.getElementById('lbl-hw-open-hour'),
+        menuHour: document.getElementById('menu-hw-open-hour'),
+        btnMin: document.getElementById('btn-hw-open-min'),
+        lblMin: document.getElementById('lbl-hw-open-min'),
+        menuMin: document.getElementById('menu-hw-open-min'),
+        defaultHour: 7,
+        defaultMin: 0
+      });
       const chkHwHasDue = document.getElementById('chk-hw-has-due');
-      const inpHwDueAt = document.getElementById('inp-hw-due-at');
+      const hwMainPicker = createHwDateTimePicker({
+        inpDate: document.getElementById('inp-hw-due-date'),
+        btnDate: document.getElementById('btn-hw-due-date'),
+        lblDate: document.getElementById('lbl-hw-due-date'),
+        menuDate: document.getElementById('menu-hw-due-date'),
+        btnHour: document.getElementById('btn-hw-due-hour'),
+        lblHour: document.getElementById('lbl-hw-due-hour'),
+        menuHour: document.getElementById('menu-hw-due-hour'),
+        btnMin: document.getElementById('btn-hw-due-min'),
+        lblMin: document.getElementById('lbl-hw-due-min'),
+        menuMin: document.getElementById('menu-hw-due-min')
+      });
+      const hwRevealPicker = createHwDateTimePicker({
+        inpDate: document.getElementById('inp-hw-reveal-date'),
+        btnDate: document.getElementById('btn-hw-reveal-date'),
+        lblDate: document.getElementById('lbl-hw-reveal-date'),
+        menuDate: document.getElementById('menu-hw-reveal-date'),
+        btnHour: document.getElementById('btn-hw-reveal-hour'),
+        lblHour: document.getElementById('lbl-hw-reveal-hour'),
+        menuHour: document.getElementById('menu-hw-reveal-hour'),
+        btnMin: document.getElementById('btn-hw-reveal-min'),
+        lblMin: document.getElementById('lbl-hw-reveal-min'),
+        menuMin: document.getElementById('menu-hw-reveal-min')
+      });
 
       const modalEditDue = document.getElementById('modal-hw-edit-due');
       const titleEditDue = document.getElementById('hw-edit-due-title');
       const chkEditDue = document.getElementById('chk-edit-hw-due');
-      const inpEditDueAt = document.getElementById('inp-edit-hw-due-at');
       const chkEditOpen = document.getElementById('chk-edit-hw-open');
-      const inpEditOpenAt = document.getElementById('inp-edit-hw-open-at');
       const chkEditAntiCheat = document.getElementById('chk-edit-hw-anti-cheat');
       const btnSaveEditDue = document.getElementById('btn-save-hw-due');
       const btnCloseEditDue = document.getElementById('btn-close-hw-edit-due');
       const btnCancelEditDue = document.getElementById('btn-cancel-hw-edit-due');
       let editingDueHwId = null;
 
-      const syncDatetimeToggle = (chkEl, inpEl, defaultValFn) => {
-        if (!inpEl) return;
-        const on = !!(chkEl && chkEl.checked);
-        inpEl.disabled = !on;
-        if (!on) inpEl.value = '';
-        else if (!inpEl.value && typeof defaultValFn === 'function') inpEl.value = defaultValFn();
-      };
+      const hwEditPicker = createHwDateTimePicker({
+        inpDate: document.getElementById('inp-edit-hw-date'),
+        btnDate: document.getElementById('btn-edit-hw-date'),
+        lblDate: document.getElementById('lbl-edit-hw-date'),
+        menuDate: document.getElementById('menu-edit-hw-date'),
+        btnHour: document.getElementById('btn-edit-hw-hour'),
+        lblHour: document.getElementById('lbl-edit-hw-hour'),
+        menuHour: document.getElementById('menu-edit-hw-hour'),
+        btnMin: document.getElementById('btn-edit-hw-min'),
+        lblMin: document.getElementById('lbl-edit-hw-min'),
+        menuMin: document.getElementById('menu-edit-hw-min')
+      });
 
-      const syncEditOpenToggle = () => syncDatetimeToggle(chkEditOpen, inpEditOpenAt, getDefaultOpenLocalVal);
-      const syncEditDueToggle = () => syncDatetimeToggle(chkEditDue, inpEditDueAt, getDefaultDueLocalVal);
+      const hwEditOpenPicker = createHwDateTimePicker({
+        inpDate: document.getElementById('inp-edit-hw-open-date'),
+        btnDate: document.getElementById('btn-edit-hw-open-date'),
+        lblDate: document.getElementById('lbl-edit-hw-open-date'),
+        menuDate: document.getElementById('menu-edit-hw-open-date'),
+        btnHour: document.getElementById('btn-edit-hw-open-hour'),
+        lblHour: document.getElementById('lbl-edit-hw-open-hour'),
+        menuHour: document.getElementById('menu-edit-hw-open-hour'),
+        btnMin: document.getElementById('btn-edit-hw-open-min'),
+        lblMin: document.getElementById('lbl-edit-hw-open-min'),
+        menuMin: document.getElementById('menu-edit-hw-open-min'),
+        defaultHour: 7,
+        defaultMin: 0
+      });
+
+      const hwEditRevealPicker = createHwDateTimePicker({
+        inpDate: document.getElementById('inp-edit-hw-reveal-date'),
+        btnDate: document.getElementById('btn-edit-hw-reveal-date'),
+        lblDate: document.getElementById('lbl-edit-hw-reveal-date'),
+        menuDate: document.getElementById('menu-edit-hw-reveal-date'),
+        btnHour: document.getElementById('btn-edit-hw-reveal-hour'),
+        lblHour: document.getElementById('lbl-edit-hw-reveal-hour'),
+        menuHour: document.getElementById('menu-edit-hw-reveal-hour'),
+        btnMin: document.getElementById('btn-edit-hw-reveal-min'),
+        lblMin: document.getElementById('lbl-edit-hw-reveal-min'),
+        menuMin: document.getElementById('menu-edit-hw-reveal-min')
+      });
+
+      window._closeAllHwPickers = closeAllHwPickers;
+      document.addEventListener('click', closeAllHwPickers);
+
+      const syncEditOpenToggle = () => hwEditOpenPicker.setDisabled(!(chkEditOpen && chkEditOpen.checked));
+      const syncEditDueToggle = () => hwEditPicker.setDisabled(!(chkEditDue && chkEditDue.checked));
       if (chkEditOpen) chkEditOpen.addEventListener('change', syncEditOpenToggle);
       if (chkEditDue) chkEditDue.addEventListener('change', syncEditDueToggle);
 
       const closeHwEditDueModal = () => {
+        closeAllHwPickers();
         editingDueHwId = null;
         if (modalEditDue) modalEditDue.classList.add('hidden');
       };
@@ -20092,6 +20570,7 @@
       if (btnCancelEditDue) btnCancelEditDue.addEventListener('click', closeHwEditDueModal);
       if (modalEditDue) {
         modalEditDue.addEventListener('click', (e) => {
+          closeAllHwPickers();
           if (e.target === modalEditDue) closeHwEditDueModal();
         });
       }
@@ -20106,13 +20585,12 @@
         }
         const selRev = document.getElementById('sel-hw-reveal-mode');
         const revWrap = document.getElementById('hw-reveal-at-wrap');
-        const revInp = document.getElementById('inp-hw-reveal-at');
         if (selRev && revWrap) {
           const isAfter = selRev.value === 'after_time';
           revWrap.classList.toggle('hidden', !isAfter);
-          if (isAfter && revInp && !revInp.value) {
-            const dueVal = (inpHwDueAt?.value || '').trim();
-            revInp.value = dueVal || fmtDatetimeLocalVal(Date.now() + 2 * 3600000);
+          if (isAfter && !hwRevealPicker.getTimestamp()) {
+            const dueTs = hwMainPicker.getTimestamp();
+            hwRevealPicker.setFromTimestamp(dueTs || (Date.now() + 2 * 3600000));
           }
         }
         const chkEditLim = document.getElementById('chk-edit-hw-limit');
@@ -20125,7 +20603,12 @@
         const selEditRev = document.getElementById('sel-edit-hw-reveal-mode');
         const editRevWrap = document.getElementById('edit-hw-reveal-at-wrap');
         if (selEditRev && editRevWrap) {
-          editRevWrap.classList.toggle('hidden', selEditRev.value !== 'after_time');
+          const isEditAfter = selEditRev.value === 'after_time';
+          editRevWrap.classList.toggle('hidden', !isEditAfter);
+          if (isEditAfter && !hwEditRevealPicker.getTimestamp()) {
+            const editDueTs = hwEditPicker.getTimestamp();
+            hwEditRevealPicker.setFromTimestamp(editDueTs || (Date.now() + 2 * 3600000));
+          }
         }
       };
       document.getElementById('chk-hw-has-limit')?.addEventListener('change', syncHwLimitAndRevealControls);
@@ -20139,14 +20622,16 @@
         if (titleEditDue) titleEditDue.textContent = hw.setTitle || hw.hwId;
         if (hw.openAt && Number(hw.openAt) > 0) {
           if (chkEditOpen) chkEditOpen.checked = true;
-          if (inpEditOpenAt) { inpEditOpenAt.disabled = false; inpEditOpenAt.value = fmtDatetimeLocalVal(Number(hw.openAt)); }
+          hwEditOpenPicker.setDisabled(false);
+          hwEditOpenPicker.setFromTimestamp(Number(hw.openAt));
         } else {
           if (chkEditOpen) chkEditOpen.checked = false;
           syncEditOpenToggle();
         }
         if (hw.dueAt && Number(hw.dueAt) > 0) {
           if (chkEditDue) chkEditDue.checked = true;
-          if (inpEditDueAt) { inpEditDueAt.disabled = false; inpEditDueAt.value = fmtDatetimeLocalVal(Number(hw.dueAt)); }
+          hwEditPicker.setDisabled(false);
+          hwEditPicker.setFromTimestamp(Number(hw.dueAt));
         } else {
           if (chkEditDue) chkEditDue.checked = false;
           syncEditDueToggle();
@@ -20156,10 +20641,9 @@
         if (limChk) limChk.checked = !!(hw.timeLimitMin && Number(hw.timeLimitMin) > 0);
         if (limInp) limInp.value = String(hw.timeLimitMin && Number(hw.timeLimitMin) > 0 ? hw.timeLimitMin : 15);
         const revSel = document.getElementById('sel-edit-hw-reveal-mode');
-        const revInp = document.getElementById('inp-edit-hw-reveal-at');
         const curRevMode = hw.revealMode || (hw.showAnswersAfterSubmit === false ? 'never' : 'immediate');
         if (revSel) revSel.value = curRevMode;
-        if (revInp) revInp.value = hw.revealAt ? fmtDatetimeLocalVal(hw.revealAt) : (hw.dueAt ? fmtDatetimeLocalVal(hw.dueAt) : fmtDatetimeLocalVal(Date.now() + 2 * 3600000));
+        hwEditRevealPicker.setFromTimestamp(hw.revealAt ? Number(hw.revealAt) : (hw.dueAt ? Number(hw.dueAt) : (Date.now() + 2 * 3600000)));
         if (chkEditAntiCheat) chkEditAntiCheat.checked = !!hw.trackTabSwitch;
         syncHwLimitAndRevealControls();
         modalEditDue.classList.remove('hidden');
@@ -20172,23 +20656,21 @@
           const hasOpen = !!(chkEditOpen && chkEditOpen.checked);
           let newOpenAt = 0;
           if (hasOpen) {
-            const oRaw = (inpEditOpenAt?.value || '').trim();
-            if (!oRaw) {
+            newOpenAt = hwEditOpenPicker.getTimestamp();
+            if (!newOpenAt) {
               showToast('Vui lòng chọn ngày giờ mở bài tự động!', 'warn');
               return;
             }
-            newOpenAt = new Date(oRaw).getTime();
           }
           const hasDue = !!(chkEditDue && chkEditDue.checked);
           let newDueAt = 0;
           if (hasDue) {
-            const dRaw = (inpEditDueAt?.value || '').trim();
-            if (!dRaw) {
+            newDueAt = hwEditPicker.getTimestamp();
+            if (!newDueAt) {
               showToast('Vui lòng chọn ngày giờ hạn nộp bài!', 'warn');
               return;
             }
-            newDueAt = new Date(dRaw).getTime();
-            if (!newDueAt || !isFinite(newDueAt) || newDueAt <= Date.now()) {
+            if (!isFinite(newDueAt) || newDueAt <= Date.now()) {
               showToast('Hạn nộp phải lớn hơn thời điểm hiện tại!', 'warn');
               return;
             }
@@ -20203,9 +20685,8 @@
           const nextRevealMode = document.getElementById('sel-edit-hw-reveal-mode')?.value || 'immediate';
           let nextRevealAt = null;
           if (nextRevealMode === 'after_time') {
-            const rvRaw = (document.getElementById('inp-edit-hw-reveal-at')?.value || '').trim();
-            const parsedRv = rvRaw ? new Date(rvRaw).getTime() : NaN;
-            if (!Number.isFinite(parsedRv)) {
+            const parsedRv = hwEditRevealPicker.getTimestamp();
+            if (!parsedRv || !Number.isFinite(parsedRv)) {
               showToast('Vui lòng chọn thời điểm mở điểm và đáp án!', 'warn');
               return;
             }
@@ -20236,8 +20717,8 @@
         });
       }
 
-      const syncHwOpenToggle = () => syncDatetimeToggle(chkHwHasOpen, inpHwOpenAt, getDefaultOpenLocalVal);
-      const syncHwDueToggle = () => syncDatetimeToggle(chkHwHasDue, inpHwDueAt, getDefaultDueLocalVal);
+      const syncHwOpenToggle = () => hwOpenPicker.setDisabled(!(chkHwHasOpen && chkHwHasOpen.checked));
+      const syncHwDueToggle = () => hwMainPicker.setDisabled(!(chkHwHasDue && chkHwHasDue.checked));
       window.resetHwConfigToDefault = () => {
         if (chkHwHasOpen) chkHwHasOpen.checked = false;
         syncHwOpenToggle();
@@ -20248,11 +20729,17 @@
         const cRetake = document.getElementById('chk-hw-retake');
         const cRev = document.getElementById('chk-hw-review');
         const cAntiCheat = document.getElementById('chk-hw-anti-cheat');
+        const selRev = document.getElementById('sel-hw-reveal-mode');
         if (cOpen) cOpen.checked = false;
         if (cShuf) cShuf.checked = true;
         if (cRetake) cRetake.checked = false;
         if (cRev) cRev.checked = true;
         if (cAntiCheat) cAntiCheat.checked = true;
+        if (selRev) selRev.value = 'immediate';
+        hwRevealPicker.setDate('');
+        hwRevealPicker.setHour(23);
+        hwRevealPicker.setMin(59);
+        syncHwLimitAndRevealControls();
       };
       if (chkHwHasOpen) chkHwHasOpen.addEventListener('change', syncHwOpenToggle);
       syncHwOpenToggle();
