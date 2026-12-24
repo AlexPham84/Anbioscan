@@ -572,13 +572,17 @@
       color: #ffffff !important;
     }
     body.dark-tv #btn-gv-qr,
-    body.dark-tv #btn-sp-qr {
+    body.dark-tv #btn-sp-qr,
+    body.dark-tv #btn-gv-zoom,
+    body.dark-tv #btn-sp-zoom {
       background-color: #1e293b !important;
       border-color: #334155 !important;
       color: #e2e8f0 !important;
     }
     body.dark-tv #btn-gv-qr:hover,
-    body.dark-tv #btn-sp-qr:hover {
+    body.dark-tv #btn-sp-qr:hover,
+    body.dark-tv #btn-gv-zoom:hover,
+    body.dark-tv #btn-sp-zoom:hover {
       background-color: #334155 !important;
       border-color: #6366f1 !important;
       color: #ffffff !important;
@@ -1149,7 +1153,7 @@
 
     <!-- Bottom-Center Footer: Year + Version + Legal Links -->
     <div id="login-bottom-footer" class="absolute bottom-3 sm:bottom-4 inset-x-4 z-20 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs font-semibold select-none" style="color:#1e293b !important;">
-      <span>© <span id="login-footer-year">2026</span> Anbioscan <span id="login-footer-version">v10.9.10</span></span>
+      <span>© <span id="login-footer-year">2026</span> Anbioscan <span id="login-footer-version">v10.9.11</span></span>
       <span aria-hidden="true" style="color:#64748b !important;">•</span>
       <a href="https://anbioscan.com/privacy.html" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 hover:opacity-75 transition" style="color:#0f172a !important;">Chính sách bảo mật</a>
       <span aria-hidden="true" style="color:#64748b !important;">•</span>
@@ -1401,7 +1405,7 @@
           </div>
           <div class="px-3.5 py-2 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
             <div class="inline-flex items-center gap-1.5">
-              <span class="font-bold text-slate-600">Anbioscan <span id="account-menu-version">v10.9.10</span></span>
+              <span class="font-bold text-slate-600">Anbioscan <span id="account-menu-version">v10.9.11</span></span>
               <button id="btn-account-about" type="button" class="inline-flex items-center justify-center w-5 h-5 rounded-full text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 transition cursor-pointer" data-tip="Về Anbioscan" aria-label="Về Anbioscan">
                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
               </button>
@@ -1808,10 +1812,6 @@
                 <div id="sp-board-stats-line" class="text-xs text-slate-500 font-semibold">Đã vào: 0 • Đã nộp: 0</div>
               </div>
               <div class="flex flex-wrap items-center gap-2">
-                <button id="btn-sp-qr" type="button" class="inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-xl bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200 text-xs font-extrabold transition cursor-pointer" data-tip="Mở mã QR &amp; đường dẫn vào phòng thi" aria-label="Mã QR vào phòng thi">
-                  <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM17 17h4v4h-4zM20 14h1M14 20h1"/></svg>
-                  <span class="hidden sm:inline">Mã QR</span>
-                </button>
                 <label class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-slate-100 border border-slate-200 cursor-pointer select-none" data-tip="Bật/tắt cảnh báo hành vi bất thường cho cả lớp">
                   <span class="text-sm leading-none">🛡️</span>
                   <span class="relative inline-flex items-center">
@@ -1851,6 +1851,12 @@
                 <div id="sp-countdown-text" class="px-3.5 py-2 rounded-xl bg-slate-900 text-emerald-400 font-mono text-xl sm:text-2xl font-black tracking-wider shadow-inner">15:00</div>
                 <button id="btn-sp-add5" type="button" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white border border-emerald-400/60 text-xs font-extrabold shadow-xs transition cursor-pointer" data-tip="Cộng thêm 5 phút">+5p</button>
                 <button id="btn-sp-finish" type="button" class="px-3 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition whitespace-nowrap" data-tip="Thu bài tất cả học sinh và kết thúc">🏁 Thu bài</button>
+                <button id="btn-sp-qr" type="button" class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200 transition shadow-xs cursor-pointer shrink-0" data-tip="Mở mã QR &amp; đường dẫn vào phòng thi" aria-label="Mã QR vào phòng thi">
+                  <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM17 17h4v4h-4zM20 14h1M14 20h1"/></svg>
+                </button>
+                <button id="btn-sp-zoom" type="button" class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200 transition shadow-xs cursor-pointer shrink-0" data-tip="Thu nhỏ vào khung Trang chủ" aria-label="Thu nhỏ hoặc phóng to toàn màn hình">
+                  <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14h6v6"/><path d="M20 10h-6V4"/><path d="M14 10l7-7"/><path d="M3 21l7-7"/></svg>
+                </button>
               </div>
             </div>
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
@@ -1881,9 +1887,6 @@
               <button id="btn-tv-q-palette" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200 text-xs font-extrabold transition shadow-xs cursor-pointer" data-tip="Mở bảng danh sách câu để chọn nhanh câu bất kỳ">📋 Bảng câu</button>
               <button id="btn-fit-left-text" type="button" class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200 transition shadow-xs" data-tip="Thu nhỏ chữ cho vừa khung màn hình" aria-label="Vừa khung màn hình">
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
-              </button>
-              <button id="btn-gv-qr" type="button" class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200 transition shadow-xs cursor-pointer" data-tip="Mở mã QR &amp; đường dẫn vào phòng thi" aria-label="Mã QR vào phòng thi">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM17 17h4v4h-4zM20 14h1M14 20h1"/></svg>
               </button>
               <div id="tv-q-palette-popover" class="hidden absolute left-0 top-full mt-2 w-80 sm:w-96 max-h-[60vh] overflow-y-auto bg-white rounded-2xl border border-slate-200 shadow-2xl p-3 z-50 space-y-2">
                 <div class="flex items-center justify-between gap-2 pb-1.5 border-b border-slate-100">
@@ -1959,6 +1962,12 @@
                 <button id="btn-timer-add15" type="button" class="px-2.5 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border-l border-slate-200 text-xs font-extrabold font-mono transition cursor-pointer" data-tip="Cộng thêm 15 giây cho câu hiện tại (dùng được cả khi vừa hết giờ)">+15s</button>
               </div>
               <button id="btn-end-early" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold shadow-xs transition whitespace-nowrap cursor-pointer" data-tip="Kết thúc phiên thi và xem bảng tổng kết" aria-label="Kết thúc bài thi">🏁 Kết thúc</button>
+              <button id="btn-gv-qr" type="button" class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200 transition shadow-xs cursor-pointer shrink-0" data-tip="Mở mã QR &amp; đường dẫn vào phòng thi" aria-label="Mã QR vào phòng thi">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM17 17h4v4h-4zM20 14h1M14 20h1"/></svg>
+              </button>
+              <button id="btn-gv-zoom" type="button" class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200 transition shadow-xs cursor-pointer shrink-0" data-tip="Thu nhỏ vào khung Trang chủ" aria-label="Thu nhỏ hoặc phóng to toàn màn hình">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14h6v6"/><path d="M20 10h-6V4"/><path d="M14 10l7-7"/><path d="M3 21l7-7"/></svg>
+              </button>
             </div>
           </div>
 
@@ -2685,7 +2694,7 @@
         <div class="grid grid-cols-2 gap-2">
           <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
             <div class="text-[11px] text-slate-500">Phiên bản</div>
-            <div id="about-app-version" class="font-extrabold text-emerald-700 text-sm">v10.9.10</div>
+            <div id="about-app-version" class="font-extrabold text-emerald-700 text-sm">v10.9.11</div>
           </div>
           <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
             <div class="text-[11px] text-slate-500">Năm phát hành</div>
@@ -2716,7 +2725,7 @@
           <span class="w-9 h-9 rounded-xl bg-white/20 border border-white/30 flex items-center justify-center font-black text-xs shrink-0">ABS</span>
           <div class="min-w-0">
             <h3 class="font-extrabold text-sm sm:text-base leading-tight truncate">Hướng dẫn sử dụng Anbioscan</h3>
-            <p class="text-[11px] text-emerald-100 truncate">Dành cho Giáo viên mọi môn học • Phiên bản <span class="guide-ver-sync font-bold">v10.9.10</span></p>
+            <p class="text-[11px] text-emerald-100 truncate">Dành cho Giáo viên mọi môn học • Phiên bản <span class="guide-ver-sync font-bold">v10.9.11</span></p>
           </div>
         </div>
         <div class="flex items-center gap-2 shrink-0">
@@ -2891,7 +2900,7 @@
           </ul>
           <div class="pt-3 border-t border-slate-200 flex flex-wrap justify-between gap-2 text-[11px] text-slate-500">
             <span><strong>Tác giả:</strong> ThS. Phạm Ngọc Trung Dương — Trường THPT Trần Hưng Đạo, TP. HCM</span>
-            <span><strong>Anbioscan</strong> <span class="guide-ver-sync font-bold">v10.9.10</span> • phamduong84@gmail.com • anbioscan.com</span>
+            <span><strong>Anbioscan</strong> <span class="guide-ver-sync font-bold">v10.9.11</span> • phamduong84@gmail.com • anbioscan.com</span>
           </div>
         </section>
       </div>
@@ -4303,11 +4312,33 @@
       syncIcon();
     })();
 
-    function playStuSelectSfx() {
-      if (!isStuSfxEnabled()) return;
+    (function attachAudioGestureUnlocker() {
+      const unlock = () => {
+        try {
+          const ctx = getSharedAudioCtx();
+          if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {});
+        } catch (e) {}
+      };
+      ['pointerdown', 'touchstart', 'keydown'].forEach(ev => {
+        document.addEventListener(ev, unlock, { passive: true });
+      });
+    })();
+
+    function runWithReadyAudioCtx(fn) {
       try {
         const ctx = getSharedAudioCtx();
         if (!ctx) return;
+        if (ctx.state === 'suspended') {
+          ctx.resume().then(() => { try { fn(ctx); } catch (e) {} }).catch(() => {});
+        } else {
+          fn(ctx);
+        }
+      } catch (e) {}
+    }
+
+    function playStuSelectSfx() {
+      if (!isStuSfxEnabled()) return;
+      runWithReadyAudioCtx((ctx) => {
         const now = ctx.currentTime;
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
@@ -4315,17 +4346,15 @@
         osc.frequency.setValueAtTime(660, now);
         osc.frequency.exponentialRampToValueAtTime(880, now + 0.065);
         gain.gain.setValueAtTime(0.001, now);
-        gain.gain.linearRampToValueAtTime(0.11, now + 0.012);
+        gain.gain.linearRampToValueAtTime(0.12, now + 0.012);
         gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.11);
         osc.connect(gain); gain.connect(ctx.destination);
         osc.start(now); osc.stop(now + 0.12);
-      } catch (e) {}
+      });
     }
     function playStuSubmitSfx() {
       if (!isStuSfxEnabled()) return;
-      try {
-        const ctx = getSharedAudioCtx();
-        if (!ctx) return;
+      runWithReadyAudioCtx((ctx) => {
         const notes = [523.25, 659.25, 783.99];
         const now = ctx.currentTime;
         notes.forEach((freq, idx) => {
@@ -4340,7 +4369,7 @@
           osc.connect(gain); gain.connect(ctx.destination);
           osc.start(t); osc.stop(t + 0.25);
         });
-      } catch (e) {}
+      });
     }
 
     function playCountdownTick() {
@@ -5309,11 +5338,15 @@
       const readyBox = document.getElementById('tv-ready-screen');
       const contentBox = document.getElementById('tv-question-content');
 
-      // Apply collapsible left-edge roster drawer layout
+      // Apply collapsible left-edge roster drawer & unified GV/HS zoom layout
       const resetBtn0 = document.getElementById('btn-reset-session');
       if (resetBtn0) {
-        const hasHomeSelection = !!(state.selectedClass || state.activeSetId || state.quizStarted);
+        const hasHomeSelection = !state.quizStarted && !!(state.selectedClass || state.activeSetId);
         resetBtn0.classList.toggle('hidden', !hasHomeSelection);
+      }
+      const stripEl0 = document.getElementById('tv-control-strip');
+      if (stripEl0) {
+        stripEl0.style.display = (state.cleanFullscreen || (state.quizStarted && state.tvWideMode)) ? 'none' : '';
       }
       const mainEl0 = document.getElementById('main-container');
       const leftCol0 = document.getElementById('tv-left-col');
@@ -5323,7 +5356,7 @@
         if (mainEl0) mainEl0.className = state.cleanFullscreen ? 'flex-1 w-full min-h-screen flex flex-col justify-center mx-auto px-4 sm:px-8 py-6' : 'flex-1 w-full mx-auto px-3 sm:px-6 py-4';
         leftCol0.className = 'flex-1 min-w-0 bg-white rounded-2xl border border-slate-200 p-5 sm:p-8 shadow-sm space-y-5';
         rightCol0.style.display = 'none';
-        if (edgeBtn0) edgeBtn0.classList.remove('hidden');
+        if (edgeBtn0) edgeBtn0.classList.toggle('hidden', state.quizPaceMode === 'student');
       } else {
         if (mainEl0) mainEl0.className = state.cleanFullscreen ? 'flex-1 w-full min-h-screen flex flex-col justify-center mx-auto px-4 sm:px-8 py-6' : 'flex-1 max-w-[1680px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-4';
         leftCol0.className = 'flex-1 min-w-0 bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm space-y-4';
@@ -5331,6 +5364,16 @@
         rightCol0.classList.remove('hidden');
         if (edgeBtn0) edgeBtn0.classList.add('hidden');
       }
+      const ICON_ZOOM_SHRINK = '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14h6v6"/><path d="M20 10h-6V4"/><path d="M14 10l7-7"/><path d="M3 21l7-7"/></svg>';
+      const ICON_ZOOM_EXPAND = '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg>';
+      ['btn-gv-zoom', 'btn-sp-zoom'].forEach(zId => {
+        const zBtn = document.getElementById(zId);
+        if (!zBtn) return;
+        const isWide = !!state.tvWideMode;
+        zBtn.innerHTML = isWide ? ICON_ZOOM_SHRINK : ICON_ZOOM_EXPAND;
+        zBtn.setAttribute('data-tip', isWide ? 'Thu nhỏ vào khung Trang chủ' : 'Phóng to toàn màn hình');
+        zBtn.setAttribute('aria-label', isWide ? 'Thu nhỏ vào khung Trang chủ' : 'Phóng to toàn màn hình');
+      });
 
       const noSetHdr = document.getElementById('ready-no-set-header');
       const hasSetHdr = document.getElementById('ready-has-set-header');
@@ -5391,10 +5434,15 @@
         readyBox.classList.add('hidden');
         contentBox.classList.add('hidden');
         if (spBoard) spBoard.classList.remove('hidden');
-        const rColSp = document.getElementById('tv-right-col');
-        if (rColSp) rColSp.classList.add('hidden');
         const edgeSp = document.getElementById('btn-expand-roster-edge');
         if (edgeSp) edgeSp.classList.add('hidden');
+        if (!state.tvWideMode) {
+          const joinedMapSp = state.joinedStudents || {};
+          const joinedCntSp = roster.filter(st => !!joinedMapSp[st.stt]).length;
+          const kpiSc = document.getElementById('kpi-scanned');
+          if (kpiSc) kpiSc.textContent = `${joinedCntSp} / ${roster.length}`;
+          renderLobbyRosterGrid();
+        }
         if (typeof renderSelfPacedBoard === 'function') renderSelfPacedBoard();
         broadcastTVState();
         return;
@@ -5402,6 +5450,10 @@
         readyBox.classList.add('hidden');
         if (spBoard) spBoard.classList.add('hidden');
         contentBox.classList.remove('hidden');
+        if (q && q.id) {
+          if (!state.visitedQuestions) state.visitedQuestions = {};
+          state.visitedQuestions[q.id] = true;
+        }
       }
 
       const resp = getQResponses(q.id);
@@ -7583,6 +7635,10 @@
           return a.stt - b.stt;
         });
 
+      if (qsWithData === 0) {
+        showToast('Chưa có dữ liệu kết quả để mở bảng vinh danh!', 'warn');
+        return;
+      }
       const stage = document.getElementById('awards-podium-stage');
       const emptyEl = document.getElementById('awards-empty-msg');
       stage.innerHTML = '';
@@ -7772,7 +7828,7 @@
         return;
       }
       if (!answeredQs.length) {
-        showToast('Đề này chưa có học sinh nào làm bài để xuất thống kê!', 'warn');
+        showToast('Chưa có dữ liệu kết quả để xuất thống kê!', 'warn');
         return;
       }
       const setName = setObj.name || 'Anbioscan';
@@ -8176,7 +8232,7 @@
 
     /* ==================== APP VERSION & COPYRIGHT METADATA ==================== */
     const APP_START_YEAR = 2026;
-    const APP_VERSION = 'v10.9.10';
+    const APP_VERSION = 'v10.9.11';
     (function syncAppVersionAndYearUI() {
       const y = String(new Date().getFullYear());
       ['login-footer-year', 'about-app-year', 'about-copyright-years'].forEach(id => {
@@ -14375,6 +14431,10 @@
 
     function useQuestionSetNow(s) {
       if (!s) return;
+      if (state.quizStarted) {
+        showToast('Đang có phiên thi diễn ra! Vui lòng bấm Kết thúc / Thu bài trước khi đổi sang đề khác.', 'warn');
+        return;
+      }
       const prevSetId = state.activeSetId;
       if (prevSetId) clearBucketResults(prevSetId, state.selectedClass);
       state._clearHomeOnReturn = false;
@@ -15615,12 +15675,20 @@
           const bk = getRespBucketKey();
           const clsResp = state.responses[bk] || {};
           const nInfoEnd = getQuestionNumberingInfo(qs);
-          const answerKey = qs.map((q, idx) => {
-            const disp = nInfoEnd[idx] || null;
+          const idxByQId = {};
+          qs.forEach((q, idx) => { idxByQId[q.id] = idx; });
+          const isTeacherPaceEnd = state.quizPaceMode !== 'student';
+          const ranQs = isTeacherPaceEnd
+            ? qs.filter(q => (state.visitedQuestions && state.visitedQuestions[q.id]) || (state.revealed && state.revealed[q.id]) || (clsResp[q.id] && Object.keys(clsResp[q.id]).length > 0))
+            : qs;
+          const finalQsEnd = (isTeacherPaceEnd && ranQs.length > 0) ? ranQs : qs;
+          const answerKey = finalQsEnd.map((q, kIdx) => {
+            const origIdx = (idxByQId[q.id] !== undefined) ? idxByQId[q.id] : kIdx;
+            const disp = nInfoEnd[origIdx] || null;
             return {
               qId: q.id,
-              qNum: idx + 1,
-              qDisplayLabel: disp ? disp.shortLabel : `Câu ${idx + 1}`,
+              qNum: origIdx + 1,
+              qDisplayLabel: disp ? disp.shortLabel : `Câu ${origIdx + 1}`,
               qType: q.type || 'mcq',
               tfGroupId: q.tfGroupId || null,
               q_num_in_lesson: q.q_num_in_lesson || null,
@@ -16080,21 +16148,10 @@
 
     async function approveStudentRetake(stt, stuName = '') {
       const displayName = stuName || `HS #${stt}`;
-      if (!(await showAppConfirm(`Phê duyệt cho ${displayName} làm lại bài?\n\nCác đáp án cũ của học sinh này trong lượt hiện tại sẽ được xóa để làm mới từ đầu.`, { title: 'Phê duyệt làm lại bài', okText: 'Phê duyệt', tone: 'info' }))) return;
+      if (!(await showAppConfirm(`Phê duyệt cho ${displayName} tiếp tục làm bài?\n\nCác đáp án học sinh đã chọn sẽ được giữ nguyên để tiếp tục chỉnh sửa và nộp lại.`, { title: 'Phê duyệt làm tiếp', okText: 'Phê duyệt', tone: 'info' }))) return;
       if (state.selfPacedSubmitted) delete state.selfPacedSubmitted[stt];
       if (state.spRetakeRequests) delete state.spRetakeRequests[stt];
       const bk = getRespBucketKey();
-      const allQs = getFilteredQuestions();
-      if (state.responses && state.responses[bk]) {
-        allQs.forEach(q => {
-          if (state.responses[bk][q.id]) delete state.responses[bk][q.id][stt];
-        });
-      }
-      if (state.responseTimes && state.responseTimes[bk]) {
-        allQs.forEach(q => {
-          if (state.responseTimes[bk][q.id]) delete state.responseTimes[bk][q.id][stt];
-        });
-      }
       if (state.spTotalTimes && state.spTotalTimes[bk]) {
         delete state.spTotalTimes[bk][stt];
       }
@@ -16111,7 +16168,7 @@
       saveState();
       if (typeof renderSelfPacedBoard === 'function') renderSelfPacedBoard();
       if (typeof renderStats === 'function') renderStats();
-      showToast(`🔄 Đã phê duyệt cho ${displayName} làm lại bài!`, 'success');
+      showToast(`🔄 Đã phê duyệt cho ${displayName} tiếp tục làm bài!`, 'success');
     }
 
     async function forceSubmitOneStudent(stt, stuName = '') {
@@ -18157,6 +18214,7 @@
           renderStats();
         }
         state.quizStarted = true;
+        state.tvWideMode = true;
         state.sessionNonce = 's_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 5);
         state.questionStartTime = Date.now();
         _lastBroadcastQId = null;
@@ -18250,6 +18308,10 @@
       }
       document.getElementById('btn-hide-right-inline').addEventListener('click', toggleTVWideMode);
       document.getElementById('btn-expand-roster-edge').addEventListener('click', toggleTVWideMode);
+      const btnGvZoom = document.getElementById('btn-gv-zoom');
+      if (btnGvZoom) btnGvZoom.addEventListener('click', toggleTVWideMode);
+      const btnSpZoom = document.getElementById('btn-sp-zoom');
+      if (btnSpZoom) btnSpZoom.addEventListener('click', toggleTVWideMode);
           const btnTimerAdd15 = document.getElementById('btn-timer-add15');
     if (btnTimerAdd15) {
       btnTimerAdd15.addEventListener('click', () => addExtraTimerSeconds(15));
@@ -18335,7 +18397,7 @@
             ? '<svg class="w-4 h-4 sm:w-[18px] sm:h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14h6v6"/><path d="M20 10h-6V4"/><path d="M14 10l7-7"/><path d="M3 21l7-7"/></svg>'
             : '<svg class="w-4 h-4 sm:w-[18px] sm:h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>';
         }
-        if (strip) strip.style.display = active ? 'none' : '';
+        if (strip) strip.style.display = (active || (state.quizStarted && state.tvWideMode)) ? 'none' : '';
         if (mainEl) {
           if (active) {
             mainEl.className = 'flex-1 w-full min-h-screen flex flex-col justify-center mx-auto px-4 sm:px-8 py-6';
@@ -19063,7 +19125,12 @@
       if (statsSelCls) statsSelCls.addEventListener('change', () => { state._statsExplicitBlank = false; state.statsClass = statsSelCls.value || ''; renderStats(); });
       if (btnStatsReset) btnStatsReset.addEventListener('click', async () => {
         const tgt = getStatsTarget();
-        if (!tgt.bucketKey) return;
+        const clsRespChk = (tgt && tgt.bucketKey && state.responses && state.responses[tgt.bucketKey]) || {};
+        const hasAnyRespData = Object.values(clsRespChk).some(qMap => qMap && Object.keys(qMap).length > 0);
+        if (!tgt || !tgt.bucketKey || !hasAnyRespData) {
+          showToast('Chưa có dữ liệu kết quả để xóa!', 'warn');
+          return;
+        }
         const delCls = tgt.className || '';
         if (!(await showAppConfirm(`Xóa toàn bộ kết quả phiên hiện tại của ${delCls || 'lớp này'}?`, { title: 'Xóa kết quả phiên hiện tại', okText: 'Xóa kết quả', tone: 'danger' }))) return;
         delete state.responses[tgt.bucketKey];
@@ -23573,29 +23640,66 @@
               });
             });
           } else if (isShort) {
-            grid.className = 'flex flex-col gap-3';
-            grid.innerHTML = '';
-            const wrap = document.createElement('div');
-            wrap.className = 'bg-slate-900 border border-slate-700 rounded-2xl p-4 space-y-3';
-            wrap.innerHTML = `
-              <input id="stu-short-input" type="text" inputmode="text" autocomplete="off" maxlength="120" placeholder="Nhập câu trả lời..." ${disabled ? 'disabled' : ''} value="${escapeHtml(stuState.myAnswer || '')}" class="w-full px-4 py-3.5 rounded-xl bg-slate-800 border-2 border-slate-600 focus:border-emerald-400 text-white text-center font-bold text-xl focus:outline-none disabled:opacity-60" />
-              <button id="btn-stu-short-submit" type="button" ${disabled ? 'disabled' : ''} class="w-full py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-[0.99] text-slate-950 font-black text-base shadow-lg transition disabled:opacity-50">
-                ${stuState.myAnswer ? 'Đã trả lời' : 'Gửi đáp án'}
-              </button>
-            `;
-            grid.appendChild(wrap);
-            const inp = wrap.querySelector('#stu-short-input');
-            const submitShort = () => {
-              if (disabled || !inp) return;
-              const raw = inp.value.trim().replace(/\s+/g, ' ');
-              if (!raw) {
-                showStuAlertModal('Vui lòng nhập câu trả lời!', { tone: 'amber' });
-                return;
+            const qIdStr = String(tv.qId ?? '');
+            const existingInp = document.getElementById('stu-short-input');
+            const existingBtn = document.getElementById('btn-stu-short-submit');
+            const sameShortMounted = !!(existingInp && existingBtn && existingInp.dataset.qid === qIdStr);
+            const isShortSubmitted = !!(stuState.shortLockedQId === qIdStr && stuState.myAnswer);
+            if (sameShortMounted) {
+              existingInp.disabled = !!disabled;
+              const lockedNow = !!(disabled || (stuState.shortLockedQId === qIdStr && existingInp.value.trim() !== ''));
+              existingBtn.disabled = lockedNow;
+              existingBtn.textContent = (stuState.shortLockedQId === qIdStr && existingInp.value.trim() !== '') ? 'Đã trả lời' : 'Trả lời';
+              if (disabled && !isShortSubmitted) {
+                existingBtn.textContent = 'Trả lời';
               }
-              publishStudentAnswer(raw, tv);
-            };
-            wrap.querySelector('#btn-stu-short-submit').addEventListener('click', submitShort);
-            inp.addEventListener('keydown', e => { if (e.key === 'Enter') submitShort(); });
+            } else {
+              grid.className = 'flex flex-col gap-3';
+              grid.innerHTML = '';
+              const wrap = document.createElement('div');
+              wrap.className = 'bg-slate-900 border border-slate-700 rounded-2xl p-4 space-y-3';
+              const btnLocked = !!(disabled || isShortSubmitted);
+              wrap.innerHTML = `
+                <input id="stu-short-input" data-qid="${escapeHtml(qIdStr)}" type="text" inputmode="text" autocomplete="off" maxlength="120" placeholder="Nhập câu trả lời..." ${disabled ? 'disabled' : ''} value="${escapeHtml(isShortSubmitted ? (stuState.myAnswer || '') : '')}" class="w-full px-4 py-3.5 rounded-xl bg-slate-800 border-2 border-slate-600 focus:border-emerald-400 text-white text-center font-bold text-xl focus:outline-none disabled:opacity-60" />
+                <button id="btn-stu-short-submit" type="button" ${btnLocked ? 'disabled' : ''} class="w-full py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-[0.99] text-slate-950 font-black text-base shadow-lg transition disabled:opacity-50 disabled:cursor-not-allowed">
+                  ${isShortSubmitted ? 'Đã trả lời' : 'Trả lời'}
+                </button>
+              `;
+              grid.appendChild(wrap);
+              const inp = wrap.querySelector('#stu-short-input');
+              const btn = wrap.querySelector('#btn-stu-short-submit');
+              const submitShort = () => {
+                const curTv = stuState.lastTvState || tv;
+                const isNowDisabled = !!(curTv && (curTv.locked || curTv.revealed));
+                if (isNowDisabled || !inp || !btn || btn.disabled) return;
+                const raw = inp.value.trim().replace(/\s+/g, ' ');
+                if (!raw) {
+                  showStuAlertModal('Vui lòng nhập câu trả lời!', { tone: 'amber' });
+                  return;
+                }
+                stuState.shortLockedQId = qIdStr;
+                btn.disabled = true;
+                btn.textContent = 'Đã trả lời';
+                publishStudentAnswer(raw, curTv);
+              };
+              btn.addEventListener('click', submitShort);
+              inp.addEventListener('keydown', e => {
+                if (e.key === 'Enter') {
+                  e.preventDefault();
+                  submitShort();
+                }
+              });
+              inp.addEventListener('input', () => {
+                const curTv = stuState.lastTvState || tv;
+                const isNowDisabled = !!(curTv && (curTv.locked || curTv.revealed));
+                if (isNowDisabled) return;
+                if (inp.value.trim() === '') {
+                  stuState.shortLockedQId = null;
+                  btn.disabled = false;
+                  btn.textContent = 'Trả lời';
+                }
+              });
+            }
           } else {
             grid.className = 'grid grid-cols-1 sm:grid-cols-2 gap-3 flex-1';
             grid.innerHTML = '';
@@ -24314,15 +24418,14 @@
                   stuState.spSubmitAcked = false;
                   stuState.spEarlyResult = null;
                   stuState.spRetakeRequested = false;
-                  stuState.myAnswers = {};
-                  stuState.ackedQIds = {};
-                  stuState.spCurrentIdx = 0;
-                  stuState.spStartedAt = Date.now();
+                  if (stuState.spCurrentIdx < 0 || stuState.spCurrentIdx >= (stuState.spOrder || []).length) {
+                    stuState.spCurrentIdx = 0;
+                  }
                   saveStuSession();
                   const finBox = document.getElementById('stu-finish-box');
                   if (finBox) finBox.classList.add('hidden');
                   renderStudentSelfPaced();
-                  showStuAlertModal('Giáo viên đã phê duyệt cho bạn làm lại bài!', { title: 'Được phép làm lại' });
+                  showStuAlertModal('Giáo viên đã phê duyệt cho bạn tiếp tục làm bài! Các đáp án bạn đã chọn vẫn được giữ nguyên.', { title: 'Được phép làm tiếp' });
                 }
                 return;
               }

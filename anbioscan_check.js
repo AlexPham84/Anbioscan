@@ -141,7 +141,7 @@ check('Luồng đồng bộ ảnh mã hóa & dọn sạch (sync_images)', () => 
 
 // 9. Luồng cốt lõi 3: Kết thúc bài GV/HS không làm ẩn bảng tổng quan trang chủ
 check('Luồng kết thúc bài HS/GV (renderTV luôn hiện bảng trang chủ)', () => {
-  const renderTvHead = mainJs.match(/function renderTV\(\)[\s\S]{0,2000}/);
+  const renderTvHead = mainJs.match(/function renderTV\(\)[\s\S]{0,3000}/);
   assert(renderTvHead, 'Không tìm thấy hàm renderTV');
   assert(renderTvHead[0].includes("rightCol0.classList.remove('hidden')"), 'renderTV thiếu khôi phục hiển thị #tv-right-col khi về trang chủ');
   assert(!mainJs.includes('state.hideRightPanel'), 'Còn sót biến chết state.hideRightPanel');
@@ -555,7 +555,7 @@ check('Đồng bộ thang điểm + mốc giờ trong Excel + chặn xuất file
   assert(mainJs.includes("'Cập nhật đề & đáp án lúc'"), 'File Excel kết quả Giao bài chưa ghi cột Cập nhật đề & đáp án lúc');
   assert(mainJs.includes('KetQua_GiaoBai') && mainJs.includes('GiaoBai_${hw.hwId}.xlsx'), 'Tên sheet/file Excel Giao bài chưa chuẩn hóa sang GiaoBai');
   assert(mainJs.includes('Vui lòng chọn một đề trước khi xuất file thống kê!'), 'exportExcelXLSX chưa chặn khi chưa chọn đề');
-  assert(mainJs.includes('Đề này chưa có học sinh nào làm bài để xuất thống kê!'), 'exportExcelXLSX chưa chặn khi chưa có bài làm');
+  assert(mainJs.includes('Chưa có dữ liệu kết quả để xuất thống kê!'), 'exportExcelXLSX chưa chặn khi chưa có bài làm');
   assert(mainJs.includes('Vui lòng chọn một đề trước khi xuất file!'), 'openExportSetModal chưa tách thông báo khi chưa chọn đề');
   return 'Đủ đồng bộ thang điểm từng phần + cột Cập nhật đề & đáp án lúc trong Excel GiaoBai + chặn xuất file khi chưa chọn bài/chưa có dữ liệu';
 });
@@ -781,7 +781,7 @@ check('Gói hoàn thiện UX, thống kê Đ/S 4 ý, huy chương Top 3 & đồn
   assert(!html.includes("hwHasSub ? ' ý' : ''") && !html.includes("spSteps.length !== total ? ' ý' : ''"), 'Bộ đếm tiến độ học sinh vẫn còn hiển thị chữ ý');
   assert(html.includes('paused: !!state.timerPaused') && html.includes('Giáo viên đang tạm dừng đồng hồ'), 'Chưa khóa học sinh & hiện thông báo tạm dừng khi GV bấm Pause');
   assert(html.includes('computeTfGroupLiveStats'), 'Chưa nâng cấp thống kê Đúng/Sai 4 ý trên màn hình GV');
-  assert(html.includes("stuState.myAnswer ? 'Đã trả lời' : 'Gửi đáp án'"), 'Nút câu trả lời ngắn ở chế độ GV chưa đổi sang Đã trả lời');
+  assert(html.includes("isShortSubmitted ? 'Đã trả lời' : 'Trả lời'"), 'Nút câu trả lời ngắn ở chế độ GV chưa đổi sang Đã trả lời');
   assert(html.includes('id="stu-medal-banner"') && html.includes('HUY CHƯƠNG VÀNG — HẠNG 1'), 'Thiếu huy chương Top 3 gửi về điện thoại học sinh');
   assert(html.includes('.filter(s => Number(s.score || 0) > 0)'), 'Bảng vàng Top 3 chưa loại học sinh 0 điểm');
   assert(html.includes('Chưa có học sinh nào vào phòng — bạn vẫn muốn bắt đầu?'), 'Thiếu hộp cảnh báo khi bắt đầu phiên thi với 0 học sinh');
@@ -833,8 +833,8 @@ check('Đồng bộ giờ máy chủ (serverOffset) chống chỉnh lùi đồng
   return 'Đủ đồng bộ giờ máy chủ (Cloud Functions + dự phòng HTTP Date) chống chỉnh lùi giờ trên thiết bị HS';
 });
 
-// 69. Xem, phóng to, thêm, đổi, xóa & dán Ctrl+V hình ảnh câu hỏi trực tiếp trong tab Đề (v10.9.10)
-check('Quản lý hình ảnh câu hỏi trong tab Đề (xem, phóng to, thêm/đổi/xóa & dán Ctrl+V — v10.9.10)', () => {
+// 69. Xem, phóng to, thêm, đổi, xóa & dán Ctrl+V hình ảnh câu hỏi trực tiếp trong tab Đề (v10.9.11)
+check('Quản lý hình ảnh câu hỏi trong tab Đề (xem, phóng to, thêm/đổi/xóa & dán Ctrl+V — v10.9.11)', () => {
   assert(html.includes('function openSetImageZoom(') && html.includes('function renderQuestionImagesPreviewHtml('), 'Thiếu hàm hiển thị & phóng to hình ảnh câu hỏi trong tab Đề');
   assert(html.includes('function mountQuestionImageEditor(') && staticIds.has('sq-images-slot'), 'Thiếu bộ chỉnh sửa hình ảnh dùng chung cho Sửa câu & Thêm câu thủ công');
   assert(html.includes('renderQuestionImagesPreviewHtml(firstQ.images)') && html.includes('renderQuestionImagesPreviewHtml(q.images)'), 'Danh sách câu hỏi tab Đề chưa hiển thị ảnh thu nhỏ cho cả Đ/S và NLC/TLN');
@@ -842,6 +842,53 @@ check('Quản lý hình ảnh câu hỏi trong tab Đề (xem, phóng to, thêm/
   return 'Đủ xem trước, phóng to, thêm/đổi/xóa & dán Ctrl+V hình ảnh cho cả NLC, Đ/S 4 ý, TLN và Thêm câu thủ công';
 });
 
-  console.log(`\n=== KẾT QUẢ: ${passed} ĐẠT / ${failed} LỖI ===`);
+  
+// 70. Gói hoàn thiện UX đồng bộ GV/HS/Giao bài & Thống kê (v10.9.11)
+check('Gói đồng bộ GV/HS toàn màn hình, nút Zoom, QR icon, TLN Trả lời, làm tiếp HS, SFX Giao bài & lọc câu GV (v10.9.11)', () => {
+  assert(
+    html.includes("isShortSubmitted ? 'Đã trả lời' : 'Trả lời'") &&
+    html.includes("stuState.shortLockedQId = null;") &&
+    !html.includes('Gửi đáp án'),
+    'Câu trả lời ngắn GV chưa dùng nút Trả lời / Đã trả lời khóa và mở lại khi xóa trắng'
+  );
+  assert(
+    html.includes('tiếp tục làm bài! Các đáp án bạn đã chọn vẫn được giữ nguyên.') &&
+    html.includes('Phê duyệt làm tiếp'),
+    'Duyệt làm tiếp ở chế độ HS chưa giữ nguyên đáp án cũ'
+  );
+  assert(
+    staticIds.has('btn-gv-zoom') &&
+    staticIds.has('btn-sp-zoom') &&
+    staticIds.has('btn-sp-qr') &&
+    staticIds.has('btn-gv-qr') &&
+    !html.includes('<span class="hidden sm:inline">Mã QR</span>') &&
+    html.includes('state.tvWideMode = true;'),
+    'Chưa đồng bộ tự phóng toàn màn hình + icon QR & nút Zoom bên phải cho cả GV và HS'
+  );
+  assert(
+    html.includes('Đang có phiên thi diễn ra! Vui lòng bấm Kết thúc / Thu bài trước khi đổi sang đề khác.') &&
+    html.includes('const hasHomeSelection = !state.quizStarted && !!(state.selectedClass || state.activeSetId);'),
+    'Chưa ẩn nút Reload và chặn đổi đề khi phiên thi đang diễn ra'
+  );
+  assert(
+    html.includes("showToast('Chưa có dữ liệu kết quả để mở bảng vinh danh!', 'warn');") &&
+    html.includes("showToast('Chưa có dữ liệu kết quả để xuất thống kê!', 'warn');") &&
+    html.includes("showToast('Chưa có dữ liệu kết quả để xóa!', 'warn');"),
+    'Tab Thống kê chưa cảnh báo đủ 3 nút (Bảng vinh danh, Xuất, Xóa) khi chưa có dữ liệu'
+  );
+  assert(
+    html.includes('function runWithReadyAudioCtx(fn)') &&
+    html.includes('attachAudioGestureUnlocker'),
+    'Chưa vá lỗi AudioContext suspended cho âm báo Giao bài / Học sinh'
+  );
+  assert(
+    html.includes("const isTeacherPaceEnd = state.quizPaceMode !== 'student';") &&
+    html.includes('const finalQsEnd = (isTeacherPaceEnd && ranQs.length > 0) ? ranQs : qs;'),
+    'Kết thúc sớm chế độ GV chưa lọc chỉ hiện những câu đã cho làm'
+  );
+  return 'Đủ 7 cụm nâng cấp v10.9.11: TLN Trả lời/Đã trả lời, HS làm tiếp giữ bài, đồng bộ toàn màn hình + QR icon + Zoom GV/HS, chặn đổi đề/ẩn Reload khi đang thi, cảnh báo trống 3 nút Thống kê, vá SFX Giao bài & kết thúc sớm GV chỉ hiện câu đã làm';
+});
+
+console.log(`\n=== KẾT QUẢ: ${passed} ĐẠT / ${failed} LỖI ===`);
 
 process.exit(failed > 0 ? 1 : 0);
