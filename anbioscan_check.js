@@ -861,9 +861,12 @@ check('Gói đồng bộ GV/HS toàn màn hình, nút Zoom, QR icon, TLN Trả l
     staticIds.has('btn-sp-zoom') &&
     staticIds.has('btn-sp-qr') &&
     staticIds.has('btn-gv-qr') &&
+    !staticIds.has('btn-fullscreen') &&
+    !staticIds.has('btn-exit-clean-fs') &&
     !html.includes('<span class="hidden sm:inline">Mã QR</span>') &&
+    html.includes('function toggleDeviceFullscreen()') &&
     html.includes('state.tvWideMode = true;'),
-    'Chưa đồng bộ tự phóng toàn màn hình + icon QR & nút Zoom bên phải cho cả GV và HS'
+    'Chưa bỏ nút toàn màn hình cũ trên thanh trên cùng và đồng bộ nút Toàn màn hình + icon QR + nút mép trái cho cả GV và HS'
   );
   assert(
     html.includes('Đang có phiên thi diễn ra! Vui lòng bấm Kết thúc / Thu bài trước khi đổi sang đề khác.') &&
@@ -883,7 +886,9 @@ check('Gói đồng bộ GV/HS toàn màn hình, nút Zoom, QR icon, TLN Trả l
   );
   assert(
     html.includes("const isTeacherPaceEnd = state.quizPaceMode !== 'student';") &&
-    html.includes('const finalQsEnd = (isTeacherPaceEnd && ranQs.length > 0) ? ranQs : qs;'),
+    html.includes('const finalQsEnd = (isTeacherPaceEnd && ranQs.length > 0) ? ranQs : qs;') &&
+    html.includes('const ranTfGroups = new Set();') &&
+    html.includes('const reviewUnits = [];'),
     'Kết thúc sớm chế độ GV chưa lọc chỉ hiện những câu đã cho làm'
   );
   return 'Đủ 7 cụm nâng cấp v10.9.11: TLN Trả lời/Đã trả lời, HS làm tiếp giữ bài, đồng bộ toàn màn hình + QR icon + Zoom GV/HS, chặn đổi đề/ẩn Reload khi đang thi, cảnh báo trống 3 nút Thống kê, vá SFX Giao bài & kết thúc sớm GV chỉ hiện câu đã làm';

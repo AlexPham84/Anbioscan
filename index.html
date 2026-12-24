@@ -555,13 +555,6 @@
       color: #ffffff !important;
       box-shadow: 0 2px 8px rgba(5, 150, 105, 0.35);
     }
-    body.dark-tv #btn-fullscreen {
-      color: #cbd5e1 !important;
-    }
-    body.dark-tv #btn-fullscreen:hover {
-      background-color: #334155 !important;
-      color: #ffffff !important;
-    }
     body.dark-tv #btn-ready-qr {
       background-color: rgba(99, 102, 241, 0.2) !important;
       border-color: rgba(129, 140, 248, 0.45) !important;
@@ -1270,10 +1263,6 @@
         <button id="nav-stats" type="button" class="nav-btn px-1.5 sm:px-2.5 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition-all flex items-center justify-center" data-tip="Thống kê kết quả" aria-label="Thống kê kết quả">
           <svg class="w-4 h-4 sm:w-[18px] sm:h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
         </button>
-        <span class="w-px h-5 bg-slate-200 mx-0.5 hidden sm:inline-block"></span>
-        <button id="btn-fullscreen" type="button" class="px-1.5 sm:px-2 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-white transition-all flex items-center justify-center" data-tip="Toàn màn hình" aria-label="Toàn màn hình">
-          <svg class="w-4 h-4 sm:w-[18px] sm:h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
-        </button>
       </nav>
 
       <!-- Notification Bell & Popover (Personal Cluster) -->
@@ -1417,11 +1406,6 @@
       </div>
     </div>
   </header>
-
-  <!-- Floating Exit Fullscreen Button (visible only in clean fullscreen) -->
-  <button id="btn-exit-clean-fs" type="button" class="no-print hidden fixed top-3 right-3 z-[190] w-9 h-9 rounded-xl bg-slate-900/75 hover:bg-slate-900 text-white border border-white/20 shadow-lg backdrop-blur-xs flex items-center justify-center transition cursor-pointer" data-tip="Thoát toàn màn hình" aria-label="Thoát toàn màn hình">
-    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14h6v6"/><path d="M20 10h-6V4"/><path d="M14 10l7-7"/><path d="M3 21l7-7"/></svg>
-  </button>
 
   <!-- Toast Container -->
   <div id="toast-box" class="no-print fixed top-16 right-4 z-[200] flex flex-col gap-2 pointer-events-none max-w-md"></div>
@@ -1854,8 +1838,8 @@
                 <button id="btn-sp-qr" type="button" class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200 transition shadow-xs cursor-pointer shrink-0" data-tip="Mở mã QR &amp; đường dẫn vào phòng thi" aria-label="Mã QR vào phòng thi">
                   <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM17 17h4v4h-4zM20 14h1M14 20h1"/></svg>
                 </button>
-                <button id="btn-sp-zoom" type="button" class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200 transition shadow-xs cursor-pointer shrink-0" data-tip="Thu nhỏ vào khung Trang chủ" aria-label="Thu nhỏ hoặc phóng to toàn màn hình">
-                  <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14h6v6"/><path d="M20 10h-6V4"/><path d="M14 10l7-7"/><path d="M3 21l7-7"/></svg>
+                <button id="btn-sp-zoom" type="button" class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200 transition shadow-xs cursor-pointer shrink-0" data-tip="Toàn màn hình" aria-label="Toàn màn hình">
+                  <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
                 </button>
               </div>
             </div>
@@ -1965,8 +1949,8 @@
               <button id="btn-gv-qr" type="button" class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200 transition shadow-xs cursor-pointer shrink-0" data-tip="Mở mã QR &amp; đường dẫn vào phòng thi" aria-label="Mã QR vào phòng thi">
                 <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM17 17h4v4h-4zM20 14h1M14 20h1"/></svg>
               </button>
-              <button id="btn-gv-zoom" type="button" class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200 transition shadow-xs cursor-pointer shrink-0" data-tip="Thu nhỏ vào khung Trang chủ" aria-label="Thu nhỏ hoặc phóng to toàn màn hình">
-                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14h6v6"/><path d="M20 10h-6V4"/><path d="M14 10l7-7"/><path d="M3 21l7-7"/></svg>
+              <button id="btn-gv-zoom" type="button" class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200 transition shadow-xs cursor-pointer shrink-0" data-tip="Toàn màn hình" aria-label="Toàn màn hình">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
               </button>
             </div>
           </div>
@@ -2771,7 +2755,7 @@
           <figure class="guide-mock-win rounded-2xl border border-slate-300 overflow-hidden bg-slate-950 shadow-xs">
             <img src="assets/guide/guide-1.webp" decoding="async" onerror="this.style.display='none'" alt="Màn hình Trang chủ Anbioscan thực tế" loading="lazy" class="w-full h-auto block" />
             <div class="guide-surface grid grid-cols-1 sm:grid-cols-2 gap-1.5 px-3 py-2.5 bg-slate-50 border-t border-slate-200 text-[11px] text-slate-700">
-              <div><span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-emerald-600 text-white font-black text-[10px] mr-1">1</span><strong>Thanh biểu tượng:</strong> Trang chủ, Lớp, Đề, Thống kê, Mã QR, Toàn màn hình; góc phải có <strong>Thông báo (chuông)</strong> và <strong>Tài khoản</strong> (chứa Cài đặt &amp; Dung lượng).</div>
+              <div><span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-emerald-600 text-white font-black text-[10px] mr-1">1</span><strong>Thanh biểu tượng:</strong> Trang chủ, Danh sách, Đề, Thống kê; góc phải có <strong>Thông báo (chuông)</strong> và <strong>Tài khoản</strong> (chứa Cài đặt &amp; Dung lượng).</div>
               <div><span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-emerald-600 text-white font-black text-[10px] mr-1">2</span><strong>Chọn nhanh:</strong> Chọn lớp học và đề sẵn sàng cho tiết dạy.</div>
               <div><span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-emerald-600 text-white font-black text-[10px] mr-1">3</span><strong>3 chế độ:</strong> Chuyển nhanh giữa GV, HS và Giao bài.</div>
               <div><span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-emerald-600 text-white font-black text-[10px] mr-1">4</span><strong>Tùy chọn thi:</strong> Bật Cảnh báo bất thường &amp; chỉnh Thời gian làm bài.</div>
@@ -2787,7 +2771,7 @@
         <!-- Section 2 -->
         <section id="guide-sec-2" class="space-y-3">
           <h4 class="text-base font-extrabold text-emerald-700 pb-1.5 border-b-2 border-emerald-500">2. Quản lý kho đề và trình soạn thảo trực quan</h4>
-          <p>Trong tab <strong>Đề</strong>, cột trái quản lý <strong>Kho đề đã lưu</strong> với nút <strong>+ Thêm đề mới</strong> ở đầu cột, cột phải mở rộng tối đa để soạn thảo và chỉnh sửa câu hỏi. Thầy/cô có thể <strong>chọn hoặc kéo-thả nhiều file đề cùng lúc</strong>; nếu phát hiện <strong>đề trùng tên hoặc trùng nội dung</strong>, hệ thống sẽ tự động hỏi chọn <em>Tạo bản sao (2)</em>, <em>Ghi đè đề cũ</em> hoặc <em>Hủy</em>. Mỗi đề mới tự động xếp lên <strong>đầu danh sách</strong> và nén ảnh thông minh để tiết kiệm dung lượng đám mây. Thanh <strong>Công cụ định dạng</strong> được thu gọn mặc định trong khung dán đề (bấm <strong>Công cụ định dạng ▾</strong> khi cần); còn khi bấm <strong>✏️ Sửa</strong> một câu hỏi cụ thể, <strong>thanh công cụ định dạng &amp; công thức trực tiếp</strong> sẽ hiện ngay phía trên (<strong>B/I/U</strong>, tô đỏ, tô nền vàng, <strong>x²</strong>, <strong>x₂</strong>, phân số <strong>a/b</strong>, căn <strong>√x</strong>, mũi tên <strong>→ ⇌</strong> và nút <strong>👁 Xem trước</strong> trực tiếp). Bấm nút <strong>Xuất đề</strong> để tải file <strong>Word (.docx)</strong> chuẩn hoặc <strong>In / Lưu PDF A4</strong> (có thể trộn đề, phát học sinh hoặc kèm đáp án tô đỏ).</p>
+          <p>Trong tab <strong>Đề</strong>, cột trái quản lý <strong>Kho đề đã lưu</strong> với nút <strong>+ Thêm đề mới</strong> ở đầu cột, cột phải mở rộng tối đa để soạn thảo và chỉnh sửa câu hỏi. Thầy/cô có thể <strong>chọn hoặc kéo-thả nhiều file đề cùng lúc</strong>; nếu phát hiện <strong>đề trùng tên hoặc trùng nội dung</strong>, hệ thống sẽ tự động hỏi chọn <em>Tạo bản sao (2)</em>, <em>Ghi đè đề cũ</em> hoặc <em>Hủy</em>. Mỗi đề mới tự động xếp lên <strong>đầu danh sách</strong> và nén ảnh thông minh để tiết kiệm dung lượng đám mây. Thanh <strong>Công cụ định dạng</strong> được thu gọn mặc định trong khung dán đề (bấm <strong>Công cụ định dạng ▾</strong> khi cần); còn khi bấm <strong>✏️ Sửa</strong> một câu hỏi cụ thể, <strong>thanh công cụ định dạng &amp; công thức trực tiếp</strong> sẽ hiện ngay phía trên (<strong>B/I/U</strong>, tô đỏ, tô nền vàng, <strong>x²</strong>, <strong>x₂</strong>, phân số <strong>a/b</strong>, căn <strong>√x</strong>, mũi tên <strong>→ ⇌</strong> và nút <strong>👁 Xem trước</strong> trực tiếp). Trong từng câu hỏi (4 lựa chọn, Đúng/Sai 4 ý, Trả lời ngắn hoặc Thêm câu thủ công), thầy/cô có thể <strong>xem trước, phóng to, thêm, đổi, xóa hoặc dán trực tiếp (Ctrl + V) hình ảnh minh họa</strong>. Bấm <strong>Xuất đề</strong> để tải file <strong>Word (.docx)</strong> hoặc <strong>PDF A4</strong> mặc định font <strong>Times New Roman cỡ 13</strong> (hỗ trợ trộn đề, phát học sinh hoặc kèm đáp án tô đỏ).</p>
           <figure class="guide-mock-win rounded-2xl border border-slate-300 overflow-hidden bg-slate-950 shadow-xs">
             <img src="assets/guide/guide-2.webp" decoding="async" onerror="this.style.display='none'" alt="Giao diện Kho đề đã lưu tinh gọn" loading="lazy" class="w-full h-auto block" />
             <div class="guide-surface grid grid-cols-1 sm:grid-cols-2 gap-1.5 px-3 py-2.5 bg-slate-50 border-t border-slate-200 text-[11px] text-slate-700">
@@ -2854,11 +2838,11 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
             <div class="guide-surface rounded-xl border border-slate-200 bg-slate-50 p-3">
               <div class="font-extrabold text-emerald-700 mb-1">Chế độ GV (Trình chiếu đồng loạt)</div>
-              <p>Giáo viên chiếu từng câu lên TV/máy chiếu, nhạc nền phát tập trung trên máy giáo viên. Bấm <strong>Đáp án</strong> (hoặc phím <code>Enter</code>) để chốt khóa &amp; mở đáp án, dùng <code>←</code>/<code>→</code> để chuyển câu.</p>
+              <p>Giáo viên chiếu từng câu lên TV/máy chiếu; bấm <strong>Bắt đầu</strong> tự động mở rộng khung câu hỏi, góc phải có nút <strong>Mã QR</strong> và <strong>Toàn màn hình</strong>, mép trái có nút <strong>»</strong> mở cột danh sách &amp; thống kê. Bấm <strong>Đáp án</strong> (hoặc <code>Enter</code>) để mở đáp án, dùng <code>←</code>/<code>→</code> để chuyển câu; khi kết thúc sớm chỉ hiển thị những câu đã cho làm.</p>
             </div>
             <div class="guide-surface rounded-xl border border-slate-200 bg-slate-50 p-3">
               <div class="font-extrabold text-sky-700 mb-1">Chế độ HS (Tự làm theo tốc độ riêng)</div>
-              <p>Toàn bộ đề hiển thị trên máy học sinh kèm đồng hồ đếm ngược, nút <strong>Bảng câu</strong> và <strong>Nộp bài</strong> (có thể trộn câu hỏi và đáp án). Phù hợp kiểm tra 15 phút.</p>
+              <p>Dùng chung <strong>Mã QR</strong> với chế độ GV. Toàn bộ đề hiển thị trên máy học sinh kèm đồng hồ đếm ngược, <strong>Bảng câu</strong> và <strong>Nộp bài</strong> (có thể trộn câu hỏi &amp; đáp án). Góc phải có nút <strong>Mã QR</strong> và <strong>Toàn màn hình</strong>, mép trái có nút <strong>»</strong> mở cột danh sách đồng bộ với chế độ GV. Khi giáo viên duyệt cho học sinh làm tiếp, các đáp án cũ vẫn được giữ nguyên.</p>
             </div>
           </div>
         </section>
@@ -2881,7 +2865,7 @@
             <div class="font-extrabold text-emerald-800">✨ Tính năng mới nổi bật</div>
             <ul class="list-disc pl-4 space-y-1 text-slate-700">
               <li><strong>Bảo mật đáp án tự động:</strong> Đáp án đúng của mọi bài giao được lưu tách biệt và chấm điểm tự động trên máy chủ bảo mật, giúp ngăn xem trước đáp án trên trình duyệt học sinh.</li>
-              <li><strong>Giới hạn thời gian làm bài &amp; Hẹn giờ mở điểm/đáp án:</strong> Dùng được cho cả giao bài tự luyện lẫn bài kiểm tra online tại nhà. Đồng hồ đếm ngược lưu trên máy chủ nên học sinh tải lại trang vẫn giữ nguyên thời gian; tự động thu bài khi hết giờ.</li>
+              <li><strong>Giới hạn thời gian &amp; Hạn nộp chuẩn giờ máy chủ:</strong> Đồng hồ đếm ngược và hạn nộp đồng bộ theo giờ máy chủ (chống chỉnh lùi giờ thiết bị); quá hạn hệ thống tự động đóng bài và thu bài tức thì kể cả khi học sinh đang làm dở.</li>
               <li><strong>Đồng bộ đề &amp; đáp án tự động:</strong> Khi sửa nội dung câu hỏi, phương án, đáp án hoặc thang điểm trong <strong>Kho đề</strong>, ứng dụng tự động hỏi đồng bộ sang các bài đã giao và chấm lại toàn bộ bài học sinh đã nộp.</li>
               <li><strong>Âm báo chọn đáp án phía Học sinh:</strong> Có tiếng ting gọn khi chọn đáp án hoặc bấm <strong>Enter</strong> (kèm nút <strong>loa</strong> bật/tắt ở góc trên). Ở câu cuối dạng nhập dữ liệu, bấm <strong>Enter</strong> mở ngay hộp thoại xác nhận nộp bài và phát âm báo hoàn thành khi nộp xong.</li>
             </ul>
@@ -5356,7 +5340,7 @@
         if (mainEl0) mainEl0.className = state.cleanFullscreen ? 'flex-1 w-full min-h-screen flex flex-col justify-center mx-auto px-4 sm:px-8 py-6' : 'flex-1 w-full mx-auto px-3 sm:px-6 py-4';
         leftCol0.className = 'flex-1 min-w-0 bg-white rounded-2xl border border-slate-200 p-5 sm:p-8 shadow-sm space-y-5';
         rightCol0.style.display = 'none';
-        if (edgeBtn0) edgeBtn0.classList.toggle('hidden', state.quizPaceMode === 'student');
+        if (edgeBtn0) edgeBtn0.classList.remove('hidden');
       } else {
         if (mainEl0) mainEl0.className = state.cleanFullscreen ? 'flex-1 w-full min-h-screen flex flex-col justify-center mx-auto px-4 sm:px-8 py-6' : 'flex-1 max-w-[1680px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-4';
         leftCol0.className = 'flex-1 min-w-0 bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm space-y-4';
@@ -5364,15 +5348,15 @@
         rightCol0.classList.remove('hidden');
         if (edgeBtn0) edgeBtn0.classList.add('hidden');
       }
-      const ICON_ZOOM_SHRINK = '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14h6v6"/><path d="M20 10h-6V4"/><path d="M14 10l7-7"/><path d="M3 21l7-7"/></svg>';
-      const ICON_ZOOM_EXPAND = '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg>';
+      const ICON_FS_EXIT = '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14h6v6"/><path d="M20 10h-6V4"/><path d="M14 10l7-7"/><path d="M3 21l7-7"/></svg>';
+      const ICON_FS_ENTER = '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>';
       ['btn-gv-zoom', 'btn-sp-zoom'].forEach(zId => {
         const zBtn = document.getElementById(zId);
         if (!zBtn) return;
-        const isWide = !!state.tvWideMode;
-        zBtn.innerHTML = isWide ? ICON_ZOOM_SHRINK : ICON_ZOOM_EXPAND;
-        zBtn.setAttribute('data-tip', isWide ? 'Thu nhỏ vào khung Trang chủ' : 'Phóng to toàn màn hình');
-        zBtn.setAttribute('aria-label', isWide ? 'Thu nhỏ vào khung Trang chủ' : 'Phóng to toàn màn hình');
+        const isFs = !!state.cleanFullscreen;
+        zBtn.innerHTML = isFs ? ICON_FS_EXIT : ICON_FS_ENTER;
+        zBtn.setAttribute('data-tip', isFs ? 'Thoát toàn màn hình' : 'Toàn màn hình');
+        zBtn.setAttribute('aria-label', isFs ? 'Thoát toàn màn hình' : 'Toàn màn hình');
       });
 
       const noSetHdr = document.getElementById('ready-no-set-header');
@@ -5434,11 +5418,11 @@
         readyBox.classList.add('hidden');
         contentBox.classList.add('hidden');
         if (spBoard) spBoard.classList.remove('hidden');
-        const edgeSp = document.getElementById('btn-expand-roster-edge');
-        if (edgeSp) edgeSp.classList.add('hidden');
+        const joinedMapSp = state.joinedStudents || {};
+        const joinedCntSp = roster.filter(st => !!joinedMapSp[st.stt]).length;
+        const edgeMiniSp = document.getElementById('edge-scanned-mini');
+        if (edgeMiniSp) edgeMiniSp.textContent = `${joinedCntSp}/${roster.length}`;
         if (!state.tvWideMode) {
-          const joinedMapSp = state.joinedStudents || {};
-          const joinedCntSp = roster.filter(st => !!joinedMapSp[st.stt]).length;
           const kpiSc = document.getElementById('kpi-scanned');
           if (kpiSc) kpiSc.textContent = `${joinedCntSp} / ${roster.length}`;
           renderLobbyRosterGrid();
@@ -5453,6 +5437,13 @@
         if (q && q.id) {
           if (!state.visitedQuestions) state.visitedQuestions = {};
           state.visitedQuestions[q.id] = true;
+          if (q.type === 'tf' && q.tfGroupId) {
+            list.forEach(sub => {
+              if (sub && sub.tfGroupId && String(sub.tfGroupId) === String(q.tfGroupId)) {
+                state.visitedQuestions[sub.id] = true;
+              }
+            });
+          }
         }
       }
 
@@ -7645,8 +7636,6 @@
 
       document.documentElement.classList.add('overflow-hidden');
       document.body.classList.add('overflow-hidden');
-      const exitCleanFsBtn = document.getElementById('btn-exit-clean-fs');
-      if (exitCleanFsBtn) exitCleanFsBtn.classList.add('hidden');
       document.getElementById('modal-awards').classList.remove('hidden');
 
       if (!scored.length || qsWithData === 0) {
@@ -15678,8 +15667,15 @@
           const idxByQId = {};
           qs.forEach((q, idx) => { idxByQId[q.id] = idx; });
           const isTeacherPaceEnd = state.quizPaceMode !== 'student';
+          const ranTfGroups = new Set();
+          if (isTeacherPaceEnd) {
+            qs.forEach(q => {
+              const touched = (state.visitedQuestions && state.visitedQuestions[q.id]) || (state.revealed && state.revealed[q.id]) || (clsResp[q.id] && Object.keys(clsResp[q.id]).length > 0);
+              if (touched && q.type === 'tf' && q.tfGroupId) ranTfGroups.add(String(q.tfGroupId));
+            });
+          }
           const ranQs = isTeacherPaceEnd
-            ? qs.filter(q => (state.visitedQuestions && state.visitedQuestions[q.id]) || (state.revealed && state.revealed[q.id]) || (clsResp[q.id] && Object.keys(clsResp[q.id]).length > 0))
+            ? qs.filter(q => (state.visitedQuestions && state.visitedQuestions[q.id]) || (state.revealed && state.revealed[q.id]) || (clsResp[q.id] && Object.keys(clsResp[q.id]).length > 0) || (q.type === 'tf' && q.tfGroupId && ranTfGroups.has(String(q.tfGroupId))))
             : qs;
           const finalQsEnd = (isTeacherPaceEnd && ranQs.length > 0) ? ranQs : qs;
           const answerKey = finalQsEnd.map((q, kIdx) => {
@@ -18308,10 +18304,6 @@
       }
       document.getElementById('btn-hide-right-inline').addEventListener('click', toggleTVWideMode);
       document.getElementById('btn-expand-roster-edge').addEventListener('click', toggleTVWideMode);
-      const btnGvZoom = document.getElementById('btn-gv-zoom');
-      if (btnGvZoom) btnGvZoom.addEventListener('click', toggleTVWideMode);
-      const btnSpZoom = document.getElementById('btn-sp-zoom');
-      if (btnSpZoom) btnSpZoom.addEventListener('click', toggleTVWideMode);
           const btnTimerAdd15 = document.getElementById('btn-timer-add15');
     if (btnTimerAdd15) {
       btnTimerAdd15.addEventListener('click', () => addExtraTimerSeconds(15));
@@ -18380,23 +18372,22 @@
         document.body.classList.toggle('clean-fs-bar-open', !!open && state.cleanFullscreen);
       }
       function applyCleanFullscreenUI(active) {
-        state.cleanFullscreen = active;
+        state.cleanFullscreen = !!active;
         const hdr = document.getElementById('app-header');
         const strip = document.getElementById('tv-control-strip');
         const mainEl = document.getElementById('main-container');
         if (hdr) hdr.style.display = '';
         document.body.classList.toggle('clean-fs', !!active);
-        const exitFsBtn = document.getElementById('btn-exit-clean-fs');
-        if (exitFsBtn) exitFsBtn.classList.toggle('hidden', !active);
         if (!active) setCleanFsBarOpen(false);
-        const fsBtn = document.getElementById('btn-fullscreen');
-        if (fsBtn) {
-          fsBtn.dataset.tip = active ? 'Thoát toàn màn hình' : 'Toàn màn hình';
-          fsBtn.setAttribute('aria-label', active ? 'Thoát toàn màn hình' : 'Toàn màn hình');
-          fsBtn.innerHTML = active
-            ? '<svg class="w-4 h-4 sm:w-[18px] sm:h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14h6v6"/><path d="M20 10h-6V4"/><path d="M14 10l7-7"/><path d="M3 21l7-7"/></svg>'
-            : '<svg class="w-4 h-4 sm:w-[18px] sm:h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>';
-        }
+        const ICON_FS_EXIT = '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14h6v6"/><path d="M20 10h-6V4"/><path d="M14 10l7-7"/><path d="M3 21l7-7"/></svg>';
+        const ICON_FS_ENTER = '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>';
+        ['btn-gv-zoom', 'btn-sp-zoom'].forEach(zId => {
+          const zBtn = document.getElementById(zId);
+          if (!zBtn) return;
+          zBtn.innerHTML = active ? ICON_FS_EXIT : ICON_FS_ENTER;
+          zBtn.setAttribute('data-tip', active ? 'Thoát toàn màn hình' : 'Toàn màn hình');
+          zBtn.setAttribute('aria-label', active ? 'Thoát toàn màn hình' : 'Toàn màn hình');
+        });
         if (strip) strip.style.display = (active || (state.quizStarted && state.tvWideMode)) ? 'none' : '';
         if (mainEl) {
           if (active) {
@@ -18408,36 +18399,33 @@
           }
         }
       }
-      // Top-edge hover header reveal removed (exit via dedicated minimize button)
 
-      document.addEventListener('fullscreenchange', () => {
-        applyCleanFullscreenUI(!!document.fullscreenElement);
-      });
-
-      const btnExitCleanFs = document.getElementById('btn-exit-clean-fs');
-      if (btnExitCleanFs) {
-        btnExitCleanFs.addEventListener('click', () => {
-          applyCleanFullscreenUI(false);
-          if (document.fullscreenElement) {
-            try { document.exitFullscreen(); } catch (e) {}
-          }
-        });
-      }
-      document.getElementById('btn-fullscreen').addEventListener('click', () => {
-        if (state.cleanFullscreen) {
+      function toggleDeviceFullscreen() {
+        if (state.cleanFullscreen || document.fullscreenElement) {
           applyCleanFullscreenUI(false);
           if (document.fullscreenElement) {
             try { document.exitFullscreen(); } catch (e) {}
           }
           return;
         }
+        state.tvWideMode = true;
         applyCleanFullscreenUI(true);
+        renderTV();
         try {
           if (document.documentElement.requestFullscreen) {
             document.documentElement.requestFullscreen().catch(() => {});
           }
         } catch (e) {}
+      }
+
+      document.addEventListener('fullscreenchange', () => {
+        applyCleanFullscreenUI(!!document.fullscreenElement);
       });
+
+      const btnGvZoom = document.getElementById('btn-gv-zoom');
+      if (btnGvZoom) btnGvZoom.addEventListener('click', toggleDeviceFullscreen);
+      const btnSpZoom = document.getElementById('btn-sp-zoom');
+      if (btnSpZoom) btnSpZoom.addEventListener('click', toggleDeviceFullscreen);
 
 
       function syncTimerDurationInputs() {
@@ -19043,8 +19031,6 @@
         document.getElementById('modal-awards').classList.add('hidden');
         document.documentElement.classList.remove('overflow-hidden');
         document.body.classList.remove('overflow-hidden');
-        const exitCleanFsBtn = document.getElementById('btn-exit-clean-fs');
-        if (exitCleanFsBtn && state.cleanFullscreen) exitCleanFsBtn.classList.remove('hidden');
         if (state._clearHomeOnReturn && state.activeTab === 'tv') {
           clearHomeSelection();
         }
@@ -23740,22 +23726,85 @@
           if (!revWrap || !revList || !Array.isArray(answerKey) || !answerKey.length) return;
           revList.innerHTML = '';
           let okCnt = 0;
+          const fmtReviewAns = (val, qType) => {
+            if (!val) return '—';
+            if (qType === 'tf') {
+              const up = String(val).trim().toUpperCase();
+              if (up === 'A' || up === 'Đ' || up === 'ĐÚNG') return 'Đúng';
+              if (up === 'B' || up === 'S' || up === 'SAI') return 'Sai';
+            }
+            return String(val);
+          };
+          const reviewUnits = [];
+          const tfUnitMap = {};
           answerKey.forEach(item => {
+            if (item.qType === 'tf' && item.tfGroupId) {
+              const gKey = String(item.tfGroupId);
+              if (!tfUnitMap[gKey]) {
+                tfUnitMap[gKey] = { isTfGroup: true, items: [] };
+                reviewUnits.push(tfUnitMap[gKey]);
+              }
+              tfUnitMap[gKey].items.push(item);
+            } else {
+              reviewUnits.push({ isTfGroup: false, item });
+            }
+          });
+          reviewUnits.forEach(unit => {
+            if (unit.isTfGroup && unit.items.length > 1) {
+              let grpOk = 0;
+              let grpAnswered = 0;
+              const subRowsHtml = unit.items.map((sub, sIdx) => {
+                const tvMap = (tvResponses && tvResponses[sub.qId]) ? tvResponses[sub.qId] : null;
+                const recorded = (tvMap && stuState.stt && tvMap[stuState.stt] !== undefined)
+                  ? tvMap[stuState.stt]
+                  : (stuState.myAnswers[sub.qId] || '');
+                const isOk = recorded ? isAnswerCorrect(recorded, { type: 'tf', answer: sub.answer }) : false;
+                if (recorded) grpAnswered++;
+                if (isOk) { okCnt++; grpOk++; }
+                const letter = ['a', 'b', 'c', 'd'][sIdx] || String(sIdx + 1);
+                const statusBadge = isOk
+                  ? '<span class="text-emerald-400 font-extrabold">✅ Đúng</span>'
+                  : (recorded ? '<span class="text-rose-400 font-extrabold">❌ Sai</span>' : '<span class="text-slate-400 font-bold">⬜ Chưa làm</span>');
+                return `
+                  <div class="rounded-lg bg-slate-900/60 border border-white/10 px-2.5 py-1.5 space-y-1">
+                    <div class="flex items-start justify-between gap-2">
+                      <span class="text-slate-200 leading-snug"><strong class="text-sky-300">${letter})</strong> ${escapeHtml(String(sub.question || '').replace(/^[a-d]\s*[\)\.]\s*/i, ''))}</span>
+                      <span class="shrink-0 text-[11px]">${statusBadge}</span>
+                    </div>
+                    <div class="flex items-center justify-between text-[11px] text-slate-400">
+                      <span>Bạn chọn: <strong class="text-sky-300 font-mono">${escapeHtml(fmtReviewAns(recorded, 'tf'))}</strong></span>
+                      <span>Đáp án đúng: <strong class="text-emerald-300 font-mono">${escapeHtml(fmtReviewAns(sub.answer, 'tf'))}</strong></span>
+                    </div>
+                  </div>
+                `;
+              }).join('');
+              const firstLbl = String(unit.items[0].qDisplayLabel || ('Câu ' + unit.items[0].qNum)).replace(/\s*[·•-]\s*ý\s*[a-d]\b/i, '').trim();
+              const allOk = grpOk === unit.items.length;
+              const grpCls = allOk
+                ? 'bg-emerald-950/50 border-emerald-700/60'
+                : (grpAnswered > 0 ? 'bg-sky-950/40 border-sky-700/60' : 'bg-slate-800/60 border-slate-700');
+              const grpStatus = grpAnswered === 0
+                ? '<span class="font-extrabold text-slate-400">⬜ Chưa làm</span>'
+                : `<span class="font-extrabold ${allOk ? 'text-emerald-400' : (grpOk > 0 ? 'text-sky-300' : 'text-rose-400')}">Đúng ${grpOk}/${unit.items.length} ý</span>`;
+              const row = document.createElement('div');
+              row.className = `rounded-xl p-2.5 border text-xs space-y-1.5 ${grpCls}`;
+              row.innerHTML = `
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-extrabold text-white">${escapeHtml(firstLbl)} <span class="text-[11px] font-semibold text-slate-400">(Đúng / Sai)</span></span>
+                  ${grpStatus}
+                </div>
+                <div class="space-y-1.5">${subRowsHtml}</div>
+              `;
+              revList.appendChild(row);
+              return;
+            }
+            const item = unit.isTfGroup ? unit.items[0] : unit.item;
             const tvMap = (tvResponses && tvResponses[item.qId]) ? tvResponses[item.qId] : null;
             const recorded = (tvMap && stuState.stt && tvMap[stuState.stt] !== undefined)
               ? tvMap[stuState.stt]
               : (stuState.myAnswers[item.qId] || '');
             const isOk = recorded ? isAnswerCorrect(recorded, { type: item.qType, answer: item.answer }) : false;
             if (isOk) okCnt++;
-            const fmtAns = (val) => {
-              if (!val) return '—';
-              if (item.qType === 'tf') {
-                const up = String(val).trim().toUpperCase();
-                if (up === 'A' || up === 'Đ' || up === 'ĐÚNG') return 'Đúng';
-                if (up === 'B' || up === 'S' || up === 'SAI') return 'Sai';
-              }
-              return String(val);
-            };
             const row = document.createElement('div');
             row.className = `rounded-xl p-2.5 border text-xs space-y-1 ${isOk ? 'bg-emerald-950/50 border-emerald-700/60' : (recorded ? 'bg-rose-950/50 border-rose-700/60' : 'bg-slate-800/60 border-slate-700')}`;
             row.innerHTML = `
@@ -23765,8 +23814,8 @@
               </div>
               <div class="text-slate-300 line-clamp-2">${escapeHtml(item.question)}</div>
               <div class="flex items-center justify-between text-[11px] pt-0.5 border-t border-white/10">
-                <span>Bạn chọn: <strong class="text-sky-300 font-mono">${escapeHtml(fmtAns(recorded))}</strong></span>
-                <span>Đáp án đúng: <strong class="text-emerald-300 font-mono">${escapeHtml(fmtAns(item.answer))}</strong></span>
+                <span>Bạn chọn: <strong class="text-sky-300 font-mono">${escapeHtml(fmtReviewAns(recorded, item.qType))}</strong></span>
+                <span>Đáp án đúng: <strong class="text-emerald-300 font-mono">${escapeHtml(fmtReviewAns(item.answer, item.qType))}</strong></span>
               </div>
             `;
             revList.appendChild(row);
