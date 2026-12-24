@@ -1149,7 +1149,7 @@
 
     <!-- Bottom-Center Footer: Year + Version + Legal Links -->
     <div id="login-bottom-footer" class="absolute bottom-3 sm:bottom-4 inset-x-4 z-20 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs font-semibold select-none" style="color:#1e293b !important;">
-      <span>© <span id="login-footer-year">2026</span> Anbioscan <span id="login-footer-version">v10.9.9</span></span>
+      <span>© <span id="login-footer-year">2026</span> Anbioscan <span id="login-footer-version">v10.9.10</span></span>
       <span aria-hidden="true" style="color:#64748b !important;">•</span>
       <a href="https://anbioscan.com/privacy.html" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 hover:opacity-75 transition" style="color:#0f172a !important;">Chính sách bảo mật</a>
       <span aria-hidden="true" style="color:#64748b !important;">•</span>
@@ -1401,7 +1401,7 @@
           </div>
           <div class="px-3.5 py-2 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
             <div class="inline-flex items-center gap-1.5">
-              <span class="font-bold text-slate-600">Anbioscan <span id="account-menu-version">v10.9.9</span></span>
+              <span class="font-bold text-slate-600">Anbioscan <span id="account-menu-version">v10.9.10</span></span>
               <button id="btn-account-about" type="button" class="inline-flex items-center justify-center w-5 h-5 rounded-full text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 transition cursor-pointer" data-tip="Về Anbioscan" aria-label="Về Anbioscan">
                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
               </button>
@@ -2617,6 +2617,7 @@
               </div>
               <div id="sq-toolbar-slot"></div>
               <div id="sq-stem" data-q-editor="1" contenteditable="true" data-placeholder="Nội dung câu hỏi..." class="w-full min-h-[48px] px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm font-semibold text-slate-900 leading-relaxed focus:outline-none focus:ring-2 focus:ring-emerald-400"></div>
+              <div id="sq-images-slot"></div>
               <div id="sq-pane-mcq" class="space-y-2">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   <div class="flex items-center gap-1.5"><span class="font-extrabold text-slate-700 w-4 text-xs">A.</span><div id="sq-a" data-q-editor="1" contenteditable="true" data-placeholder="Đáp án A..." class="flex-1 min-h-[30px] px-2 py-1 rounded-lg border border-slate-300 bg-white text-xs leading-snug focus:outline-none focus:ring-2 focus:ring-emerald-400"></div></div>
@@ -2684,7 +2685,7 @@
         <div class="grid grid-cols-2 gap-2">
           <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
             <div class="text-[11px] text-slate-500">Phiên bản</div>
-            <div id="about-app-version" class="font-extrabold text-emerald-700 text-sm">v10.9.9</div>
+            <div id="about-app-version" class="font-extrabold text-emerald-700 text-sm">v10.9.10</div>
           </div>
           <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
             <div class="text-[11px] text-slate-500">Năm phát hành</div>
@@ -2715,7 +2716,7 @@
           <span class="w-9 h-9 rounded-xl bg-white/20 border border-white/30 flex items-center justify-center font-black text-xs shrink-0">ABS</span>
           <div class="min-w-0">
             <h3 class="font-extrabold text-sm sm:text-base leading-tight truncate">Hướng dẫn sử dụng Anbioscan</h3>
-            <p class="text-[11px] text-emerald-100 truncate">Dành cho Giáo viên mọi môn học • Phiên bản <span class="guide-ver-sync font-bold">v10.9.9</span></p>
+            <p class="text-[11px] text-emerald-100 truncate">Dành cho Giáo viên mọi môn học • Phiên bản <span class="guide-ver-sync font-bold">v10.9.10</span></p>
           </div>
         </div>
         <div class="flex items-center gap-2 shrink-0">
@@ -2890,7 +2891,7 @@
           </ul>
           <div class="pt-3 border-t border-slate-200 flex flex-wrap justify-between gap-2 text-[11px] text-slate-500">
             <span><strong>Tác giả:</strong> ThS. Phạm Ngọc Trung Dương — Trường THPT Trần Hưng Đạo, TP. HCM</span>
-            <span><strong>Anbioscan</strong> <span class="guide-ver-sync font-bold">v10.9.9</span> • phamduong84@gmail.com • anbioscan.com</span>
+            <span><strong>Anbioscan</strong> <span class="guide-ver-sync font-bold">v10.9.10</span> • phamduong84@gmail.com • anbioscan.com</span>
           </div>
         </section>
       </div>
@@ -8175,7 +8176,7 @@
 
     /* ==================== APP VERSION & COPYRIGHT METADATA ==================== */
     const APP_START_YEAR = 2026;
-    const APP_VERSION = 'v10.9.9';
+    const APP_VERSION = 'v10.9.10';
     (function syncAppVersionAndYearUI() {
       const y = String(new Date().getFullYear());
       ['login-footer-year', 'about-app-year', 'about-copyright-years'].forEach(id => {
@@ -14578,6 +14579,199 @@
       }
     }
 
+    function openSetImageZoom(imgSrc) {
+      if (!imgSrc) return;
+      const zModal = document.getElementById('modal-media-zoom');
+      const zContent = document.getElementById('media-zoom-content');
+      if (!zModal || !zContent) return;
+      const big = document.createElement('img');
+      big.src = imgSrc;
+      big.alt = 'Hình minh họa câu hỏi';
+      big.className = 'max-h-[82vh] max-w-[92vw] object-contain rounded-xl bg-white p-2 shadow-2xl';
+      zContent.innerHTML = '';
+      zContent.appendChild(big);
+      if (typeof window.setMediaZoomLevel === 'function') window.setMediaZoomLevel(1);
+      zModal.classList.remove('hidden');
+    }
+
+    function renderQuestionImagesPreviewHtml(images) {
+      const list = Array.isArray(images) ? images.filter(Boolean) : [];
+      if (!list.length) return '';
+      return `<div class="flex flex-wrap items-center gap-2 pt-0.5">${list.map((src, i) => `
+        <button type="button" data-q-img-zoom="1" data-img-src="${escapeHtml(src)}" data-tip="Bấm để phóng to kiểm tra hình ảnh" class="group relative rounded-lg border border-slate-300 bg-white p-1 shadow-2xs hover:border-emerald-500 hover:shadow-md transition cursor-zoom-in overflow-hidden">
+          <img src="${escapeHtml(src)}" alt="Hình ${i + 1}" loading="lazy" class="h-24 sm:h-28 max-w-[200px] sm:max-w-[240px] object-contain rounded block" />
+        </button>`).join('')}</div>`;
+    }
+
+    function wireQuestionImagesPreview(container) {
+      if (!container) return;
+      container.querySelectorAll('[data-q-img-zoom]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          const s = btn.getAttribute('data-img-src') || btn.querySelector('img')?.src || '';
+          if (s) openSetImageZoom(s);
+        });
+      });
+    }
+
+    function mountQuestionImageEditor(slotEl, initialImages = [], { pasteContainer = null, maxImages = 6 } = {}) {
+      let draftImages = Array.isArray(initialImages) ? initialImages.filter(Boolean).slice(0, maxImages) : [];
+      const readFileAsCompressedDataUrl = (file) => new Promise((resolve, reject) => {
+        if (!file || !/^image\//i.test(file.type || '')) { reject(new Error('not-image')); return; }
+        const reader = new FileReader();
+        reader.onload = async () => {
+          try {
+            let url = String(reader.result || '');
+            if (typeof compressDataUrlIfLarge === 'function') url = await compressDataUrlIfLarge(url);
+            resolve(url);
+          } catch (err) { reject(err); }
+        };
+        reader.onerror = () => reject(new Error('read-error'));
+        reader.readAsDataURL(file);
+      });
+
+      const addFiles = async (fileList, replaceIdx = -1) => {
+        const files = Array.from(fileList || []).filter(f => f && /^image\//i.test(f.type || ''));
+        if (!files.length) return;
+        let added = 0;
+        for (const f of files) {
+          if (replaceIdx >= 0 && replaceIdx < draftImages.length) {
+            try {
+              const url = await readFileAsCompressedDataUrl(f);
+              draftImages[replaceIdx] = url;
+              added++;
+              break;
+            } catch (e) {}
+          } else {
+            if (draftImages.length >= maxImages) {
+              showToast(`Mỗi câu hỏi tối đa ${maxImages} hình ảnh.`, 'warn');
+              break;
+            }
+            try {
+              const url = await readFileAsCompressedDataUrl(f);
+              draftImages.push(url);
+              added++;
+            } catch (e) {}
+          }
+        }
+        if (added > 0) {
+          render();
+          showToast(replaceIdx >= 0 ? 'Đã thay hình ảnh mới!' : `Đã thêm ${added} hình ảnh vào câu hỏi!`, 'success');
+        }
+      };
+
+      const render = () => {
+        if (!slotEl) return;
+        slotEl.innerHTML = `
+          <div class="rounded-lg border border-slate-200 bg-slate-50/80 p-2 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-[11px] font-bold text-slate-700">🖼️ Hình ảnh đính kèm (${draftImages.length})</span>
+              <div class="flex items-center gap-2">
+                <span class="hidden sm:inline text-[10px] text-slate-400">Hỗ trợ dán trực tiếp Ctrl+V</span>
+                <button type="button" data-qimg-add="1" data-tip="Chọn hình ảnh từ máy tính hoặc điện thoại để gắn vào câu hỏi" class="px-2 py-1 rounded-md bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-[11px] font-bold transition cursor-pointer">+ Thêm ảnh</button>
+                <input type="file" accept="image/*" multiple data-qimg-file="1" class="hidden" />
+                <input type="file" accept="image/*" data-qimg-replace-file="1" class="hidden" />
+              </div>
+            </div>
+            ${draftImages.length ? `
+              <div class="flex flex-wrap items-start gap-2">
+                ${draftImages.map((src, i) => `
+                  <div class="relative rounded-lg border border-slate-300 bg-white p-1.5 shadow-2xs flex flex-col items-center gap-1">
+                    <button type="button" data-qimg-zoom-idx="${i}" data-tip="Bấm để phóng to kiểm tra hình ảnh" class="block cursor-zoom-in">
+                      <img src="${escapeHtml(src)}" alt="Hình ${i + 1}" class="h-20 sm:h-24 max-w-[160px] object-contain rounded block" />
+                    </button>
+                    <div class="flex items-center gap-1 w-full justify-center">
+                      <button type="button" data-qimg-rep="${i}" data-tip="Chọn hình khác để thay thế hình này" class="px-1.5 py-0.5 rounded bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 text-[10px] font-bold cursor-pointer">Đổi ảnh</button>
+                      <button type="button" data-qimg-del="${i}" data-tip="Xóa hình ảnh này khỏi câu hỏi" class="px-1.5 py-0.5 rounded bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 text-[10px] font-bold cursor-pointer">✕</button>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            ` : `<div class="text-[11px] text-slate-400 italic">Chưa có hình ảnh nào. Bấm "+ Thêm ảnh" hoặc dán ảnh (Ctrl+V).</div>`}
+          </div>
+        `;
+        const addBtn = slotEl.querySelector('[data-qimg-add]');
+        const fileInp = slotEl.querySelector('[data-qimg-file]');
+        const repInp = slotEl.querySelector('[data-qimg-replace-file]');
+        let pendingReplaceIdx = -1;
+        if (addBtn && fileInp) {
+          addBtn.addEventListener('click', () => { fileInp.value = ''; fileInp.click(); });
+          fileInp.addEventListener('change', () => { if (fileInp.files && fileInp.files.length) addFiles(fileInp.files, -1); });
+        }
+        if (repInp) {
+          repInp.addEventListener('change', () => {
+            if (repInp.files && repInp.files.length && pendingReplaceIdx >= 0) {
+              const targetIdx = pendingReplaceIdx;
+              pendingReplaceIdx = -1;
+              addFiles(repInp.files, targetIdx);
+            }
+          });
+        }
+        slotEl.querySelectorAll('[data-qimg-zoom-idx]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.getAttribute('data-qimg-zoom-idx'));
+            if (draftImages[idx]) openSetImageZoom(draftImages[idx]);
+          });
+        });
+        slotEl.querySelectorAll('[data-qimg-rep]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            pendingReplaceIdx = Number(btn.getAttribute('data-qimg-rep'));
+            if (repInp) { repInp.value = ''; repInp.click(); }
+          });
+        });
+        slotEl.querySelectorAll('[data-qimg-del]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.getAttribute('data-qimg-del'));
+            if (idx >= 0 && idx < draftImages.length) {
+              draftImages.splice(idx, 1);
+              render();
+            }
+          });
+        });
+      };
+
+      const onPaste = (e) => {
+        const items = (e.clipboardData || window.clipboardData)?.items;
+        if (!items) return;
+        const imgFiles = [];
+        for (const it of items) {
+          if (it && it.kind === 'file' && /^image\//i.test(it.type || '')) {
+            const f = it.getAsFile();
+            if (f) imgFiles.push(f);
+          }
+        }
+        if (imgFiles.length) {
+          e.preventDefault();
+          e.stopPropagation();
+          addFiles(imgFiles, -1);
+        }
+      };
+
+      if (pasteContainer) {
+        if (pasteContainer._qImgPasteHandler) {
+          pasteContainer.removeEventListener('paste', pasteContainer._qImgPasteHandler, true);
+        }
+        pasteContainer._qImgPasteHandler = onPaste;
+        pasteContainer.addEventListener('paste', onPaste, true);
+      }
+
+      render();
+      return {
+        getImages: () => [...draftImages],
+        reset: (nextImgs = []) => {
+          draftImages = Array.isArray(nextImgs) ? nextImgs.filter(Boolean).slice(0, maxImages) : [];
+          render();
+        },
+        destroy: () => {
+          if (pasteContainer && pasteContainer._qImgPasteHandler === onPaste) {
+            pasteContainer.removeEventListener('paste', onPaste, true);
+            pasteContainer._qImgPasteHandler = null;
+          }
+        }
+      };
+    }
+
     function renderSetQuestionsList() {
       const activeSet = state.questionSets.find(s => s.id === state.editingSetId) || getActiveSet();
       const box = document.getElementById('set-questions-list');
@@ -14786,6 +14980,7 @@
                 <div class="text-[11px] font-bold text-indigo-700">Câu dẫn chung</div>
                 <div data-q-editor="1" data-f="tf-group-ctx" contenteditable="true" data-placeholder="Đoạn dẫn / ngữ cảnh chung..." class="w-full min-h-[44px] max-h-[200px] overflow-y-auto px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs leading-relaxed focus:outline-none focus:ring-2 focus:ring-emerald-400">${markupToEditHtmlG(firstQ.context || '')}</div>
               </div>
+              <div data-q-img-editor-slot="1"></div>
               <div class="space-y-1.5">
                 ${curBlock.items.map((subQ, sIdx) => {
                   const subAns = String(subQ.answer || 'A').trim().toUpperCase();
@@ -14819,6 +15014,11 @@
             if (typeof window.mountSharedRichToolbar === 'function' && focusEl) {
               window.mountSharedRichToolbar(toolbarSlot, focusEl);
             }
+            const tfImgEditor = mountQuestionImageEditor(
+              row.querySelector('[data-q-img-editor-slot]'),
+              firstQ.images || [],
+              { pasteContainer: row }
+            );
             row.querySelectorAll('[data-q-editor]').forEach(ed => {
               const bindTarget = () => { if (typeof window.setSharedRichTarget === 'function') window.setSharedRichTarget(ed); };
               ed.addEventListener('focus', bindTarget);
@@ -14832,6 +15032,7 @@
             });
             if (focusEl) setTimeout(() => focusEl.focus(), 20);
             row.querySelector('[data-cancel-tf-grp]').addEventListener('click', () => {
+              tfImgEditor.destroy();
               if (typeof window.unmountSharedRichToolbar === 'function') window.unmountSharedRichToolbar();
               row.className = 'rounded-xl border border-slate-200 p-2.5 bg-slate-50/60 space-y-2 text-xs';
               renderTfGroupReadView();
@@ -14845,9 +15046,12 @@
                 const subTxt = conv(row.querySelector(`[data-tf-sub-idx="${sIdx}"]`));
                 if (!subTxt) { showToast(`Nội dung ý ${String.fromCharCode(97 + sIdx)} không được trống`, 'warn'); return; }
               }
+              const nextTfImgs = tfImgEditor.getImages();
+              tfImgEditor.destroy();
               if (typeof window.unmountSharedRichToolbar === 'function') window.unmountSharedRichToolbar();
               curBlock.items.forEach((subQ, sIdx) => {
                 subQ.context = newCtx;
+                subQ.images = [...nextTfImgs];
                 subQ.question = conv(row.querySelector(`[data-tf-sub-idx="${sIdx}"]`));
                 const ansSel = row.querySelector(`[data-tf-ans-idx="${sIdx}"]`);
                 if (ansSel) subQ.answer = ansSel.value;
@@ -14906,9 +15110,11 @@
                   <button data-del-tf-grp="1" type="button" data-tip="Xóa cả câu Đ/S này" class="px-1.5 py-0.5 rounded bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold cursor-pointer">✕</button>
                 </div>
               </div>
+              ${renderQuestionImagesPreviewHtml(firstQ.images)}
               ${tblPreviewHtml}
               <div class="space-y-1 text-slate-600">${subRowsHtml}</div>
             `;
+            wireQuestionImagesPreview(row);
             row.querySelectorAll('[data-move-q]').forEach(btn => {
               btn.addEventListener('click', () => {
                 const dir = Number(btn.getAttribute('data-move-q'));
@@ -15000,11 +15206,13 @@
               </div>
             </div>
             ${hasCtxAbove ? `<div class="text-[11px] text-indigo-700 bg-indigo-50/70 rounded-lg px-2 py-1 break-words">${renderMathHtml(q.context)}</div><div class="break-words font-bold text-slate-900">${renderMathHtml(q.question)}</div>` : ''}
+            ${renderQuestionImagesPreviewHtml(q.images)}
             ${tblPreviewHtml}
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-1 text-slate-600">
               ${letters.map(l => `<div class="${l === q.answer ? 'text-emerald-700 font-bold' : ''}">${l}. ${renderMathHtml((q.options && q.options[l]) || '')}</div>`).join('')}
             </div>
           `;
+          wireQuestionImagesPreview(row);
           row.querySelectorAll('[data-move-q]').forEach(btn => {
             btn.addEventListener('click', () => {
               const dir = Number(btn.getAttribute('data-move-q'));
@@ -15151,6 +15359,7 @@
               <div data-q-editor="1" data-f="context" contenteditable="true" data-placeholder="Đoạn dẫn / ngữ cảnh chung..." class="w-full min-h-[44px] max-h-[220px] overflow-y-auto px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs leading-relaxed focus:outline-none focus:ring-2 focus:ring-emerald-400">${markupToEditHtml(q.context || '')}</div>
             </div>
             <div data-q-editor="1" data-f="question" contenteditable="true" data-placeholder="Nội dung câu hỏi..." class="w-full min-h-[48px] px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-900 leading-relaxed focus:outline-none focus:ring-2 focus:ring-emerald-400">${markupToEditHtml(q.question || '')}</div>
+            <div data-q-img-editor-slot="1"></div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
               ${letters.map(l => `<div class="flex items-center gap-1.5"><span class="font-extrabold text-slate-700 w-4">${l}.</span><div data-q-editor="1" data-opt="${l}" contenteditable="true" data-placeholder="Phương án ${l}..." class="flex-1 min-h-[30px] px-2 py-1 rounded-lg border border-slate-300 bg-white text-xs leading-snug focus:outline-none focus:ring-2 focus:ring-emerald-400">${markupToEditHtml((q.options && q.options[l]) || '')}</div></div>`).join('')}
             </div>
@@ -15185,6 +15394,11 @@
           if (typeof window.mountSharedRichToolbar === 'function') {
             window.mountSharedRichToolbar(toolbarSlot, qEditor);
           }
+          const qImgEditor = mountQuestionImageEditor(
+            row.querySelector('[data-q-img-editor-slot]'),
+            q.images || [],
+            { pasteContainer: row }
+          );
 
           row.querySelectorAll('[data-q-editor]').forEach(ed => {
             const bindTarget = () => {
@@ -15215,6 +15429,7 @@
           }
 
           row.querySelector('[data-cancel-edit]').addEventListener('click', () => {
+            qImgEditor.destroy();
             if (typeof window.unmountSharedRichToolbar === 'function') window.unmountSharedRichToolbar();
             row.className = 'rounded-xl border border-slate-200 p-2.5 bg-slate-50/60 space-y-1.5 text-xs';
             renderReadView();
@@ -15222,8 +15437,11 @@
           row.querySelector('[data-save-edit]').addEventListener('click', () => {
             const newQ = editHtmlToMarkup(row.querySelector('[data-f="question"]'));
             if (!newQ) { showToast('Nội dung câu hỏi không được trống', 'warn'); return; }
+            const nextImgs = qImgEditor.getImages();
+            qImgEditor.destroy();
             if (typeof window.unmountSharedRichToolbar === 'function') window.unmountSharedRichToolbar();
             q.question = newQ;
+            q.images = [...nextImgs];
             const ctxWrap = row.querySelector('[data-ctx-wrap]');
             const ctxInput = row.querySelector('[data-f="context"]');
             const syncChk = row.querySelector('[data-f="sync-group-ctx"]');
@@ -17769,20 +17987,27 @@
         });
         const shortEl = document.getElementById('sq-short-ans');
         if (shortEl) shortEl.value = '';
+        if (_sqImgEditor) { _sqImgEditor.reset([]); _sqImgEditor.destroy(); _sqImgEditor = null; }
         setSqType('mcq');
         if (typeof window.unmountSharedRichToolbar === 'function') window.unmountSharedRichToolbar();
         const formEl = document.getElementById('single-q-form');
         if (formEl) formEl.classList.add('hidden');
       };
+      let _sqImgEditor = null;
       document.getElementById('btn-add-single-q').addEventListener('click', () => {
         const formEl = document.getElementById('single-q-form');
         const slotEl = document.getElementById('sq-toolbar-slot');
         const stemEl = document.getElementById('sq-stem');
+        const imgSlotEl = document.getElementById('sq-images-slot');
         if (!formEl) return;
         formEl.classList.remove('hidden');
         setSqType(_sqType);
         if (typeof window.mountSharedRichToolbar === 'function' && slotEl && stemEl) {
           window.mountSharedRichToolbar(slotEl, stemEl);
+        }
+        if (imgSlotEl && typeof mountQuestionImageEditor === 'function') {
+          if (_sqImgEditor) _sqImgEditor.destroy();
+          _sqImgEditor = mountQuestionImageEditor(imgSlotEl, [], { pasteContainer: formEl });
         }
         setTimeout(() => { if (stemEl) stemEl.focus(); }, 20);
       });
@@ -17792,6 +18017,7 @@
         if (!activeSet) { showToast('Hãy tạo một đề trước khi thêm câu hỏi.', 'warn'); return; }
         const stem = readSqField('sq-stem');
         if (!stem) { showToast('Vui lòng nhập nội dung câu hỏi / đoạn dẫn', 'warn'); return; }
+        const sqImages = _sqImgEditor ? _sqImgEditor.getImages() : [];
         let nextNum = activeSet.questions.length + 1;
         let nextId = activeSet.questions.reduce((m, q) => Math.max(m, Number(q.id) || 0), 0) + 1;
         if (_sqType === 'tf') {
@@ -17812,7 +18038,7 @@
               level: 'Đ/S', context: stem,
               question: `${it.lbl}) ${it.text}`,
               options: { A: 'ĐÚNG', B: 'SAI' },
-              answer: it.ans, images: [], table: null
+              answer: it.ans, images: [...sqImages], table: null
             });
           });
           showToast('Đã thêm câu Đúng/Sai (4 ý) vào đề!', 'success');
@@ -17821,7 +18047,7 @@
           if (!shortAns) { showToast('Vui lòng nhập đáp án đúng cho câu Trả lời ngắn', 'warn'); return; }
           activeSet.questions.push({
             id: nextId, type: 'short', lesson: 'Trả lời ngắn', lesson_num: 0, q_num_in_lesson: nextNum,
-            level: 'TLN', question: stem, options: {}, answer: shortAns, images: [], table: null
+            level: 'TLN', question: stem, options: {}, answer: shortAns, images: [...sqImages], table: null
           });
           showToast('Đã thêm câu Trả lời ngắn vào đề!', 'success');
         } else {
@@ -17833,7 +18059,7 @@
           if (!a || !b || !c || !d) { showToast('Vui lòng điền đủ 4 đáp án A, B, C, D', 'warn'); return; }
           activeSet.questions.push({
             id: nextId, lesson: activeSet.name, lesson_num: 0, q_num_in_lesson: nextNum,
-            level: 'NLC', question: stem, options: { A: a, B: b, C: c, D: d }, answer: ans, images: [], table: null
+            level: 'NLC', question: stem, options: { A: a, B: b, C: c, D: d }, answer: ans, images: [...sqImages], table: null
           });
           showToast('Đã thêm câu hỏi mới vào đề!', 'success');
         }

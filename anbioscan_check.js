@@ -833,6 +833,15 @@ check('Đồng bộ giờ máy chủ (serverOffset) chống chỉnh lùi đồng
   return 'Đủ đồng bộ giờ máy chủ (Cloud Functions + dự phòng HTTP Date) chống chỉnh lùi giờ trên thiết bị HS';
 });
 
+// 69. Xem, phóng to, thêm, đổi, xóa & dán Ctrl+V hình ảnh câu hỏi trực tiếp trong tab Đề (v10.9.10)
+check('Quản lý hình ảnh câu hỏi trong tab Đề (xem, phóng to, thêm/đổi/xóa & dán Ctrl+V — v10.9.10)', () => {
+  assert(html.includes('function openSetImageZoom(') && html.includes('function renderQuestionImagesPreviewHtml('), 'Thiếu hàm hiển thị & phóng to hình ảnh câu hỏi trong tab Đề');
+  assert(html.includes('function mountQuestionImageEditor(') && staticIds.has('sq-images-slot'), 'Thiếu bộ chỉnh sửa hình ảnh dùng chung cho Sửa câu & Thêm câu thủ công');
+  assert(html.includes('renderQuestionImagesPreviewHtml(firstQ.images)') && html.includes('renderQuestionImagesPreviewHtml(q.images)'), 'Danh sách câu hỏi tab Đề chưa hiển thị ảnh thu nhỏ cho cả Đ/S và NLC/TLN');
+  assert(html.includes('subQ.images = [...nextTfImgs];') && html.includes('q.images = [...nextImgs];'), 'Chưa lưu cập nhật hình ảnh khi bấm Lưu câu ở chế độ sửa');
+  return 'Đủ xem trước, phóng to, thêm/đổi/xóa & dán Ctrl+V hình ảnh cho cả NLC, Đ/S 4 ý, TLN và Thêm câu thủ công';
+});
+
   console.log(`\n=== KẾT QUẢ: ${passed} ĐẠT / ${failed} LỖI ===`);
 
 process.exit(failed > 0 ? 1 : 0);
