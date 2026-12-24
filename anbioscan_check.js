@@ -775,6 +775,23 @@ check('Dọn sạch mã thừa & chuẩn hóa tooltip JS (v10.9.4)', () => {
   return 'Sạch 100% mã thừa btn-hw-lock-recheck, 0 window.confirm, 0 .title= trong JS & chuẩn hóa chuyển câu Đ/S';
 });
 
+// 64. Gói nâng cấp UX & sửa lỗi đồng bộ v10.9.5 (15 hạng mục)
+check('Gói hoàn thiện UX, thống kê Đ/S 4 ý, huy chương Top 3 & đồng bộ khóa 5s (v10.9.5)', () => {
+  assert(!html.includes('(${arr.length} ý)'), 'formatQuestionCountLabel vẫn còn hiển thị số ý');
+  assert(!html.includes("hwHasSub ? ' ý' : ''") && !html.includes("spSteps.length !== total ? ' ý' : ''"), 'Bộ đếm tiến độ học sinh vẫn còn hiển thị chữ ý');
+  assert(html.includes('paused: !!state.timerPaused') && html.includes('Giáo viên đang tạm dừng đồng hồ'), 'Chưa khóa học sinh & hiện thông báo tạm dừng khi GV bấm Pause');
+  assert(html.includes('computeTfGroupLiveStats') && html.includes('id="manual-tf-group-wrap"'), 'Chưa nâng cấp thống kê Đúng/Sai 4 ý & hộp sửa tay 4 ý trên màn hình GV');
+  assert(html.includes("stuState.myAnswer ? 'Đã trả lời' : 'Gửi đáp án'"), 'Nút câu trả lời ngắn ở chế độ GV chưa đổi sang Đã trả lời');
+  assert(html.includes('id="stu-medal-banner"') && html.includes('HUY CHƯƠNG VÀNG — HẠNG 1'), 'Thiếu huy chương Top 3 gửi về điện thoại học sinh');
+  assert(html.includes('.filter(s => Number(s.score || 0) > 0)'), 'Bảng vàng Top 3 chưa loại học sinh 0 điểm');
+  assert(html.includes('Chưa có học sinh nào vào phòng — bạn vẫn muốn bắt đầu?'), 'Thiếu hộp cảnh báo khi bắt đầu phiên thi với 0 học sinh');
+  assert(!html.includes('vẫn muốn bắt đầu?"') && !html.includes('— thầy vẫn muốn bắt đầu'), 'Hộp cảnh báo vẫn còn từ thầy');
+  assert(html.includes('id="btn-stu-fullscreen"') && html.includes('wireStuFullscreenBtn'), 'Thiếu nút phóng to toàn màn hình cho học sinh trên laptop/tablet');
+  assert(html.includes('placeholder=""') && !html.includes('VD: BIO1234 hoặc M4FMLM'), 'Ô nhập mã ở trang đăng nhập vẫn còn chú thích placeholder');
+  assert(html.includes('window.syncHwCardLockUI = renderCardLocksForHw') && html.includes('}, 5000);'), 'Chưa đồng bộ khóa Giao bài mỗi 5 giây lên cả chuông và thẻ bài đã giao');
+  return 'Đủ 15 hạng mục v10.9.5: bỏ đếm ý, khóa khi tạm dừng, thống kê & sửa tay Đ/S 4 ý, huy chương Top 3, lọc 0 điểm, nút toàn màn hình HS & đồng bộ khóa 5s';
+});
+
   console.log(`\n=== KẾT QUẢ: ${passed} ĐẠT / ${failed} LỖI ===`);
 
 process.exit(failed > 0 ? 1 : 0);

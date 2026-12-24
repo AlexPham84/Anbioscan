@@ -1105,7 +1105,7 @@
             </button>
             <div id="gate-stu-code-box" class="hidden space-y-2">
               <div class="flex items-center gap-2">
-                <input id="inp-gate-stu-code" type="text" autocomplete="off" spellcheck="false" enterkeyhint="go" placeholder="VD: BIO1234 hoặc M4FMLM" class="flex-1 min-w-0 uppercase font-mono text-xs font-bold px-3 py-2.5 rounded-xl border border-emerald-300 focus:outline-none focus:ring-2 focus:ring-emerald-500" style="background:#f8fafc !important; color:#0f172a !important;" />
+                <input id="inp-gate-stu-code" type="text" autocomplete="off" spellcheck="false" enterkeyhint="go" placeholder="" class="flex-1 min-w-0 uppercase font-mono text-xs font-bold px-3 py-2.5 rounded-xl border border-emerald-300 focus:outline-none focus:ring-2 focus:ring-emerald-500" style="background:#f8fafc !important; color:#0f172a !important;" />
                 <button id="btn-gate-stu-go" type="button" class="shrink-0 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs transition cursor-pointer">Vào</button>
               </div>
               <div id="gate-stu-code-err" class="hidden text-[11px] font-bold rounded-xl px-3 py-2 leading-snug" style="color:#be123c !important; background:#fff1f2 !important; border:1px solid #fecdd3 !important;"></div>
@@ -1130,7 +1130,7 @@
 
     <!-- Bottom-Center Footer: Year + Version + Legal Links -->
     <div id="login-bottom-footer" class="absolute bottom-3 sm:bottom-4 inset-x-4 z-20 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs font-semibold select-none" style="color:#1e293b !important;">
-      <span>© <span id="login-footer-year">2026</span> Anbioscan <span id="login-footer-version">v10.9.4</span></span>
+      <span>© <span id="login-footer-year">2026</span> Anbioscan <span id="login-footer-version">v10.9.5</span></span>
       <span aria-hidden="true" style="color:#64748b !important;">•</span>
       <a href="https://anbioscan.com/privacy.html" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 hover:opacity-75 transition" style="color:#0f172a !important;">Chính sách bảo mật</a>
       <span aria-hidden="true" style="color:#64748b !important;">•</span>
@@ -1259,10 +1259,10 @@
       </nav>
 
       <!-- Notification Bell & Popover (Personal Cluster) -->
-      <div id="notif-menu-wrap" class="relative shrink-0">
+      <div id="notif-menu-wrap" class="relative shrink-0 mr-1.5 sm:mr-2">
         <button id="btn-notif-bell" type="button" class="relative w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-slate-100 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-400 text-slate-600 hover:text-emerald-700 transition flex items-center justify-center cursor-pointer" data-tip="Thông báo" aria-label="Thông báo" aria-haspopup="true" aria-expanded="false">
           <svg class="w-4 h-4 sm:w-[18px] sm:h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-          <span id="notif-bell-badge" class="hidden absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-500 text-white text-[10px] font-extrabold flex items-center justify-center ring-2 ring-white leading-none">0</span>
+          <span id="notif-bell-badge" class="hidden absolute -top-0.5 -right-0.5 min-w-[16px] h-[16px] px-1 rounded-full bg-rose-500 text-white text-[10px] font-extrabold flex items-center justify-center ring-2 ring-white leading-none">0</span>
         </button>
 
         <div id="notif-popover" class="hidden absolute right-[-36px] sm:right-0 top-full mt-2 w-80 sm:w-[390px] max-w-[94vw] bg-white rounded-2xl shadow-2xl border border-slate-200 z-[95] overflow-hidden text-left">
@@ -1387,7 +1387,7 @@
           </div>
           <div class="px-3.5 py-2 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
             <div class="inline-flex items-center gap-1.5">
-              <span class="font-bold text-slate-600">Anbioscan <span id="account-menu-version">v10.9.4</span></span>
+              <span class="font-bold text-slate-600">Anbioscan <span id="account-menu-version">v10.9.5</span></span>
               <button id="btn-account-about" type="button" class="inline-flex items-center justify-center w-5 h-5 rounded-full text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 transition cursor-pointer" data-tip="Về Anbioscan" aria-label="Về Anbioscan">
                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
               </button>
@@ -2658,7 +2658,7 @@
         <div class="grid grid-cols-2 gap-2">
           <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
             <div class="text-[11px] text-slate-500">Phiên bản</div>
-            <div id="about-app-version" class="font-extrabold text-emerald-700 text-sm">v10.9.4</div>
+            <div id="about-app-version" class="font-extrabold text-emerald-700 text-sm">v10.9.5</div>
           </div>
           <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
             <div class="text-[11px] text-slate-500">Năm phát hành</div>
@@ -2689,7 +2689,7 @@
           <span class="w-9 h-9 rounded-xl bg-white/20 border border-white/30 flex items-center justify-center font-black text-xs shrink-0">ABS</span>
           <div class="min-w-0">
             <h3 class="font-extrabold text-sm sm:text-base leading-tight truncate">Hướng dẫn sử dụng Anbioscan</h3>
-            <p class="text-[11px] text-emerald-100 truncate">Dành cho Giáo viên mọi môn học • Phiên bản <span class="guide-ver-sync font-bold">v10.9.4</span></p>
+            <p class="text-[11px] text-emerald-100 truncate">Dành cho Giáo viên mọi môn học • Phiên bản <span class="guide-ver-sync font-bold">v10.9.5</span></p>
           </div>
         </div>
         <div class="flex items-center gap-2 shrink-0">
@@ -2864,7 +2864,7 @@
           </ul>
           <div class="pt-3 border-t border-slate-200 flex flex-wrap justify-between gap-2 text-[11px] text-slate-500">
             <span><strong>Tác giả:</strong> ThS. Phạm Ngọc Trung Dương — Trường THPT Trần Hưng Đạo, TP. HCM</span>
-            <span><strong>Anbioscan</strong> <span class="guide-ver-sync font-bold">v10.9.4</span> • phamduong84@gmail.com • anbioscan.com</span>
+            <span><strong>Anbioscan</strong> <span class="guide-ver-sync font-bold">v10.9.5</span> • phamduong84@gmail.com • anbioscan.com</span>
           </div>
         </section>
       </div>
@@ -3102,6 +3102,7 @@
         <button data-ans="C" type="button" class="manual-ans-btn py-2.5 rounded-xl font-extrabold text-base bg-slate-100 hover:bg-emerald-600 hover:text-white transition">C</button>
         <button data-ans="D" type="button" class="manual-ans-btn py-2.5 rounded-xl font-extrabold text-base bg-slate-100 hover:bg-emerald-600 hover:text-white transition">D</button>
       </div>
+      <div id="manual-tf-group-wrap" class="hidden space-y-2"></div>
       <div id="manual-short-wrap" class="hidden flex items-center gap-2">
         <input id="manual-short-input" type="text" inputmode="text" maxlength="120" placeholder="Nhập đáp án (VD: 3,75 hoặc Con gà)" class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-sm font-mono font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
         <button id="btn-manual-short-save" type="button" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">Lưu</button>
@@ -3548,6 +3549,9 @@
       <div class="flex items-center justify-between gap-2 text-xs text-slate-300">
         <span id="stu-player-label" class="font-bold text-white truncate"></span>
         <div class="flex items-center gap-1.5 shrink-0">
+          <button id="btn-stu-fullscreen" type="button" aria-label="Phóng to toàn màn hình" data-tip="Phóng to toàn màn hình" class="hidden md:inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer shrink-0">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+          </button>
           <button id="btn-stu-sfx-toggle" type="button" aria-label="Bật/tắt âm báo chọn đáp án" data-tip="Bật/tắt âm báo khi chọn đáp án" class="w-8 h-8 rounded-full bg-slate-800/90 hover:bg-slate-700 text-emerald-300 border border-slate-700 flex items-center justify-center transition cursor-pointer shrink-0">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
           </button>
@@ -3618,6 +3622,7 @@
         <div class="space-y-1.5">
           <div class="text-4xl">🏆</div>
           <div id="stu-finish-title" class="text-2xl font-extrabold text-emerald-400">Hoàn thành phiên thi!</div>
+          <div id="stu-medal-banner" class="hidden max-w-sm mx-auto mt-2 px-4 py-3 rounded-2xl border-2 text-center shadow-lg"></div>
           <div id="stu-final-score" class="text-base text-slate-200 font-bold"></div>
           <div id="stu-final-time" class="hidden text-xs font-mono font-bold text-sky-300 bg-slate-800/80 border border-slate-700 rounded-xl px-3 py-1.5 inline-block"></div>
           <div id="stu-wait-review-banner" class="hidden max-w-sm mx-auto mt-2 px-3.5 py-2.5 rounded-xl bg-amber-500/15 border border-amber-400/40 text-xs font-bold text-amber-200 leading-relaxed">
@@ -4272,6 +4277,33 @@
         if (next) playStuSelectSfx();
       });
     }
+    (function wireStuFullscreenBtn() {
+      const fsBtn = document.getElementById('btn-stu-fullscreen');
+      if (!fsBtn || fsBtn.dataset.boundFs) return;
+      fsBtn.dataset.boundFs = '1';
+      const ICON_EXPAND = '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>';
+      const ICON_EXIT = '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/></svg>';
+      const syncIcon = () => {
+        const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
+        fsBtn.innerHTML = isFs ? ICON_EXIT : ICON_EXPAND;
+        fsBtn.dataset.tip = isFs ? 'Thoát toàn màn hình' : 'Phóng to toàn màn hình';
+        fsBtn.setAttribute('aria-label', fsBtn.dataset.tip);
+      };
+      fsBtn.addEventListener('click', () => {
+        try {
+          if (document.fullscreenElement || document.webkitFullscreenElement) {
+            (document.exitFullscreen || document.webkitExitFullscreen || (() => {})).call(document);
+          } else {
+            const el = document.documentElement;
+            (el.requestFullscreen || el.webkitRequestFullscreen || (() => {})).call(el);
+          }
+        } catch (e) {}
+      });
+      document.addEventListener('fullscreenchange', syncIcon);
+      document.addEventListener('webkitfullscreenchange', syncIcon);
+      syncIcon();
+    })();
+
     function playStuSelectSfx() {
       if (!isStuSfxEnabled()) return;
       try {
@@ -4726,6 +4758,51 @@
     }
 
     // Zero-flicker incremental UI update for live votes (never rebuilds stem/images/autoFit or broadcasts MQTT!)
+    function computeTfGroupLiveStats(tfItems, roster) {
+      const subRows = tfItems.map((it, sI) => {
+        const subQ = it.q;
+        const subResp = getQResponses(subQ.id);
+        const st = computeQuestionVoteStats(subQ, subResp, roster);
+        const corAns = String(subQ.answer || 'A').trim().toUpperCase();
+        const corIsD = corAns === 'A' || corAns === 'Đ' || corAns === 'ĐÚNG';
+        return {
+          letter: String.fromCharCode(97 + sI),
+          subQ,
+          subResp,
+          corIsD,
+          countD: st.counts.A || 0,
+          countS: st.counts.B || 0,
+          totalScanned: st.totalScanned,
+          correctCount: st.correctCount,
+          extraCards: st.extraCards || []
+        };
+      });
+      const extraMap = new Map();
+      subRows.forEach(r => r.extraCards.forEach(ec => { if (!extraMap.has(ec.stt)) extraMap.set(ec.stt, ec); }));
+      const extraCards = Array.from(extraMap.values()).sort((a, b) => a.stt - b.stt);
+      const allStudents = [...roster, ...extraCards];
+      let groupScanned = 0;
+      let groupFullCorrect = 0;
+      const byStt = {};
+      allStudents.forEach(st => {
+        let ansCnt = 0;
+        let okCnt = 0;
+        subRows.forEach(r => {
+          const a = r.subResp[st.stt];
+          if (a !== undefined && String(a).trim() !== '') {
+            ansCnt++;
+            if (isAnswerCorrect(a, r.subQ)) okCnt++;
+          }
+        });
+        byStt[st.stt] = { ansCnt, okCnt, total: subRows.length };
+        if (ansCnt > 0) {
+          groupScanned++;
+          if (okCnt === subRows.length) groupFullCorrect++;
+        }
+      });
+      return { subRows, groupScanned, groupFullCorrect, extraCards, byStt };
+    }
+
     function updateLiveVotesUI() {
       const q = getCurrentQuestion();
       if (!q || !state.quizStarted) return;
@@ -4736,6 +4813,100 @@
       const isShort = q.type === 'short';
       const activeLetters = isTF ? ['A', 'B'] : ['A', 'B', 'C', 'D'];
       const showBars = isRevealed || !state.hideLiveBars;
+      const lvStepInfo = getTfGroupAt(getFilteredQuestions(), state.currentQIndex);
+      const lvCurStep = lvStepInfo.step;
+      const isLvTfGroup = !!(lvCurStep && lvCurStep.isTfGroup);
+
+      if (isLvTfGroup) {
+        const tfG = computeTfGroupLiveStats(lvCurStep.items, roster);
+        const optBox = document.getElementById('q-options');
+        if (optBox) {
+          tfG.subRows.forEach(r => {
+            const cEl = optBox.querySelector(`[data-tf-sub-cnt="${r.subQ.id}"]`);
+            if (!cEl) return;
+            if (isRevealed) {
+              const pctOk = r.totalScanned > 0 ? Math.round((r.correctCount / r.totalScanned) * 100) : 0;
+              cEl.textContent = `${pctOk}% (${r.correctCount}/${r.totalScanned})`;
+            } else {
+              cEl.textContent = `${r.totalScanned}/${roster.length} HS`;
+            }
+          });
+        }
+        const kpiScan = document.getElementById('kpi-scanned');
+        if (kpiScan) kpiScan.textContent = `${tfG.groupScanned} / ${roster.length}`;
+        const edgeMini = document.getElementById('edge-scanned-mini');
+        if (edgeMini) edgeMini.textContent = `${tfG.groupScanned}/${roster.length}`;
+        if (isRevealed && tfG.groupScanned > 0) {
+          document.getElementById('kpi-correct').textContent = `${tfG.groupFullCorrect} / ${tfG.groupScanned}`;
+          document.getElementById('kpi-rate').textContent = `${Math.round((tfG.groupFullCorrect / tfG.groupScanned) * 100)}%`;
+        } else {
+          document.getElementById('kpi-correct').textContent = '—';
+          document.getElementById('kpi-rate').textContent = '—';
+        }
+        const distBars = document.getElementById('dist-bars');
+        if (distBars) {
+          tfG.subRows.forEach(r => {
+            const pctVal = r.totalScanned > 0
+              ? (isRevealed ? Math.round((r.correctCount / r.totalScanned) * 100) : Math.round((r.countD / r.totalScanned) * 100))
+              : 0;
+            const bEl = distBars.querySelector(`[data-tf-dist-bar="${r.subQ.id}"]`);
+            if (bEl) bEl.style.width = `${showBars ? pctVal : 0}%`;
+            const tEl = distBars.querySelector(`[data-tf-dist-lbl="${r.subQ.id}"]`);
+            if (tEl) {
+              tEl.textContent = showBars
+                ? (isRevealed ? `${r.correctCount}/${r.totalScanned} (${pctVal}%)` : `Đ:${r.countD} · S:${r.countS}`)
+                : '—';
+            }
+          });
+        }
+        const grid = document.getElementById('roster-grid');
+        if (grid) {
+          const allList = [...roster, ...tfG.extraCards];
+          if (allList.length === 0) {
+            renderEmptyRosterGridCta(grid);
+          } else {
+            if (grid.querySelector('.roster-empty-state') || grid.children.length !== allList.length) {
+              grid.innerHTML = '';
+              allList.forEach(st => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.dataset.stt = String(st.stt);
+                btn.dataset.tip = `STT ${String(st.stt).padStart(2, '0')} — ${st.name}`;
+                btn.setAttribute('aria-label', `STT ${st.stt} ${st.name}`);
+                btn.addEventListener('click', () => openManualModal(st));
+                grid.appendChild(btn);
+              });
+            }
+            allList.forEach(st => {
+              const btn = grid.querySelector(`button[data-stt="${st.stt}"]`);
+              if (!btn) return;
+              const rec = tfG.byStt[st.stt] || { ansCnt: 0, okCnt: 0, total: tfG.subRows.length };
+              let tileCls = 'bg-slate-100 border-slate-200 text-slate-700';
+              let badgeHtml = '';
+              if (rec.ansCnt > 0) {
+                if (isRevealed) {
+                  tileCls = rec.okCnt === rec.total
+                    ? 'bg-emerald-500 border-emerald-600 text-white'
+                    : (rec.okCnt > 0 ? 'bg-amber-500 border-amber-600 text-white' : 'bg-rose-500 border-rose-600 text-white');
+                  badgeHtml = `<span class="text-[10px] font-extrabold px-1 rounded bg-black/20">${rec.okCnt}/${rec.total}</span>`;
+                } else {
+                  tileCls = 'bg-sky-500 border-sky-600 text-white';
+                  badgeHtml = `<span class="text-[10px] font-bold">${rec.ansCnt}/${rec.total}</span>`;
+                }
+              }
+              btn.className = `student-tile rounded-lg border p-1.5 text-left flex flex-col justify-between min-h-[46px] ${tileCls}`;
+              btn.innerHTML = `
+                <div class="flex items-center justify-between w-full">
+                  <span class="text-[11px] font-extrabold font-mono">${String(st.stt).padStart(3, '0')}</span>
+                  ${badgeHtml}
+                </div>
+                <div class="text-[10px] leading-tight truncate w-full opacity-95">${escapeHtml(shortName(st.name))}</div>
+              `;
+            });
+          }
+        }
+        return;
+      }
 
       const { counts, shortCounts, totalScanned, correctCount, extraCards } = computeQuestionVoteStats(q, resp, roster);
 
@@ -5001,7 +5172,7 @@
       const dispTxt = hasPrefix ? rawTxt : `${String.fromCharCode(97 + subIdx)}) ${rawTxt}`;
       return `
         <div class="${cardCls}">
-          <div class="text-sm sm:text-[15px] font-medium text-slate-100 leading-snug break-words">${renderMathHtml(dispTxt)}</div>
+          <div class="text-sm sm:text-base font-semibold text-slate-100 leading-snug break-words">${renderMathHtml(dispTxt)}</div>
           <div class="flex items-center justify-between gap-2 pt-0.5">
             <div>${statusHtml}</div>
             <div class="flex items-center gap-1.5 shrink-0">
@@ -5017,10 +5188,8 @@
       const arr = Array.isArray(list) ? list : [];
       const nInfo = getQuestionNumberingInfo(arr);
       const totalLogical = nInfo.length ? nInfo[0].totalLogical : 0;
-      if (totalLogical > 0 && totalLogical !== arr.length) {
-        return `${totalLogical} câu (${arr.length} ý)`;
-      }
-      return `${arr.length} câu hỏi`;
+      const cnt = totalLogical > 0 ? totalLogical : arr.length;
+      return `${cnt} câu`;
     }
 
     function buildRichTableHtml(tableRows, isDark = false) {
@@ -5642,11 +5811,11 @@
           const card = document.createElement('div');
           card.className = `rounded-2xl border-2 px-4 py-3 flex items-center justify-between gap-4 transition ${subRev ? (corIsD ? 'border-emerald-400 bg-emerald-50' : 'border-rose-300 bg-rose-50') : 'border-slate-200 bg-white'}`;
           card.innerHTML = `
-            <div class="opt-text-span font-medium text-slate-900 leading-snug break-words flex-1" style="font-size:${Math.max(20, Math.min(26, optPt - 6))}pt">${renderMathHtml(dispTxt)}</div>
+            <div class="opt-text-span font-medium text-slate-900 leading-snug break-words flex-1" style="font-size:${Math.max(22, Math.min(30, optPt - 2))}pt">${renderMathHtml(dispTxt)}</div>
             <div class="flex items-center gap-2 shrink-0">
               ${subRev
-                ? `<span class="px-3 py-1 rounded-xl font-black text-base ${corIsD ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white'}">${corIsD ? 'ĐÚNG' : 'SAI'}</span><span class="text-sm font-bold text-slate-600 font-mono">${pctOk}% (${subStats.correctCount}/${subStats.totalScanned})</span>`
-                : `<span class="px-2.5 py-1 rounded-lg bg-slate-100 border border-slate-200 text-slate-500 font-bold text-xs">${subStats.totalScanned}/${roster.length} HS</span>`
+                ? `<span class="px-3 py-1 rounded-xl font-black text-base ${corIsD ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white'}">${corIsD ? 'ĐÚNG' : 'SAI'}</span><span data-tf-sub-cnt="${subQ.id}" class="text-sm font-bold text-slate-600 font-mono">${pctOk}% (${subStats.correctCount}/${subStats.totalScanned})</span>`
+                : `<span data-tf-sub-cnt="${subQ.id}" class="px-2.5 py-1 rounded-lg bg-slate-100 border border-slate-200 text-slate-500 font-bold text-xs">${subStats.totalScanned}/${roster.length} HS</span>`
               }
             </div>
           `;
@@ -5738,13 +5907,17 @@
         ? 'px-4 py-2 rounded-xl bg-emerald-600/45 text-white/75 text-sm font-bold opacity-55 cursor-not-allowed'
         : 'px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-sm transition';
 
+      const tfGroupStats = isTvTfGroup ? computeTfGroupLiveStats(tvCurStep.items, roster) : null;
+      const dispScanned = tfGroupStats ? tfGroupStats.groupScanned : totalScanned;
+      const dispCorrect = tfGroupStats ? tfGroupStats.groupFullCorrect : correctCount;
+
       // KPIs
-      document.getElementById('kpi-scanned').textContent = `${totalScanned} / ${roster.length}`;
+      document.getElementById('kpi-scanned').textContent = `${dispScanned} / ${roster.length}`;
       const edgeMini = document.getElementById('edge-scanned-mini');
-      if (edgeMini) edgeMini.textContent = `${totalScanned}/${roster.length}`;
-      if (isRevealed && totalScanned > 0) {
-        document.getElementById('kpi-correct').textContent = `${correctCount} / ${totalScanned}`;
-        document.getElementById('kpi-rate').textContent = `${Math.round((correctCount / totalScanned) * 100)}%`;
+      if (edgeMini) edgeMini.textContent = `${dispScanned}/${roster.length}`;
+      if (isRevealed && dispScanned > 0) {
+        document.getElementById('kpi-correct').textContent = `${dispCorrect} / ${dispScanned}`;
+        document.getElementById('kpi-rate').textContent = `${Math.round((dispCorrect / dispScanned) * 100)}%`;
       } else {
         document.getElementById('kpi-correct').textContent = '—';
         document.getElementById('kpi-rate').textContent = '—';
@@ -5752,78 +5925,123 @@
 
       // Distribution bars panel
       const distTitle = document.getElementById('dist-title-label');
-      if (distTitle) distTitle.textContent = isShort ? 'Phân bố câu trả lời ngắn' : (isTF ? 'Phân bố Đúng / Sai' : 'Phân bố lựa chọn (A – B – C – D)');
+      if (distTitle) {
+        distTitle.textContent = isTvTfGroup
+          ? `Phân bố Đúng / Sai (${tfGroupStats.subRows.length} ý)`
+          : (isShort ? 'Phân bố câu trả lời ngắn' : (isTF ? 'Phân bố Đúng / Sai' : 'Phân bố lựa chọn (A – B – C – D)'));
+      }
       const distBars = document.getElementById('dist-bars');
       distBars.innerHTML = '';
-      document.getElementById('dist-hint').textContent = isRevealed
-        ? `Đáp án đúng: ${q.answer}`
-        : (state.hideLiveBars ? 'Bấm "Đáp án" để mở biểu đồ' : 'Cập nhật trực tiếp');
+      if (isTvTfGroup) {
+        const keyStr = tfGroupStats.subRows.map(r => `${r.letter})${r.corIsD ? 'Đ' : 'S'}`).join(' · ');
+        document.getElementById('dist-hint').textContent = isRevealed
+          ? `Đáp án: ${keyStr}`
+          : (state.hideLiveBars ? 'Bấm "Đáp án" để mở biểu đồ' : 'Cập nhật trực tiếp');
+        tfGroupStats.subRows.forEach(r => {
+          const pctVal = r.totalScanned > 0
+            ? (isRevealed ? Math.round((r.correctCount / r.totalScanned) * 100) : Math.round((r.countD / r.totalScanned) * 100))
+            : 0;
+          const barColor = isRevealed ? 'bg-emerald-500' : 'bg-sky-500';
+          const lblTxt = showBars
+            ? (isRevealed ? `${r.correctCount}/${r.totalScanned} (${pctVal}%)` : `Đ:${r.countD} · S:${r.countS}`)
+            : '—';
+          const row = document.createElement('div');
+          row.className = 'flex items-center gap-2 text-xs';
+          row.innerHTML = `
+            <span class="w-10 font-extrabold ${isRevealed ? (r.corIsD ? 'text-emerald-700' : 'text-rose-600') : 'text-slate-700'}">${r.letter})${isRevealed ? (r.corIsD ? 'Đ' : 'S') : ''}</span>
+            <div class="flex-1 h-4 bg-slate-200 rounded-full overflow-hidden">
+              <div data-tf-dist-bar="${r.subQ.id}" class="h-full ${barColor} rounded-full transition-all duration-300" style="width:${showBars ? pctVal : 0}%"></div>
+            </div>
+            <span data-tf-dist-lbl="${r.subQ.id}" class="w-20 text-right font-semibold text-slate-600">${lblTxt}</span>
+          `;
+          distBars.appendChild(row);
+        });
+      } else {
+        document.getElementById('dist-hint').textContent = isRevealed
+          ? `Đáp án đúng: ${q.answer}`
+          : (state.hideLiveBars ? 'Bấm "Đáp án" để mở biểu đồ' : 'Cập nhật trực tiếp');
 
-      if (isShort) {
-        const topEntries = Object.entries(shortCounts).sort((a, b) => b[1] - a[1]).slice(0, 5);
-        if (!topEntries.length) {
-          distBars.innerHTML = '<div class="text-xs text-slate-400 italic py-1">Chưa có học sinh nào gửi số...</div>';
+        if (isShort) {
+          const topEntries = Object.entries(shortCounts).sort((a, b) => b[1] - a[1]).slice(0, 5);
+          if (!topEntries.length) {
+            distBars.innerHTML = '<div class="text-xs text-slate-400 italic py-1">Chưa có học sinh nào gửi số...</div>';
+          } else {
+            topEntries.forEach(([val, cnt]) => {
+              const pct = totalScanned > 0 ? Math.round((cnt / totalScanned) * 100) : 0;
+              const isOk = isRevealed && isAnswerCorrect(val, q);
+              const barColor = isOk ? 'bg-emerald-500' : (isRevealed ? 'bg-slate-400' : 'bg-indigo-500');
+              const row = document.createElement('div');
+              row.className = 'flex items-center gap-2 text-xs';
+              row.innerHTML = `
+                <span class="min-w-[44px] max-w-[70px] truncate font-mono font-extrabold ${isOk ? 'text-emerald-700' : 'text-slate-700'}">${escapeHtml(val)}</span>
+                <div class="flex-1 h-4 bg-slate-200 rounded-full overflow-hidden">
+                  <div class="h-full ${barColor} rounded-full transition-all duration-300" style="width:${showBars ? pct : 0}%"></div>
+                </div>
+                <span class="w-16 text-right font-semibold text-slate-600">${showBars ? `${cnt} (${pct}%)` : '—'}</span>
+              `;
+              distBars.appendChild(row);
+            });
+          }
         } else {
-          topEntries.forEach(([val, cnt]) => {
-            const pct = totalScanned > 0 ? Math.round((cnt / totalScanned) * 100) : 0;
-            const isOk = isRevealed && isAnswerCorrect(val, q);
-            const barColor = isOk ? 'bg-emerald-500' : (isRevealed ? 'bg-slate-400' : 'bg-indigo-500');
+          activeLetters.forEach(letter => {
+            const pct = totalScanned > 0 ? Math.round((counts[letter] / totalScanned) * 100) : 0;
+            const barW = showBars ? pct : 0;
+            const isCorrect = isRevealed && isAnswerCorrect(letter, q);
+            const palBar = isTF ? (letter === 'A' ? optPalette.B.barSolid : optPalette.D.barSolid) : optPalette[letter].barSolid;
+            const barColor = isCorrect ? 'bg-emerald-500' : (isRevealed ? 'bg-slate-400' : palBar);
+            const lblTxt = isTF ? (letter === 'A' ? 'A·Đ' : 'B·S') : letter;
             const row = document.createElement('div');
             row.className = 'flex items-center gap-2 text-xs';
             row.innerHTML = `
-              <span class="min-w-[44px] max-w-[70px] truncate font-mono font-extrabold ${isOk ? 'text-emerald-700' : 'text-slate-700'}">${escapeHtml(val)}</span>
+              <span class="${isTF ? 'w-8' : 'w-5'} font-extrabold ${isCorrect ? 'text-emerald-700' : 'text-slate-700'}">${lblTxt}</span>
               <div class="flex-1 h-4 bg-slate-200 rounded-full overflow-hidden">
-                <div class="h-full ${barColor} rounded-full transition-all duration-300" style="width:${showBars ? pct : 0}%"></div>
+                <div data-dist-bar="${letter}" class="h-full ${barColor} rounded-full transition-all duration-300" style="width:${barW}%"></div>
               </div>
-              <span class="w-16 text-right font-semibold text-slate-600">${showBars ? `${cnt} (${pct}%)` : '—'}</span>
+              <span data-dist-lbl="${letter}" class="w-16 text-right font-semibold text-slate-600">${showBars ? `${counts[letter]} (${pct}%)` : '—'}</span>
             `;
             distBars.appendChild(row);
           });
         }
-      } else {
-        activeLetters.forEach(letter => {
-          const pct = totalScanned > 0 ? Math.round((counts[letter] / totalScanned) * 100) : 0;
-          const barW = showBars ? pct : 0;
-          const isCorrect = isRevealed && isAnswerCorrect(letter, q);
-          const palBar = isTF ? (letter === 'A' ? optPalette.B.barSolid : optPalette.D.barSolid) : optPalette[letter].barSolid;
-          const barColor = isCorrect ? 'bg-emerald-500' : (isRevealed ? 'bg-slate-400' : palBar);
-          const lblTxt = isTF ? (letter === 'A' ? 'A·Đ' : 'B·S') : letter;
-          const row = document.createElement('div');
-          row.className = 'flex items-center gap-2 text-xs';
-          row.innerHTML = `
-            <span class="${isTF ? 'w-8' : 'w-5'} font-extrabold ${isCorrect ? 'text-emerald-700' : 'text-slate-700'}">${lblTxt}</span>
-            <div class="flex-1 h-4 bg-slate-200 rounded-full overflow-hidden">
-              <div data-dist-bar="${letter}" class="h-full ${barColor} rounded-full transition-all duration-300" style="width:${barW}%"></div>
-            </div>
-            <span data-dist-lbl="${letter}" class="w-16 text-right font-semibold text-slate-600">${showBars ? `${counts[letter]} (${pct}%)` : '—'}</span>
-          `;
-          distBars.appendChild(row);
-        });
       }
 
       // Roster Grid
       const grid = document.getElementById('roster-grid');
-      const tvRosterList = [...roster, ...extraCards];
+      const tvRosterList = [...roster, ...(tfGroupStats ? tfGroupStats.extraCards : extraCards)];
       if (!tvRosterList.length) {
         grid.innerHTML = '';
         renderEmptyRosterGridCta(grid);
       } else {
       grid.innerHTML = '';
       tvRosterList.forEach(st => {
-        const a = resp[st.stt];
         let tileCls = 'bg-slate-100 border-slate-200 text-slate-700';
         let badgeHtml = '';
-        if (a) {
-          if (isRevealed) {
-            if (isAnswerCorrect(a, q)) {
-              tileCls = 'bg-emerald-500 border-emerald-600 text-white';
+        if (tfGroupStats) {
+          const rec = tfGroupStats.byStt[st.stt] || { ansCnt: 0, okCnt: 0, total: tfGroupStats.subRows.length };
+          if (rec.ansCnt > 0) {
+            if (isRevealed) {
+              tileCls = rec.okCnt === rec.total
+                ? 'bg-emerald-500 border-emerald-600 text-white'
+                : (rec.okCnt > 0 ? 'bg-amber-500 border-amber-600 text-white' : 'bg-rose-500 border-rose-600 text-white');
+              badgeHtml = `<span class="text-[10px] font-extrabold px-1 rounded bg-black/20">${rec.okCnt}/${rec.total}</span>`;
             } else {
-              tileCls = 'bg-rose-500 border-rose-600 text-white';
+              tileCls = 'bg-sky-500 border-sky-600 text-white';
+              badgeHtml = `<span class="text-[10px] font-bold">${rec.ansCnt}/${rec.total}</span>`;
             }
-            badgeHtml = `<span class="text-[10px] font-extrabold px-1 rounded bg-black/20 max-w-[42px] truncate">${escapeHtml(a)}</span>`;
-          } else {
-            tileCls = 'bg-sky-500 border-sky-600 text-white';
-            badgeHtml = `<span class="text-[10px] font-bold">✓</span>`;
+          }
+        } else {
+          const a = resp[st.stt];
+          if (a) {
+            if (isRevealed) {
+              if (isAnswerCorrect(a, q)) {
+                tileCls = 'bg-emerald-500 border-emerald-600 text-white';
+              } else {
+                tileCls = 'bg-rose-500 border-rose-600 text-white';
+              }
+              badgeHtml = `<span class="text-[10px] font-extrabold px-1 rounded bg-black/20 max-w-[42px] truncate">${escapeHtml(a)}</span>`;
+            } else {
+              tileCls = 'bg-sky-500 border-sky-600 text-white';
+              badgeHtml = `<span class="text-[10px] font-bold">✓</span>`;
+            }
           }
         }
         const btn = document.createElement('button');
@@ -5981,16 +6199,12 @@
       const fitBtn = document.getElementById('btn-fit-left-text');
       const FIT_ICON_EXPAND = '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>';
       const FIT_ICON_RESTORE = '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/></svg>';
-      const syncFitBtn = (overflows) => {
+      const syncFitBtn = () => {
         if (!fitBtn) return;
         if (state.textFitMode) {
           fitBtn.innerHTML = FIT_ICON_RESTORE;
           fitBtn.dataset.tip = 'Trả về cỡ chữ chuẩn 34pt';
           fitBtn.className = 'inline-flex items-center justify-center w-8 h-8 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white border border-indigo-600 transition shadow-xs';
-        } else if (overflows) {
-          fitBtn.innerHTML = FIT_ICON_EXPAND;
-          fitBtn.dataset.tip = 'Thu nhỏ chữ cho vừa khung màn hình';
-          fitBtn.className = 'inline-flex items-center justify-center w-8 h-8 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 transition shadow-xs';
         } else {
           fitBtn.innerHTML = FIT_ICON_EXPAND;
           fitBtn.dataset.tip = 'Thu nhỏ chữ cho vừa khung màn hình';
@@ -7441,6 +7655,7 @@
             effCorrectTimeMs: (isFinite(exactSpMs) && exactSpMs > 0) ? exactSpMs : (s.correctTimedCount > 0 ? s.correctTimeMs : (s.timedCount > 0 ? s.totalTimeMs : Infinity))
           };
         })
+        .filter(s => Number(s.score || 0) > 0)
         .sort((a, b) => {
           if (b.score !== a.score) return b.score - a.score;
           if (b.correct !== a.correct) return b.correct - a.correct;
@@ -7455,6 +7670,8 @@
 
       document.documentElement.classList.add('overflow-hidden');
       document.body.classList.add('overflow-hidden');
+      const exitCleanFsBtn = document.getElementById('btn-exit-clean-fs');
+      if (exitCleanFsBtn) exitCleanFsBtn.classList.add('hidden');
       document.getElementById('modal-awards').classList.remove('hidden');
 
       if (!scored.length || qsWithData === 0) {
@@ -7467,10 +7684,23 @@
         // Time-aware competition ranks
         let curRk = 0, prevKey = null;
         scored.forEach((s, idx) => {
-          const rkKey = `${s.correct}|${isFinite(s.effCorrectTimeMs) ? s.effCorrectTimeMs : 'inf'}`;
+          const rkKey = `${s.score}|${s.correct}|${isFinite(s.effCorrectTimeMs) ? s.effCorrectTimeMs : 'inf'}`;
           if (prevKey === null || rkKey !== prevKey) { curRk = idx + 1; prevKey = rkKey; }
           s.rank = curRk;
         });
+        if (state.tvClient && state.tvConnected && state.roomCode) {
+          try {
+            const top3Medals = scored.filter(s => s.rank >= 1 && s.rank <= 3).map(s => ({
+              stt: s.stt,
+              name: s.name,
+              rank: s.rank,
+              score: s.score
+            }));
+            if (top3Medals.length) {
+              publishToPhones({ type: 'awards_top3', top3: top3Medals, ts: Date.now() }, { qos: 1, retain: false });
+            }
+          } catch (e) {}
+        }
 
         if (window._awardsSeqTimers && Array.isArray(window._awardsSeqTimers)) {
           window._awardsSeqTimers.forEach(t => clearTimeout(t));
@@ -8027,7 +8257,7 @@
 
     /* ==================== APP VERSION & COPYRIGHT METADATA ==================== */
     const APP_START_YEAR = 2026;
-    const APP_VERSION = 'v10.9.4';
+    const APP_VERSION = 'v10.9.5';
     (function syncAppVersionAndYearUI() {
       const y = String(new Date().getFullYear());
       ['login-footer-year', 'about-app-year', 'about-copyright-years'].forEach(id => {
@@ -9813,6 +10043,9 @@
                 list.push({ id: ld.id, hwId: hid, hwTitle, ...data });
               });
               _teacherPendingHwLocksByHw[hid] = list;
+              if (typeof window.syncHwCardLockUI === 'function') {
+                window.syncHwCardLockUI(hid, list);
+              }
             } catch (e) {}
           }));
           renderNotifPopoverUI();
@@ -9823,7 +10056,7 @@
         if (!document.hidden && currentAuthUser && typeof window.refreshTeacherPendingHwLocks === 'function') {
           window.refreshTeacherPendingHwLocks();
         }
-      }, 12000);
+      }, 5000);
       if (!window._teacherHwLockFocusBound) {
         window._teacherHwLockFocusBound = true;
         window.addEventListener('focus', () => {
@@ -11321,7 +11554,8 @@
           hasRoster,
           roster,
           takenStts: Object.fromEntries(Object.entries(state.joinedStudents || {}).map(([k, v]) => [k, v.deviceId || '1'])),
-          locked: state.scanLocked || !state.quizStarted || !q || isRev,
+          paused: !!state.timerPaused,
+          locked: state.scanLocked || !!state.timerPaused || !state.quizStarted || !q || isRev,
           antiCheat: !!state.antiCheat,
           qPoints: q ? getQuestionDefaultPoints(q) : 0.25,
           qStartTs: state.questionStartTime || Date.now(),
@@ -15237,11 +15471,41 @@
             };
           });
           const tvSummaryByStt = computeTVBucketSummary();
+          const rosterEnd = getCurrentRoster();
+          const nameBySttEnd = {};
+          rosterEnd.forEach(s => { nameBySttEnd[s.stt] = s.name; });
+          const rankedEnd = Object.entries(tvSummaryByStt || {})
+            .map(([sttKey, rec]) => ({
+              stt: Number(sttKey),
+              name: nameBySttEnd[Number(sttKey)] || (state.joinedStudents && state.joinedStudents[sttKey] && state.joinedStudents[sttKey].name) || `STT ${sttKey}`,
+              score: Number(rec.score || 0),
+              correct: Number(rec.correct || 0),
+              totalTimeMs: Number(rec.totalTimeMs || 0)
+            }))
+            .filter(x => x.score > 0)
+            .sort((a, b) => {
+              if (b.score !== a.score) return b.score - a.score;
+              if (b.correct !== a.correct) return b.correct - a.correct;
+              const ta = a.totalTimeMs > 0 ? a.totalTimeMs : Infinity;
+              const tb = b.totalTimeMs > 0 ? b.totalTimeMs : Infinity;
+              if (ta !== tb) return ta - tb;
+              return a.stt - b.stt;
+            });
+          let endCurRk = 0, endPrevKey = null;
+          rankedEnd.forEach((s, idx) => {
+            const k = `${s.score}|${s.correct}|${s.totalTimeMs > 0 ? s.totalTimeMs : 'inf'}`;
+            if (endPrevKey === null || k !== endPrevKey) { endCurRk = idx + 1; endPrevKey = k; }
+            s.rank = endCurRk;
+          });
+          const top3End = rankedEnd.filter(s => s.rank >= 1 && s.rank <= 3).map(s => ({
+            stt: s.stt, name: s.name, rank: s.rank, score: s.score
+          }));
           publishToPhones({
             type: 'session_end',
             answerKey,
             tvResponses: clsResp,
             tvSummaryByStt,
+            top3: top3End,
             scoring: getScoringConfig(),
             ts: Date.now()
           }, { qos: 1, retain: true });
@@ -16052,12 +16316,14 @@
         const disp = document.getElementById('timer-display');
         if (disp) { disp.textContent = `${state.timerSeconds}s`; disp.classList.remove('hidden'); }
         syncTimerPauseButtonUI();
+        broadcastTVState(true);
         showToast('⏸ Đã tạm dừng đồng hồ', 'info');
       } else if (state.timerPaused) {
         const remMs = Math.max(1000, state.timerPausedRemMs || (state.timerSeconds * 1000));
         state.timerPaused = false;
         state.timerPausedRemMs = 0;
         toggleTimer(remMs);
+        broadcastTVState(true);
         showToast('▶ Tiếp tục đếm ngược!', 'success');
       }
     }
@@ -16190,21 +16456,67 @@
         return;
       }
       state.manualEditStt = student.stt;
+      const mStepInfo = getTfGroupAt(getFilteredQuestions(), state.currentQIndex);
+      const mCurStep = mStepInfo.step;
+      const isManualTfGroup = !!(mCurStep && mCurStep.isTfGroup);
       const curAns = getQResponses(q.id)[student.stt] || '';
       const isShort = q.type === 'short';
       document.getElementById('manual-title').textContent = `STT ${String(student.stt).padStart(2, '0')} — ${student.name}`;
-      document.getElementById('manual-cur-ans').textContent = curAns
-        ? `Đang ghi nhận: ${curAns}`
-        : (isShort ? 'Chưa có đáp án — nhập số bên dưới' : 'Chưa có đáp án — chọn đáp án bên dưới');
       const mcqGrid = document.getElementById('manual-mcq-grid');
+      const tfGroupWrap = document.getElementById('manual-tf-group-wrap');
       const shortWrap = document.getElementById('manual-short-wrap');
       const shortInp = document.getElementById('manual-short-input');
-      if (mcqGrid) mcqGrid.classList.toggle('hidden', isShort);
+      if (mcqGrid) mcqGrid.classList.toggle('hidden', isShort || isManualTfGroup);
+      if (tfGroupWrap) tfGroupWrap.classList.toggle('hidden', !isManualTfGroup);
       if (shortWrap) shortWrap.classList.toggle('hidden', !isShort);
-      if (isShort && shortInp) {
+      if (isManualTfGroup && tfGroupWrap) {
+        const renderManualTfRows = () => {
+          const summaryParts = [];
+          tfGroupWrap.innerHTML = mCurStep.items.map((it, sI) => {
+            const ltr = String.fromCharCode(97 + sI);
+            const subVal = String(getQResponses(it.q.id)[student.stt] || '').trim().toUpperCase();
+            const isD = subVal === 'A' || subVal === 'Đ';
+            const isS = subVal === 'B' || subVal === 'S';
+            if (isD) summaryParts.push(`${ltr})Đ`);
+            else if (isS) summaryParts.push(`${ltr})S`);
+            const dCls = isD
+              ? 'bg-emerald-600 text-white ring-2 ring-emerald-300'
+              : 'bg-slate-100 hover:bg-emerald-600 hover:text-white text-slate-700';
+            const sCls = isS
+              ? 'bg-rose-600 text-white ring-2 ring-rose-300'
+              : 'bg-slate-100 hover:bg-rose-600 hover:text-white text-slate-700';
+            return `
+              <div class="flex items-center justify-between gap-2 rounded-xl border border-slate-200 px-3 py-1.5">
+                <span class="text-xs font-extrabold text-slate-700">Ý ${ltr})</span>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" data-mtf-qid="${escapeHtml(String(it.q.id))}" data-mtf-val="A" class="px-3 py-1.5 rounded-lg text-xs font-extrabold transition cursor-pointer ${dCls}">Đúng</button>
+                  <button type="button" data-mtf-qid="${escapeHtml(String(it.q.id))}" data-mtf-val="B" class="px-3 py-1.5 rounded-lg text-xs font-extrabold transition cursor-pointer ${sCls}">Sai</button>
+                </div>
+              </div>`;
+          }).join('');
+          document.getElementById('manual-cur-ans').textContent = summaryParts.length
+            ? `Đang ghi nhận: ${summaryParts.join(' · ')}`
+            : 'Chưa có đáp án — chọn Đúng / Sai cho từng ý';
+          tfGroupWrap.querySelectorAll('[data-mtf-qid]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const subQId = btn.getAttribute('data-mtf-qid');
+              const subVal = btn.getAttribute('data-mtf-val');
+              recordAnswer(student.stt, subVal, false, subQId);
+              renderManualTfRows();
+            });
+          });
+        };
+        renderManualTfRows();
+      } else if (isShort && shortInp) {
+        document.getElementById('manual-cur-ans').textContent = curAns
+          ? `Đang ghi nhận: ${curAns}`
+          : 'Chưa có đáp án — nhập số bên dưới';
         shortInp.value = curAns || '';
         setTimeout(() => shortInp.focus(), 40);
       } else {
+        document.getElementById('manual-cur-ans').textContent = curAns
+          ? `Đang ghi nhận: ${curAns}`
+          : 'Chưa có đáp án — chọn đáp án bên dưới';
         const isTF = q.type === 'tf';
         document.querySelectorAll('.manual-ans-btn').forEach(b => {
           const val = b.getAttribute('data-ans');
@@ -17721,7 +18033,17 @@
           showToast(`Đã chọn bắt đầu từ ${pickLbl}. Bấm ▶ BẮT ĐẦU để mở câu hỏi.`, 'info');
         }
       });
-      document.getElementById('btn-start-quiz').addEventListener('click', () => {
+      document.getElementById('btn-start-quiz').addEventListener('click', async () => {
+        const joinedCnt = Object.keys(state.joinedStudents || {}).length;
+        if (joinedCnt === 0) {
+          const okStart = await showAppConfirm('Chưa có học sinh nào vào phòng — bạn vẫn muốn bắt đầu?', {
+            title: 'Chưa có học sinh',
+            okText: 'Vẫn bắt đầu',
+            cancelText: 'Chờ thêm',
+            tone: 'warn'
+          });
+          if (!okStart) return;
+        }
         const list = getFilteredQuestions();
         if (state.currentQIndex < 0 || state.currentQIndex >= list.length) state.currentQIndex = 0;
         const bk = getRespBucketKey();
@@ -18464,11 +18786,16 @@
           if (state.manualEditStt !== null) {
             const newAns = btn.getAttribute('data-ans');
             const sttEdit = state.manualEditStt;
-            recordAnswer(sttEdit, newAns, false);
+            const mStepInfo = getTfGroupAt(getFilteredQuestions(), state.currentQIndex);
+            if (!newAns && mStepInfo.step && mStepInfo.step.isTfGroup) {
+              mStepInfo.step.items.forEach(it => recordAnswer(sttEdit, '', false, it.q.id));
+            } else {
+              recordAnswer(sttEdit, newAns, false);
+            }
             showToast(
               newAns
-                ? `Đã cập nhật tay thẻ #${String(sttEdit).padStart(3, '0')} → Đáp án ${newAns}`
-                : `Đã xóa đáp án của thẻ #${String(sttEdit).padStart(3, '0')}`,
+                ? `Đã cập nhật tay STT ${String(sttEdit).padStart(3, '0')} → Đáp án ${newAns}`
+                : `Đã xóa đáp án của STT ${String(sttEdit).padStart(3, '0')}`,
               'success'
             );
           }
@@ -18584,6 +18911,8 @@
         document.getElementById('modal-awards').classList.add('hidden');
         document.documentElement.classList.remove('overflow-hidden');
         document.body.classList.remove('overflow-hidden');
+        const exitCleanFsBtn = document.getElementById('btn-exit-clean-fs');
+        if (exitCleanFsBtn && state.cleanFullscreen) exitCleanFsBtn.classList.remove('hidden');
         if (state._clearHomeOnReturn && state.activeTab === 'tv') {
           clearHomeSelection();
         }
@@ -19194,6 +19523,59 @@
               }
             });
           }
+          const renderCardLocksForHw = (hid, rawDocs) => {
+            const wrap = listEl.querySelector(`[data-hw-lock-wrap="${hid}"]`);
+            const lbl = listEl.querySelector(`[data-hw-lock-label="${hid}"]`);
+            const box = listEl.querySelector(`[data-hw-inline-locks="${hid}"]`);
+            const lockedDocs = (Array.isArray(rawDocs) ? rawDocs.slice() : []).sort((a, b) => (b.lockedAt || 0) - (a.lockedAt || 0));
+            if (!wrap || !box) return;
+            if (!lockedDocs.length) {
+              wrap.classList.add('hidden');
+              box.classList.add('hidden');
+              openLockPopovers.delete(hid);
+              box.innerHTML = '';
+              return;
+            }
+            wrap.classList.remove('hidden');
+            if (lbl) lbl.textContent = `🔒 Chờ phê duyệt mở khóa (${lockedDocs.length})`;
+            box.innerHTML = `
+              <div class="flex items-center justify-between gap-2 pb-1 border-b border-slate-200/70">
+                <span class="text-[11px] font-extrabold text-rose-500">Đang tạm khóa (${lockedDocs.length})</span>
+                <button type="button" data-card-approve-all="${hid}" class="px-2 py-0.5 rounded-md !bg-emerald-600 hover:!bg-emerald-700 !text-white text-[10px] font-bold transition cursor-pointer">✅ Duyệt tất cả</button>
+              </div>
+              <div class="max-h-40 overflow-y-auto space-y-1 pr-0.5">
+                ${lockedDocs.map(lk => {
+                  const sttP = lk.stt ? `${String(lk.stt).padStart(2, '0')}. ` : '';
+                  const tStr = lk.lockedAt ? new Date(lk.lockedAt).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }) : '';
+                  return `<div class="flex items-center justify-between gap-2 rounded-lg border border-slate-200/70 px-2 py-1 text-[11px]">
+                    <div class="min-w-0 truncate" data-tip="${escapeHtml(sttP + (lk.name || 'Học sinh'))}">
+                      <span class="font-bold">${sttP}${escapeHtml(lk.name || 'Học sinh')}</span>
+                      <span class="text-[10px] text-rose-500 font-semibold ml-1">⚠️ Lần ${lk.tabSwitchCount || 1}${tStr ? ` (${tStr})` : ''}</span>
+                    </div>
+                    <button type="button" data-card-approve-one="${escapeHtml(lk.id)}" class="shrink-0 px-2 py-0.5 rounded-md !bg-emerald-600 hover:!bg-emerald-700 !text-white text-[10px] font-bold transition cursor-pointer">✅ Duyệt</button>
+                  </div>`;
+                }).join('')}
+              </div>`;
+            if (openLockPopovers.has(hid)) box.classList.remove('hidden');
+            box.querySelectorAll('[data-card-approve-one]').forEach(btnOne => {
+              btnOne.addEventListener('click', async () => {
+                btnOne.disabled = true; btnOne.textContent = '⏳...';
+                try { await approveHwLocks(hid, [btnOne.dataset.cardApproveOne]); }
+                catch (e) { btnOne.disabled = false; btnOne.textContent = '✅ Duyệt'; showToast('Không thể phê duyệt (kiểm tra Firestore Rules mục locks).', 'error'); }
+              });
+            });
+            const btnAll = box.querySelector('[data-card-approve-all]');
+            if (btnAll) {
+              btnAll.addEventListener('click', async () => {
+                btnAll.disabled = true;
+                try { await approveHwLocks(hid, lockedDocs.map(lk => lk.id)); }
+                catch (e) { showToast('Không thể duyệt tất cả (kiểm tra kết nối hoặc Rules).', 'error'); }
+                finally { btnAll.disabled = false; }
+              });
+            }
+          };
+          window.syncHwCardLockUI = renderCardLocksForHw;
+          if (typeof window.refreshTeacherPendingHwLocks === 'function') setTimeout(() => window.refreshTeacherPendingHwLocks(), 150);
           items.filter(x => x.trackTabSwitch && !x.closed).forEach(x => {
             const toggleBtn = listEl.querySelector(`[data-hw-lock-toggle="${x.hwId}"]`);
             const boxInit = listEl.querySelector(`[data-hw-inline-locks="${x.hwId}"]`);
@@ -19211,57 +19593,9 @@
             const unsub = db.collection(HW_COLLECTION).doc(x.hwId).collection('locks')
               .where('locked', '==', true)
               .onSnapshot((lSnap) => {
-                const wrap = listEl.querySelector(`[data-hw-lock-wrap="${x.hwId}"]`);
-                const lbl = listEl.querySelector(`[data-hw-lock-label="${x.hwId}"]`);
-                const box = listEl.querySelector(`[data-hw-inline-locks="${x.hwId}"]`);
                 const lockedDocs = [];
                 lSnap.forEach(d => lockedDocs.push({ id: d.id, ...(d.data() || {}) }));
-                lockedDocs.sort((a, b) => (b.lockedAt || 0) - (a.lockedAt || 0));
-                if (!wrap || !box) return;
-                if (!lockedDocs.length) {
-                  wrap.classList.add('hidden');
-                  box.classList.add('hidden');
-                  openLockPopovers.delete(x.hwId);
-                  box.innerHTML = '';
-                  return;
-                }
-                wrap.classList.remove('hidden');
-                if (lbl) lbl.textContent = `🔒 Chờ phê duyệt mở khóa (${lockedDocs.length})`;
-                box.innerHTML = `
-                  <div class="flex items-center justify-between gap-2 pb-1 border-b border-slate-200/70">
-                    <span class="text-[11px] font-extrabold text-rose-500">Đang tạm khóa (${lockedDocs.length})</span>
-                    <button type="button" data-card-approve-all="${x.hwId}" class="px-2 py-0.5 rounded-md !bg-emerald-600 hover:!bg-emerald-700 !text-white text-[10px] font-bold transition cursor-pointer">✅ Duyệt tất cả</button>
-                  </div>
-                  <div class="max-h-40 overflow-y-auto space-y-1 pr-0.5">
-                    ${lockedDocs.map(lk => {
-                      const sttP = lk.stt ? `${String(lk.stt).padStart(2, '0')}. ` : '';
-                      const tStr = lk.lockedAt ? new Date(lk.lockedAt).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }) : '';
-                      return `<div class="flex items-center justify-between gap-2 rounded-lg border border-slate-200/70 px-2 py-1 text-[11px]">
-                        <div class="min-w-0 truncate" data-tip="${escapeHtml(sttP + (lk.name || 'Học sinh'))}">
-                          <span class="font-bold">${sttP}${escapeHtml(lk.name || 'Học sinh')}</span>
-                          <span class="text-[10px] text-rose-500 font-semibold ml-1">⚠️ Lần ${lk.tabSwitchCount || 1}${tStr ? ` (${tStr})` : ''}</span>
-                        </div>
-                        <button type="button" data-card-approve-one="${escapeHtml(lk.id)}" class="shrink-0 px-2 py-0.5 rounded-md !bg-emerald-600 hover:!bg-emerald-700 !text-white text-[10px] font-bold transition cursor-pointer">✅ Duyệt</button>
-                      </div>`;
-                    }).join('')}
-                  </div>`;
-                if (openLockPopovers.has(x.hwId)) box.classList.remove('hidden');
-                box.querySelectorAll('[data-card-approve-one]').forEach(btnOne => {
-                  btnOne.addEventListener('click', async () => {
-                    btnOne.disabled = true; btnOne.textContent = '⏳...';
-                    try { await approveHwLocks(x.hwId, [btnOne.dataset.cardApproveOne]); }
-                    catch (e) { btnOne.disabled = false; btnOne.textContent = '✅ Duyệt'; showToast('Không thể phê duyệt (kiểm tra Firestore Rules mục locks).', 'error'); }
-                  });
-                });
-                const btnAll = box.querySelector('[data-card-approve-all]');
-                if (btnAll) {
-                  btnAll.addEventListener('click', async () => {
-                    btnAll.disabled = true;
-                    try { await approveHwLocks(x.hwId, lockedDocs.map(lk => lk.id)); }
-                    catch (e) { showToast('Không thể duyệt tất cả (kiểm tra kết nối hoặc Rules).', 'error'); }
-                    finally { btnAll.disabled = false; }
-                  });
-                }
+                renderCardLocksForHw(x.hwId, lockedDocs);
               }, () => {});
             _hwCardLockUnsubs.push(unsub);
           });
@@ -21104,15 +21438,14 @@
           hwState.curIdx = hwCurStep.startIdx;
           const q = hwState.order[hwState.curIdx];
           const isHwTfGroup = !!hwCurStep.isTfGroup;
-          const ansCnt = hwState.order.filter(x => hwState.myAnswers[x.id] !== undefined && String(hwState.myAnswers[x.id]).trim() !== '').length;
+          const doneLogicalHw = hwSteps.filter(st => st.items.every(it => hwState.myAnswers[it.q.id] !== undefined && String(hwState.myAnswers[it.q.id]).trim() !== '')).length;
 
-          const hwHasSub = hwSteps.length !== total;
           const badge = document.getElementById('stu-q-badge');
           if (badge) badge.textContent = `Câu ${hwCurStep.logicalNum} / ${hwSteps.length}`;
           const timerEl = document.getElementById('stu-sp-timer');
           if (timerEl) timerEl.textContent = hw.dueAt ? ('Hạn ' + new Date(hw.dueAt).toLocaleDateString('vi-VN')) : '🏠 Tự luyện';
           const progEl = document.getElementById('stu-sp-progress');
-          if (progEl) progEl.textContent = `Đã làm ${ansCnt}/${total}${hwHasSub ? ' ý' : ''}`;
+          if (progEl) progEl.textContent = `Đã làm ${doneLogicalHw}/${hwSteps.length} câu`;
 
           const palGrid = document.getElementById('stu-sp-palette-grid');
           if (palGrid) {
@@ -21240,8 +21573,8 @@
                 const val = inp.value.trim();
                 hwState.myAnswers[q.id] = val;
                 saveHwDraft();
-                const cntNow = hwState.order.filter(x => hwState.myAnswers[x.id] !== undefined && String(hwState.myAnswers[x.id]).trim() !== '').length;
-                if (progEl) progEl.textContent = `Đã làm ${cntNow}/${total}${hwHasSub ? ' ý' : ''}`;
+                const cntNowLogical = hwSteps.filter(st => st.items.every(it => hwState.myAnswers[it.q.id] !== undefined && String(hwState.myAnswers[it.q.id]).trim() !== '')).length;
+                if (progEl) progEl.textContent = `Đã làm ${cntNowLogical}/${hwSteps.length} câu`;
                 syncHwLastQSubmitButtons();
                 if (advance && val) {
                   playStuSelectSfx();
@@ -21642,6 +21975,8 @@
         };
         if (nextBtn) nextBtn.onclick = () => {
           if (window._hwAutoAdvTimer) { clearTimeout(window._hwAutoAdvTimer); window._hwAutoAdvTimer = null; }
+          const activeShort = document.getElementById('inp-hw-short-ans');
+          if (activeShort && activeShort.value.trim()) playStuSelectSfx();
           if (nextBtn.dataset.isFinalSubmit === '1') { submitHomework(); return; }
           const info = getTfGroupAt(hwState.order, hwState.curIdx);
           if (info.stepIdx >= 0 && info.stepIdx < info.steps.length - 1) { hwState.curIdx = info.steps[info.stepIdx + 1].startIdx; renderHwQ(); }
@@ -22085,6 +22420,33 @@
           }
         });
 
+        const renderStuMedalBanner = (top3List) => {
+          const el = document.getElementById('stu-medal-banner');
+          if (!el) return;
+          if (!Array.isArray(top3List) || !top3List.length) {
+            el.classList.add('hidden');
+            return;
+          }
+          const mySttNum = Number(stuState.stt || 0);
+          const myNameNorm = String(stuState.name || '').trim().toLowerCase();
+          const mine = top3List.find(m =>
+            (mySttNum > 0 && Number(m.stt) === mySttNum) ||
+            (myNameNorm && String(m.name || '').trim().toLowerCase() === myNameNorm)
+          );
+          if (!mine || !mine.rank || mine.rank > 3) {
+            el.classList.add('hidden');
+            return;
+          }
+          const cfg = mine.rank === 1
+            ? { icon: '🥇', title: 'HUY CHƯƠNG VÀNG — HẠNG 1', cls: 'bg-amber-500/20 border-amber-400 text-amber-200' }
+            : (mine.rank === 2
+                ? { icon: '🥈', title: 'HUY CHƯƠNG BẠC — HẠNG 2', cls: 'bg-slate-300/20 border-slate-300 text-slate-100' }
+                : { icon: '🥉', title: 'HUY CHƯƠNG ĐỒNG — HẠNG 3', cls: 'bg-orange-500/20 border-orange-400 text-orange-200' });
+          el.className = `max-w-sm mx-auto mt-2 px-4 py-3 rounded-2xl border-2 text-center shadow-lg ${cfg.cls}`;
+          el.innerHTML = `<div class="text-3xl mb-1">${cfg.icon}</div><div class="text-sm font-black tracking-wide">${cfg.title}</div><div class="text-xs opacity-90 mt-0.5">Chúc mừng ${escapeHtml(stuState.name || mine.name || '')} lọt Top 3 bảng vàng!</div>`;
+          el.classList.remove('hidden');
+        };
+
         const publishStudentAnswer = (ansVal, tv, overrideQId = null) => {
           const clean = String(ansVal || '').trim();
           const targetQId = (overrideQId !== null && overrideQId !== undefined) ? overrideQId : (tv ? tv.qId : null);
@@ -22443,8 +22805,9 @@
           const isSpTfGroup = !!spCurStep.isTfGroup;
           const nextSpStep = spStepIdx < spSteps.length - 1 ? spSteps[spStepIdx + 1] : null;
           if (badge) badge.textContent = `Câu ${spCurStep.logicalNum} / ${spSteps.length}`;
+          const doneLogicalSp = spSteps.filter(st => st.items.every(it => stuState.myAnswers[it.q.id] !== undefined && String(stuState.myAnswers[it.q.id]).trim() !== '')).length;
           const prog = document.getElementById('stu-sp-progress');
-          if (prog) prog.textContent = `Đã làm ${answeredCnt}/${total}${spSteps.length !== total ? ' ý' : ''}`;
+          if (prog) prog.textContent = `Đã làm ${doneLogicalSp}/${spSteps.length} câu`;
 
           const palGrid = document.getElementById('stu-sp-palette-grid');
           if (palGrid) {
@@ -22704,6 +23067,8 @@
         });
         const btnStuSpNext = document.getElementById('btn-stu-sp-next');
         if (btnStuSpNext) btnStuSpNext.addEventListener('click', () => {
+          const activeSpShort = document.getElementById('inp-stu-sp-short');
+          if (activeSpShort && activeSpShort.value.trim()) playStuSelectSfx();
           flushActiveSpShort();
           if (window._spAutoAdvTimer) { clearTimeout(window._spAutoAdvTimer); window._spAutoAdvTimer = null; }
           if (btnStuSpNext.dataset.isFinalSubmit === '1') { submitStudentSelfPaced(false); return; }
@@ -22794,6 +23159,15 @@
             if (rWrap) rWrap.classList.add('hidden');
             if (orDiv) orDiv.classList.add('hidden');
             if (nameInp) { nameInp.classList.remove('hidden'); nameInp.disabled = false; }
+          }
+          const liveAcNotice = document.getElementById('hw-anti-cheat-notice');
+          if (liveAcNotice) {
+            if (tv.antiCheat) {
+              liveAcNotice.textContent = '⚠️ Phiên thi này có giám sát hành vi bất thường. Nếu rời khỏi màn hình, bài làm sẽ bị tạm khóa cho đến khi giáo viên mở lại.';
+              liveAcNotice.classList.remove('hidden');
+            } else {
+              liveAcNotice.classList.add('hidden');
+            }
           }
           if (!stuState.joined) return;
 
@@ -22958,7 +23332,9 @@
             } else if (tv.locked) {
               fb.classList.remove('hidden');
               fb.className = 'rounded-2xl px-4 py-2.5 text-center font-extrabold text-sm bg-amber-500/20 border border-amber-400/40 text-amber-200';
-              fb.textContent = doneCnt > 0 ? `🔒 Đã khóa — Bạn đã chọn ${doneCnt}/${liveTfItems.length} ý` : '⏰ Hết giờ trả lời!';
+              fb.textContent = tv.paused
+                ? '⏸ Giáo viên đang tạm dừng đồng hồ'
+                : (doneCnt > 0 ? `🔒 Đã khóa — Bạn đã chọn ${doneCnt}/${liveTfItems.length} ý` : '⏰ Hết giờ trả lời!');
             } else {
               fb.classList.add('hidden');
             }
@@ -22994,7 +23370,9 @@
           } else if (tv.locked) {
             fb.classList.remove('hidden');
             fb.className = 'rounded-2xl px-4 py-2.5 text-center font-extrabold text-sm bg-amber-500/20 border border-amber-400/40 text-amber-200';
-            fb.textContent = stuState.myAnswer ? `🔒 Đã khóa — Bạn đã chọn ${stuState.myAnswer}` : '⏰ Hết giờ trả lời!';
+            fb.textContent = tv.paused
+              ? '⏸ Giáo viên đang tạm dừng đồng hồ'
+              : (stuState.myAnswer ? `🔒 Đã khóa — Bạn đã chọn ${stuState.myAnswer}` : '⏰ Hết giờ trả lời!');
           } else {
             fb.classList.add('hidden');
           }
@@ -23030,7 +23408,7 @@
             wrap.innerHTML = `
               <input id="stu-short-input" type="text" inputmode="text" autocomplete="off" maxlength="120" placeholder="Nhập câu trả lời..." ${disabled ? 'disabled' : ''} value="${escapeHtml(stuState.myAnswer || '')}" class="w-full px-4 py-3.5 rounded-xl bg-slate-800 border-2 border-slate-600 focus:border-emerald-400 text-white text-center font-bold text-xl focus:outline-none disabled:opacity-60" />
               <button id="btn-stu-short-submit" type="button" ${disabled ? 'disabled' : ''} class="w-full py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-[0.99] text-slate-950 font-black text-base shadow-lg transition disabled:opacity-50">
-                ${stuState.myAnswer ? 'Cập nhật đáp án ✓' : 'Gửi đáp án ✓'}
+                ${stuState.myAnswer ? 'Đã trả lời' : 'Gửi đáp án'}
               </button>
             `;
             grid.appendChild(wrap);
@@ -23868,6 +24246,11 @@
                   if (Array.isArray(msg.answerKey) && msg.answerKey.length) {
                     renderPostQuizReview(msg.answerKey, msg.tvResponses || null, msg.scoring || null, msg.tvSummaryByStt || null);
                   }
+                  renderStuMedalBanner(msg.top3);
+                }
+              } else if (msg.type === 'awards_top3') {
+                if (stuState.joined && Array.isArray(msg.top3)) {
+                  renderStuMedalBanner(msg.top3);
                 }
               }
             } catch (e) {}
