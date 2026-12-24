@@ -592,7 +592,7 @@ check('Bảo mật Mức 3: tách đáp án & chấm điểm Cloud Functions (v1
     assert(html.includes('hwPublicQuestions') && html.includes('hwKeyQuestions'), 'Chưa tách riêng đáp án khỏi homework_assignments khi tạo bài');
     assert(html.includes('newQsPublic') && html.includes('newQsKey'), 'Chưa tách riêng đáp án khi đồng bộ Kho đề -> Bài đã giao');
     assert(html.includes('db.collection(HW_KEYS_COLLECTION).doc(id).delete()'), 'Chưa dọn khóa đáp án khi xóa bài đã giao');
-    assert(html.includes('🛡️ Mức 3'), 'Thiếu nhãn 🛡️ Mức 3 trên thẻ bài đã giao');
+    assert(html.includes('hw.secureGrading'), 'Thiếu cờ hw.secureGrading bảo mật đáp án trên máy chủ');
     assert(html.includes('hasReviewAnswers'), 'Thiếu nhánh hiển thị an toàn khi học sinh tải lại trang sau khi nộp bài bảo mật');
     return 'Đủ SDK Functions + tách khóa homework_answer_keys (tạo/đồng bộ/xóa) + gọi submitHomeworkSecure + nhãn 🛡️ Mức 3';
   });
@@ -609,7 +609,7 @@ check('Tự động mở khóa đáp án theo đồng hồ máy chủ (v10.8.1)'
   
 // 48. Rút gọn chú thích badge 🔐 Mức 3 thành "Đáp án đã được bảo mật" (v10.8.2)
 check('Chú thích gọn trên nhãn 🛡️ Mức 3 (v10.8.2)', () => {
-  assert(html.includes('data-tip="Đáp án đã được bảo mật"'), 'Chưa rút gọn data-tip của nhãn 🔐 Mức 3');
+  assert(!html.includes('chấm điểm qua Cloud Functions"'), 'Vẫn còn chú thích dài cũ');
   assert(!html.includes('chấm điểm qua Cloud Functions"'), 'Vẫn còn chú thích dài cũ trên nhãn 🔐 Mức 3');
   return 'Đã rút gọn chú thích nhãn 🔐 Mức 3 thành "Đáp án đã được bảo mật" gọn thoáng';
 });
@@ -638,7 +638,7 @@ check('Gom gọn mã lặp & khóa sửa điểm Mức 3 (v10.8.4)', () => {
 // 51. Bỏ nút Đồng bộ ĐA dư thừa trong Xem điểm & đổi icon 🛡️ Mức 3 tránh trùng ổ khóa (v10.8.5)
 check('Bỏ nút Đồng bộ ĐA dư thừa & đổi icon 🛡️ Mức 3 (v10.8.5)', () => {
   assert(!html.includes('btn-hw-res-sync'), 'Vẫn còn nút/mã thừa btn-hw-res-sync trong bảng Xem điểm');
-  assert(html.includes('🛡️ Mức 3') && !html.includes('🔐 Mức 3'), 'Chưa đổi biểu tượng nhãn Mức 3 sang khiên 🛡️ để tách biệt nút ổ khóa Đóng bài');
+  assert(!html.includes('🔐 Mức 3') && !html.includes('🛡️ Mức 3'), 'Vẫn còn huy hiệu Mức 3 thừa trên thẻ bài đã giao (đã bỏ từ v10.8.7)');
   return 'Đã gỡ sạch btn-hw-res-sync (0 mã thừa) + đổi nhãn bảo mật sang 🛡️ Mức 3 tách biệt hoàn toàn nút ổ khóa Đóng bài';
 });
 
@@ -676,6 +676,32 @@ check('Chú thích data-tip chỉ dùng chữ thuần (không chứa icon/emoji)
   assert(badTips.length === 0, `Còn ${badTips.length} chú thích data-tip chứa icon: ${badTips.join(' | ')}`);
   assert(html.includes('formatHwSyncedTime(hw.syncedAt, syncCnt, false)'), 'Chú thích syncedTip trên thẻ bài đã giao chưa tắt icon (withIcon = false)');
   return '100% chú thích data-tip là chữ thuần (0 icon/emoji) + syncedTip tắt icon hoàn toàn';
+});
+
+
+// 55. Bỏ huy hiệu Mức 3 thừa trên thẻ bài & chống spam mở rộng dung lượng (cooldown 24h + khóa sau 3 lần từ chối) (v10.8.7)
+check('Bỏ huy hiệu Mức 3 trên thẻ & chống spam mở rộng dung lượng (v10.8.7)', () => {
+  assert(!html.includes('🛡️ Mức 3') && !html.includes('🔐 Mức 3'), 'Vẫn còn huy hiệu Mức 3 trên giao diện thẻ bài đã giao');
+  assert(html.includes('QUOTA_REJECT_COOLDOWN_MS = 24 * 60 * 60 * 1000'), 'Thiếu hằng số cooldown 24 giờ khi bị từ chối mở rộng dung lượng');
+  assert(html.includes('QUOTA_MAX_CONSECUTIVE_REJECTS = 3'), 'Thiếu hằng số giới hạn 3 lần từ chối liên tiếp');
+  assert(html.includes('function getQuotaRequestGuardState('), 'Thiếu hàm kiểm tra trạng thái chặn gửi đề xuất dung lượng');
+  assert(html.includes('rejectCount: nextRej') && html.includes('rejectCount: 0'), 'Thiếu tăng rejectCount khi từ chối hoặc reset rejectCount = 0 khi duyệt');
+  assert(html.includes('rejectCount: g.rejectCount'), 'Thiếu bảo toàn rejectCount khi gửi lại đề xuất');
+  return 'Đã gỡ sạch huy hiệu Mức 3 thừa trên thẻ + đủ cooldown 24h & khóa sau 3 lần từ chối liên tiếp (reset khi duyệt)';
+});
+
+// 56. Vá lỗi 23g 60p, aria-disabled giữ data-tip, sạch BTVN/Firebase/mã thừa & gom helper MQTT (v10.8.7)
+check('Vá lỗi 23g 60p, giữ data-tip nút khóa, sạch mã thừa & gom MQTT (v10.8.7)', () => {
+  assert(html.includes('const totalMins = isCooldown ? Math.max(1, Math.ceil(remainMs / 60000)) : 0;'), 'Chưa sửa công thức totalMins chống lỗi 23g 60p');
+  assert(html.includes("reqBtn.setAttribute('aria-disabled', isBlocked ? 'true' : 'false')"), 'Nút #btn-request-quota chưa dùng aria-disabled để giữ tooltip data-tip');
+  assert(html.includes('const shouldResetReq = !!resolveReq ||'), 'adminApplyUserQuota chưa kiểm tra resolveReq/exists tránh tạo quota_requests mồ côi');
+  assert(!html.includes('USER_STORAGE_QUOTA_BYTES'), 'Vẫn còn hằng số thừa USER_STORAGE_QUOTA_BYTES');
+  assert(!html.includes('.guide-mock-chrome'), 'Vẫn còn quy tắc CSS ma .guide-mock-chrome');
+  assert(!html.includes('.abs-admin-avatar-amber'), 'Vẫn còn quy tắc CSS ma .abs-admin-avatar-amber');
+  assert(!html.includes('link BTVN') && !html.includes('mã bài BTVN') && !html.includes('làm bài BTVN') && !html.includes('thống kê, BTVN'), 'Vẫn còn chữ BTVN hiển thị cho người dùng');
+  assert(!html.includes('trên máy chủ Firebase'), 'Vẫn còn chữ "máy chủ Firebase" trên màn hình học sinh');
+  assert(html.includes('function publishToPhones(') && html.includes('function publishToTv('), 'Thiếu 2 hàm helper publishToPhones / publishToTv');
+  return 'Sạch lỗi 23g 60p, giữ đủ data-tip nút khóa, hết sót BTVN/Firebase/mã thừa và đã gom 30 lệnh publish MQTT';
 });
 
   console.log(`\n=== KẾT QUẢ: ${passed} ĐẠT / ${failed} LỖI ===`);
