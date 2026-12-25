@@ -400,6 +400,30 @@
       border: 1.5px solid #cbd5e1 !important;
       color-scheme: light;
     }
+    .set-section-hdr {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #4f46e5;
+      color: #0f172a;
+    }
+    .set-section-hdr.is-muted {
+      background: #f8fafc;
+      border-color: #e2e8f0;
+      border-left-color: #94a3b8;
+      color: #64748b;
+    }
+    body.dark-tv .set-section-hdr {
+      background: #1e293b !important;
+      border-color: #475569 !important;
+      border-left-color: #818cf8 !important;
+      color: #f8fafc !important;
+    }
+    body.dark-tv .set-section-hdr.is-muted {
+      background: #0f172a !important;
+      border-color: #334155 !important;
+      border-left-color: #475569 !important;
+      color: #94a3b8 !important;
+    }
     body.dark-tv .hw-due-input {
       background: #1e293b !important;
       color: #f8fafc !important;
@@ -2592,7 +2616,7 @@
                 <label class="inline-flex items-center gap-1.5 flex-1 min-w-0">
                   <span class="text-[11px] font-semibold text-slate-600 whitespace-nowrap shrink-0">Trắc nghiệm Đ/S:</span>
                   <select id="select-score-tf-mode" class="w-full min-w-0 bg-white border border-slate-300 rounded-lg px-2 py-1 text-[11px] font-semibold text-slate-700 focus:outline-none truncate">
-                    <option value="luy_tien_1d" selected>Đúng 1 ý: 0.1 • 2 ý: 0.25 • 3 ý: 0.5 • 4 ý: 1.0</option>
+                    <option value="luy_tien_1d" selected>Lũy tiến 1đ: 1 ý: 0.1, 2 ý: 0.25, 3 ý: 0.5, 4 ý: 1.0</option>
                     <option value="per_item">Mỗi ý đúng 0.25</option>
                   </select>
                 </label>
@@ -2668,13 +2692,6 @@
               </div>
               <ul id="import-warnings-list" class="list-disc pl-4 space-y-0.5 text-[11px] leading-relaxed max-h-56 overflow-y-auto pr-1"></ul>
               <button id="btn-toggle-all-import-warnings" type="button" class="hidden text-[11px] font-extrabold underline underline-offset-2 hover:opacity-80 transition cursor-pointer"></button>
-            </div>
-            <div id="set-sections-toggle-bar" class="hidden rounded-xl border border-indigo-200 bg-indigo-50/70 px-3 py-2 flex flex-wrap items-center justify-between gap-2">
-              <label class="inline-flex items-center gap-2 cursor-pointer select-none">
-                <input id="chk-set-keep-sections" type="checkbox" checked class="w-4 h-4 rounded accent-indigo-600 cursor-pointer" />
-                <span class="text-xs font-extrabold text-indigo-900">Giữ đề mục các phần (Giao bài &amp; Xuất file)</span>
-              </label>
-              <span class="text-[11px] font-medium text-indigo-700">Khi giữ, câu hỏi chỉ xáo trộn trong từng phần</span>
             </div>
             <div id="set-questions-list" class="space-y-2 max-h-[380px] overflow-y-auto pr-0.5"></div>
           </div>
@@ -2793,7 +2810,7 @@
         <!-- Section 2 -->
         <section id="guide-sec-2" class="space-y-3">
           <h4 class="text-base font-extrabold text-emerald-700 pb-1.5 border-b-2 border-emerald-500">2. Quản lý kho đề và trình soạn thảo trực quan</h4>
-          <p>Trong tab <strong>Đề</strong>, cột trái quản lý <strong>Kho đề đã lưu</strong> với nút <strong>+ Thêm đề mới</strong> ở đầu cột, cột phải mở rộng tối đa để soạn thảo và chỉnh sửa câu hỏi. Thầy/cô có thể <strong>chọn hoặc kéo-thả nhiều file đề cùng lúc</strong>; nếu phát hiện <strong>đề trùng tên hoặc trùng nội dung</strong>, hệ thống sẽ tự động hỏi chọn <em>Tạo bản sao (2)</em>, <em>Ghi đè đề cũ</em> hoặc <em>Hủy</em>. Mỗi đề mới tự động xếp lên <strong>đầu danh sách</strong> và nén ảnh thông minh để tiết kiệm dung lượng đám mây. Thanh <strong>Công cụ định dạng</strong> được thu gọn mặc định trong khung dán đề (bấm <strong>Công cụ định dạng ▾</strong> khi cần); còn khi bấm <strong>✏️ Sửa</strong> một câu hỏi cụ thể, <strong>thanh công cụ định dạng &amp; công thức trực tiếp</strong> sẽ hiện ngay phía trên (<strong>B/I/U</strong>, tô đỏ, tô nền vàng, <strong>x²</strong>, <strong>x₂</strong>, phân số <strong>a/b</strong>, căn <strong>√x</strong>, mũi tên <strong>→ ⇌</strong> và nút <strong>👁 Xem trước</strong> trực tiếp). Trong từng câu hỏi (4 lựa chọn, Đúng/Sai 4 ý, Trả lời ngắn hoặc Thêm câu thủ công), thầy/cô có thể <strong>xem trước, phóng to, thêm, đổi, xóa hoặc dán trực tiếp (Ctrl + V) hình ảnh minh họa</strong>. Bấm <strong>Xuất đề</strong> để tải file <strong>Word (.docx)</strong> hoặc <strong>PDF A4</strong> mặc định font <strong>Times New Roman cỡ 13</strong> (hỗ trợ trộn đề, phát học sinh hoặc kèm đáp án tô đỏ).</p>
+          <p>Trong tab <strong>Đề</strong>, cột trái quản lý <strong>Kho đề đã lưu</strong> với nút <strong>+ Thêm đề mới</strong> ở đầu cột, cột phải mở rộng tối đa để soạn thảo và chỉnh sửa câu hỏi. Thầy/cô có thể <strong>chọn hoặc kéo-thả nhiều file đề cùng lúc</strong>; nếu phát hiện <strong>đề trùng tên hoặc trùng nội dung</strong>, hệ thống sẽ tự động hỏi chọn <em>Tạo bản sao (2)</em>, <em>Ghi đè đề cũ</em> hoặc <em>Hủy</em>. Mỗi đề mới tự động xếp lên <strong>đầu danh sách</strong> và nén ảnh thông minh để tiết kiệm dung lượng đám mây. Nếu đề nhập vào có chia các phần (Phần I, Phần II, Phần III...), ứng dụng tự nhận diện và đặt ô tích ở từng phần để chọn giữ hay ẩn tiêu đề phần đó; khi Giao bài hoặc Xuất file có trộn đề, câu hỏi và phương án chỉ xáo trộn trong nội bộ từng phần (không xáo trộn giữa các phần). Thanh <strong>Công cụ định dạng</strong> được thu gọn mặc định trong khung dán đề (bấm <strong>Công cụ định dạng ▾</strong> khi cần); còn khi bấm <strong>✏️ Sửa</strong> một câu hỏi cụ thể, <strong>thanh công cụ định dạng &amp; công thức trực tiếp</strong> sẽ hiện ngay phía trên (<strong>B/I/U</strong>, tô đỏ, tô nền vàng, <strong>x²</strong>, <strong>x₂</strong>, phân số <strong>a/b</strong>, căn <strong>√x</strong>, mũi tên <strong>→ ⇌</strong> và nút <strong>👁 Xem trước</strong> trực tiếp). Trong từng câu hỏi (4 lựa chọn, Đúng/Sai 4 ý, Trả lời ngắn hoặc Thêm câu thủ công), thầy/cô có thể <strong>xem trước, phóng to, thêm, đổi, xóa hoặc dán trực tiếp (Ctrl + V) hình ảnh minh họa</strong>. Bấm <strong>Xuất đề</strong> để tải file <strong>Word (.docx)</strong> hoặc <strong>PDF A4</strong> mặc định font <strong>Times New Roman cỡ 13</strong> (hỗ trợ trộn đề, phát học sinh hoặc kèm đáp án tô đỏ).</p>
           <figure class="guide-mock-win rounded-2xl border border-slate-300 overflow-hidden bg-slate-950 shadow-xs">
             <img src="assets/guide/guide-2.webp" decoding="async" onerror="this.style.display='none'" alt="Giao diện Kho đề đã lưu tinh gọn" loading="lazy" class="w-full h-auto block" />
             <div class="guide-surface grid grid-cols-1 sm:grid-cols-2 gap-1.5 px-3 py-2.5 bg-slate-50 border-t border-slate-200 text-[11px] text-slate-700">
@@ -3226,45 +3243,44 @@
         </div>
         <div class="space-y-1.5">
           <div class="font-bold text-slate-700">2. Chế độ xuất</div>
-          <div class="space-y-1.5">
-            <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 cursor-pointer select-none has-[:checked]:border-emerald-500 has-[:checked]:bg-emerald-50/70">
+          <div class="grid grid-cols-2 gap-2">
+            <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 hover:border-emerald-400 cursor-pointer select-none has-[:checked]:border-emerald-500 has-[:checked]:bg-emerald-50">
               <input type="radio" name="export-set-mode" value="student" checked class="accent-emerald-600" />
-              <span class="font-semibold text-slate-800">📄 Đề phát học sinh (không hiện đáp án)</span>
+              <div class="font-extrabold text-slate-800">Đề không có đáp án</div>
             </label>
-            <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 cursor-pointer select-none has-[:checked]:border-rose-500 has-[:checked]:bg-rose-50/70">
+            <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 hover:border-rose-400 cursor-pointer select-none has-[:checked]:border-rose-500 has-[:checked]:bg-rose-50">
               <input type="radio" name="export-set-mode" value="key" class="accent-rose-600" />
-              <span class="font-semibold text-slate-800">🎯 Đề kèm đáp án tô đỏ + Bảng đáp án cuối đề</span>
+              <div class="font-extrabold text-slate-800">Đề có đáp án</div>
             </label>
           </div>
         </div>
-        <div id="export-set-shuffle-box" class="rounded-xl border border-slate-200 p-2.5 space-y-2.5">
-          <label class="flex items-center justify-between gap-2 cursor-pointer select-none">
-            <span class="font-semibold text-slate-700">🔀 Xáo trộn thứ tự câu hỏi &amp; phương án</span>
-            <input id="chk-export-set-shuffle" type="checkbox" class="w-4 h-4 accent-emerald-600 rounded cursor-pointer" />
-          </label>
-          <div id="export-set-count-row" class="hidden pt-2 border-t border-slate-100 space-y-2">
-            <div class="flex items-center justify-between gap-2">
-              <label for="inp-export-set-count" class="font-bold text-slate-700">Số mã đề (1 – 48):</label>
-              <div class="flex items-center gap-1.5">
-                <input id="inp-export-set-count" type="number" min="1" max="48" value="4" class="w-16 px-2 py-1 rounded-lg border border-slate-300 bg-white text-center font-extrabold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-400" />
-                <div class="flex items-center gap-1">
-                  <button type="button" data-count="4" class="export-count-preset px-1.5 py-1 rounded-md bg-slate-100 hover:bg-emerald-100 text-slate-700 hover:text-emerald-800 text-[10px] font-bold cursor-pointer">4</button>
-                  <button type="button" data-count="8" class="export-count-preset px-1.5 py-1 rounded-md bg-slate-100 hover:bg-emerald-100 text-slate-700 hover:text-emerald-800 text-[10px] font-bold cursor-pointer">8</button>
-                  <button type="button" data-count="24" class="export-count-preset px-1.5 py-1 rounded-md bg-slate-100 hover:bg-emerald-100 text-slate-700 hover:text-emerald-800 text-[10px] font-bold cursor-pointer">24</button>
-                  <button type="button" data-count="48" class="export-count-preset px-1.5 py-1 rounded-md bg-slate-100 hover:bg-emerald-100 text-slate-700 hover:text-emerald-800 text-[10px] font-bold cursor-pointer">48</button>
-                </div>
+        <div id="export-set-section-3" class="space-y-1.5 transition-opacity">
+          <div class="font-bold text-slate-700">3. Số lượng đề</div>
+          <div class="grid grid-cols-2 gap-2">
+            <div class="relative flex items-center justify-between gap-2 p-2.5 rounded-xl border border-slate-200">
+              <span class="font-extrabold text-slate-800">Số đề</span>
+              <input id="inp-export-set-count" type="hidden" value="1" />
+              <div class="relative">
+                <button id="btn-export-set-count" type="button" aria-label="Chọn số lượng đề" class="q-select-btn bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1 text-xs font-extrabold text-slate-800 inline-flex items-center justify-between gap-1.5 min-w-[60px] focus:outline-none focus:ring-2 focus:ring-emerald-500 transition cursor-pointer">
+                  <span id="lbl-export-set-count">1</span>
+                  <span class="text-[10px] opacity-70">▾</span>
+                </button>
+                <div id="menu-export-set-count" class="hw-time-menu hidden absolute right-0 bottom-full mb-1 w-20 max-h-[168px] overflow-y-auto rounded-xl border border-slate-200 bg-white shadow-xl z-50 py-1"></div>
               </div>
             </div>
-            <div class="text-[11px] text-slate-500">Gộp chung 1 file • Mỗi mã đề sang trang mới • Tự kèm Bảng đáp án tổng hợp ở cuối file.</div>
+            <label id="export-set-shuffle-wrap" class="flex items-center justify-between gap-2 p-2.5 rounded-xl border border-slate-200 cursor-pointer select-none transition-opacity">
+              <span class="font-extrabold text-slate-800">Trộn đề</span>
+              <span class="relative inline-flex items-center">
+                <input id="chk-export-set-shuffle" type="checkbox" class="sr-only peer" />
+                <span class="w-9 h-5 bg-slate-300 peer-checked:bg-emerald-500 rounded-full transition-colors after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:w-4 after:h-4 after:bg-white after:rounded-full after:shadow-xs after:transition-transform peer-checked:after:translate-x-4"></span>
+              </span>
+            </label>
           </div>
-        </div>
-        <div id="export-set-key-note" class="hidden rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-[11px] font-semibold text-slate-500">
-          Bản kèm đáp án giữ nguyên thứ tự đề gốc (không xáo trộn) để học sinh tiện tự đối chiếu khi ôn tập.
         </div>
       </div>
       <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
         <button id="btn-cancel-export-set" type="button" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition cursor-pointer">Hủy</button>
-        <button id="btn-confirm-export-set" type="button" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-extrabold shadow-sm transition cursor-pointer">📥 Xuất file ngay</button>
+        <button id="btn-confirm-export-set" type="button" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-extrabold shadow-sm transition cursor-pointer">📥 Xuất file</button>
       </div>
     </div>
   </div>
@@ -6578,10 +6594,14 @@
         activeItem = validItems[0];
         state.statsSetId = activeItem.setId;
         state.statsClass = activeItem.cls;
+        state._statsExplicitBlank = false;
       }
 
       menu.innerHTML = '';
       if (!validItems.length) {
+        state.statsSetId = null;
+        state.statsClass = '';
+        state._statsExplicitBlank = true;
         lbl.textContent = 'Chưa có phiên';
         btn.removeAttribute('data-tip');
         btn.disabled = true;
@@ -6605,6 +6625,7 @@
         itemBtn.innerHTML = `<span class="truncate flex-1">${escapeHtml(it.setName)} — ${escapeHtml(it.cls)}</span><span class="text-[10px] ${isAct ? 'text-indigo-100' : 'opacity-65'} shrink-0">${it.hsCount} HS</span>`;
         itemBtn.addEventListener('click', (e) => {
           e.stopPropagation();
+          state._statsExplicitBlank = false;
           state.statsSetId = it.setId;
           state.statsClass = it.cls;
           closeStatsSessionMenu();
@@ -6616,7 +6637,7 @@
 
     function createLibraryCard({ title, subtitle, isEditing, isActive, onSelect, onDelete, onUse, onExport }) {
       const card = document.createElement('div');
-      card.className = `rounded-xl border p-3 transition cursor-pointer ${
+      card.className = `rounded-xl border p-3 transition ${
         isEditing
           ? 'border-indigo-500 ring-1 ring-indigo-500/30 bg-indigo-50/40'
           : (isActive ? 'border-emerald-500 bg-emerald-50/70 hover:border-indigo-400 hover:shadow-xs' : 'border-slate-200 bg-slate-50/60 hover:border-indigo-400 hover:shadow-xs')
@@ -6635,24 +6656,30 @@
         </div>
         <div class="mt-2.5 flex items-center justify-between gap-2">
           <div class="flex items-center gap-1.5">
+            <button data-act="edit" type="button" data-tip="Chỉnh sửa" aria-label="Chỉnh sửa" class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-white hover:bg-indigo-50 text-slate-500 hover:text-indigo-600 border border-slate-200 hover:border-indigo-200 transition cursor-pointer">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+            </button>
             <button data-act="del" type="button" data-tip="Xóa" aria-label="Xóa" class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-white hover:bg-rose-50 text-slate-500 hover:text-rose-600 border border-slate-200 hover:border-rose-200 transition cursor-pointer">
               <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg>
             </button>
             ${onExport ? `<button data-act="export" type="button" data-tip="Xuất đề thi (.docx / PDF)" aria-label="Xuất đề thi" class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-white hover:bg-sky-50 text-slate-500 hover:text-sky-600 border border-slate-200 hover:border-sky-200 transition cursor-pointer">
-              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
             </button>` : ''}
           </div>
           <button data-act="use" type="button" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition cursor-pointer">Sử dụng</button>
         </div>
       `;
-      card.addEventListener('click', onSelect);
+      card.querySelector('[data-act="edit"]').addEventListener('click', e => {
+        e.stopPropagation();
+        onSelect();
+      });
       card.querySelector('[data-act="del"]').addEventListener('click', e => {
         e.stopPropagation();
         onDelete();
       });
-      const expBtn = card.querySelector('[data-act="export"]');
-      if (expBtn && onExport) {
-        expBtn.addEventListener('click', e => {
+      if (onExport) {
+        const expBtn = card.querySelector('[data-act="export"]');
+        if (expBtn) expBtn.addEventListener('click', e => {
           e.stopPropagation();
           onExport();
         });
@@ -7967,7 +7994,7 @@
     const HW_KEYS_COLLECTION = 'homework_answer_keys';
     const HW_FUNCTIONS_REGION = 'asia-southeast1';
 
-    function buildHwQuestionPayloads(rawQuestions, scCfg = null, keepSections = true) {
+    function buildHwQuestionPayloads(rawQuestions, scCfg = null, hiddenSections = null) {
       const numInfo = getQuestionNumberingInfo(rawQuestions || []);
       const fullQuestions = (rawQuestions || []).map((q, idx) => {
         const qTypeNorm = String(q.type || 'mcq').toLowerCase();
@@ -7984,7 +8011,8 @@
         return {
           id: q.id !== undefined && q.id !== null ? q.id : (idx + 1),
           type: qTypeNorm,
-          sectionTitle: (keepSections !== false && q.sectionTitle) ? String(q.sectionTitle).trim() : '',
+          sectionGroup: q.sectionTitle ? String(q.sectionTitle).trim() : '',
+          sectionTitle: (q.sectionTitle && !(hiddenSections && hiddenSections[String(q.sectionTitle).trim()])) ? String(q.sectionTitle).trim() : '',
           qDisplayLabel: numInfo[idx] ? String(numInfo[idx].shortLabel) : `Câu ${idx + 1}`,
           tfGroupId: q.tfGroupId ? String(q.tfGroupId) : null,
           passageGroupId: q.passageGroupId ? String(q.passageGroupId) : null,
@@ -14747,20 +14775,9 @@
         </div>`;
         return;
       }
-      const secToggleBar = document.getElementById('set-sections-toggle-bar');
-      const chkKeepSec = document.getElementById('chk-set-keep-sections');
       const hasAnySection = qs.some(it => it && String(it.sectionTitle || '').trim() !== '');
-      const keepSectionsOn = activeSet.keepSections !== false;
-      if (secToggleBar) {
-        secToggleBar.classList.toggle('hidden', !hasAnySection);
-        if (chkKeepSec) {
-          chkKeepSec.checked = keepSectionsOn;
-          chkKeepSec.onchange = () => {
-            activeSet.keepSections = !!chkKeepSec.checked;
-            saveState();
-            renderSetQuestions();
-          };
-        }
+      if (!activeSet.hiddenSections || typeof activeSet.hiddenSections !== 'object') {
+        activeSet.hiddenSections = {};
       }
       const renderedTfGroupKeys = new Set();
       let lastRenderedSection = '__INIT__';
@@ -14776,11 +14793,25 @@
           const secTitle = String(q.sectionTitle || '').trim();
           if (!isSkipTfDup && secTitle && secTitle !== lastRenderedSection) {
             lastRenderedSection = secTitle;
-            const secHdr = document.createElement('div');
-            secHdr.className = keepSectionsOn
-              ? 'rounded-xl border border-indigo-300 bg-indigo-50 px-3 py-2 text-xs font-extrabold text-indigo-900 flex items-center justify-between gap-2'
-              : 'rounded-xl border border-dashed border-slate-300 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-400 line-through flex items-center justify-between gap-2';
-            secHdr.innerHTML = `<span class="truncate">${escapeHtml(secTitle)}</span><span class="text-[10px] font-bold shrink-0 no-underline">${keepSectionsOn ? 'Giữ phần' : 'Đã ẩn khi giao/xuất'}</span>`;
+            const isSecChecked = !activeSet.hiddenSections[secTitle];
+            const secHdr = document.createElement('label');
+            secHdr.className = `set-section-hdr rounded-xl px-3 py-2 text-xs font-extrabold flex items-center gap-2.5 cursor-pointer select-none transition${isSecChecked ? '' : ' is-muted'}`;
+            const cb = document.createElement('input');
+            cb.type = 'checkbox';
+            cb.checked = isSecChecked;
+            cb.className = 'w-4 h-4 rounded accent-indigo-500 shrink-0 cursor-pointer';
+            cb.addEventListener('change', () => {
+              if (!activeSet.hiddenSections || typeof activeSet.hiddenSections !== 'object') activeSet.hiddenSections = {};
+              if (cb.checked) delete activeSet.hiddenSections[secTitle];
+              else activeSet.hiddenSections[secTitle] = true;
+              saveState();
+              renderSetQuestions();
+            });
+            const sp = document.createElement('span');
+            sp.className = `leading-snug${isSecChecked ? '' : ' line-through opacity-75'}`;
+            sp.textContent = secTitle;
+            secHdr.appendChild(cb);
+            secHdr.appendChild(sp);
             box.appendChild(secHdr);
           }
         }
@@ -18996,7 +19027,13 @@
         }
         state.statsSetId = null;
         state.statsClass = '';
-        state._statsExplicitBlank = true;
+        const hasRemainingStats = Object.entries(state.responses || {}).some(([rk, rObj]) => {
+          if (!rObj || typeof rObj !== 'object') return false;
+          const rkSetId = rk.includes('::') ? rk.split('::')[0] : BUILTIN_SET_ID;
+          const setExists = (state.questionSets || []).some(s => s.id === rkSetId);
+          return setExists && Object.values(rObj).some(qMap => qMap && Object.keys(qMap).length > 0);
+        });
+        state._statsExplicitBlank = !hasRemainingStats;
         saveState();
         populateSelectors();
         renderTV();
@@ -19296,8 +19333,8 @@
         });
 
         const hwId = generateHwCode();
-        const keepHwSections = activeSet.keepSections !== false;
-        const { publicQuestions: hwPublicQuestions, keyQuestions: hwKeyQuestions } = buildHwQuestionPayloads(list, null, keepHwSections);
+        const hwHiddenSections = (activeSet.hiddenSections && typeof activeSet.hiddenSections === 'object') ? activeSet.hiddenSections : {};
+        const { publicQuestions: hwPublicQuestions, keyQuestions: hwKeyQuestions } = buildHwQuestionPayloads(list, null, hwHiddenSections);
         const docData = {
           hwId,
           ownerUid: currentAuthUser.uid,
@@ -19313,7 +19350,7 @@
           }),
           scoring: state.scoring || { mcqPoints: 0.25, shortPoints: 0.25, tfMode: 'luy_tien_1d', tfItemPoints: 0.25 },
           shuffle,
-          keepSections: !!(keepHwSections && hwPublicQuestions.some(q => q.sectionTitle)),
+          keepSections: !!hwPublicQuestions.some(q => q.sectionGroup || q.sectionTitle),
           allowRetake,
           timeLimitMin,
           revealMode,
@@ -19640,8 +19677,8 @@
         const db = ensureFirestoreDb();
         if (!db) throw new Error('Chưa kết nối Firestore.');
         const scCfg = sourceSet.scoring || hwObj.scoring || { mcqPoints: 0.25, shortPoints: 0.25, tfMode: 'luy_tien_1d', tfItemPoints: 0.25 };
-        const syncKeepSections = sourceSet.keepSections !== false;
-        const { fullQuestions: newQs, publicQuestions: newQsPublic, keyQuestions: newQsKey } = buildHwQuestionPayloads(sourceSet.questions, scCfg, syncKeepSections);
+        const syncHiddenSections = (sourceSet.hiddenSections && typeof sourceSet.hiddenSections === 'object') ? sourceSet.hiddenSections : {};
+        const { fullQuestions: newQs, publicQuestions: newQsPublic, keyQuestions: newQsKey } = buildHwQuestionPayloads(sourceSet.questions, scCfg, syncHiddenSections);
         const syncedAt = Date.now();
         const syncCount = (Number(hwObj.syncCount) || (hwObj.syncedAt ? 1 : 0)) + 1;
         const keyOwnerUid = hwObj.ownerUid || (currentAuthUser ? currentAuthUser.uid : '');
@@ -21457,14 +21494,14 @@
               groups.push({ kind: 'single', items: [q] });
             }
           });
-          const hasHwSections = hw.keepSections !== false && groups.some(g => g.items && g.items[0] && g.items[0].sectionTitle);
+          const hasHwSections = groups.some(g => g.items && g.items[0] && (g.items[0].sectionGroup || g.items[0].sectionTitle));
           let orderedGroups = groups;
           if (hw.shuffle) {
             if (hasHwSections) {
               const secBuckets = [];
               const secMap = new Map();
               groups.forEach(g => {
-                const sKey = String((g.items && g.items[0] && g.items[0].sectionTitle) || '').trim();
+                const sKey = String((g.items && g.items[0] && (g.items[0].sectionGroup || g.items[0].sectionTitle)) || '').trim();
                 if (!secMap.has(sKey)) {
                   const arr = [];
                   secMap.set(sKey, arr);
