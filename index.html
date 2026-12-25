@@ -875,87 +875,7 @@
     body.dark-tv .hover\:bg-sky-50:hover { background: rgba(14, 165, 233, 0.16) !important; }
     body.dark-tv .hover\:bg-sky-200:hover { background: rgba(14, 165, 233, 0.28) !important; }
     body.dark-tv .hover\:bg-rose-200:hover { background: rgba(244, 63, 94, 0.28) !important; }
-    /* Unified high-contrast Stats Session Selector (Light & Dark) */
-    .stats-session-bar {
-      background: #ffffff;
-      border: 1.5px solid #cbd5e1;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
-    }
-    .stats-session-title { color: #0f172a; }
-    .stats-session-cls { color: #059669; }
-    .stats-session-meta { color: #475569; }
-    .stats-session-panel {
-      background: #ffffff;
-      border: 1.5px solid #94a3b8;
-      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
-    }
-    .stats-session-panel-head {
-      background: #f8fafc;
-      border-bottom: 1px solid #e2e8f0;
-    }
-    .stats-session-row {
-      border-bottom: 1px solid #e2e8f0;
-      border-left: 4px solid transparent;
-    }
-    .stats-session-row:last-child { border-bottom: none; }
-    .stats-session-row:hover { background: #f1f5f9; }
-    .stats-session-row.is-active {
-      background: #eef2ff;
-      border-left-color: #4f46e5;
-    }
-    .stats-class-chip {
-      background: #f1f5f9;
-      color: #334155;
-      border: 1px solid #cbd5e1;
-    }
-    .stats-class-chip:hover { border-color: #6366f1; color: #312e81; }
-    .stats-class-chip.is-active {
-      background: #4f46e5;
-      color: #ffffff;
-      border-color: #4f46e5;
-    }
-    body.dark-tv .stats-session-bar {
-      background: #1e293b !important;
-      border-color: #475569 !important;
-      box-shadow: 0 4px 14px rgba(2, 6, 23, 0.35);
-    }
-    body.dark-tv .stats-session-title { color: #f8fafc !important; }
-    body.dark-tv .stats-session-cls { color: #34d399 !important; }
-    body.dark-tv .stats-session-meta { color: #cbd5e1 !important; }
-    body.dark-tv .stats-session-panel {
-      background: #0f172a !important;
-      border-color: #475569 !important;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
-    }
-    body.dark-tv .stats-session-panel-head {
-      background: #1e293b !important;
-      border-bottom-color: #334155 !important;
-    }
-    body.dark-tv .stats-session-row {
-      border-bottom-color: #1e293b !important;
-    }
-    body.dark-tv .stats-session-row:hover {
-      background: rgba(99, 102, 241, 0.14) !important;
-    }
-    body.dark-tv .stats-session-row.is-active {
-      background: rgba(16, 185, 129, 0.16) !important;
-      border-left-color: #34d399 !important;
-    }
-    body.dark-tv .stats-class-chip {
-      background: #0f172a !important;
-      color: #e2e8f0 !important;
-      border-color: #475569 !important;
-    }
-    body.dark-tv .stats-class-chip:hover {
-      border-color: #818cf8 !important;
-      color: #ffffff !important;
-    }
-    body.dark-tv .stats-class-chip.is-active {
-      background: #4f46e5 !important;
-      color: #ffffff !important;
-      border-color: #6366f1 !important;
-    }
-  </style>
+</style>
   <style id="dynamic-print-style"></style>
   <script>
     (function () {
@@ -2112,7 +2032,17 @@
     <section id="view-stats" class="hidden space-y-4">
       <div class="max-w-5xl mx-auto bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <h2 class="font-bold text-slate-900 text-base sm:text-lg">Thống kê kết quả</h2>
+          <div class="flex flex-wrap items-center gap-2.5 min-w-0">
+            <h2 class="font-bold text-slate-900 text-base sm:text-lg shrink-0">Thống kê kết quả</h2>
+            <div id="stats-session-picker-wrap" class="relative">
+              <button id="btn-stats-select-session" type="button" aria-label="Chọn phiên thống kê" class="q-select-btn bg-slate-50 border border-slate-300 rounded-xl px-3 py-1.5 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 max-w-[220px] sm:max-w-[280px] inline-flex items-center justify-between gap-1.5 transition cursor-pointer">
+                <span id="lbl-stats-select-session" class="truncate flex-1 text-left">Chưa có phiên</span>
+                <span class="text-[10px] opacity-70 shrink-0">▾</span>
+              </button>
+              <div id="menu-stats-select-session" class="hw-time-menu hidden absolute left-0 top-full mt-1 w-[270px] sm:w-[320px] max-h-[218px] overflow-y-auto rounded-xl border border-slate-200 bg-white shadow-xl z-50 py-1"></div>
+            </div>
+            <button id="btn-stats-purge-orphans" type="button" class="hidden px-2.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-extrabold shadow-xs transition cursor-pointer">Dọn thống kê cũ</button>
+          </div>
           <div class="flex flex-wrap items-center gap-2">
             <button id="btn-open-awards" type="button" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs sm:text-sm font-extrabold shadow-sm transition">
               🏆 Bảng vinh danh
@@ -2123,33 +2053,6 @@
             <button id="btn-stats-reset-session" type="button" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">
               🗑️ Xóa kết quả
             </button>
-          </div>
-        </div>
-
-        <div id="stats-saved-buckets-bar" class="relative">
-          <div class="stats-session-bar rounded-xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-3">
-            <div id="stats-session-summary" class="flex-1 min-w-[200px] space-y-0.5">
-              <div id="stats-saved-buckets-current" class="stats-session-title text-sm font-extrabold leading-snug break-words">Chưa có phiên thi nào được lưu</div>
-              <div id="stats-saved-buckets-meta" class="stats-session-meta text-xs font-semibold">Khi lớp bắt đầu trả lời câu hỏi, kết quả sẽ tự động lưu tại đây.</div>
-            </div>
-            <div class="flex items-center gap-2 shrink-0">
-              <button id="btn-stats-purge-orphans" type="button" class="hidden px-2.5 py-2 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs font-extrabold shadow-xs transition cursor-pointer">Dọn thống kê cũ</button>
-              <button id="btn-stats-buckets-toggle" type="button" class="hidden items-center gap-2 px-3.5 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-xs transition cursor-pointer">
-                <span id="stats-saved-buckets-title">Đổi phiên (0)</span>
-                <span id="stats-buckets-chevron" class="text-[11px] leading-none transition-transform">▾</span>
-              </button>
-            </div>
-          </div>
-          <div id="stats-saved-buckets-panel" class="hidden stats-session-panel mt-2 rounded-xl overflow-hidden">
-            <div class="stats-session-panel-head p-2.5 space-y-2">
-              <div class="flex flex-wrap items-center gap-2">
-                <input id="inp-stats-buckets-search" type="text" placeholder="Tìm nhanh theo tên đề hoặc tên lớp..." class="flex-1 min-w-[160px] px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-400" />
-                <select id="sel-stats-buckets-class" class="hidden shrink-0 max-w-[190px] px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-400 cursor-pointer"></select>
-                <span id="stats-buckets-match-count" class="shrink-0 text-xs font-bold stats-session-meta"></span>
-              </div>
-              <div id="stats-buckets-class-filters" class="hidden flex flex-wrap items-center gap-1.5"></div>
-            </div>
-            <div id="stats-saved-buckets-list" class="max-h-[300px] overflow-y-auto"></div>
           </div>
         </div>
 
@@ -2765,6 +2668,13 @@
               </div>
               <ul id="import-warnings-list" class="list-disc pl-4 space-y-0.5 text-[11px] leading-relaxed max-h-56 overflow-y-auto pr-1"></ul>
               <button id="btn-toggle-all-import-warnings" type="button" class="hidden text-[11px] font-extrabold underline underline-offset-2 hover:opacity-80 transition cursor-pointer"></button>
+            </div>
+            <div id="set-sections-toggle-bar" class="hidden rounded-xl border border-indigo-200 bg-indigo-50/70 px-3 py-2 flex flex-wrap items-center justify-between gap-2">
+              <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+                <input id="chk-set-keep-sections" type="checkbox" checked class="w-4 h-4 rounded accent-indigo-600 cursor-pointer" />
+                <span class="text-xs font-extrabold text-indigo-900">Giữ đề mục các phần (Giao bài &amp; Xuất file)</span>
+              </label>
+              <span class="text-[11px] font-medium text-indigo-700">Khi giữ, câu hỏi chỉ xáo trộn trong từng phần</span>
             </div>
             <div id="set-questions-list" class="space-y-2 max-h-[380px] overflow-y-auto pr-0.5"></div>
           </div>
@@ -3745,6 +3655,7 @@
           <div class="text-[11px] font-bold text-slate-400 mb-2">Chọn nhanh câu hỏi (xanh: đã làm • xám: chưa làm):</div>
           <div id="stu-sp-palette-grid" class="grid grid-cols-6 sm:grid-cols-8 md:grid-cols-10 lg:grid-cols-12 gap-1.5 max-h-44 overflow-y-auto"></div>
         </div>
+        <div id="stu-sp-section-banner" class="hidden rounded-xl border border-indigo-500/40 bg-indigo-500/15 px-3.5 py-2 text-xs sm:text-sm font-extrabold text-indigo-200 tracking-wide"></div>
         <div id="stu-sp-workspace" class="flex-1 flex flex-col gap-3">
           <div id="stu-sp-media-col" class="hidden bg-slate-900 border border-slate-800 rounded-2xl p-3.5 sm:p-4 space-y-2.5">
             <div id="stu-sp-q-context" class="hidden text-base sm:text-lg font-bold text-white bg-slate-800/80 border border-slate-700/80 rounded-xl p-3 leading-snug whitespace-pre-line max-h-[38vh] md:max-h-[60vh] overflow-y-auto"></div>
@@ -6552,75 +6463,41 @@
       return removed;
     }
 
-    let _statsBucketsPanelOpen = false;
-    let _statsBucketsSearchQuery = '';
-    let _statsBucketsClassFilter = 'ALL';
-    let _statsBucketsWired = false;
+    let _statsSessionPickerWired = false;
 
-    function renderStatsSavedBucketsBar() {
-      const bar = document.getElementById('stats-saved-buckets-bar');
-      const summaryEl = document.getElementById('stats-session-summary');
-      const listEl = document.getElementById('stats-saved-buckets-list');
-      const titleEl = document.getElementById('stats-saved-buckets-title');
-      const curEl = document.getElementById('stats-saved-buckets-current');
-      const metaEl = document.getElementById('stats-saved-buckets-meta');
-      const panelEl = document.getElementById('stats-saved-buckets-panel');
-      const toggleBtn = document.getElementById('btn-stats-buckets-toggle');
-      const chevEl = document.getElementById('stats-buckets-chevron');
-      const searchInp = document.getElementById('inp-stats-buckets-search');
-      const clsSelectEl = document.getElementById('sel-stats-buckets-class');
-      const clsFilterEl = document.getElementById('stats-buckets-class-filters');
-      const matchEl = document.getElementById('stats-buckets-match-count');
+    function closeStatsSessionMenu() {
+      const m = document.getElementById('menu-stats-select-session');
+      if (m) m.classList.add('hidden');
+    }
+
+    function renderStatsSessionPicker() {
+      const btn = document.getElementById('btn-stats-select-session');
+      const lbl = document.getElementById('lbl-stats-select-session');
+      const menu = document.getElementById('menu-stats-select-session');
       const purgeBtn = document.getElementById('btn-stats-purge-orphans');
-      if (!bar || !listEl) return;
+      if (!btn || !lbl || !menu) return;
 
-      const togglePanel = (e) => {
-        if (e) e.stopPropagation();
-        if (toggleBtn && toggleBtn.classList.contains('hidden')) return;
-        _statsBucketsPanelOpen = !_statsBucketsPanelOpen;
-        if (panelEl) panelEl.classList.toggle('hidden', !_statsBucketsPanelOpen);
-        if (chevEl) chevEl.style.transform = _statsBucketsPanelOpen ? 'rotate(180deg)' : '';
-        if (_statsBucketsPanelOpen && searchInp) {
-          setTimeout(() => searchInp.focus(), 30);
-        }
-      };
-
-      if (!_statsBucketsWired) {
-        _statsBucketsWired = true;
-        if (toggleBtn) toggleBtn.addEventListener('click', togglePanel);
-        if (searchInp) {
-          searchInp.addEventListener('input', () => {
-            _statsBucketsSearchQuery = searchInp.value || '';
-            renderStatsSavedBucketsBar();
-          });
-          searchInp.addEventListener('click', (e) => e.stopPropagation());
-        }
-        if (clsSelectEl) {
-          clsSelectEl.addEventListener('change', (e) => {
-            e.stopPropagation();
-            _statsBucketsClassFilter = clsSelectEl.value || 'ALL';
-            renderStatsSavedBucketsBar();
-          });
-          clsSelectEl.addEventListener('click', (e) => e.stopPropagation());
-        }
-        document.addEventListener('click', (e) => {
-          if (_statsBucketsPanelOpen && bar && !bar.contains(e.target)) {
-            _statsBucketsPanelOpen = false;
-            if (panelEl) panelEl.classList.add('hidden');
-            if (chevEl) chevEl.style.transform = '';
-          }
+      if (!_statsSessionPickerWired) {
+        _statsSessionPickerWired = true;
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (btn.disabled) return;
+          const opening = menu.classList.contains('hidden');
+          if (typeof closeTopSelMenus === 'function') closeTopSelMenus();
+          if (opening) menu.classList.remove('hidden');
         });
+        menu.addEventListener('click', (e) => e.stopPropagation());
+        document.addEventListener('click', closeStatsSessionMenu);
       }
 
       if (cleanupEmptyResponseBuckets()) {
         saveState();
       }
       const sets = state.questionSets || [];
-      const tgt = getStatsTarget();
       const keys = Object.keys(state.responses || {});
-
       const validItems = [];
       const orphanKeys = [];
+
       keys.forEach(k => {
         const obj = state.responses[k] || {};
         const kSetId = k.includes('::') ? k.split('::')[0] : BUILTIN_SET_ID;
@@ -6628,84 +6505,66 @@
         const matchedSet = sets.find(s => s.id === kSetId) || null;
         const sttSet = new Set();
         const answeredQIds = new Set();
-        Object.entries(obj).forEach(([qId, qMap]) => {
+        Object.entries(obj).forEach(([qKey, qMap]) => {
           if (qMap && typeof qMap === 'object') {
-            const ks = Object.keys(qMap);
-            if (ks.length > 0) {
-              answeredQIds.add(qId);
-              ks.forEach(s => sttSet.add(s));
-            }
+            let hasAny = false;
+            Object.keys(qMap).forEach(stt => {
+              sttSet.add(stt);
+              hasAny = true;
+            });
+            if (hasAny) answeredQIds.add(qKey);
           }
         });
-        let logicalQCount = answeredQIds.size;
-        if (matchedSet && Array.isArray(matchedSet.questions)) {
-          const seenGroups = new Set();
-          let cnt = 0;
-          matchedSet.questions.forEach(q => {
-            if (!answeredQIds.has(q.id)) return;
-            if (q.type === 'tf' && q.tfGroupId) {
-              if (!seenGroups.has(q.tfGroupId)) { seenGroups.add(q.tfGroupId); cnt++; }
-            } else {
-              cnt++;
-            }
+        if (!sttSet.size) return;
+        let lastTs = 0;
+        const rtBucket = (state.responseTimes && state.responseTimes[k]) || {};
+        Object.values(rtBucket).forEach(qMap => {
+          if (qMap && typeof qMap === 'object') {
+            Object.values(qMap).forEach(ts => {
+              const n = Number(ts);
+              if (isFinite(n) && n > lastTs) lastTs = n;
+            });
+          }
+        });
+        if (matchedSet) {
+          validItems.push({
+            key: k,
+            setId: kSetId,
+            cls: kCls,
+            setName: matchedSet.name || 'Đề chưa đặt tên',
+            hsCount: sttSet.size,
+            qCount: answeredQIds.size,
+            lastTs
           });
-          if (cnt > 0) logicalQCount = cnt;
-        }
-        if (!matchedSet || !kCls) {
-          orphanKeys.push({ key: k, cls: kCls || 'Không rõ lớp', sttCount: sttSet.size, qCount: logicalQCount });
         } else {
-          validItems.push({ key: k, setId: matchedSet.id, setName: matchedSet.name, cls: kCls, sttCount: sttSet.size, qCount: logicalQCount });
+          orphanKeys.push(k);
         }
       });
 
-      const totalSessions = validItems.length + orphanKeys.length;
-      if (!totalSessions) {
-        _statsBucketsPanelOpen = false;
-        _statsBucketsClassFilter = 'ALL';
-        if (curEl) curEl.textContent = 'Chưa có phiên thi nào được lưu';
-        if (metaEl) metaEl.textContent = 'Khi lớp bắt đầu trả lời câu hỏi, kết quả sẽ tự động lưu tại đây.';
-        if (toggleBtn) { toggleBtn.classList.add('hidden'); toggleBtn.classList.remove('inline-flex'); }
-        if (purgeBtn) purgeBtn.classList.add('hidden');
-        if (panelEl) panelEl.classList.add('hidden');
-        return;
-      }
-
-      if (toggleBtn) { toggleBtn.classList.remove('hidden'); toggleBtn.classList.add('inline-flex'); }
-      if (titleEl) titleEl.textContent = `Đổi phiên (${totalSessions})`;
-
-      const activeItem = validItems.find(it => tgt.bucketKey === it.key);
-      if (curEl && metaEl) {
-        if (activeItem) {
-          curEl.textContent = activeItem.setName;
-          metaEl.innerHTML = `<span class="stats-session-cls font-extrabold">${escapeHtml(activeItem.cls)}</span> • ${activeItem.sttCount} HS • ${activeItem.qCount} câu`;
-        } else {
-          curEl.textContent = `Có ${totalSessions} phiên thi đã lưu`;
-          metaEl.textContent = 'Bấm nút Đổi phiên ở bên phải để mở xem kết quả.';
-        }
-      }
-
-      if (panelEl) panelEl.classList.toggle('hidden', !_statsBucketsPanelOpen);
-      if (chevEl) chevEl.style.transform = _statsBucketsPanelOpen ? 'rotate(180deg)' : '';
-      if (searchInp && searchInp.value !== _statsBucketsSearchQuery) {
-        searchInp.value = _statsBucketsSearchQuery;
-      }
+      validItems.sort((a, b) => (b.lastTs || 0) - (a.lastTs || 0) || a.setName.localeCompare(b.setName, 'vi'));
 
       if (purgeBtn) {
         if (orphanKeys.length > 0) {
           purgeBtn.classList.remove('hidden');
-          purgeBtn.textContent = `Dọn ${orphanKeys.length} thống kê cũ`;
+          purgeBtn.textContent = `Dọn ${orphanKeys.length} phiên cũ`;
           purgeBtn.onclick = async (e) => {
             e.stopPropagation();
-            const ok = await showAppConfirm(`Xóa ${orphanKeys.length} dữ liệu thống kê cũ thuộc đề hoặc lớp đã xóa khỏi tài khoản?`, { title: 'Dọn thống kê cũ', okText: 'Dọn sạch', tone: 'amber' });
-            if (!ok) return;
-            orphanKeys.forEach(it => {
-              delete state.responses[it.key];
-              if (state.responseTimes && state.responseTimes[it.key]) delete state.responseTimes[it.key];
-              if (state.spTotalTimes && state.spTotalTimes[it.key]) delete state.spTotalTimes[it.key];
+            const ok = await showAppConfirm(`Dọn sạch ${orphanKeys.length} phiên thống kê của đề đã xóa trước đây?`, {
+              title: 'Dọn thống kê cũ',
+              okText: 'Dọn ngay',
+              tone: 'danger'
             });
+            if (!ok) return;
+            orphanKeys.forEach(okKey => {
+              delete state.responses[okKey];
+              if (state.responseTimes) delete state.responseTimes[okKey];
+              if (state.spTotalTimes) delete state.spTotalTimes[okKey];
+            });
+            state.statsSetId = null;
+            state.statsClass = '';
             saveState();
             renderStats();
-            showToast(`Đã dọn ${orphanKeys.length} thống kê cũ và đồng bộ tài khoản!`, 'success');
+            showToast(`Đã dọn ${orphanKeys.length} phiên thống kê cũ!`, 'success');
           };
         } else {
           purgeBtn.classList.add('hidden');
@@ -6713,176 +6572,48 @@
         }
       }
 
-      // Render quick Class Filter chips when there are 2+ distinct classes
-      const distinctClasses = Array.from(new Set(validItems.map(it => it.cls)));
-      if (_statsBucketsClassFilter !== 'ALL' && !distinctClasses.includes(_statsBucketsClassFilter)) {
-        _statsBucketsClassFilter = 'ALL';
-      }
-      if (clsFilterEl && clsSelectEl) {
-        if (distinctClasses.length >= 6) {
-          clsFilterEl.classList.add('hidden');
-          clsFilterEl.innerHTML = '';
-          clsSelectEl.classList.remove('hidden');
-          clsSelectEl.innerHTML = `<option value="ALL">Tất cả lớp (${validItems.length})</option>` +
-            distinctClasses.map(cName => {
-              const cnt = validItems.filter(it => it.cls === cName).length;
-              return `<option value="${escapeHtml(cName)}">${escapeHtml(cName)} (${cnt})</option>`;
-            }).join('');
-          clsSelectEl.value = _statsBucketsClassFilter;
-        } else if (distinctClasses.length >= 2) {
-          clsSelectEl.classList.add('hidden');
-          clsFilterEl.classList.remove('hidden');
-          clsFilterEl.innerHTML = '';
-          const allChip = document.createElement('button');
-          allChip.type = 'button';
-          allChip.className = `stats-class-chip px-2.5 py-1 rounded-lg text-[11px] font-bold transition cursor-pointer ${_statsBucketsClassFilter === 'ALL' ? 'is-active' : ''}`;
-          allChip.textContent = `Tất cả (${validItems.length})`;
-          allChip.addEventListener('click', (e) => {
-            e.stopPropagation();
-            _statsBucketsClassFilter = 'ALL';
-            renderStatsSavedBucketsBar();
-          });
-          clsFilterEl.appendChild(allChip);
-          distinctClasses.forEach(cName => {
-            const cnt = validItems.filter(it => it.cls === cName).length;
-            const chip = document.createElement('button');
-            chip.type = 'button';
-            chip.className = `stats-class-chip px-2.5 py-1 rounded-lg text-[11px] font-bold transition cursor-pointer ${_statsBucketsClassFilter === cName ? 'is-active' : ''}`;
-            chip.textContent = `${cName} (${cnt})`;
-            chip.addEventListener('click', (e) => {
-              e.stopPropagation();
-              _statsBucketsClassFilter = cName;
-              renderStatsSavedBucketsBar();
-            });
-            clsFilterEl.appendChild(chip);
-          });
-        } else {
-          clsSelectEl.classList.add('hidden');
-          clsFilterEl.classList.add('hidden');
-          clsFilterEl.innerHTML = '';
-        }
+      const tgt = getStatsTarget();
+      let activeItem = validItems.find(it => it.key === tgt.bucketKey) || null;
+      if (!activeItem && validItems.length > 0) {
+        activeItem = validItems[0];
+        state.statsSetId = activeItem.setId;
+        state.statsClass = activeItem.cls;
       }
 
-      const normQ = _statsBucketsSearchQuery.trim().toLowerCase();
-      const filteredValid = validItems.filter(it => {
-        if (_statsBucketsClassFilter !== 'ALL' && it.cls !== _statsBucketsClassFilter) return false;
-        if (normQ && !(`${it.setName} ${it.cls}`).toLowerCase().includes(normQ)) return false;
-        return true;
-      });
-      const filteredOrphans = (_statsBucketsClassFilter === 'ALL')
-        ? (normQ ? orphanKeys.filter(it => (`đề đã xóa ${it.cls}`).toLowerCase().includes(normQ)) : orphanKeys)
-        : [];
-
-      if (matchEl) {
-        const shown = filteredValid.length + filteredOrphans.length;
-        matchEl.textContent = (normQ || _statsBucketsClassFilter !== 'ALL')
-          ? `${shown}/${totalSessions} phiên`
-          : `${totalSessions} phiên`;
-      }
-
-      listEl.innerHTML = '';
-      if (!filteredValid.length && !filteredOrphans.length) {
-        const emptyRow = document.createElement('div');
-        emptyRow.className = 'px-4 py-5 text-center text-xs font-semibold stats-session-meta';
-        emptyRow.textContent = 'Không tìm thấy phiên thi phù hợp.';
-        listEl.appendChild(emptyRow);
+      menu.innerHTML = '';
+      if (!validItems.length) {
+        lbl.textContent = 'Chưa có phiên';
+        btn.removeAttribute('data-tip');
+        btn.disabled = true;
+        btn.classList.add('opacity-60');
+        closeStatsSessionMenu();
         return;
       }
 
-      filteredValid.forEach(it => {
-        const isActive = (tgt.bucketKey === it.key);
-        const row = document.createElement('div');
-        row.className = `stats-session-row flex items-center justify-between gap-2 px-3.5 py-2.5 transition ${isActive ? 'is-active' : ''}`;
-        const openBtn = document.createElement('button');
-        openBtn.type = 'button';
-        openBtn.className = 'flex-1 min-w-0 text-left cursor-pointer space-y-0.5';
-        openBtn.setAttribute('data-tip', `Mở thống kê: ${it.cls} - ${it.setName}`);
-        const line1 = document.createElement('div');
-        line1.className = 'flex items-center gap-2 flex-wrap';
-        const nameSpan = document.createElement('span');
-        nameSpan.className = 'stats-session-title text-xs font-extrabold break-words';
-        nameSpan.textContent = it.setName;
-        line1.appendChild(nameSpan);
-        if (isActive) {
-          const badge = document.createElement('span');
-          badge.className = 'shrink-0 px-2 py-0.5 rounded-md bg-emerald-600 text-white text-[10px] font-extrabold';
-          badge.textContent = 'Đang xem';
-          line1.appendChild(badge);
-        }
-        const line2 = document.createElement('div');
-        line2.className = 'stats-session-meta text-[11px] font-semibold';
-        line2.innerHTML = `<span class="stats-session-cls font-bold">${escapeHtml(it.cls)}</span> • ${it.sttCount} HS • ${it.qCount} câu`;
-        openBtn.appendChild(line1);
-        openBtn.appendChild(line2);
-        openBtn.addEventListener('click', () => {
-          state._statsExplicitBlank = false;
+      btn.disabled = false;
+      btn.classList.remove('opacity-60');
+      const activeFullTip = `${activeItem.setName} • ${activeItem.cls} • ${activeItem.hsCount} HS • ${activeItem.qCount} câu`;
+      lbl.textContent = `${activeItem.setName} (${activeItem.cls})`;
+      btn.setAttribute('data-tip', activeFullTip);
+
+      validItems.forEach(it => {
+        const isAct = activeItem && it.key === activeItem.key;
+        const itemBtn = document.createElement('button');
+        itemBtn.type = 'button';
+        itemBtn.className = `w-full text-left px-3 py-2 text-xs transition cursor-pointer flex items-center justify-between gap-2 ${isAct ? 'bg-indigo-600 text-white font-bold' : 'text-slate-700 hover:bg-slate-100 font-semibold'}`;
+        itemBtn.setAttribute('data-tip', `${it.setName} • ${it.cls} • ${it.hsCount} HS • ${it.qCount} câu`);
+        itemBtn.innerHTML = `<span class="truncate flex-1">${escapeHtml(it.setName)} — ${escapeHtml(it.cls)}</span><span class="text-[10px] ${isAct ? 'text-indigo-100' : 'opacity-65'} shrink-0">${it.hsCount} HS</span>`;
+        itemBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
           state.statsSetId = it.setId;
           state.statsClass = it.cls;
-          _statsBucketsPanelOpen = false;
+          closeStatsSessionMenu();
           renderStats();
         });
-
-        const delBtn = document.createElement('button');
-        delBtn.type = 'button';
-        delBtn.className = 'shrink-0 px-2 py-1 rounded-lg text-xs font-bold text-slate-400 hover:bg-rose-50 hover:text-rose-600 transition cursor-pointer';
-        delBtn.textContent = '✕';
-        delBtn.setAttribute('data-tip', 'Xóa phiên thống kê này');
-        delBtn.addEventListener('click', async (e) => {
-          e.stopPropagation();
-          const ok = await showAppConfirm(`Xóa dữ liệu thống kê của lớp "${it.cls}" với đề "${it.setName}"?`, { title: 'Xóa phiên thống kê', okText: 'Xóa', tone: 'danger' });
-          if (!ok) return;
-          delete state.responses[it.key];
-          if (state.responseTimes && state.responseTimes[it.key]) delete state.responseTimes[it.key];
-          if (state.spTotalTimes && state.spTotalTimes[it.key]) delete state.spTotalTimes[it.key];
-          if (tgt.bucketKey === it.key) {
-            state.statsSetId = null;
-            state.statsClass = '';
-          }
-          saveState();
-          renderStats();
-          showToast('Đã xóa phiên thống kê!', 'success');
-        });
-        row.appendChild(openBtn);
-        row.appendChild(delBtn);
-        listEl.appendChild(row);
-      });
-
-      filteredOrphans.forEach(it => {
-        const row = document.createElement('div');
-        row.className = 'stats-session-row flex items-center justify-between gap-2 px-3.5 py-2.5 bg-amber-50';
-        const info = document.createElement('div');
-        info.className = 'flex-1 min-w-0 space-y-0.5';
-        const l1 = document.createElement('div');
-        l1.className = 'text-xs font-bold text-amber-900';
-        l1.textContent = 'Đề gốc đã bị xóa';
-        const l2 = document.createElement('div');
-        l2.className = 'text-[11px] font-semibold text-amber-700';
-        l2.textContent = `${it.cls} • ${it.sttCount} HS • ${it.qCount} câu`;
-        info.appendChild(l1);
-        info.appendChild(l2);
-        const delBtn = document.createElement('button');
-        delBtn.type = 'button';
-        delBtn.className = 'shrink-0 px-2 py-1 rounded-lg text-xs font-bold text-amber-700 hover:bg-amber-200 transition cursor-pointer';
-        delBtn.textContent = '✕';
-        delBtn.setAttribute('data-tip', 'Xóa thống kê cũ này');
-        delBtn.addEventListener('click', async (e) => {
-          e.stopPropagation();
-          const ok = await showAppConfirm(`Xóa dữ liệu thống kê cũ của "${it.cls}" (đề gốc đã bị xóa)?`, { title: 'Xóa thống kê cũ', okText: 'Xóa', tone: 'danger' });
-          if (!ok) return;
-          delete state.responses[it.key];
-          if (state.responseTimes && state.responseTimes[it.key]) delete state.responseTimes[it.key];
-          if (state.spTotalTimes && state.spTotalTimes[it.key]) delete state.spTotalTimes[it.key];
-          saveState();
-          renderStats();
-          showToast('Đã xóa thống kê cũ!', 'success');
-        });
-        row.appendChild(info);
-        row.appendChild(delBtn);
-        listEl.appendChild(row);
+        menu.appendChild(itemBtn);
       });
     }
 
-    // Shared clickable library card for both Tab Danh sách lớp and Tab Nhập đề (no redundant Edit button, right-aligned Delete & Use)
     function createLibraryCard({ title, subtitle, isEditing, isActive, onSelect, onDelete, onUse, onExport }) {
       const card = document.createElement('div');
       card.className = `rounded-xl border p-3 transition cursor-pointer ${
@@ -6933,9 +6664,6 @@
       return card;
     }
 
-
-
-    // Export Word/PDF đã tách sang assets/js/abs-export.js
     function renderPassageContextHtml(rawText, blankNum, isDarkSurface) {
       const html = renderMathHtml(String(rawText || ''));
       const n = Number(blankNum);
@@ -6948,30 +6676,8 @@
       }).join('');
     }
 
-    async function deleteRosterByName(name) {
-      if (!name || !state.rosters[name]) return false;
-      const cnt = (state.rosters[name] || []).length;
-      if (!(await showAppConfirm(`Bạn có chắc chắn muốn xóa danh sách lớp "${name}" (${cnt} học sinh)?\n\nThao tác này không thể hoàn tác.`, { title: 'Xóa danh sách lớp', okText: 'Xóa lớp', tone: 'danger' }))) {
-        return false;
-      }
-      delete state.rosters[name];
-      if (state.selectedClass === name) state.selectedClass = '';
-      if (state.editingRosterClass === name) {
-        state.editingRosterClass = getEarliestRosterClass();
-        if (!state.editingRosterClass && typeof switchRosterEditorMode === 'function') {
-          switchRosterEditorMode('create');
-        }
-      }
-      saveState();
-      populateSelectors();
-      renderTV();
-      renderStats();
-      showToast(`Đã xóa "${name}".`, 'info');
-      return true;
-    }
-
     function renderStats() {
-      renderStatsSavedBucketsBar();
+      renderStatsSessionPicker();
       const tgt = getStatsTarget();
       const cls = tgt.className;
       const roster = tgt.roster;
@@ -8261,7 +7967,7 @@
     const HW_KEYS_COLLECTION = 'homework_answer_keys';
     const HW_FUNCTIONS_REGION = 'asia-southeast1';
 
-    function buildHwQuestionPayloads(rawQuestions, scCfg = null) {
+    function buildHwQuestionPayloads(rawQuestions, scCfg = null, keepSections = true) {
       const numInfo = getQuestionNumberingInfo(rawQuestions || []);
       const fullQuestions = (rawQuestions || []).map((q, idx) => {
         const qTypeNorm = String(q.type || 'mcq').toLowerCase();
@@ -8278,6 +7984,7 @@
         return {
           id: q.id !== undefined && q.id !== null ? q.id : (idx + 1),
           type: qTypeNorm,
+          sectionTitle: (keepSections !== false && q.sectionTitle) ? String(q.sectionTitle).trim() : '',
           qDisplayLabel: numInfo[idx] ? String(numInfo[idx].shortLabel) : `Câu ${idx + 1}`,
           tfGroupId: q.tfGroupId ? String(q.tfGroupId) : null,
           passageGroupId: q.passageGroupId ? String(q.passageGroupId) : null,
@@ -14023,6 +13730,7 @@
             parsed.push({
               id: parsed.length + 1,
               type: 'tf',
+              sectionTitle: cur.sectionTitle || '',
               tfGroupId: grpId,
               tfLabel: String(item.label || '').toLowerCase(),
               lesson: 'Đúng/Sai',
@@ -14136,6 +13844,7 @@
       let passageGroupCounter = 0;
       let collectingPassage = null;
       let activePassage = null;
+      let currentSectionTitle = '';
 
       function extractPassageRange(str) {
         const s = String(str || '');
@@ -14362,16 +14071,17 @@
           continue;
         }
 
-        // Skip standalone exam section & lesson/chapter/topic headers BEFORE matching qStartRe
-        // (prevents "BÀI 7. CẤU TRÚC..." or "CHƯƠNG 2..." from being misread as a dropped "Câu 7")
-        if (/^(?:PHẦN|PART)\s+[IVX0-9]+(?:\s*[.:–-]|$)/i.test(ln) ||
+        // Capture standalone exam section headers (PHẦN I / PART 1 / I. TRẮC NGHIỆM...) & skip lesson/chapter headers BEFORE matching qStartRe
+        const isExamSectionHeader = /^(?:PHẦN|PART)\s+[IVX0-9]+(?:\s*[.:–-]|$)/i.test(ln) ||
+            /^(?:[IVX]+|[A-D])\.\s*(?:TRẮC\s*NGHIỆM|CÂU\s*HỎI|TỰ\s*LUẬN|ĐÚNG\s*[\/-]?\s*SAI|TRẢ\s*LỜI\s*NGẮN)/i.test(ln);
+        if (isExamSectionHeader ||
             /^(?:CHƯƠNG|CHỦ\s*ĐỀ|CHUYÊN\s*ĐỀ)\s+[IVX0-9]+(?:\s*[.:–-]|$)/i.test(ln) ||
             /^BÀI\s+[IVX0-9]+(?:\s*[.:–-]|$)/.test(ln) ||
-            /^Bài\s+[IVX0-9]+\s*[.:–-]\s*[^a-zà-ỹ]{3,}$/.test(ln) ||
-            /^(?:[IVX]+|[A-D])\.\s*(?:TRẮC\s*NGHIỆM|CÂU\s*HỎI|TỰ\s*LUẬN|ĐÚNG\s*[\/-]?\s*SAI|TRẢ\s*LỜI\s*NGẮN)/i.test(ln)) {
+            /^Bài\s+[IVX0-9]+\s*[.:–-]\s*[^a-zà-ỹ]{3,}$/.test(ln)) {
           flushCur();
           collectingPassage = null;
           activePassage = null;
+          if (isExamSectionHeader) currentSectionTitle = ln.replace(/\s+/g, ' ').trim();
           continue;
         }
 
@@ -14413,6 +14123,7 @@
           cur = {
             id: parsed.length + 1,
             type: 'mcq',
+            sectionTitle: currentSectionTitle || '',
             lesson: 'Đề tự nạp',
             lesson_num: 0,
             q_num_in_lesson: qNum,
@@ -15036,7 +14747,23 @@
         </div>`;
         return;
       }
+      const secToggleBar = document.getElementById('set-sections-toggle-bar');
+      const chkKeepSec = document.getElementById('chk-set-keep-sections');
+      const hasAnySection = qs.some(it => it && String(it.sectionTitle || '').trim() !== '');
+      const keepSectionsOn = activeSet.keepSections !== false;
+      if (secToggleBar) {
+        secToggleBar.classList.toggle('hidden', !hasAnySection);
+        if (chkKeepSec) {
+          chkKeepSec.checked = keepSectionsOn;
+          chkKeepSec.onchange = () => {
+            activeSet.keepSections = !!chkKeepSec.checked;
+            saveState();
+            renderSetQuestions();
+          };
+        }
+      }
       const renderedTfGroupKeys = new Set();
+      let lastRenderedSection = '__INIT__';
       qs.forEach((q, idx) => {
         if (!q || typeof q !== 'object') return;
         const blockIdx = qBlocks.findIndex(b => idx >= b.start && idx <= b.end);
@@ -15044,6 +14771,19 @@
         const canMoveUp = blockIdx > 0;
         const canMoveDown = blockIdx >= 0 && blockIdx < qBlocks.length - 1;
 
+        if (hasAnySection) {
+          const isSkipTfDup = (q.type === 'tf' && curBlock && curBlock.items.length > 1 && renderedTfGroupKeys.has(curBlock.gid || `blk_${curBlock.start}`));
+          const secTitle = String(q.sectionTitle || '').trim();
+          if (!isSkipTfDup && secTitle && secTitle !== lastRenderedSection) {
+            lastRenderedSection = secTitle;
+            const secHdr = document.createElement('div');
+            secHdr.className = keepSectionsOn
+              ? 'rounded-xl border border-indigo-300 bg-indigo-50 px-3 py-2 text-xs font-extrabold text-indigo-900 flex items-center justify-between gap-2'
+              : 'rounded-xl border border-dashed border-slate-300 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-400 line-through flex items-center justify-between gap-2';
+            secHdr.innerHTML = `<span class="truncate">${escapeHtml(secTitle)}</span><span class="text-[10px] font-bold shrink-0 no-underline">${keepSectionsOn ? 'Giữ phần' : 'Đã ẩn khi giao/xuất'}</span>`;
+            box.appendChild(secHdr);
+          }
+        }
         // Word-like unified card for True/False groups (1 card: Câu X -> Câu dẫn chung -> a, b, c, d)
         if (q.type === 'tf' && curBlock && curBlock.items.length > 1) {
           const gKey = curBlock.gid || `blk_${curBlock.start}`;
@@ -16857,6 +16597,7 @@
       const closeTopSelMenus = () => {
         if (menuSelSet) menuSelSet.classList.add('hidden');
         if (menuSelCls) menuSelCls.classList.add('hidden');
+        if (typeof closeStatsSessionMenu === 'function') closeStatsSessionMenu();
       };
       if (btnSelSet && menuSelSet) {
         btnSelSet.addEventListener('click', (e) => {
@@ -19555,7 +19296,8 @@
         });
 
         const hwId = generateHwCode();
-        const { publicQuestions: hwPublicQuestions, keyQuestions: hwKeyQuestions } = buildHwQuestionPayloads(list);
+        const keepHwSections = activeSet.keepSections !== false;
+        const { publicQuestions: hwPublicQuestions, keyQuestions: hwKeyQuestions } = buildHwQuestionPayloads(list, null, keepHwSections);
         const docData = {
           hwId,
           ownerUid: currentAuthUser.uid,
@@ -19571,6 +19313,7 @@
           }),
           scoring: state.scoring || { mcqPoints: 0.25, shortPoints: 0.25, tfMode: 'luy_tien_1d', tfItemPoints: 0.25 },
           shuffle,
+          keepSections: !!(keepHwSections && hwPublicQuestions.some(q => q.sectionTitle)),
           allowRetake,
           timeLimitMin,
           revealMode,
@@ -19897,7 +19640,8 @@
         const db = ensureFirestoreDb();
         if (!db) throw new Error('Chưa kết nối Firestore.');
         const scCfg = sourceSet.scoring || hwObj.scoring || { mcqPoints: 0.25, shortPoints: 0.25, tfMode: 'luy_tien_1d', tfItemPoints: 0.25 };
-        const { fullQuestions: newQs, publicQuestions: newQsPublic, keyQuestions: newQsKey } = buildHwQuestionPayloads(sourceSet.questions, scCfg);
+        const syncKeepSections = sourceSet.keepSections !== false;
+        const { fullQuestions: newQs, publicQuestions: newQsPublic, keyQuestions: newQsKey } = buildHwQuestionPayloads(sourceSet.questions, scCfg, syncKeepSections);
         const syncedAt = Date.now();
         const syncCount = (Number(hwObj.syncCount) || (hwObj.syncedAt ? 1 : 0)) + 1;
         const keyOwnerUid = hwObj.ownerUid || (currentAuthUser ? currentAuthUser.uid : '');
@@ -21713,7 +21457,29 @@
               groups.push({ kind: 'single', items: [q] });
             }
           });
-          const orderedGroups = hw.shuffle ? spShuffleArr(groups, rng) : groups;
+          const hasHwSections = hw.keepSections !== false && groups.some(g => g.items && g.items[0] && g.items[0].sectionTitle);
+          let orderedGroups = groups;
+          if (hw.shuffle) {
+            if (hasHwSections) {
+              const secBuckets = [];
+              const secMap = new Map();
+              groups.forEach(g => {
+                const sKey = String((g.items && g.items[0] && g.items[0].sectionTitle) || '').trim();
+                if (!secMap.has(sKey)) {
+                  const arr = [];
+                  secMap.set(sKey, arr);
+                  secBuckets.push(arr);
+                }
+                secMap.get(sKey).push(g);
+              });
+              orderedGroups = [];
+              secBuckets.forEach(bucket => {
+                spShuffleArr(bucket, rng).forEach(g => orderedGroups.push(g));
+              });
+            } else {
+              orderedGroups = spShuffleArr(groups, rng);
+            }
+          }
           const flat = [];
           orderedGroups.forEach(g => {
             const itemsToUse = (hw.shuffle && g.kind === 'tf' && g.items.length > 1) ? spShuffleArr(g.items, rng) : g.items;
@@ -21786,6 +21552,12 @@
             palGrid.querySelectorAll('.btn-hw-pal').forEach(b => b.addEventListener('click', () => { hwState.curIdx = Number(b.dataset.hwIdx); renderHwQ(); }));
           }
 
+          const secBannerEl = document.getElementById('stu-sp-section-banner');
+          if (secBannerEl) {
+            const secTxt = (hw.keepSections !== false && q && q.sectionTitle) ? String(q.sectionTitle).trim() : '';
+            secBannerEl.textContent = secTxt;
+            secBannerEl.classList.toggle('hidden', !secTxt);
+          }
           const qLblEl = document.getElementById('stu-sp-q-label');
           if (qLblEl) qLblEl.textContent = `Câu ${hwCurStep.logicalNum}`;
           const ctxEl = document.getElementById('stu-sp-q-context');
@@ -23197,6 +22969,8 @@
             });
           }
 
+          const secBannerEl = document.getElementById('stu-sp-section-banner');
+          if (secBannerEl) secBannerEl.classList.add('hidden');
           const lblEl = document.getElementById('stu-sp-q-label');
           if (lblEl) lblEl.textContent = `Câu ${spCurStep.logicalNum}`;
 
