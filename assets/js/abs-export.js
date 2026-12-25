@@ -62,32 +62,54 @@ function escapeXmlDocx(str) {
 
 function buildExportQuestionItems(setObj, shuffle, seedOffset = 0) {
   const qs = Array.isArray(setObj.questions) ? setObj.questions : [];
+  const keepSections = setObj.keepSections !== false && qs.some(q => q && String(q.sectionTitle || '').trim() !== '');
   const groups = [];
   const tfMap = new Map();
   const psgMap = new Map();
   qs.forEach((q, idx) => {
+    const secTitle = keepSections ? String(q.sectionTitle || '').trim() : '';
     if (q.type === 'tf' && q.tfGroupId) {
       if (!tfMap.has(q.tfGroupId)) {
-        const g = { kind: 'tf_group', tfGroupId: q.tfGroupId, context: q.context || '', images: Array.isArray(q.images) ? [...q.images] : [], table: q.table || null, items: [] };
+        const g = { kind: 'tf_group', sectionTitle: secTitle, tfGroupId: q.tfGroupId, context: q.context || '', images: Array.isArray(q.images) ? [...q.images] : [], table: q.table || null, items: [] };
         tfMap.set(q.tfGroupId, g);
         groups.push(g);
       }
       tfMap.get(q.tfGroupId).items.push({ ...q });
     } else if (q.passageGroupId && q.context) {
       if (!psgMap.has(q.passageGroupId)) {
-        const g = { kind: 'passage_group', passageGroupId: q.passageGroupId, context: q.context || '', images: Array.isArray(q.images) ? [...q.images] : [], table: q.table || null, items: [] };
+        const g = { kind: 'passage_group', sectionTitle: secTitle, passageGroupId: q.passageGroupId, context: q.context || '', images: Array.isArray(q.images) ? [...q.images] : [], table: q.table || null, items: [] };
         psgMap.set(q.passageGroupId, g);
         groups.push(g);
       }
       psgMap.get(q.passageGroupId).items.push({ ...q, options: q.options ? { ...q.options } : {}, origIdx: idx });
     } else {
-      groups.push({ kind: q.type === 'short' ? 'short' : 'mcq', q: { ...q, options: q.options ? { ...q.options } : {} }, origIdx: idx });
+      groups.push({ kind: q.type === 'short' ? 'short' : 'mcq', sectionTitle: secTitle, q: { ...q, options: q.options ? { ...q.options } : {} }, origIdx: idx });
     }
   });
   const baseSeed = (((Date.now() & 0x7fffffff) ^ Math.imul((seedOffset + 1), 2654435761)) >>> 0) || (seedOffset + 101);
-  const out = (shuffle && typeof window.spShuffleArr === 'function' && typeof window.spMakeRng === 'function')
-    ? window.spShuffleArr(groups, window.spMakeRng(baseSeed))
-    : groups;
+  let out = groups;
+  if (shuffle && typeof window.spShuffleArr === 'function' && typeof window.spMakeRng === 'function') {
+    const grpRng = window.spMakeRng(baseSeed);
+    if (keepSections) {
+      const secBuckets = [];
+      const secMap = new Map();
+      groups.forEach(g => {
+        const sKey = g.sectionTitle || '';
+        if (!secMap.has(sKey)) {
+          const arr = [];
+          secMap.set(sKey, arr);
+          secBuckets.push(arr);
+        }
+        secMap.get(sKey).push(g);
+      });
+      out = [];
+      secBuckets.forEach(bucket => {
+        window.spShuffleArr(bucket, grpRng).forEach(g => out.push(g));
+      });
+    } else {
+      out = window.spShuffleArr(groups, grpRng);
+    }
+  }
   if (shuffle && typeof window.spShuffleArr === 'function' && typeof window.spMakeRng === 'function') {
     const optSeed = ((baseSeed ^ 0x5a5a5a5a ^ Math.imul((seedOffset + 7), 40503)) >>> 0) || (seedOffset + 307);
     const rng = window.spMakeRng(optSeed);
@@ -326,7 +348,12 @@ async function exportSetToDocx(setObj, opts = {}) {
 
     const answerKeySummary = [];
     let qNum = 0;
+    let lastSecTitle = '';
     for (const item of items) {
+      if (item.sectionTitle && item.sectionTitle !== lastSecTitle) {
+        lastSecTitle = item.sectionTitle;
+        bodyParts.push(makePara(makeRun(item.sectionTitle, { bold: true, size: 26, color: '0F172A' }), { spaceBefore: qNum > 0 ? 180 : 60, spaceAfter: 80 }));
+      }
       if (item.kind === 'passage_group') {
         const ctxLines = String(item.context || '').split(/\n+/).map(s => s.trim()).filter(Boolean);
         ctxLines.forEach((line, lIdx) => {
@@ -494,7 +521,13 @@ function exportSetToPrintPdf(setObj, opts = {}) {
     const items = buildExportQuestionItems(setObj, shuffle, vIdx);
     const ansSummary = [];
     let qNum = 0;
+    let lastPdfSec = '';
     const blocks = items.map(item => {
+      let secHdrHtml = '';
+      if (item.sectionTitle && item.sectionTitle !== lastPdfSec) {
+        lastPdfSec = item.sectionTitle;
+        secHdrHtml = `<div style="font-weight:700;font-size:13pt;margin:${qNum > 0 ? '14px' : '4px'} 0 6px;page-break-after:avoid">${escapeHtml(item.sectionTitle)}</div>`;
+      }
       if (item.kind === 'passage_group') {
         const imgsHtml = (item.images || []).map(s => `<img src="${s}" class="q-img"/>`).join('');
         const tblHtml = item.table ? buildRichTableHtml(item.table, false) : '';
@@ -503,7 +536,7 @@ function exportSetToPrintPdf(setObj, opts = {}) {
           qNum++;
           if (sub.type === 'short') {
             ansSummary.push(`<strong>Câu ${qNum}:</strong> ${escapeHtml(sub.answer || '')}`);
-            return `<div class="q-block"><div class="q-stem"><strong>Câu ${qNum}.</strong> ${renderMathHtml(sub.question || '')}</div>${withKey ? `<div class="opt ans-red"><strong>Đáp án:</strong> ${escapeHtml(sub.answer || '')}</div>` : '<div class="opt muted">Trả lời: ......................................................</div>'}</div>`;
+            return secHdrHtml + `<div class="q-block"><div class="q-stem"><strong>Câu ${qNum}.</strong> ${renderMathHtml(sub.question || '')}</div>${withKey ? `<div class="opt ans-red"><strong>Đáp án:</strong> ${escapeHtml(sub.answer || '')}</div>` : '<div class="opt muted">Trả lời: ......................................................</div>'}</div>`;
           }
           const correctLetter = String(sub.answer || 'A').toUpperCase();
           const optsHtml = ['A', 'B', 'C', 'D'].filter(k => sub.options && sub.options[k]).map(k => {
@@ -511,7 +544,7 @@ function exportSetToPrintPdf(setObj, opts = {}) {
             return `<div class="opt ${isRight ? 'ans-red' : ''}"><strong>${k}.</strong> ${renderMathHtml(sub.options[k])}</div>`;
           }).join('');
           ansSummary.push(`<strong>Câu ${qNum}:</strong> ${correctLetter}`);
-          return `<div class="q-block"><div class="q-stem"><strong>Câu ${qNum}.</strong> ${renderMathHtml(sub.question || '')}</div><div class="opts">${optsHtml}</div></div>`;
+          return secHdrHtml + `<div class="q-block"><div class="q-stem"><strong>Câu ${qNum}.</strong> ${renderMathHtml(sub.question || '')}</div><div class="opts">${optsHtml}</div></div>`;
         }).join('');
         return passageHtml + subBlocks;
       }
@@ -528,13 +561,13 @@ function exportSetToPrintPdf(setObj, opts = {}) {
           return `<div class="opt ${withKey && isTrue ? 'ans-red' : ''}"><strong>${lbl})</strong> ${renderMathHtml(cleanQ)}${withKey ? ` <span class="tag">${isTrue ? '(Đúng)' : '(Sai)'}</span>` : ''}</div>`;
         }).join('');
         ansSummary.push(`<strong>Câu ${qNum}:</strong> ${tfAns.join(', ')}`);
-        return `<div class="q-block"><div class="q-stem"><strong>Câu ${qNum}.</strong> ${renderMathHtml(item.context || 'Cho các nhận định sau:')}</div>${imgsHtml}${tblHtml}<div class="opts">${subHtml}</div></div>`;
+        return secHdrHtml + `<div class="q-block"><div class="q-stem"><strong>Câu ${qNum}.</strong> ${renderMathHtml(item.context || 'Cho các nhận định sau:')}</div>${imgsHtml}${tblHtml}<div class="opts">${subHtml}</div></div>`;
       } else if (item.kind === 'short') {
         const q = item.q;
         const imgsHtml = (q.images || []).map(s => `<img src="${s}" class="q-img"/>`).join('');
         const tblHtml = q.table ? buildRichTableHtml(q.table, false) : '';
         ansSummary.push(`<strong>Câu ${qNum}:</strong> ${escapeHtml(q.answer || '')}`);
-        return `<div class="q-block"><div class="q-stem"><strong>Câu ${qNum}.</strong> ${renderMathHtml(q.question || '')}</div>${imgsHtml}${tblHtml}${withKey ? `<div class="opt ans-red"><strong>Đáp án:</strong> ${escapeHtml(q.answer || '')}</div>` : '<div class="opt muted">Trả lời: ......................................................</div>'}</div>`;
+        return secHdrHtml + `<div class="q-block"><div class="q-stem"><strong>Câu ${qNum}.</strong> ${renderMathHtml(q.question || '')}</div>${imgsHtml}${tblHtml}${withKey ? `<div class="opt ans-red"><strong>Đáp án:</strong> ${escapeHtml(q.answer || '')}</div>` : '<div class="opt muted">Trả lời: ......................................................</div>'}</div>`;
       } else {
         const q = item.q;
         const correctLetter = String(q.answer || 'A').toUpperCase();
@@ -545,7 +578,7 @@ function exportSetToPrintPdf(setObj, opts = {}) {
           return `<div class="opt ${isRight ? 'ans-red' : ''}"><strong>${k}.</strong> ${renderMathHtml(q.options[k])}</div>`;
         }).join('');
         ansSummary.push(`<strong>Câu ${qNum}:</strong> ${correctLetter}`);
-        return `<div class="q-block"><div class="q-stem"><strong>Câu ${qNum}.</strong> ${renderMathHtml(q.question || '')}</div>${imgsHtml}${tblHtml}<div class="opts">${optsHtml}</div></div>`;
+        return secHdrHtml + `<div class="q-block"><div class="q-stem"><strong>Câu ${qNum}.</strong> ${renderMathHtml(q.question || '')}</div>${imgsHtml}${tblHtml}<div class="opts">${optsHtml}</div></div>`;
       }
     }).join('');
     const subLine = `${escapeHtml(formatQuestionCountLabel(setObj.questions))}${withKey ? ' • BẢN KÈM ĐÁP ÁN' : ''}${examCode ? ` • <strong>MÃ ĐỀ ${examCode}</strong>` : ''}`;
