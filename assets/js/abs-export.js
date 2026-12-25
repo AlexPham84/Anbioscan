@@ -4,34 +4,71 @@
 // ==================== EXPORT EXAM SET (.DOCX & PRINT/PDF A4) ====================
 let _exportTargetSet = null;
 
+function closeExportCountMenu() {
+  const m = document.getElementById('menu-export-set-count');
+  if (m) m.classList.add('hidden');
+}
+
+function setExportCountVal(val) {
+  const n = Math.min(48, Math.max(1, parseInt(val, 10) || 1));
+  const inp = document.getElementById('inp-export-set-count');
+  const lbl = document.getElementById('lbl-export-set-count');
+  const menu = document.getElementById('menu-export-set-count');
+  if (inp) inp.value = String(n);
+  if (lbl) lbl.textContent = String(n);
+  if (menu) {
+    menu.querySelectorAll('button[data-v]').forEach(b => {
+      const act = Number(b.dataset.v) === n;
+      b.classList.toggle('bg-emerald-600', act);
+      b.classList.toggle('text-white', act);
+      b.classList.toggle('font-extrabold', act);
+    });
+  }
+  syncExportModalUI();
+}
+
 function syncExportModalUI() {
   const mode = document.querySelector('input[name="export-set-mode"]:checked')?.value || 'student';
-  const shuffleBox = document.getElementById('export-set-shuffle-box');
-  const keyNote = document.getElementById('export-set-key-note');
+  const sec3 = document.getElementById('export-set-section-3');
+  const btnCount = document.getElementById('btn-export-set-count');
+  const inpCount = document.getElementById('inp-export-set-count');
+  const lblCount = document.getElementById('lbl-export-set-count');
   const chkShuffle = document.getElementById('chk-export-set-shuffle');
-  const countRow = document.getElementById('export-set-count-row');
-  if (mode === 'key') {
-    if (chkShuffle) chkShuffle.checked = false;
-    if (shuffleBox) shuffleBox.classList.add('hidden');
-    if (countRow) countRow.classList.add('hidden');
-    if (keyNote) keyNote.classList.remove('hidden');
+  const shuffleWrap = document.getElementById('export-set-shuffle-wrap');
+  const isKey = mode === 'key';
+
+  if (isKey) {
+    closeExportCountMenu();
+    if (inpCount) inpCount.value = '1';
+    if (lblCount) lblCount.textContent = '1';
+    if (chkShuffle) { chkShuffle.checked = false; chkShuffle.disabled = true; }
+    if (btnCount) btnCount.disabled = true;
+    if (sec3) sec3.classList.add('opacity-45', 'pointer-events-none');
+    if (shuffleWrap) shuffleWrap.classList.remove('opacity-50', 'pointer-events-none');
+    return;
+  }
+
+  if (sec3) sec3.classList.remove('opacity-45', 'pointer-events-none');
+  if (btnCount) btnCount.disabled = false;
+  const count = Math.min(48, Math.max(1, parseInt(inpCount?.value || '1', 10) || 1));
+  if (count >= 2) {
+    if (chkShuffle) { chkShuffle.checked = true; chkShuffle.disabled = true; }
+    if (shuffleWrap) shuffleWrap.classList.add('opacity-50', 'pointer-events-none');
   } else {
-    if (shuffleBox) shuffleBox.classList.remove('hidden');
-    if (keyNote) keyNote.classList.add('hidden');
-    if (countRow) countRow.classList.toggle('hidden', !(chkShuffle && chkShuffle.checked));
+    if (chkShuffle) chkShuffle.disabled = false;
+    if (shuffleWrap) shuffleWrap.classList.remove('opacity-50', 'pointer-events-none');
   }
 }
 
 function resetExportModalDefaults() {
+  closeExportCountMenu();
   const fmtDocx = document.querySelector('input[name="export-set-fmt"][value="docx"]');
   if (fmtDocx) fmtDocx.checked = true;
   const modeStudent = document.querySelector('input[name="export-set-mode"][value="student"]');
   if (modeStudent) modeStudent.checked = true;
   const chkShuffle = document.getElementById('chk-export-set-shuffle');
-  if (chkShuffle) chkShuffle.checked = false;
-  const countInp = document.getElementById('inp-export-set-count');
-  if (countInp) countInp.value = '4';
-  syncExportModalUI();
+  if (chkShuffle) { chkShuffle.checked = false; chkShuffle.disabled = false; }
+  setExportCountVal(1);
 }
 
 function openExportSetModal(setObj) {
@@ -62,39 +99,41 @@ function escapeXmlDocx(str) {
 
 function buildExportQuestionItems(setObj, shuffle, seedOffset = 0) {
   const qs = Array.isArray(setObj.questions) ? setObj.questions : [];
-  const keepSections = setObj.keepSections !== false && qs.some(q => q && String(q.sectionTitle || '').trim() !== '');
+  const hasSections = qs.some(q => q && String(q.sectionTitle || '').trim() !== '');
+  const hiddenSections = (setObj.hiddenSections && typeof setObj.hiddenSections === 'object') ? setObj.hiddenSections : {};
   const groups = [];
   const tfMap = new Map();
   const psgMap = new Map();
   qs.forEach((q, idx) => {
-    const secTitle = keepSections ? String(q.sectionTitle || '').trim() : '';
+    const rawSec = String(q.sectionTitle || '').trim();
+    const secTitle = (rawSec && !hiddenSections[rawSec]) ? rawSec : '';
     if (q.type === 'tf' && q.tfGroupId) {
       if (!tfMap.has(q.tfGroupId)) {
-        const g = { kind: 'tf_group', sectionTitle: secTitle, tfGroupId: q.tfGroupId, context: q.context || '', images: Array.isArray(q.images) ? [...q.images] : [], table: q.table || null, items: [] };
+        const g = { kind: 'tf_group', sectionGroup: rawSec, sectionTitle: secTitle, tfGroupId: q.tfGroupId, context: q.context || '', images: Array.isArray(q.images) ? [...q.images] : [], table: q.table || null, items: [] };
         tfMap.set(q.tfGroupId, g);
         groups.push(g);
       }
       tfMap.get(q.tfGroupId).items.push({ ...q });
     } else if (q.passageGroupId && q.context) {
       if (!psgMap.has(q.passageGroupId)) {
-        const g = { kind: 'passage_group', sectionTitle: secTitle, passageGroupId: q.passageGroupId, context: q.context || '', images: Array.isArray(q.images) ? [...q.images] : [], table: q.table || null, items: [] };
+        const g = { kind: 'passage_group', sectionGroup: rawSec, sectionTitle: secTitle, passageGroupId: q.passageGroupId, context: q.context || '', images: Array.isArray(q.images) ? [...q.images] : [], table: q.table || null, items: [] };
         psgMap.set(q.passageGroupId, g);
         groups.push(g);
       }
       psgMap.get(q.passageGroupId).items.push({ ...q, options: q.options ? { ...q.options } : {}, origIdx: idx });
     } else {
-      groups.push({ kind: q.type === 'short' ? 'short' : 'mcq', sectionTitle: secTitle, q: { ...q, options: q.options ? { ...q.options } : {} }, origIdx: idx });
+      groups.push({ kind: q.type === 'short' ? 'short' : 'mcq', sectionGroup: rawSec, sectionTitle: secTitle, q: { ...q, options: q.options ? { ...q.options } : {} }, origIdx: idx });
     }
   });
   const baseSeed = (((Date.now() & 0x7fffffff) ^ Math.imul((seedOffset + 1), 2654435761)) >>> 0) || (seedOffset + 101);
   let out = groups;
   if (shuffle && typeof window.spShuffleArr === 'function' && typeof window.spMakeRng === 'function') {
     const grpRng = window.spMakeRng(baseSeed);
-    if (keepSections) {
+    if (hasSections) {
       const secBuckets = [];
       const secMap = new Map();
       groups.forEach(g => {
-        const sKey = g.sectionTitle || '';
+        const sKey = g.sectionGroup || '';
         if (!secMap.has(sKey)) {
           const arr = [];
           secMap.set(sKey, arr);
@@ -634,29 +673,53 @@ function exportSetToPrintPdf(setObj, opts = {}) {
   win.document.close();
 }
 
-(function wireExportSetModal() {
+function wireExportSetModal() {
   const modal = document.getElementById('modal-export-set');
   const closeModal = () => { if (modal) modal.classList.add('hidden'); resetExportModalDefaults(); };
   document.getElementById('btn-close-export-set')?.addEventListener('click', closeModal);
   document.getElementById('btn-cancel-export-set')?.addEventListener('click', closeModal);
-  modal?.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+  modal?.addEventListener('click', (e) => {
+    closeExportCountMenu();
+    if (e.target === modal) closeModal();
+  });
   document.querySelectorAll('input[name="export-set-mode"]').forEach(r => {
     r.addEventListener('change', syncExportModalUI);
   });
   document.getElementById('chk-export-set-shuffle')?.addEventListener('change', syncExportModalUI);
-  const countInput = document.getElementById('inp-export-set-count');
-  countInput?.addEventListener('change', () => {
-    let v = parseInt(countInput.value, 10) || 1;
-    if (v < 1) v = 1;
-    if (v > 48) v = 48;
-    countInput.value = String(v);
-  });
-  document.querySelectorAll('.export-count-preset').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const n = parseInt(btn.getAttribute('data-count'), 10) || 1;
-      if (countInput) countInput.value = String(Math.min(48, Math.max(1, n)));
+
+  const btnCount = document.getElementById('btn-export-set-count');
+  const menuCount = document.getElementById('menu-export-set-count');
+  if (menuCount && menuCount.children.length === 0) {
+    for (let n = 1; n <= 48; n++) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.dataset.v = String(n);
+      b.className = 'w-full py-1.5 text-center text-xs font-semibold hover:bg-slate-100 transition cursor-pointer';
+      b.textContent = String(n);
+      b.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setExportCountVal(n);
+        closeExportCountMenu();
+      });
+      menuCount.appendChild(b);
+    }
+  }
+  if (btnCount && menuCount) {
+    btnCount.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (btnCount.disabled) return;
+      const opening = menuCount.classList.contains('hidden');
+      closeExportCountMenu();
+      if (opening) {
+        menuCount.classList.remove('hidden');
+        const curV = document.getElementById('inp-export-set-count')?.value || '1';
+        const act = menuCount.querySelector(`button[data-v="${curV}"]`);
+        if (act) act.scrollIntoView({ block: 'nearest' });
+      }
     });
-  });
+    menuCount.addEventListener('click', (e) => e.stopPropagation());
+  }
+
   document.getElementById('btn-export-current-set')?.addEventListener('click', () => {
     const setObj = state.questionSets.find(s => s.id === state.editingSetId) || getActiveSet();
     openExportSetModal(setObj);
@@ -666,13 +729,9 @@ function exportSetToPrintPdf(setObj, opts = {}) {
     const fmt = document.querySelector('input[name="export-set-fmt"]:checked')?.value || 'docx';
     const mode = document.querySelector('input[name="export-set-mode"]:checked')?.value || 'student';
     const withKey = mode === 'key';
-    const shuffle = !withKey && !!(document.getElementById('chk-export-set-shuffle')?.checked);
-    let variantCount = 1;
-    if (shuffle) {
-      variantCount = parseInt(document.getElementById('inp-export-set-count')?.value, 10) || 1;
-      if (variantCount < 1) variantCount = 1;
-      if (variantCount > 48) variantCount = 48;
-    }
+    const rawCount = Math.min(48, Math.max(1, parseInt(document.getElementById('inp-export-set-count')?.value || '1', 10) || 1));
+    const variantCount = withKey ? 1 : rawCount;
+    const shuffle = !withKey && (variantCount >= 2 || !!(document.getElementById('chk-export-set-shuffle')?.checked));
     const btn = document.getElementById('btn-confirm-export-set');
     if (btn) { btn.disabled = true; btn.textContent = variantCount > 1 ? `⏳ Đang tạo ${variantCount} mã đề...` : '⏳ Đang xuất...'; }
     try {
@@ -683,7 +742,11 @@ function exportSetToPrintPdf(setObj, opts = {}) {
       console.error('Export set error:', err);
       showToast('Lỗi xuất file đề: ' + (err.message || err), 'error');
     } finally {
-      if (btn) { btn.disabled = false; btn.textContent = '📥 Xuất file ngay'; }
+      if (btn) { btn.disabled = false; btn.textContent = '📥 Xuất file'; }
     }
   });
+}
+
+(function initAbsExportModule() {
+  wireExportSetModal();
 })();
