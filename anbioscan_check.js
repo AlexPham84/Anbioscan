@@ -938,6 +938,19 @@ check('Gói v10.9.12 (GV gộp Đ/S, tiêu đề sẵn sàng, STT 01-99, bỏ Re
   return 'Đủ cụm v10.9.12: tổng kết GV khớp HS + tên đề lên trên + STT 01-99 + gỡ Reload + xáo 1-48 mã đề + thanh Thống kê 1 dòng + đồng bộ Lớp tự do & 1. Tên lớp';
 });
 
+// 73. Gói nâng cấp v10.9.13 (Đánh số lại theo phần, Chế độ GV/HS theo phần & luôn trộn, gộp Đ/S xem lại, nút Sửa/Sử dụng icon, mã đề 4 số THPT 2025 & dàn trang gọn)
+check('Gói v10.9.13 (Đánh số 1-n theo phần, GV/HS theo phần, gộp Đ/S xem lại, sửa/dùng icon, mã đề 0101 & dàn trang gọn)', () => {
+  assert(!staticIds.has('chk-hw-shuffle') && !staticIds.has('chk-sp-shuffle'), 'Chưa bỏ ô chọn Xáo trộn ở Giao bài và Chế độ HS (cả hai luôn trộn)');
+  assert(staticIds.has('tv-q-section-banner') && mainJs.includes('const tvSecBanner = document.getElementById(\'tv-q-section-banner\')'), 'Chế độ GV chưa có thanh tiêu đề phần gọn 1 dòng');
+  assert(mainJs.includes('const revSteps = buildLogicalQuestionSteps(qListForRev);') && !mainJs.includes("${finHasSub ? 'ý đúng' : 'câu đúng'}"), 'Màn hình nộp bài Giao bài chưa gộp câu Đ/S thành 1 khung hoặc chưa bỏ đếm ý đúng');
+  assert(mainJs.includes('data-hw-status-badge="${hw.hwId}"') && mainJs.includes('const nextClosed = !hw.closed;'), 'Nút khóa Giao bài chưa cập nhật tại chỗ chống giật màn hình');
+  assert(mainJs.includes("useTip: 'Sử dụng đề này'") && mainJs.includes("useTip: 'Sử dụng danh sách này'") && html.includes('2. Dán từ Word/ Excel hoặc gõ trực tiếp'), 'Chưa đồng bộ nút Sửa/Sử dụng dạng icon bật-tắt cho tab Đề & Danh sách hoặc nhãn 2. Dán từ Word/ Excel');
+  assert(html.includes('📥 Xuất đề thi') && html.includes('1. Định dạng') && html.includes('In/ Lưu pdf') && html.includes('2. Loại đề') && html.includes('3. Mã đề') && html.includes('export-radio-rose'), 'Modal Xuất đề thi chưa đồng bộ đầy đủ nhãn mới và màu nền tối cho Đề có đáp án');
+  assert(exportJs.includes('function formatExamCode4(') && exportJs.includes('function getMcqOptionColumns(') && exportJs.includes('(kèm đáp án)') && !exportJs.includes('Trả lời: .............'), 'abs-export.js chưa dùng mã đề 4 chữ số bên phải, dàn trang NLC/TLN gọn hoặc bỏ dòng Trả lời');
+  assert(staticIds.has('stats-mode-hint') && html.includes('Thống kê chỉ dành cho chế độ GV và chế độ HS. Kết quả Giao bài xem tại mục Giao bài.'), 'Tab Thống kê chưa có dòng chú thích chuẩn Hướng A');
+  return 'Đủ 19 hạng mục v10.9.13: đánh số 1-n theo phần, GV hiện phần gọn + HS/Giao bài luôn trộn, gộp Đ/S xem lại, khóa tại chỗ, Sửa/Dùng icon, mã đề 0101 THPT 2025 bên phải & dàn trang NLC/TLN gọn';
+});
+
 console.log(`\n=== KẾT QUẢ: ${passed} ĐẠT / ${failed} LỖI ===`);
 
 process.exit(failed > 0 ? 1 : 0);
