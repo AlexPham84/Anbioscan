@@ -45,7 +45,7 @@ function assert(cond, msg) {
 
 // 1. Đồng bộ phiên bản (APP_VERSION và 6 vị trí hiển thị)
 check('Đồng bộ số phiên bản (6 vị trí)', () => {
-  const m = html.match(/const\s+APP_VERSION\s*=\s*'(v\d+\.\d+\.\d+)'/);
+  const m = html.match(/const\s+APP_VERSION\s*=\s*'(v\d+(?:\.\d+){2,3})'/);
   assert(m, 'Không tìm thấy hằng APP_VERSION');
   const ver = m[1];
   const count = html.split(ver).length - 1;
@@ -949,6 +949,25 @@ check('Gói v10.9.13 (Đánh số 1-n theo phần, GV/HS theo phần, gộp Đ/S
   assert(exportJs.includes('function formatExamCode4(') && exportJs.includes('function getMcqOptionColumns(') && exportJs.includes('(kèm đáp án)') && !exportJs.includes('Trả lời: .............'), 'abs-export.js chưa dùng mã đề 4 chữ số bên phải, dàn trang NLC/TLN gọn hoặc bỏ dòng Trả lời');
   assert(staticIds.has('stats-mode-hint') && html.includes('Thống kê chỉ dành cho chế độ GV và chế độ HS. Kết quả Giao bài xem tại mục Giao bài.'), 'Tab Thống kê chưa có dòng chú thích chuẩn Hướng A');
   return 'Đủ 19 hạng mục v10.9.13: đánh số 1-n theo phần, GV hiện phần gọn + HS/Giao bài luôn trộn, gộp Đ/S xem lại, khóa tại chỗ, Sửa/Dùng icon, mã đề 0101 THPT 2025 bên phải & dàn trang NLC/TLN gọn';
+});
+
+// 74. Gói sửa lỗi & nâng cấp v10.9.14 (Tách Bài+Phần, tự đánh lại số Phần I->II, mở khóa reset câu GV, bỏ chọn lớp/đề trên đầu trang chủ, sửa tràn & bóp chữ di động)
+check('Gói v10.9.14 (Tách Bài+Phần, tự đánh số phần I->II, mở khóa reset GV, nút Đổi DS/Đề, vá giao diện di động)', () => {
+  assert(mainJs.includes('window.renumberSectionTitle =') && mainJs.includes('window.getEffectiveSectionMap =') && mainJs.includes('isLessonOrTopicHeader'), 'Thiếu tách nhóm Bài+Phần hoặc hàm tự đánh lại số phần liên tục');
+  assert(!staticIds.has('tv-control-strip') && staticIds.has('btn-home-change-class') && staticIds.has('btn-home-change-set'), 'Chưa bỏ thanh chọn lớp/đề phía trên trang chủ hoặc thiếu nút Đổi danh sách / Đổi đề');
+  assert(!html.includes('Phân bố lựa chọn (A – B – C – D)') && html.includes('Phân bố lựa chọn'), 'Chưa bỏ (A – B – C – D) ở tiêu đề Phân bố lựa chọn');
+  assert(staticIds.has('btn-timeup-unlock') && !staticIds.has('timeup-banner-sub') && !html.includes('Hệ thống đã tự động khóa câu hỏi này.'), 'Chưa chuyển nút Đã khóa thành nút mở khóa reset câu hỏi hoặc chưa bỏ dòng chú thích dưới Hết giờ trả lời');
+  assert(html.includes('relative flex flex-wrap items-center gap-1.5') && mainJs.includes('flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1.5 sm:gap-2'), 'Chưa vá lỗi tràn nút di động chế độ GV và lỗi bóp chữ dọc 1 ký tự/dòng ở tab Đề');
+  return 'Đủ gói v10.9.14: tách Bài+Phần, tự đánh lại Phần I->II & nối số phần ẩn, bấm Đã khóa reset câu GV, bỏ thanh chọn lớp/đề trên đầu + nút Đổi DS/Đề, vá 2 lỗi di động';
+});
+
+// 75. Chuẩn mặc định Chế độ GV v10.10.1.1 (tắt tự đếm giờ, thời gian NLC 30s - Đ/S 90s - TLN 60s)
+check('Gói v10.10.1.1 (Mặc định tắt tự đếm giờ GV & thời gian NLC 30s - Đ/S 90s - TLN 60s)', () => {
+  assert(html.includes('<input id="chk-auto-timer" type="checkbox" class="sr-only peer" />'), 'Nút gạt Tự đếm giờ vẫn đang bật mặc định trong HTML');
+  assert(mainJs.includes('autoTimer: false,') && mainJs.includes('timerDurations: { mcq: 30, tf: 90, short: 60 },'), 'State mặc định chưa đặt autoTimer: false hoặc timerDurations { mcq: 30, tf: 90, short: 60 }');
+  assert(html.includes('<input id="input-timer-tf" type="number" min="1" max="600" value="90"'), 'Ô nhập thời gian Đúng / Sai chưa đặt mặc định 90s');
+  assert(mainJs.includes('timerDefaultsV1010'), 'Thiếu cờ đồng bộ/di chuyển mặc định timerDefaultsV1010 cho tài khoản cũ');
+  return 'Mặc định tắt tự đếm giờ GV + NLC 30s / Đ/S 90s / TLN 60s + tự nâng cấp cho tài khoản cũ';
 });
 
 console.log(`\n=== KẾT QUẢ: ${passed} ĐẠT / ${failed} LỖI ===`);
