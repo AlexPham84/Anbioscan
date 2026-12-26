@@ -1,4 +1,4 @@
-/* Anbioscan Export Module (.docx & Print/PDF A4) — v10.9.13 */
+/* Anbioscan Export Module (.docx & Print/PDF A4) — v10.10.1.1 */
 /* Đặt file này trong thư mục assets/js/abs-export.js cùng cấp thư mục assets/ trên GitHub */
 
 // ==================== EXPORT EXAM SET (.DOCX & PRINT/PDF A4) ====================
@@ -99,30 +99,38 @@ function escapeXmlDocx(str) {
 
 function buildExportQuestionItems(setObj, shuffle, seedOffset = 0) {
   const qs = Array.isArray(setObj.questions) ? setObj.questions : [];
-  const hasSections = qs.some(q => q && String(q.sectionTitle || '').trim() !== '');
   const hiddenSections = (setObj.hiddenSections && typeof setObj.hiddenSections === 'object') ? setObj.hiddenSections : {};
+  const secInfoMap = (typeof window.getEffectiveSectionMap === 'function')
+    ? window.getEffectiveSectionMap(qs, hiddenSections)
+    : null;
+  const hasSections = qs.some(q => q && String(q.sectionGroup || q.sectionTitle || q.lessonTitle || '').trim() !== '');
   const groups = [];
   const tfMap = new Map();
   const psgMap = new Map();
   qs.forEach((q, idx) => {
     const rawSec = String(q.sectionTitle || '').trim();
-    const secTitle = (rawSec && !hiddenSections[rawSec]) ? rawSec : '';
+    const secKey = String(q.sectionGroup || rawSec || q.lessonTitle || '').trim();
+    const eff = secInfoMap ? secInfoMap.byKey.get(secKey) : null;
+    const secTitle = eff
+      ? (eff.visible ? eff.displayTitle : '')
+      : ((rawSec && !hiddenSections[secKey] && !hiddenSections[rawSec]) ? rawSec : '');
+    const lessonTitle = String(q.lessonTitle || '').trim();
     if (q.type === 'tf' && q.tfGroupId) {
       if (!tfMap.has(q.tfGroupId)) {
-        const g = { kind: 'tf_group', sectionGroup: rawSec, sectionTitle: secTitle, tfGroupId: q.tfGroupId, context: q.context || '', images: Array.isArray(q.images) ? [...q.images] : [], table: q.table || null, items: [] };
+        const g = { kind: 'tf_group', lessonTitle, sectionGroup: secKey, sectionTitle: secTitle, tfGroupId: q.tfGroupId, context: q.context || '', images: Array.isArray(q.images) ? [...q.images] : [], table: q.table || null, items: [] };
         tfMap.set(q.tfGroupId, g);
         groups.push(g);
       }
       tfMap.get(q.tfGroupId).items.push({ ...q });
     } else if (q.passageGroupId && q.context) {
       if (!psgMap.has(q.passageGroupId)) {
-        const g = { kind: 'passage_group', sectionGroup: rawSec, sectionTitle: secTitle, passageGroupId: q.passageGroupId, context: q.context || '', images: Array.isArray(q.images) ? [...q.images] : [], table: q.table || null, items: [] };
+        const g = { kind: 'passage_group', lessonTitle, sectionGroup: secKey, sectionTitle: secTitle, passageGroupId: q.passageGroupId, context: q.context || '', images: Array.isArray(q.images) ? [...q.images] : [], table: q.table || null, items: [] };
         psgMap.set(q.passageGroupId, g);
         groups.push(g);
       }
       psgMap.get(q.passageGroupId).items.push({ ...q, options: q.options ? { ...q.options } : {}, origIdx: idx });
     } else {
-      groups.push({ kind: q.type === 'short' ? 'short' : 'mcq', sectionGroup: rawSec, sectionTitle: secTitle, q: { ...q, options: q.options ? { ...q.options } : {} }, origIdx: idx });
+      groups.push({ kind: q.type === 'short' ? 'short' : 'mcq', lessonTitle, sectionGroup: secKey, sectionTitle: secTitle, q: { ...q, options: q.options ? { ...q.options } : {} }, origIdx: idx });
     }
   });
   const baseSeed = (((Date.now() & 0x7fffffff) ^ Math.imul((seedOffset + 1), 2654435761)) >>> 0) || (seedOffset + 101);
@@ -508,23 +516,27 @@ async function exportSetToDocx(setObj, opts = {}) {
     answerKeyGroups.push(curKeyGroup);
     let qNum = 0;
     let totalEmitted = 0;
-    let lastSecGroup = '__INIT__';
-    let lastSecTitle = '';
+    let lastLessonTitle = '';
+    let lastVisibleSecKey = '__INIT__';
     for (const item of items) {
-      const curSecGrp = String(item.sectionGroup || '').trim();
-      if (hasAnySection && curSecGrp !== lastSecGroup) {
-        lastSecGroup = curSecGrp;
-        qNum = 0;
-        if (curKeyGroup.answers.length > 0) {
-          curKeyGroup = { sectionTitle: item.sectionTitle || curSecGrp, answers: [] };
-          answerKeyGroups.push(curKeyGroup);
-        } else {
-          curKeyGroup.sectionTitle = item.sectionTitle || curSecGrp;
-        }
+      if (item.lessonTitle && item.lessonTitle !== lastLessonTitle) {
+        lastLessonTitle = item.lessonTitle;
+        bodyParts.push(makePara(makeRun(item.lessonTitle, { bold: true, size: 26, color: '0F172A' }), { spaceBefore: totalEmitted > 0 ? 200 : 60, spaceAfter: 80 }));
       }
-      if (item.sectionTitle && item.sectionTitle !== lastSecTitle) {
-        lastSecTitle = item.sectionTitle;
-        bodyParts.push(makePara(makeRun(item.sectionTitle, { bold: true, size: 26, color: '0F172A' }), { spaceBefore: totalEmitted > 0 ? 180 : 60, spaceAfter: 80 }));
+      if (item.sectionTitle) {
+        const visKey = `${item.lessonTitle || ''}||${item.sectionTitle}`;
+        if (visKey !== lastVisibleSecKey) {
+          lastVisibleSecKey = visKey;
+          qNum = 0;
+          const keySecLbl = item.lessonTitle ? `${item.lessonTitle} — ${item.sectionTitle}` : item.sectionTitle;
+          if (curKeyGroup.answers.length > 0) {
+            curKeyGroup = { sectionTitle: keySecLbl, answers: [] };
+            answerKeyGroups.push(curKeyGroup);
+          } else {
+            curKeyGroup.sectionTitle = keySecLbl;
+          }
+          bodyParts.push(makePara(makeRun(item.sectionTitle, { bold: true, size: 26, color: '0F172A' }), { spaceBefore: totalEmitted > 0 ? 160 : 60, spaceAfter: 80 }));
+        }
       }
       if (item.kind === 'passage_group') {
         const ctxLines = String(item.context || '').split(/\n+/).map(s => s.trim()).filter(Boolean);
@@ -702,24 +714,28 @@ function exportSetToPrintPdf(setObj, opts = {}) {
     ansGroups.push(curAnsGroup);
     let qNum = 0;
     let totalEmitted = 0;
-    let lastSecGrp = '__INIT__';
-    let lastPdfSec = '';
+    let lastPdfLesson = '';
+    let lastVisiblePdfSecKey = '__INIT__';
     const blocks = items.map(item => {
-      const curSecGrp = String(item.sectionGroup || '').trim();
-      if (hasAnySection && curSecGrp !== lastSecGrp) {
-        lastSecGrp = curSecGrp;
-        qNum = 0;
-        if (curAnsGroup.answers.length > 0) {
-          curAnsGroup = { sectionTitle: item.sectionTitle || curSecGrp, answers: [] };
-          ansGroups.push(curAnsGroup);
-        } else {
-          curAnsGroup.sectionTitle = item.sectionTitle || curSecGrp;
-        }
-      }
       let secHdrHtml = '';
-      if (item.sectionTitle && item.sectionTitle !== lastPdfSec) {
-        lastPdfSec = item.sectionTitle;
-        secHdrHtml = `<div style="font-weight:700;font-size:13pt;margin:${totalEmitted > 0 ? '14px' : '4px'} 0 6px;page-break-after:avoid">${escapeHtml(item.sectionTitle)}</div>`;
+      if (item.lessonTitle && item.lessonTitle !== lastPdfLesson) {
+        lastPdfLesson = item.lessonTitle;
+        secHdrHtml += `<div style="font-weight:700;font-size:13pt;margin:${totalEmitted > 0 ? '16px' : '4px'} 0 6px;page-break-after:avoid">${escapeHtml(item.lessonTitle)}</div>`;
+      }
+      if (item.sectionTitle) {
+        const visKey = `${item.lessonTitle || ''}||${item.sectionTitle}`;
+        if (visKey !== lastVisiblePdfSecKey) {
+          lastVisiblePdfSecKey = visKey;
+          qNum = 0;
+          const keySecLbl = item.lessonTitle ? `${item.lessonTitle} — ${item.sectionTitle}` : item.sectionTitle;
+          if (curAnsGroup.answers.length > 0) {
+            curAnsGroup = { sectionTitle: keySecLbl, answers: [] };
+            ansGroups.push(curAnsGroup);
+          } else {
+            curAnsGroup.sectionTitle = keySecLbl;
+          }
+          secHdrHtml += `<div style="font-weight:700;font-size:13pt;margin:${totalEmitted > 0 ? '14px' : '4px'} 0 6px;page-break-after:avoid">${escapeHtml(item.sectionTitle)}</div>`;
+        }
       }
       if (item.kind === 'passage_group') {
         const imgsHtml = (item.images || []).map(s => `<img src="${s}" class="q-img"/>`).join('');
