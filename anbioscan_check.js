@@ -979,6 +979,16 @@ check('Gói v10.10.1.2 (Gọn giờ GV/HS 20p mặc định tắt, hiện tên B
   return 'Ẩn 3 ô giờ GV khi tắt + Chế độ HS mặc định tắt (20 phút) + hiện tên Bài ở GV/HS/Giao bài + ẩn +15s khi rảnh + sạch mã chết';
 });
 
+// 77. Gói tinh gọn Trang chủ & Kho đề/Danh sách v10.10.1.3
+check('Gói v10.10.1.3 (Bỏ chú thích Chế độ HS, chỉ hiện số câu, icon Đổi đề/Đổi DS cạnh Thống kê chi tiết & nút về Trang chủ trên thẻ đang dùng)', () => {
+  assert(!html.includes('HS nộp bài sớm sẽ chỉ thấy điểm trước'), 'Chưa bỏ chú thích thừa trong khung Chế độ HS');
+  assert(!staticIds.has('ready-class-badge') && staticIds.has('ready-count-badge'), 'Thẻ trên màn hình sẵn sàng vẫn còn ready-class-badge thay vì chỉ thống kê số câu');
+  assert(html.includes('id="btn-home-change-set"') && html.includes('<span>Đổi đề</span>') && html.includes('<span>Đổi danh sách</span>'), 'Nút Đổi đề hoặc Đổi danh sách chưa có icon đồng bộ');
+  assert(mainJs.includes('data-act="home"') && mainJs.includes('data-tip="Quay lại trang chủ"'), 'Thẻ đang dùng trong Kho đề & Danh sách chưa có nút icon Quay lại trang chủ');
+  assert(!mainJs.includes("getElementById('tv-control-strip')"), 'Còn sót tham chiếu tv-control-strip chết');
+  return 'Bỏ chú thích Chế độ HS + chỉ hiện số câu + icon Đổi đề/Đổi DS kế Thống kê chi tiết + nút về Trang chủ trên thẻ đang dùng';
+});
+
 console.log(`\n=== KẾT QUẢ: ${passed} ĐẠT / ${failed} LỖI ===`);
 
 process.exit(failed > 0 ? 1 : 0);
