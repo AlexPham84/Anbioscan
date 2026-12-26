@@ -1,4 +1,4 @@
-/* Anbioscan Export Module (.docx & Print/PDF A4) — v10.10.1.1 */
+/* Anbioscan Export Module (.docx & Print/PDF A4) — v10.10.1.2 */
 /* Đặt file này trong thư mục assets/js/abs-export.js cùng cấp thư mục assets/ trên GitHub */
 
 // ==================== EXPORT EXAM SET (.DOCX & PRINT/PDF A4) ====================
