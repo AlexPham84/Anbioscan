@@ -1,4 +1,4 @@
-/* Anbioscan Export Module (.docx & Print/PDF A4) — v10.9.12 */
+/* Anbioscan Export Module (.docx & Print/PDF A4) — v10.9.13 */
 /* Đặt file này trong thư mục assets/js/abs-export.js cùng cấp thư mục assets/ trên GitHub */
 
 // ==================== EXPORT EXAM SET (.DOCX & PRINT/PDF A4) ====================
@@ -206,6 +206,54 @@ async function dataUrlToPngBytes(dataUrl) {
   });
 }
 
+function measurePlainOptLen(raw) {
+  return String(raw || '')
+    .replace(/\[\/?(?:b|i|u|sup|sub|c|bg|sz|f|align)(?::[^\]]+)?\]/g, '')
+    .replace(/\\(?:text|mathrm|mathbf|mathit|operatorname)\{([^{}]*)\}/g, '$1')
+    .replace(/\\[a-zA-Z]+/g, 'x')
+    .replace(/[$^{}]/g, '')
+    .trim().length;
+}
+
+function getMcqOptionColumns(optsObj) {
+  const keys = ['A', 'B', 'C', 'D'].filter(k => optsObj && String(optsObj[k] || '').trim() !== '');
+  if (keys.length < 2) return 1;
+  const vals = keys.map(k => String(optsObj[k] || '').trim());
+  if (vals.some(v => v.includes('\n') || /\\(?:d|t)?frac\{/.test(v))) return 1;
+  const maxLen = Math.max(...vals.map(measurePlainOptLen));
+  if (keys.length === 4 && maxLen <= 16) return 4;
+  if (maxLen <= 38) return 2;
+  return 1;
+}
+
+function splitCompactShortSubItems(rawQuestion) {
+  const lines = String(rawQuestion || '').split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+  if (lines.length < 3) return null;
+  const itemRe = /^(?:\(\s*\d+\s*\)|\d+\s*[.)])\s+\S+/;
+  let firstItemIdx = -1;
+  for (let i = 1; i < lines.length; i++) {
+    if (itemRe.test(lines[i])) { firstItemIdx = i; break; }
+  }
+  if (firstItemIdx < 0) return null;
+  let endItemIdx = firstItemIdx;
+  while (endItemIdx < lines.length && itemRe.test(lines[endItemIdx])) endItemIdx++;
+  const items = lines.slice(firstItemIdx, endItemIdx);
+  if (items.length < 2) return null;
+  const maxLen = Math.max(...items.map(measurePlainOptLen));
+  const cols = (items.length >= 3 && maxLen <= 16) ? Math.min(4, items.length) : (maxLen <= 34 ? 2 : 1);
+  if (cols <= 1) return null;
+  return {
+    before: lines.slice(0, firstItemIdx).join('\n'),
+    items,
+    after: lines.slice(endItemIdx).join('\n'),
+    cols
+  };
+}
+
+function formatExamCode4(vIdx) {
+  return String(101 + vIdx).padStart(4, '0');
+}
+
 async function exportSetToDocx(setObj, opts = {}) {
   if (typeof JSZip === 'undefined') {
     showToast('Chưa tải được thư viện xuất Word (.docx). Hãy kiểm tra kết nối mạng.', 'error');
@@ -373,25 +421,110 @@ async function exportSetToDocx(setObj, opts = {}) {
     }
   };
 
+  const makeBorderlessGridXml = (cellRunsArr, cols) => {
+    const colW = Math.floor(8900 / cols);
+    const noBorders = '<w:tblBorders><w:top w:val="none"/><w:left w:val="none"/><w:bottom w:val="none"/><w:right w:val="none"/><w:insideH w:val="none"/><w:insideV w:val="none"/></w:tblBorders>';
+    const rowsXml = [];
+    for (let i = 0; i < cellRunsArr.length; i += cols) {
+      const tds = [];
+      for (let c = 0; c < cols; c++) {
+        const rXml = cellRunsArr[i + c] || '';
+        tds.push(`<w:tc><w:tcPr><w:tcW w:w="${colW}" w:type="dxa"/><w:tcMar><w:top w:w="20" w:type="dxa"/><w:bottom w:w="20" w:type="dxa"/><w:left w:w="60" w:type="dxa"/><w:right w:w="60" w:type="dxa"/></w:tcMar></w:tcPr>${makePara(rXml, { spaceAfter: 25 })}</w:tc>`);
+      }
+      rowsXml.push(`<w:tr>${tds.join('')}</w:tr>`);
+    }
+    return `<w:tbl><w:tblPr><w:tblW w:w="8900" w:type="dxa"/><w:tblInd w:w="300" w:type="dxa"/>${noBorders}</w:tblPr>${rowsXml.join('')}</w:tbl>`;
+  };
+
+  const makeExamHeaderDocx = (titleText, subText, examCode) => {
+    if (!examCode) {
+      return makePara(makeRun(titleText, { bold: true, size: 26, color: '0F172A' }), { align: 'center', spaceAfter: 60 }) +
+        makePara(makeRun(subText, { italic: true, size: 26, color: '475569' }), { align: 'center', spaceAfter: 160 });
+    }
+    const noBorders = '<w:tblBorders><w:top w:val="none"/><w:left w:val="none"/><w:bottom w:val="none"/><w:right w:val="none"/><w:insideH w:val="none"/><w:insideV w:val="none"/></w:tblBorders>';
+    const boxBorders = '<w:tcBorders><w:top w:val="single" w:sz="8" w:space="0" w:color="0F172A"/><w:left w:val="single" w:sz="8" w:space="0" w:color="0F172A"/><w:bottom w:val="single" w:sz="8" w:space="0" w:color="0F172A"/><w:right w:val="single" w:sz="8" w:space="0" w:color="0F172A"/></w:tcBorders>';
+    const leftCell = `<w:tc><w:tcPr><w:tcW w:w="7000" w:type="dxa"/><w:vAlign w:val="center"/></w:tcPr>` +
+      makePara(makeRun(titleText, { bold: true, size: 26, color: '0F172A' }), { align: 'center', spaceAfter: 40 }) +
+      makePara(makeRun(subText, { italic: true, size: 26, color: '475569' }), { align: 'center', spaceAfter: 40 }) +
+      `</w:tc>`;
+    const rightCell = `<w:tc><w:tcPr><w:tcW w:w="2200" w:type="dxa"/>${boxBorders}<w:vAlign w:val="center"/><w:tcMar><w:top w:w="80" w:type="dxa"/><w:bottom w:w="80" w:type="dxa"/><w:left w:w="100" w:type="dxa"/><w:right w:w="100" w:type="dxa"/></w:tcMar></w:tcPr>` +
+      makePara(makeRun(`Mã đề: ${examCode}`, { bold: true, size: 26, color: '0F172A' }), { align: 'center', spaceAfter: 0 }) +
+      `</w:tc>`;
+    return `<w:tbl><w:tblPr><w:tblW w:w="9200" w:type="dxa"/>${noBorders}</w:tblPr><w:tr>${leftCell}${rightCell}</w:tr></w:tbl>` +
+      makePara('', { spaceAfter: 80 });
+  };
+
+  const appendMcqOptionsDocx = (optsObj, correctLetter) => {
+    const keys = ['A', 'B', 'C', 'D'].filter(k => optsObj && String(optsObj[k] || '').trim() !== '');
+    const cols = getMcqOptionColumns(optsObj);
+    if (cols > 1) {
+      const cells = keys.map(k => {
+        const optVal = String(optsObj[k] || '').trim();
+        const isRight = withKey && k === correctLetter;
+        return makeRun(`${k}. `, { bold: true, color: isRight ? 'DC2626' : '' }) +
+          makeRichRuns(optVal, { bold: isRight, color: isRight ? 'DC2626' : '' });
+      });
+      bodyParts.push(makeBorderlessGridXml(cells, cols));
+      return;
+    }
+    keys.forEach(k => {
+      const optVal = String(optsObj[k] || '').trim();
+      const isRight = withKey && k === correctLetter;
+      bodyParts.push(makePara(
+        makeRun(`${k}. `, { bold: true, color: isRight ? 'DC2626' : '' }) +
+        makeRichRuns(optVal, { bold: isRight, color: isRight ? 'DC2626' : '' }),
+        { leftIndent: 360, spaceAfter: 45 }
+      ));
+    });
+  };
+
+  const appendShortQuestionDocx = (qNumLabel, rawQ) => {
+    const compact = splitCompactShortSubItems(rawQ);
+    if (!compact) {
+      bodyParts.push(makePara(makeRun(`Câu ${qNumLabel}. `, { bold: true }) + makeRichRuns(rawQ || ''), { spaceBefore: 80, spaceAfter: 60 }));
+      return;
+    }
+    bodyParts.push(makePara(makeRun(`Câu ${qNumLabel}. `, { bold: true }) + makeRichRuns(compact.before), { spaceBefore: 80, spaceAfter: 40 }));
+    bodyParts.push(makeBorderlessGridXml(compact.items.map(it => makeRichRuns(it)), compact.cols));
+    if (compact.after) {
+      bodyParts.push(makePara(makeRichRuns(compact.after), { spaceBefore: 30, spaceAfter: 60 }));
+    }
+  };
+
   const bodyParts = [];
   const allVariantKeys = [];
+  const hasAnySection = (setObj.questions || []).some(q => q && String(q.sectionTitle || '').trim() !== '');
 
   for (let vIdx = 0; vIdx < variantCount; vIdx++) {
     if (vIdx > 0) bodyParts.push(makePageBreakXml());
-    const examCode = shuffle ? String(101 + vIdx) : '';
+    const examCode = shuffle ? formatExamCode4(vIdx) : '';
     const items = buildExportQuestionItems(setObj, shuffle, vIdx);
 
-    bodyParts.push(makePara(makeRun((setObj.name || 'ĐỀ KIỂM TRA').toUpperCase(), { bold: true, size: 26, color: '0F172A' }), { align: 'center', spaceAfter: 60 }));
-    const subText = `${formatQuestionCountLabel(setObj.questions)}${withKey ? ' • BẢN KÈM ĐÁP ÁN' : ''}${examCode ? ` • MÃ ĐỀ ${examCode}` : ''}`;
-    bodyParts.push(makePara(makeRun(subText, { bold: !!examCode, italic: !examCode, size: 26, color: examCode ? '0F172A' : '475569' }), { align: 'center', spaceAfter: 180 }));
+    const subText = `${formatQuestionCountLabel(setObj.questions)}${withKey ? ' (kèm đáp án)' : ''}`;
+    bodyParts.push(makeExamHeaderDocx((setObj.name || 'ĐỀ KIỂM TRA').toUpperCase(), subText, examCode));
 
-    const answerKeySummary = [];
+    const answerKeyGroups = [];
+    let curKeyGroup = { sectionTitle: '', answers: [] };
+    answerKeyGroups.push(curKeyGroup);
     let qNum = 0;
+    let totalEmitted = 0;
+    let lastSecGroup = '__INIT__';
     let lastSecTitle = '';
     for (const item of items) {
+      const curSecGrp = String(item.sectionGroup || '').trim();
+      if (hasAnySection && curSecGrp !== lastSecGroup) {
+        lastSecGroup = curSecGrp;
+        qNum = 0;
+        if (curKeyGroup.answers.length > 0) {
+          curKeyGroup = { sectionTitle: item.sectionTitle || curSecGrp, answers: [] };
+          answerKeyGroups.push(curKeyGroup);
+        } else {
+          curKeyGroup.sectionTitle = item.sectionTitle || curSecGrp;
+        }
+      }
       if (item.sectionTitle && item.sectionTitle !== lastSecTitle) {
         lastSecTitle = item.sectionTitle;
-        bodyParts.push(makePara(makeRun(item.sectionTitle, { bold: true, size: 26, color: '0F172A' }), { spaceBefore: qNum > 0 ? 180 : 60, spaceAfter: 80 }));
+        bodyParts.push(makePara(makeRun(item.sectionTitle, { bold: true, size: 26, color: '0F172A' }), { spaceBefore: totalEmitted > 0 ? 180 : 60, spaceAfter: 80 }));
       }
       if (item.kind === 'passage_group') {
         const ctxLines = String(item.context || '').split(/\n+/).map(s => s.trim()).filter(Boolean);
@@ -402,30 +535,22 @@ async function exportSetToDocx(setObj, opts = {}) {
         if (item.table) bodyParts.push(makeTableXml(item.table));
         for (const sub of item.items) {
           qNum++;
+          totalEmitted++;
           if (sub.type === 'short') {
-            bodyParts.push(makePara(makeRun(`Câu ${qNum}. `, { bold: true }) + makeRichRuns(sub.question || ''), { spaceBefore: 60, spaceAfter: 50 }));
+            appendShortQuestionDocx(qNum, sub.question || '');
             if (withKey) bodyParts.push(makePara(makeRun(`Đáp án: ${sub.answer || ''}`, { bold: true, color: 'DC2626' }), { leftIndent: 360, spaceAfter: 70 }));
-            else bodyParts.push(makePara(makeRun('Trả lời: ......................................................', { italic: true, color: '64748B' }), { leftIndent: 360, spaceAfter: 70 }));
-            answerKeySummary.push(`Câu ${qNum}: ${sub.answer || ''}`);
+            curKeyGroup.answers.push(`Câu ${qNum}: ${sub.answer || ''}`);
           } else {
             const correctLetter = String(sub.answer || 'A').toUpperCase();
             bodyParts.push(makePara(makeRun(`Câu ${qNum}. `, { bold: true }) + makeRichRuns(sub.question || ''), { spaceBefore: 60, spaceAfter: 50 }));
-            ['A', 'B', 'C', 'D'].forEach(k => {
-              const optVal = String((sub.options && sub.options[k]) || '').trim();
-              if (!optVal) return;
-              const isRight = withKey && k === correctLetter;
-              bodyParts.push(makePara(
-                makeRun(`${k}. `, { bold: true, color: isRight ? 'DC2626' : '' }) +
-                makeRichRuns(optVal, { bold: isRight, color: isRight ? 'DC2626' : '' }),
-                { leftIndent: 360, spaceAfter: 40 }
-              ));
-            });
-            answerKeySummary.push(`Câu ${qNum}: ${correctLetter}`);
+            appendMcqOptionsDocx(sub.options, correctLetter);
+            curKeyGroup.answers.push(`Câu ${qNum}: ${correctLetter}`);
           }
         }
         continue;
       }
       qNum++;
+      totalEmitted++;
       if (item.kind === 'tf_group') {
         const ctxText = String(item.context || 'Cho các nhận định sau:');
         bodyParts.push(makePara(makeRun(`Câu ${qNum}. `, { bold: true }) + makeRichRuns(ctxText), { spaceBefore: 80, spaceAfter: 60 }));
@@ -445,38 +570,27 @@ async function exportSetToDocx(setObj, opts = {}) {
           ));
           tfAnsParts.push(`${lbl}-${isTrue ? 'Đ' : 'S'}`);
         });
-        answerKeySummary.push(`Câu ${qNum}: ${tfAnsParts.join(', ')}`);
+        curKeyGroup.answers.push(`Câu ${qNum}: ${tfAnsParts.join(', ')}`);
       } else if (item.kind === 'short') {
         const q = item.q;
-        bodyParts.push(makePara(makeRun(`Câu ${qNum}. `, { bold: true }) + makeRichRuns(q.question || ''), { spaceBefore: 80, spaceAfter: 60 }));
+        appendShortQuestionDocx(qNum, q.question || '');
         await appendImagesXml(q.images, bodyParts);
         if (q.table) bodyParts.push(makeTableXml(q.table));
         if (withKey) {
           bodyParts.push(makePara(makeRun(`Đáp án: ${q.answer || ''}`, { bold: true, color: 'DC2626' }), { leftIndent: 360, spaceAfter: 80 }));
-        } else {
-          bodyParts.push(makePara(makeRun('Trả lời: ......................................................', { italic: true, color: '64748B' }), { leftIndent: 360, spaceAfter: 80 }));
         }
-        answerKeySummary.push(`Câu ${qNum}: ${q.answer || ''}`);
+        curKeyGroup.answers.push(`Câu ${qNum}: ${q.answer || ''}`);
       } else {
         const q = item.q;
         const correctLetter = String(q.answer || 'A').toUpperCase();
         bodyParts.push(makePara(makeRun(`Câu ${qNum}. `, { bold: true }) + makeRichRuns(q.question || ''), { spaceBefore: 80, spaceAfter: 60 }));
         await appendImagesXml(q.images, bodyParts);
         if (q.table) bodyParts.push(makeTableXml(q.table));
-        ['A', 'B', 'C', 'D'].forEach(k => {
-          const optVal = String((q.options && q.options[k]) || '').trim();
-          if (!optVal) return;
-          const isRight = withKey && k === correctLetter;
-          bodyParts.push(makePara(
-            makeRun(`${k}. `, { bold: true, color: isRight ? 'DC2626' : '' }) +
-            makeRichRuns(optVal, { bold: isRight, color: isRight ? 'DC2626' : '' }),
-            { leftIndent: 360, spaceAfter: 45 }
-          ));
-        });
-        answerKeySummary.push(`Câu ${qNum}: ${correctLetter}`);
+        appendMcqOptionsDocx(q.options, correctLetter);
+        curKeyGroup.answers.push(`Câu ${qNum}: ${correctLetter}`);
       }
     }
-    allVariantKeys.push({ examCode, answers: answerKeySummary });
+    allVariantKeys.push({ examCode, groups: answerKeyGroups.filter(g => g.answers.length > 0) });
   }
 
   // Render Answer Key section: always for withKey mode, AND combined answer key for shuffled student mode
@@ -491,9 +605,15 @@ async function exportSetToDocx(setObj, opts = {}) {
       if (vk.examCode) {
         bodyParts.push(makePara(makeRun(`MÃ ĐỀ ${vk.examCode}`, { bold: true, size: 26, color: '0F172A' }), { spaceBefore: idx > 0 ? 160 : 60, spaceAfter: 60 }));
       }
-      for (let i = 0; i < vk.answers.length; i += chunkSize) {
-        bodyParts.push(makePara(makeRun(vk.answers.slice(i, i + chunkSize).join('     |     '), { size: 26 }), { spaceAfter: 50 }));
-      }
+      (vk.groups || []).forEach((grp, gIdx) => {
+        if (hasAnySection && grp.sectionTitle) {
+          const shortSec = grp.sectionTitle.length > 70 ? grp.sectionTitle.slice(0, 70) + '...' : grp.sectionTitle;
+          bodyParts.push(makePara(makeRun(shortSec, { bold: true, italic: true, size: 26, color: '334155' }), { spaceBefore: gIdx > 0 ? 80 : 20, spaceAfter: 40 }));
+        }
+        for (let i = 0; i < grp.answers.length; i += chunkSize) {
+          bodyParts.push(makePara(makeRun(grp.answers.slice(i, i + chunkSize).join('     |     '), { size: 26 }), { spaceAfter: 50 }));
+        }
+      });
     });
   }
 
@@ -537,7 +657,7 @@ ${bodyParts.join('\n    ')}
   const safeName = String(setObj.name || 'De_thi').replace(/[\\/:*?"<>|]+/g, '_').trim();
   const suffix = withKey
     ? '_DapAn'
-    : (shuffle ? (variantCount > 1 ? `_DeHS_${variantCount}MaDe` : '_DeHS_Ma101') : '_DeHS');
+    : (shuffle ? (variantCount > 1 ? `_DeHS_${variantCount}MaDe` : '_DeHS_Ma0101') : '_DeHS');
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
   a.download = `${safeName}${suffix}.docx`;
@@ -552,42 +672,74 @@ function exportSetToPrintPdf(setObj, opts = {}) {
   const shuffle = !withKey && !!opts.shuffle;
   const variantCount = shuffle ? Math.min(48, Math.max(1, parseInt(opts.variantCount, 10) || 1)) : 1;
 
+  const renderMcqOptsPdf = (optsObj, correctLetter) => {
+    const keys = ['A', 'B', 'C', 'D'].filter(k => optsObj && String(optsObj[k] || '').trim() !== '');
+    const cols = getMcqOptionColumns(optsObj);
+    const itemsHtml = keys.map(k => {
+      const isRight = withKey && k === correctLetter;
+      return `<div class="opt ${isRight ? 'ans-red' : ''}"><strong>${k}.</strong> ${renderMathHtml(optsObj[k])}</div>`;
+    }).join('');
+    return `<div class="opts${cols === 4 ? ' opts-col-4' : (cols === 2 ? ' opts-col-2' : '')}">${itemsHtml}</div>`;
+  };
+  const renderShortStemPdf = (qNumLabel, rawQ) => {
+    const compact = splitCompactShortSubItems(rawQ);
+    if (!compact) return `<div class="q-stem"><strong>Câu ${qNumLabel}.</strong> ${renderMathHtml(rawQ || '')}</div>`;
+    const gridCls = compact.cols >= 4 ? 'opts-col-4' : (compact.cols === 3 ? 'opts-col-3' : 'opts-col-2');
+    return `<div class="q-stem"><strong>Câu ${qNumLabel}.</strong> ${renderMathHtml(compact.before)}</div>` +
+      `<div class="opts ${gridCls}">${compact.items.map(it => `<div class="opt">${renderMathHtml(it)}</div>`).join('')}</div>` +
+      (compact.after ? `<div class="q-stem" style="margin-top:4px">${renderMathHtml(compact.after)}</div>` : '');
+  };
+
   const variantHtmlParts = [];
   const allVariantKeys = [];
+  const hasAnySection = (setObj.questions || []).some(q => q && String(q.sectionTitle || '').trim() !== '');
 
   for (let vIdx = 0; vIdx < variantCount; vIdx++) {
-    const examCode = shuffle ? String(101 + vIdx) : '';
+    const examCode = shuffle ? formatExamCode4(vIdx) : '';
     const items = buildExportQuestionItems(setObj, shuffle, vIdx);
-    const ansSummary = [];
+    const ansGroups = [];
+    let curAnsGroup = { sectionTitle: '', answers: [] };
+    ansGroups.push(curAnsGroup);
     let qNum = 0;
+    let totalEmitted = 0;
+    let lastSecGrp = '__INIT__';
     let lastPdfSec = '';
     const blocks = items.map(item => {
+      const curSecGrp = String(item.sectionGroup || '').trim();
+      if (hasAnySection && curSecGrp !== lastSecGrp) {
+        lastSecGrp = curSecGrp;
+        qNum = 0;
+        if (curAnsGroup.answers.length > 0) {
+          curAnsGroup = { sectionTitle: item.sectionTitle || curSecGrp, answers: [] };
+          ansGroups.push(curAnsGroup);
+        } else {
+          curAnsGroup.sectionTitle = item.sectionTitle || curSecGrp;
+        }
+      }
       let secHdrHtml = '';
       if (item.sectionTitle && item.sectionTitle !== lastPdfSec) {
         lastPdfSec = item.sectionTitle;
-        secHdrHtml = `<div style="font-weight:700;font-size:13pt;margin:${qNum > 0 ? '14px' : '4px'} 0 6px;page-break-after:avoid">${escapeHtml(item.sectionTitle)}</div>`;
+        secHdrHtml = `<div style="font-weight:700;font-size:13pt;margin:${totalEmitted > 0 ? '14px' : '4px'} 0 6px;page-break-after:avoid">${escapeHtml(item.sectionTitle)}</div>`;
       }
       if (item.kind === 'passage_group') {
         const imgsHtml = (item.images || []).map(s => `<img src="${s}" class="q-img"/>`).join('');
         const tblHtml = item.table ? buildRichTableHtml(item.table, false) : '';
-        const passageHtml = `<div class="q-block" style="background:#f8fafc;border-left:4px solid #059669;padding:10px 14px;border-radius:6px;margin-bottom:10px;white-space:pre-line;line-height:1.5">${renderMathHtml(item.context || '')}${imgsHtml}${tblHtml}</div>`;
+        const passageHtml = secHdrHtml + `<div class="q-block" style="background:#f8fafc;border-left:4px solid #059669;padding:10px 14px;border-radius:6px;margin-bottom:10px;white-space:pre-line;line-height:1.5">${renderMathHtml(item.context || '')}${imgsHtml}${tblHtml}</div>`;
         const subBlocks = item.items.map(sub => {
           qNum++;
+          totalEmitted++;
           if (sub.type === 'short') {
-            ansSummary.push(`<strong>Câu ${qNum}:</strong> ${escapeHtml(sub.answer || '')}`);
-            return secHdrHtml + `<div class="q-block"><div class="q-stem"><strong>Câu ${qNum}.</strong> ${renderMathHtml(sub.question || '')}</div>${withKey ? `<div class="opt ans-red"><strong>Đáp án:</strong> ${escapeHtml(sub.answer || '')}</div>` : '<div class="opt muted">Trả lời: ......................................................</div>'}</div>`;
+            curAnsGroup.answers.push(`<strong>Câu ${qNum}:</strong> ${escapeHtml(sub.answer || '')}`);
+            return `<div class="q-block">${renderShortStemPdf(qNum, sub.question || '')}${withKey ? `<div class="opt ans-red"><strong>Đáp án:</strong> ${escapeHtml(sub.answer || '')}</div>` : ''}</div>`;
           }
           const correctLetter = String(sub.answer || 'A').toUpperCase();
-          const optsHtml = ['A', 'B', 'C', 'D'].filter(k => sub.options && sub.options[k]).map(k => {
-            const isRight = withKey && k === correctLetter;
-            return `<div class="opt ${isRight ? 'ans-red' : ''}"><strong>${k}.</strong> ${renderMathHtml(sub.options[k])}</div>`;
-          }).join('');
-          ansSummary.push(`<strong>Câu ${qNum}:</strong> ${correctLetter}`);
-          return secHdrHtml + `<div class="q-block"><div class="q-stem"><strong>Câu ${qNum}.</strong> ${renderMathHtml(sub.question || '')}</div><div class="opts">${optsHtml}</div></div>`;
+          curAnsGroup.answers.push(`<strong>Câu ${qNum}:</strong> ${correctLetter}`);
+          return `<div class="q-block"><div class="q-stem"><strong>Câu ${qNum}.</strong> ${renderMathHtml(sub.question || '')}</div>${renderMcqOptsPdf(sub.options, correctLetter)}</div>`;
         }).join('');
         return passageHtml + subBlocks;
       }
       qNum++;
+      totalEmitted++;
       if (item.kind === 'tf_group') {
         const imgsHtml = (item.images || []).map(s => `<img src="${s}" class="q-img"/>`).join('');
         const tblHtml = item.table ? buildRichTableHtml(item.table, false) : '';
@@ -599,32 +751,31 @@ function exportSetToPrintPdf(setObj, opts = {}) {
           tfAns.push(`${lbl}-${isTrue ? 'Đ' : 'S'}`);
           return `<div class="opt ${withKey && isTrue ? 'ans-red' : ''}"><strong>${lbl})</strong> ${renderMathHtml(cleanQ)}${withKey ? ` <span class="tag">${isTrue ? '(Đúng)' : '(Sai)'}</span>` : ''}</div>`;
         }).join('');
-        ansSummary.push(`<strong>Câu ${qNum}:</strong> ${tfAns.join(', ')}`);
+        curAnsGroup.answers.push(`<strong>Câu ${qNum}:</strong> ${tfAns.join(', ')}`);
         return secHdrHtml + `<div class="q-block"><div class="q-stem"><strong>Câu ${qNum}.</strong> ${renderMathHtml(item.context || 'Cho các nhận định sau:')}</div>${imgsHtml}${tblHtml}<div class="opts">${subHtml}</div></div>`;
       } else if (item.kind === 'short') {
         const q = item.q;
         const imgsHtml = (q.images || []).map(s => `<img src="${s}" class="q-img"/>`).join('');
         const tblHtml = q.table ? buildRichTableHtml(q.table, false) : '';
-        ansSummary.push(`<strong>Câu ${qNum}:</strong> ${escapeHtml(q.answer || '')}`);
-        return secHdrHtml + `<div class="q-block"><div class="q-stem"><strong>Câu ${qNum}.</strong> ${renderMathHtml(q.question || '')}</div>${imgsHtml}${tblHtml}${withKey ? `<div class="opt ans-red"><strong>Đáp án:</strong> ${escapeHtml(q.answer || '')}</div>` : '<div class="opt muted">Trả lời: ......................................................</div>'}</div>`;
+        curAnsGroup.answers.push(`<strong>Câu ${qNum}:</strong> ${escapeHtml(q.answer || '')}`);
+        return secHdrHtml + `<div class="q-block">${renderShortStemPdf(qNum, q.question || '')}${imgsHtml}${tblHtml}${withKey ? `<div class="opt ans-red"><strong>Đáp án:</strong> ${escapeHtml(q.answer || '')}</div>` : ''}</div>`;
       } else {
         const q = item.q;
         const correctLetter = String(q.answer || 'A').toUpperCase();
         const imgsHtml = (q.images || []).map(s => `<img src="${s}" class="q-img"/>`).join('');
         const tblHtml = q.table ? buildRichTableHtml(q.table, false) : '';
-        const optsHtml = ['A', 'B', 'C', 'D'].filter(k => q.options && q.options[k]).map(k => {
-          const isRight = withKey && k === correctLetter;
-          return `<div class="opt ${isRight ? 'ans-red' : ''}"><strong>${k}.</strong> ${renderMathHtml(q.options[k])}</div>`;
-        }).join('');
-        ansSummary.push(`<strong>Câu ${qNum}:</strong> ${correctLetter}`);
-        return secHdrHtml + `<div class="q-block"><div class="q-stem"><strong>Câu ${qNum}.</strong> ${renderMathHtml(q.question || '')}</div>${imgsHtml}${tblHtml}<div class="opts">${optsHtml}</div></div>`;
+        curAnsGroup.answers.push(`<strong>Câu ${qNum}:</strong> ${correctLetter}`);
+        return secHdrHtml + `<div class="q-block"><div class="q-stem"><strong>Câu ${qNum}.</strong> ${renderMathHtml(q.question || '')}</div>${imgsHtml}${tblHtml}${renderMcqOptsPdf(q.options, correctLetter)}</div>`;
       }
     }).join('');
-    const subLine = `${escapeHtml(formatQuestionCountLabel(setObj.questions))}${withKey ? ' • BẢN KÈM ĐÁP ÁN' : ''}${examCode ? ` • <strong>MÃ ĐỀ ${examCode}</strong>` : ''}`;
+    const subLine = `${escapeHtml(formatQuestionCountLabel(setObj.questions))}${withKey ? ' (kèm đáp án)' : ''}`;
+    const hdrHtml = examCode
+      ? `<div class="exam-hdr"><div class="exam-hdr-main"><h1>${escapeHtml(setObj.name || 'ĐỀ KIỂM TRA')}</h1><div class="sub">${subLine}</div></div><div class="exam-code-box">Mã đề: ${examCode}</div></div>`
+      : `<h1>${escapeHtml(setObj.name || 'ĐỀ KIỂM TRA')}</h1><div class="sub">${subLine}</div>`;
     variantHtmlParts.push(
-      `${vIdx > 0 ? '<div class="page-break"></div>' : ''}<h1>${escapeHtml(setObj.name || 'ĐỀ KIỂM TRA')}</h1><div class="sub">${subLine}</div>${blocks}`
+      `${vIdx > 0 ? '<div class="page-break"></div>' : ''}${hdrHtml}${blocks}`
     );
-    allVariantKeys.push({ examCode, answers: ansSummary });
+    allVariantKeys.push({ examCode, groups: ansGroups.filter(g => g.answers.length > 0) });
   }
 
   let keyHtml = '';
@@ -635,7 +786,10 @@ function exportSetToPrintPdf(setObj, opts = {}) {
     const keySections = allVariantKeys.map(vk => `
       <div class="key-variant">
         ${vk.examCode ? `<h4>MÃ ĐỀ ${vk.examCode}</h4>` : ''}
-        <div class="key-grid">${vk.answers.map(x => `<div>${x}</div>`).join('')}</div>
+        ${(vk.groups || []).map(grp => `
+          ${hasAnySection && grp.sectionTitle ? `<div class="key-sec">${escapeHtml(grp.sectionTitle.length > 75 ? grp.sectionTitle.slice(0, 75) + '...' : grp.sectionTitle)}</div>` : ''}
+          <div class="key-grid">${grp.answers.map(x => `<div>${x}</div>`).join('')}</div>
+        `).join('')}
       </div>
     `).join('');
     keyHtml = `${shuffle ? '<div class="page-break"></div>' : ''}<div class="key-box"><h3>${keyHeading}</h3>${keySections}</div>`;
@@ -653,8 +807,16 @@ function exportSetToPrintPdf(setObj, opts = {}) {
     .page-break { page-break-before: always; break-before: page; height: 0; }
     .q-block { margin-bottom: 12px; page-break-inside: avoid; }
     .q-stem { margin-bottom: 4px; }
+    .exam-hdr { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 14px; }
+    .exam-hdr-main { flex: 1; text-align: center; }
+    .exam-hdr-main .sub { margin-bottom: 0; }
+    .exam-code-box { border: 1.5px solid #0f172a; padding: 5px 12px; font-weight: 700; font-size: 13pt; white-space: nowrap; }
     .opts { padding-left: 18px; }
+    .opts-col-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px 16px; }
+    .opts-col-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px 12px; }
+    .opts-col-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px 10px; }
     .opt { margin: 2px 0; }
+    .key-sec { font-weight: 700; font-style: italic; color: #334155; margin: 6px 0 4px; font-size: 13pt; }
     .ans-red { color: #dc2626; font-weight: bold; }
     .muted { color: #64748b; font-style: italic; }
     .tag { font-size: 13pt; }
@@ -681,6 +843,9 @@ function wireExportSetModal() {
   modal?.addEventListener('click', (e) => {
     closeExportCountMenu();
     if (e.target === modal) closeModal();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) closeModal();
   });
   document.querySelectorAll('input[name="export-set-mode"]').forEach(r => {
     r.addEventListener('change', syncExportModalUI);
