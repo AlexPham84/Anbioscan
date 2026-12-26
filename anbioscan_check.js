@@ -964,10 +964,19 @@ check('Gói v10.9.14 (Tách Bài+Phần, tự đánh số phần I->II, mở kh�
 // 75. Chuẩn mặc định Chế độ GV v10.10.1.1 (tắt tự đếm giờ, thời gian NLC 30s - Đ/S 90s - TLN 60s)
 check('Gói v10.10.1.1 (Mặc định tắt tự đếm giờ GV & thời gian NLC 30s - Đ/S 90s - TLN 60s)', () => {
   assert(html.includes('<input id="chk-auto-timer" type="checkbox" class="sr-only peer" />'), 'Nút gạt Tự đếm giờ vẫn đang bật mặc định trong HTML');
-  assert(mainJs.includes('autoTimer: false,') && mainJs.includes('timerDurations: { mcq: 30, tf: 90, short: 60 },'), 'State mặc định chưa đặt autoTimer: false hoặc timerDurations { mcq: 30, tf: 90, short: 60 }');
+  assert(mainJs.includes('autoTimer: false,') && (mainJs.includes('timerDurations: { mcq: 30, tf: 90, short: 60 },') || mainJs.includes('DEFAULT_TIMER_DURATIONS = { mcq: 30, tf: 90, short: 60 }')), 'State mặc định chưa đặt autoTimer: false hoặc timerDurations { mcq: 30, tf: 90, short: 60 }');
   assert(html.includes('<input id="input-timer-tf" type="number" min="1" max="600" value="90"'), 'Ô nhập thời gian Đúng / Sai chưa đặt mặc định 90s');
   assert(mainJs.includes('timerDefaultsV1010'), 'Thiếu cờ đồng bộ/di chuyển mặc định timerDefaultsV1010 cho tài khoản cũ');
   return 'Mặc định tắt tự đếm giờ GV + NLC 30s / Đ/S 90s / TLN 60s + tự nâng cấp cho tài khoản cũ';
+});
+
+// 76. Gói hoàn thiện v10.10.1.2 (Ẩn 3 ô giờ GV khi tắt, Chế độ HS mặc định tắt & 20 phút, hiện tên Bài ở Bảng câu/GV/HS/Giao bài, ẩn +15s khi rảnh & dọn sạch mã chết)
+check('Gói v10.10.1.2 (Gọn giờ GV/HS 20p mặc định tắt, hiện tên Bài ở GV/HS/Giao bài, ẩn +15s & dọn mã chết)', () => {
+  assert(staticIds.has('gv-timer-durations-wrap') && html.includes('id="gv-timer-durations-wrap" class="hidden grid grid-cols-3 gap-2"'), 'Khung 3 ô thời gian GV chưa ẩn mặc định khi tắt Tự đếm');
+  assert(staticIds.has('chk-sp-timer') && staticIds.has('sp-timer-input-wrap') && html.includes('id="inp-sp-minutes" type="number" min="1" max="180" value="20"'), 'Chế độ HS chưa có nút gạt tắt mặc định hoặc chưa đổi mặc định sang 20 phút');
+  assert(mainJs.includes('window.getQuestionSectionKey =') && mainJs.includes('let lastPalLesson =') && mainJs.includes('const combinedBanner ='), 'Thiếu hàm dùng chung getQuestionSectionKey hoặc chưa hiện tên Bài trên Bảng câu & thanh tiêu đề GV');
+  assert(mainJs.includes('const showAdd15 =') && !mainJs.includes("getElementById('select-set')") && !mainJs.includes("getElementById('select-class')") && !mainJs.includes("getElementById('stu-display-name')"), 'Chưa ẩn +15s khi đồng hồ rảnh hoặc còn sót mã chết select-set/select-class/stu-display-name');
+  return 'Ẩn 3 ô giờ GV khi tắt + Chế độ HS mặc định tắt (20 phút) + hiện tên Bài ở GV/HS/Giao bài + ẩn +15s khi rảnh + sạch mã chết';
 });
 
 console.log(`\n=== KẾT QUẢ: ${passed} ĐẠT / ${failed} LỖI ===`);
