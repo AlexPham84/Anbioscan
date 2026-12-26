@@ -989,6 +989,13 @@ check('Gói v10.10.1.3 (Bỏ chú thích Chế độ HS, chỉ hiện số câu,
   return 'Bỏ chú thích Chế độ HS + chỉ hiện số câu + icon Đổi đề/Đổi DS kế Thống kê chi tiết + nút về Trang chủ trên thẻ đang dùng';
 });
 
+// 78. Gói v10.10.1.4 (Menu Bắt đầu từ câu gộp ý Đ/S + phân nhóm Bài/Phần & đổi icon mũi tên quay lại Trang chủ)
+check('Gói v10.10.1.4 (Bắt đầu từ câu gộp Đ/S theo Bài/Phần & icon mũi tên quay lại Trang chủ đồng bộ)', () => {
+  assert(mainJs.includes('const steps = buildLogicalQuestionSteps(list);') && mainJs.includes('btn.dataset.shortLabel ='), 'Menu Bắt đầu từ câu chưa dùng buildLogicalQuestionSteps gộp câu Đ/S và phân tách Bài/Phần');
+  assert(mainJs.includes('<path d="M9 14 4 9l5-5"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/>'), 'Nút quay lại Trang chủ trên thẻ Đang dùng chưa đổi sang icon mũi tên quay lại');
+  return 'Menu Bắt đầu từ câu gộp trọn câu Đ/S + tách rõ Bài/Phần + icon mũi tên quay lại Trang chủ đồng bộ cả Đề & Danh sách';
+});
+
 console.log(`\n=== KẾT QUẢ: ${passed} ĐẠT / ${failed} LỖI ===`);
 
 process.exit(failed > 0 ? 1 : 0);
